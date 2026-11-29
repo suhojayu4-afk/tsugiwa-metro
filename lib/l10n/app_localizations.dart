@@ -1797,6 +1797,66 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'のりば'**
   String get boardLabel;
+
+  /// No description provided for @factToilet.
+  ///
+  /// In ja, this message translates to:
+  /// **'トイレ 約{m}m'**
+  String factToilet(int m);
+
+  /// No description provided for @factWheelchair.
+  ///
+  /// In ja, this message translates to:
+  /// **'車いす可'**
+  String get factWheelchair;
+
+  /// No description provided for @factPaid.
+  ///
+  /// In ja, this message translates to:
+  /// **'有料'**
+  String get factPaid;
+
+  /// No description provided for @factOpened.
+  ///
+  /// In ja, this message translates to:
+  /// **'{year}年{month}月開業 · {years}年目'**
+  String factOpened(int year, int month, int years);
+
+  /// No description provided for @factSource.
+  ///
+  /// In ja, this message translates to:
+  /// **'出典: OpenStreetMap · Wikidata（目安）'**
+  String get factSource;
+
+  /// No description provided for @fareAbout.
+  ///
+  /// In ja, this message translates to:
+  /// **'運賃 約{yen}円'**
+  String fareAbout(String yen);
+
+  /// No description provided for @fareWithExpress.
+  ///
+  /// In ja, this message translates to:
+  /// **'特急自由席込み 約{total}円（運賃{fare}円）'**
+  String fareWithExpress(String total, String fare);
+
+  /// No description provided for @fareIcYes.
+  ///
+  /// In ja, this message translates to:
+  /// **'ICOCA使える'**
+  String get fareIcYes;
+
+  /// No description provided for @fareIcNo.
+  ///
+  /// In ja, this message translates to:
+  /// **'ICカード不可・きっぷを'**
+  String get fareIcNo;
+
+  /// No description provided for @fareIcPartly.
+  ///
+  /// In ja, this message translates to:
+  /// **'一部ICカード不可かも'**
+  String get fareIcPartly;
 }
 
 class _AppLocalizationsDelegate

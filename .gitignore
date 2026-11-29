@@ -63,3 +63,5 @@ tools/*/osm/
 docs/art/gen/train3d/
 # GPT originals of the themed trip scenery (about 2 MB each; kept on the PC, the cut art is in assets/art)
 docs/art/gen/side_train/*_raw.png
+# GPT originals of the cab-view textures (the shrunk ones in px/ are kept)
+docs/art/gen/cab_tex/*.png

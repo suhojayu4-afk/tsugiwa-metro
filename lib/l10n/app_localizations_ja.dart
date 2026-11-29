@@ -1019,4 +1019,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get boardLabel => 'のりば';
+
+  @override
+  String factToilet(int m) {
+    return 'トイレ 約${m}m';
+  }
+
+  @override
+  String get factWheelchair => '車いす可';
+
+  @override
+  String get factPaid => '有料';
+
+  @override
+  String factOpened(int year, int month, int years) {
+    return '$year年$month月開業 · $years年目';
+  }
+
+  @override
+  String get factSource => '出典: OpenStreetMap · Wikidata（目安）';
+
+  @override
+  String fareAbout(String yen) {
+    return '運賃 約$yen円';
+  }
+
+  @override
+  String fareWithExpress(String total, String fare) {
+    return '特急自由席込み 約$total円（運賃$fare円）';
+  }
+
+  @override
+  String get fareIcYes => 'ICOCA使える';
+
+  @override
+  String get fareIcNo => 'ICカード不可・きっぷを';
+
+  @override
+  String get fareIcPartly => '一部ICカード不可かも';
 }

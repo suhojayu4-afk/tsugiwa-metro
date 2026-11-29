@@ -21,7 +21,8 @@ import '../common/station_name.dart';
 import 'train_sheet.dart';
 import 'train_text.dart';
 import 'trip_controller.dart';
-import 'widgets/layered_train_view.dart';
+import 'widgets/trip_scene_view.dart';
+import 'widgets/fare_line.dart';
 import 'widgets/progress_track.dart';
 import 'widgets/trip_props.dart';
 import 'widgets/side_train_view.dart';
@@ -158,11 +159,15 @@ class _TripScreenState extends State<TripScreen> {
                   ),
                   const SizedBox(height: 16),
                   // The train as a layered diorama: drag it to look around.
-                  LayeredTrainView(
+                  // At a station its のりば scene; on the way, the view from the cab.
+                  TripSceneView(
+                    city: city,
+                    stationId: plan.stops[s.currentIndex].stationId,
+                    lineId: line.id,
+                    atStation: s.atStation || s.arrived,
                     theme: sceneryFor(city.id, line.id, s.currentIndex),
                     electric: lineElectric(line.id),
                     underground: sideTrainUnderground(plan, s),
-                    moving: !s.atStation && !s.arrived,
                     lineColor: line.color,
                   ),
                   const SizedBox(height: 16),
@@ -267,6 +272,8 @@ class _TripScreenState extends State<TripScreen> {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  FareLine(city: city, route: plan.route, size: 14),
                   const SizedBox(height: 28),
                   ProgressTrack(
                     plan: plan,

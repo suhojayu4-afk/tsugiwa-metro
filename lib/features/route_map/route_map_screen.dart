@@ -19,6 +19,7 @@ import '../platform/nearest_station.dart';
 import '../trip/trip_estimator.dart' show GpsFix;
 import '../platform/station_picker.dart';
 import '../trip/route_finder.dart';
+import '../../core/japan_time.dart';
 import '../guide/guide_data.dart';
 import 'landmark_sheet.dart';
 import 'map_seasons.dart';
@@ -821,7 +822,13 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       barrierColor: const Color(0x22000000),
       showDragHandle: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
-      builder: (_) => _StationSheet(city: widget.city, map: _map!, stationId: id, exits: _guide.exits[id] ?? const []),
+      builder: (_) => _StationSheet(
+        city: widget.city,
+        map: _map!,
+        stationId: id,
+        exits: _guide.exits[id] ?? const [],
+        fact: _guide.facts[id],
+      ),
     );
     if (!mounted) return;
     setState(() => _selected = null);
@@ -2475,11 +2482,41 @@ class _MapLoading extends StatelessWidget {
 
 /// Station card: name, transfer lines, tips, set as start / destination.
 /// Pops true for "start", false for "destination".
+/// One small fact of a station, with its icon.
+class _FactChip extends StatelessWidget {
+  const _FactChip({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    decoration: BoxDecoration(color: PixelColors.background, borderRadius: BorderRadius.circular(16)),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: PixelColors.ink),
+        const SizedBox(width: 6),
+        PixelText(text, size: 14),
+      ],
+    ),
+  );
+}
+
 class _StationSheet extends StatelessWidget {
-  const _StationSheet({required this.city, required this.map, required this.stationId, this.exits = const []});
+  const _StationSheet({
+    required this.city,
+    required this.map,
+    required this.stationId,
+    this.exits = const [],
+    this.fact,
+  });
   final CityData city;
   final RouteMapData map;
   final String stationId;
+
+  /// When it opened and the nearest toilet, where known.
+  final StationFact? fact;
 
   /// The station's exits and what is near them (出口ガイド).
   final List<StationExit> exits;
@@ -2522,6 +2559,32 @@ class _StationSheet extends StatelessWidget {
                   Expanded(child: PixelText(area, size: 13, color: PixelColors.muted, maxLines: 1)),
                 ],
               ),
+            ],
+            // Toilet nearby and the station's age.
+            if (fact case final f? when f.toiletM != null || f.opened != null) ...[
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  if (f.toiletM case final m?)
+                    _FactChip(
+                      icon: Icons.wc_rounded,
+                      text: [
+                        t.factToilet(m),
+                        if (f.toiletWheelchair) t.factWheelchair,
+                        if (f.toiletFee) t.factPaid,
+                      ].join(' · '),
+                    ),
+                  if (f.opened case final d?)
+                    _FactChip(
+                      icon: Icons.history_edu_rounded,
+                      text: t.factOpened(d.year, d.month, japanNow().year - d.year),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              PixelText(t.factSource, size: 11, color: PixelColors.muted),
             ],
             if (exits.isNotEmpty) ...[
               const SizedBox(height: 14),

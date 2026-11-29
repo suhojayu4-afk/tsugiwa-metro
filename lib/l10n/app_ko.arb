@@ -289,5 +289,15 @@
   "walkAbout": "걸어서 약 {minutes}분",
   "departLabel": "출발",
   "minutesLater": "{minutes}분 후",
-  "boardLabel": "타는 곳"
+  "boardLabel": "타는 곳",
+  "factToilet": "화장실 약 {m}m",
+  "factWheelchair": "휠체어 가능",
+  "factPaid": "유료",
+  "factOpened": "{year}년 {month}월 개업 · {years}년째",
+  "factSource": "출처: OpenStreetMap · Wikidata (참고용)",
+  "fareAbout": "운임 약 {yen}엔",
+  "fareWithExpress": "특급 자유석 포함 약 {total}엔 (운임 {fare}엔)",
+  "fareIcYes": "ICOCA 사용 가능",
+  "fareIcNo": "IC카드 불가 · 표를 사세요",
+  "fareIcPartly": "일부 구간 IC카드 불가할 수 있어요"
 }

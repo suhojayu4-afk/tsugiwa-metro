@@ -318,7 +318,7 @@ class _Pal {
 /// (1.5). Underground the tunnel wall picture scrolls at 0.85. When the train
 /// stops, a platform (picture behind the train, edge in front) slides in.
 /// The depths of the side view, back to front, for a view that stands
-/// them apart in 3D (see LayeredTrainView).
+/// them apart in 3D.
 enum SideLayer {
   /// Sky and skyline, or the tunnel wall.
   back,

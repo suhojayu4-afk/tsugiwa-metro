@@ -289,5 +289,15 @@
   "walkAbout": "about {minutes} min on foot",
   "departLabel": "Departs",
   "minutesLater": "in {minutes} min",
-  "boardLabel": "Board"
+  "boardLabel": "Board",
+  "factToilet": "Toilet about {m} m",
+  "factWheelchair": "wheelchair",
+  "factPaid": "paid",
+  "factOpened": "Opened {month}/{year} · {years} years",
+  "factSource": "From OpenStreetMap · Wikidata (a guide)",
+  "fareAbout": "Fare about ¥{yen}",
+  "fareWithExpress": "About ¥{total} with the express (fare ¥{fare})",
+  "fareIcYes": "ICOCA OK",
+  "fareIcNo": "No IC cards: buy a ticket",
+  "fareIcPartly": "IC cards may not work all the way"
 }

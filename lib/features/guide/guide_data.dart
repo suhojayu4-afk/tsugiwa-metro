@@ -229,15 +229,47 @@ class GuideCourse {
   bool finished(bool Function(String stationId) stamped) => done(stamped) == stops.length;
 }
 
+/// Facts of one station (`facts.json`, tools/fetch_station_facts.py): when it
+/// opened (Wikidata) and the nearest public toilet (OpenStreetMap).
+class StationFact {
+  const StationFact({this.opened, this.toiletM, this.toiletWheelchair = false, this.toiletFee = false});
+
+  final DateTime? opened;
+
+  /// Metres to the nearest public toilet, if one is known within a short walk.
+  final int? toiletM;
+  final bool toiletWheelchair;
+  final bool toiletFee;
+
+  factory StationFact.fromJson(Map<String, dynamic> j) {
+    final t = j['toilet'] as Map<String, dynamic>?;
+    return StationFact(
+      opened: DateTime.tryParse(j['opened'] as String? ?? ''),
+      toiletM: (t?['m'] as num?)?.toInt(),
+      toiletWheelchair: t?['wheelchair'] == true,
+      toiletFee: t?['fee'] == true,
+    );
+  }
+}
+
 /// The guide's data for a city: exits of the big stations, the courses, the
 /// tips of each station (`tips.json`) and the attendant's general pool
 /// (`attendant_tips.json`).
 class GuideData {
-  const GuideData({this.exits = const {}, this.courses = const [], this.stationTips = const {}, this.pool = const []});
+  const GuideData({
+    this.exits = const {},
+    this.courses = const [],
+    this.stationTips = const {},
+    this.pool = const [],
+    this.facts = const {},
+  });
   final Map<String, List<StationExit>> exits;
   final List<GuideCourse> courses;
   final Map<String, List<LocalizedText>> stationTips;
   final List<PoolTip> pool;
+
+  /// Opening day and nearest toilet of each station, where known.
+  final Map<String, StationFact> facts;
 
   /// The exit nearest to [landmark] at [stationId], if the guide knows it.
   StationExit? exitFor(String stationId, String landmark) {
@@ -254,7 +286,12 @@ class GuideData {
     List<dynamic>? courses,
     Map<String, dynamic>? tips,
     List<dynamic>? pool,
+    Map<String, dynamic>? facts,
   }) => GuideData(
+    facts: {
+      for (final e in ((facts?['stations'] as Map<String, dynamic>?) ?? const {}).entries)
+        e.key: StationFact.fromJson(e.value as Map<String, dynamic>),
+    },
     exits: {
       for (final e in (exits ?? const {}).entries)
         e.key: [
@@ -304,6 +341,7 @@ class GuideData {
       courses: await read('courses.json') as List<dynamic>?,
       tips: await read('tips.json') as Map<String, dynamic>?,
       pool: await read('attendant_tips.json') as List<dynamic>?,
+      facts: await read('facts.json') as Map<String, dynamic>?,
     );
   }();
 }

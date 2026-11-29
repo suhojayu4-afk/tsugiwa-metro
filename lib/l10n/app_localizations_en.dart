@@ -1039,4 +1039,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boardLabel => 'Board';
+
+  @override
+  String factToilet(int m) {
+    return 'Toilet about $m m';
+  }
+
+  @override
+  String get factWheelchair => 'wheelchair';
+
+  @override
+  String get factPaid => 'paid';
+
+  @override
+  String factOpened(int year, int month, int years) {
+    return 'Opened $month/$year · $years years';
+  }
+
+  @override
+  String get factSource => 'From OpenStreetMap · Wikidata (a guide)';
+
+  @override
+  String fareAbout(String yen) {
+    return 'Fare about ¥$yen';
+  }
+
+  @override
+  String fareWithExpress(String total, String fare) {
+    return 'About ¥$total with the express (fare ¥$fare)';
+  }
+
+  @override
+  String get fareIcYes => 'ICOCA OK';
+
+  @override
+  String get fareIcNo => 'No IC cards: buy a ticket';
+
+  @override
+  String get fareIcPartly => 'IC cards may not work all the way';
 }

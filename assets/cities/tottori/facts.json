@@ -1,0 +1,347 @@
+{
+"source": {
+"opened": "Wikidata (CC0)",
+"toilet": "(c) OpenStreetMap contributors, ODbL"
+},
+"stations": {
+"tottori.higashihama": {
+"opened": "1949-01-01",
+"wd": "Q899136"
+},
+"tottori.iwami": {
+"opened": "1910-06-10",
+"wd": "Q899398"
+},
+"tottori.oiwa": {
+"opened": "1950-01-01",
+"wd": "Q899457"
+},
+"tottori.fukube": {
+"opened": "1910-10-10",
+"wd": "Q899483"
+},
+"tottori.tottori": {
+"opened": "1908-04-05",
+"wd": "Q858295",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tottori.koyama": {
+"opened": "1907-04-28",
+"wd": "Q899280"
+},
+"tottori.tottori_daigakumae": {
+"opened": "1995-07-27",
+"wd": "Q899690"
+},
+"tottori.suetsune": {
+"opened": "1928-09-11",
+"wd": "Q899337"
+},
+"tottori.hogi": {
+"opened": "1907-04-28",
+"wd": "Q899305"
+},
+"tottori.hamamura": {
+"opened": "1907-04-28",
+"wd": "Q899246"
+},
+"tottori.aoya": {
+"opened": "1905-05-15",
+"wd": "Q899423"
+},
+"tottori.tomari": {
+"opened": "1905-05-15",
+"wd": "Q899296"
+},
+"tottori.matsuzaki": {
+"opened": "1904-03-15",
+"wd": "Q899411",
+"toilet": {
+"m": 25
+}
+},
+"tottori.kurayoshi": {
+"opened": "1903-12-20",
+"wd": "Q899254",
+"toilet": {
+"m": 15
+}
+},
+"tottori.shimo_hojo": {
+"opened": "1915-03-10",
+"wd": "Q900470"
+},
+"tottori.yura": {
+"opened": "1903-12-20",
+"wd": "Q899737",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tottori.urayasu": {
+"opened": "1903-08-28",
+"wd": "Q900577"
+},
+"tottori.yabase": {
+"opened": "1928-07-04",
+"wd": "Q899958"
+},
+"tottori.akasaki": {
+"opened": "1903-08-28",
+"wd": "Q899752"
+},
+"tottori.nakayamaguchi": {
+"opened": "1951-11-01",
+"wd": "Q900346",
+"toilet": {
+"m": 30
+}
+},
+"tottori.shimoichi": {
+"opened": "1903-08-28",
+"wd": "Q900573"
+},
+"tottori.mikuriya": {
+"opened": "1902-11-01",
+"wd": "Q900618"
+},
+"tottori.nawa": {
+"opened": "1909-03-11",
+"wd": "Q431947"
+},
+"tottori.daisenguchi": {
+"opened": "1926-09-17",
+"wd": "Q900286"
+},
+"tottori.yodoe": {
+"opened": "1902-11-01",
+"wd": "Q900244"
+},
+"tottori.hoki_daisen": {
+"opened": "1902-11-01",
+"wd": "Q1059170"
+},
+"tottori.higashiyama_koen": {
+"opened": "1993-03-18",
+"wd": "Q1058066"
+},
+"tottori.yonago": {
+"opened": "1902-11-01",
+"wd": "Q1139558",
+"toilet": {
+"m": 60
+}
+},
+"tottori.bakuromachi": {
+"opened": "1952-07-01",
+"wd": "Q4207571",
+"toilet": {
+"m": 135,
+"wheelchair": true
+}
+},
+"tottori.fujimicho": {
+"opened": "1987-11-01",
+"wd": "Q4207957"
+},
+"tottori.goto": {
+"opened": "1902-11-01",
+"wd": "Q4207591"
+},
+"tottori.sambommatsuguchi": {
+"opened": "1987-11-01",
+"wd": "Q4208015"
+},
+"tottori.kawasakiguchi": {
+"opened": "1952-07-01",
+"wd": "Q4207940"
+},
+"tottori.yumigahama": {
+"opened": "1917-07-17",
+"wd": "Q4207618"
+},
+"tottori.wadahama": {
+"opened": "1951-11-01",
+"wd": "Q4207602"
+},
+"tottori.oshinozucho": {
+"opened": "1987-11-01",
+"wd": "Q4207645"
+},
+"tottori.yonago_kuko": {
+"opened": "1902-11-01",
+"wd": "Q4207667"
+},
+"tottori.nakahama": {
+"opened": "1952-07-01",
+"wd": "Q4251606"
+},
+"tottori.takamatsucho": {
+"opened": "1987-11-01",
+"wd": "Q4207615"
+},
+"tottori.amariko": {
+"opened": "1932-12-22",
+"wd": "Q4207986"
+},
+"tottori.agarimichi": {
+"opened": "1952-07-01",
+"wd": "Q1107037"
+},
+"tottori.babasakicho": {
+"opened": "1987-11-01",
+"wd": "Q4207950"
+},
+"tottori.sakaiminato": {
+"opened": "1902-11-01",
+"wd": "Q7402786",
+"toilet": {
+"m": 80,
+"wheelchair": true
+}
+},
+"tottori.tsunoi": {
+"opened": "1919-12-20",
+"wd": "Q7850233"
+},
+"tottori.higashi_koge": {
+"opened": "1956-11-01",
+"wd": "Q5753668"
+},
+"tottori.koge": {
+"opened": "1930-01-01",
+"wd": "Q6455118",
+"toilet": {
+"m": 20
+}
+},
+"tottori.kawahara": {
+"opened": "1919-12-20",
+"wd": "Q6379509"
+},
+"tottori.kunifusa": {
+"opened": "1919-12-20",
+"wd": "Q3610977"
+},
+"tottori.takagari": {
+"opened": "1961-08-01",
+"wd": "Q7677011"
+},
+"tottori.mochigase": {
+"opened": "1919-12-20",
+"wd": "Q3610964",
+"toilet": {
+"m": 25
+}
+},
+"tottori.inaba_yashiro": {
+"opened": "1923-06-05",
+"wd": "Q3611200"
+},
+"tottori.chizu": {
+"opened": "1923-01-01",
+"wd": "Q5102669",
+"toilet": {
+"m": 40
+}
+},
+"tottori.haji": {
+"opened": "1932-07-01",
+"wd": "Q3610972"
+},
+"tottori.nagi": {
+"opened": "1932-07-01",
+"wd": "Q6958820"
+},
+"tottori.yazu_koko_mae": {
+"opened": "1996-10-01",
+"wd": "Q8050646"
+},
+"tottori.inaba_funaoka": {
+"opened": "1930-01-20",
+"wd": "Q6013246"
+},
+"tottori.hayabusa": {
+"opened": "1930-01-01",
+"wd": "Q5685940"
+},
+"tottori.abe": {
+"opened": "1932-02-05",
+"wd": "Q4666444"
+},
+"tottori.hatto": {
+"opened": "1930-12-01",
+"wd": "Q5682226"
+},
+"tottori.tokumaru": {
+"opened": "2002-03-23",
+"wd": "Q7813735",
+"toilet": {
+"m": 30
+}
+},
+"tottori.tampi": {
+"opened": "1930-12-01",
+"wd": "Q7681780",
+"toilet": {
+"m": 10
+}
+},
+"tottori.wakasa": {
+"opened": "1930-01-01",
+"wd": "Q7960835"
+},
+"tottori.koi_yamagata": {
+"opened": "1994-12-03",
+"wd": "Q6426389",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tottori.yamasato": {
+"opened": "1994-12-03",
+"wd": "Q8047930"
+},
+"tottori.kishimoto": {
+"opened": "1919-08-10",
+"wd": "Q6416594"
+},
+"tottori.hoki_mizoguchi": {
+"opened": "1919-08-10",
+"wd": "Q5965218"
+},
+"tottori.ebi": {
+"opened": "1922-03-25",
+"wd": "Q5331850"
+},
+"tottori.muko": {
+"opened": "1961-08-23",
+"wd": "Q6933568"
+},
+"tottori.neu": {
+"opened": "1922-07-30",
+"wd": "Q7001376"
+},
+"tottori.kurosaka": {
+"opened": "1922-11-10",
+"wd": "Q6446375"
+},
+"tottori.kamisuge": {
+"opened": "1925-04-01",
+"wd": "Q11360080"
+},
+"tottori.shoyama": {
+"opened": "1923-11-28",
+"wd": "Q7506251"
+},
+"tottori.kami_iwami": {
+"opened": "1924-12-06",
+"wd": "Q6357148"
+}
+}
+}

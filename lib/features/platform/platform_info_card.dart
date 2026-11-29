@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../trip/route_finder.dart';
 import '../trip/train_sheet.dart';
 import '../trip/train_text.dart';
+import '../trip/widgets/fare_line.dart';
 
 /// "のりば情報": when the next train comes on the first leg of the route.
 /// Uses live data when a RealtimeProvider has it; otherwise the timetable
@@ -110,6 +111,11 @@ class PlatformInfoCard extends StatelessWidget {
               else
                 PixelText(main, size: 22),
               if (sub != null) PixelText(sub, size: 13, color: PixelColors.muted),
+              // What it costs to the destination, and whether IC cards work.
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: FareLine(city: city, route: route),
+              ),
             ],
           ),
         );

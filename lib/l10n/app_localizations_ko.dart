@@ -1019,4 +1019,42 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get boardLabel => '타는 곳';
+
+  @override
+  String factToilet(int m) {
+    return '화장실 약 ${m}m';
+  }
+
+  @override
+  String get factWheelchair => '휠체어 가능';
+
+  @override
+  String get factPaid => '유료';
+
+  @override
+  String factOpened(int year, int month, int years) {
+    return '$year년 $month월 개업 · $years년째';
+  }
+
+  @override
+  String get factSource => '출처: OpenStreetMap · Wikidata (참고용)';
+
+  @override
+  String fareAbout(String yen) {
+    return '운임 약 $yen엔';
+  }
+
+  @override
+  String fareWithExpress(String total, String fare) {
+    return '특급 자유석 포함 약 $total엔 (운임 $fare엔)';
+  }
+
+  @override
+  String get fareIcYes => 'ICOCA 사용 가능';
+
+  @override
+  String get fareIcNo => 'IC카드 불가 · 표를 사세요';
+
+  @override
+  String get fareIcPartly => '일부 구간 IC카드 불가할 수 있어요';
 }

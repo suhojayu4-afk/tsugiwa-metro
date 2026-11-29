@@ -1,0 +1,691 @@
+{
+ "asOf": "2026-11-30 (JR West fares as revised 2026-03; Wikipedia + official 若桜鉄道/智頭急行 pages)",
+ "km": {
+  "境線": {
+   "米子": 0.0,
+   "博労町": 1.0,
+   "富士見町": 1.5,
+   "後藤": 2.2,
+   "三本松口": 3.3,
+   "河崎口": 5.3,
+   "弓ケ浜": 7.2,
+   "和田浜": 9.7,
+   "大篠津町": 11.1,
+   "米子空港": 12.7,
+   "中浜": 13.2,
+   "高松町": 14.3,
+   "余子": 15.0,
+   "上道": 16.3,
+   "馬場崎町": 17.2,
+   "境港": 17.9
+  },
+  "山陰本線": {
+   "_note": "cumulative from 京都",
+   "東浜": 207.5,
+   "岩美": 211.9,
+   "大岩": 214.8,
+   "福部": 219.1,
+   "鳥取": 230.3,
+   "湖山": 234.5,
+   "鳥取大学前": 235.8,
+   "末恒": 239.6,
+   "宝木": 244.7,
+   "浜村": 247.6,
+   "青谷": 252.8,
+   "泊": 258.9,
+   "松崎": 264.6,
+   "倉吉": 270.1,
+   "下北条": 275.2,
+   "由良": 280.1,
+   "浦安": 285.8,
+   "八橋": 287.6,
+   "赤碕": 291.3,
+   "中山口": 295.5,
+   "下市": 297.7,
+   "御来屋": 303.6,
+   "名和": 304.7,
+   "大山口": 308.8,
+   "淀江": 312.7,
+   "伯耆大山": 318.2,
+   "東山公園": 321.2,
+   "米子": 323.0
+  },
+  "因美線": {
+   "鳥取": 0.0,
+   "津ノ井": 4.3,
+   "東郡家": 8.2,
+   "郡家": 10.3,
+   "河原": 14.1,
+   "国英": 17.4,
+   "鷹狩": 19.8,
+   "用瀬": 21.1,
+   "因幡社": 24.9,
+   "智頭": 31.9
+  },
+  "伯備線": {
+   "_note": "cumulative from 倉敷; 伯耆大山 is the official end, trains run through to 米子 on 山陰本線 (+4.8 km)",
+   "新郷": 82.8,
+   "上石見": 86.7,
+   "生山": 95.4,
+   "上菅": 98.9,
+   "黒坂": 103.7,
+   "根雨": 111.3,
+   "武庫": 116.0,
+   "江尾": 118.1,
+   "伯耆溝口": 127.3,
+   "岸本": 132.3,
+   "伯耆大山": 138.4
+  },
+  "若桜鉄道": {
+   "郡家": 0.0,
+   "八頭高校前": 0.9,
+   "因幡船岡": 2.4,
+   "隼": 4.4,
+   "安部": 7.1,
+   "八東": 9.8,
+   "徳丸": 11.6,
+   "丹比": 13.5,
+   "若桜": 19.2
+  },
+  "智頭急行": {
+   "上郡": 0.0,
+   "苔縄": 4.8,
+   "河野原円心": 7.4,
+   "久崎": 12.2,
+   "佐用": 17.2,
+   "平福": 22.5,
+   "石井": 27.1,
+   "宮本武蔵": 30.6,
+   "大原": 33.2,
+   "西粟倉": 37.4,
+   "あわくら温泉": 40.6,
+   "山郷": 47.2,
+   "恋山形": 50.0,
+   "智頭": 56.1
+  }
+ },
+ "kind": {
+  "境線": "local",
+  "山陰本線": "trunk",
+  "因美線": "local",
+  "伯備線": "trunk",
+  "若桜鉄道": "private",
+  "智頭急行": "private"
+ },
+ "ic": {
+  "境線": "ICOCA usable on the whole line (onboard readers since 2019-03)",
+  "山陰本線": "ICOCA area per ja.wikipedia: 鳥取–倉吉 and 伯耆大山–出雲市 (so 米子/東山公園 yes). 倉吉–伯耆大山 and 東浜–鳥取 not stated as covered",
+  "因美線": "Not usable now; planned spring 2027 for 鳥取–郡家 and 智頭 station only",
+  "伯備線": "倉敷–新見 plus only 生山 and 根雨 stations on 新見–伯耆大山 (ticket function only)",
+  "若桜鉄道": "No IC card mentioned on official site or Wikipedia; assume not usable",
+  "智頭急行": "Not usable now; ICOCA planned spring 2027 at 上郡, 佐用, 大原, 智頭 only"
+ },
+ "sources": [
+  "https://ja.wikipedia.org/wiki/境線",
+  "https://ja.wikipedia.org/wiki/山陰本線",
+  "https://ja.wikipedia.org/wiki/因美線",
+  "https://ja.wikipedia.org/wiki/伯備線",
+  "https://ja.wikipedia.org/wiki/若桜鉄道若桜線",
+  "https://wakatetsu.co.jp/info",
+  "https://wakatetsu.co.jp/wp/wp-content/uploads/2021/03/unchin-wakasa-20210313-3.svg",
+  "https://ja.wikipedia.org/wiki/智頭急行智頭線",
+  "https://www.chizukyu.co.jp/chizukyu/jikoku_unchin/futuressya/chizu/",
+  "https://www.chizukyu.co.jp/chizukyu/jikoku_unchin/futuressya/kamigori/",
+  "https://jr-group.jp/nishinihon-fare/",
+  "https://www.jr-odekake.net/ticket/guide/ebook/pages/pageindices/index18.html"
+ ],
+ "gaps": [
+  "JR trunk/local fare tables come from a private site (jr-group.jp); local rows to 100 km and short JR legs cross-check with official sources, trunk rows above 100 km not checked against an official table.",
+  "Express fee band edges (50/100/150/200/300/400/600 km) inferred from garbled official text; 50 km band (760/1290) not independently confirmed; reserved fee for 山陰 special sections not found.",
+  "山陰本線 ICOCA: Wikipedia names 鳥取–倉吉 and 伯耆大山–出雲市; status of 倉吉–伯耆大山 and 東浜–鳥取 not confirmed (did not check JR West ICOCA area map).",
+  "智頭急行: no km-band table published; only fares from 上郡 and from 智頭 (25 data points). Fares between two intermediate stations and through fares to JR not collected. 智頭急行 特急料金 for スーパーはくと/いなば not collected.",
+  "若桜鉄道 fare image dated 2021-03-13 (still the posted table); child fares not copied.",
+  "伯備線 stations only from 新郷 to 伯耆大山 (倉敷-based km)."
+ ],
+ "wakasa": {
+  "_note": "adult yen, official 若桜鉄道 table (image dated 2021-03-13, still posted 2026-11). Child = about half (listed separately). Pairs with 東郡家/津ノ井/鳥取 are through fares (若桜鉄道 + JR 因美線 combined). Within JR rows: 郡家-東郡家150, 郡家-津ノ井190, 郡家-鳥取240, 東郡家-津ノ井190, 東郡家-鳥取210, 津ノ井-鳥取190 (JR fares as of 2021 table).",
+  "pairs": {
+   "若桜-丹比": 270,
+   "若桜-徳丸": 300,
+   "丹比-徳丸": 170,
+   "若桜-八東": 340,
+   "丹比-八東": 270,
+   "徳丸-八東": 170,
+   "若桜-安部": 370,
+   "丹比-安部": 300,
+   "徳丸-安部": 270,
+   "八東-安部": 210,
+   "若桜-隼": 370,
+   "丹比-隼": 340,
+   "徳丸-隼": 300,
+   "八東-隼": 270,
+   "安部-隼": 210,
+   "若桜-因幡船岡": 400,
+   "丹比-因幡船岡": 340,
+   "徳丸-因幡船岡": 340,
+   "八東-因幡船岡": 300,
+   "安部-因幡船岡": 270,
+   "隼-因幡船岡": 170,
+   "若桜-八頭高校前": 440,
+   "丹比-八頭高校前": 370,
+   "徳丸-八頭高校前": 340,
+   "八東-八頭高校前": 300,
+   "安部-八頭高校前": 300,
+   "隼-八頭高校前": 270,
+   "因幡船岡-八頭高校前": 170,
+   "若桜-郡家": 440,
+   "丹比-郡家": 370,
+   "徳丸-郡家": 340,
+   "八東-郡家": 340,
+   "安部-郡家": 300,
+   "隼-郡家": 270,
+   "因幡船岡-郡家": 210,
+   "八頭高校前-郡家": 100,
+   "若桜-東郡家": 590,
+   "丹比-東郡家": 520,
+   "徳丸-東郡家": 490,
+   "八東-東郡家": 490,
+   "安部-東郡家": 450,
+   "隼-東郡家": 420,
+   "因幡船岡-東郡家": 360,
+   "八頭高校前-東郡家": 250,
+   "郡家-東郡家": 150,
+   "若桜-津ノ井": 630,
+   "丹比-津ノ井": 560,
+   "徳丸-津ノ井": 530,
+   "八東-津ノ井": 530,
+   "安部-津ノ井": 490,
+   "隼-津ノ井": 460,
+   "因幡船岡-津ノ井": 400,
+   "八頭高校前-津ノ井": 290,
+   "郡家-津ノ井": 190,
+   "東郡家-津ノ井": 190,
+   "若桜-鳥取": 680,
+   "丹比-鳥取": 610,
+   "徳丸-鳥取": 580,
+   "八東-鳥取": 580,
+   "安部-鳥取": 540,
+   "隼-鳥取": 510,
+   "因幡船岡-鳥取": 450,
+   "八頭高校前-鳥取": 340,
+   "郡家-鳥取": 240,
+   "東郡家-鳥取": 210,
+   "津ノ井-鳥取": 190
+  }
+ },
+ "chizukyu": {
+  "_note": "adult yen, official chizukyu.co.jp per-station pages (page updated 2025-03-31). Child half, rounded up to 10 yen. No km-band table published; observedKmYen are (distance, fare) points from the two pages, band edges unknown.",
+  "fromKamigori": {
+   "苔縄": 240,
+   "河野原円心": 310,
+   "久崎": 430,
+   "佐用": 500,
+   "平福": 630,
+   "石井": 750,
+   "宮本武蔵": 810,
+   "大原": 880,
+   "西粟倉": 950,
+   "あわくら温泉": 1010,
+   "山郷": 1130,
+   "恋山形": 1190,
+   "智頭": 1320
+  },
+  "fromChizu": {
+   "上郡": 1320,
+   "苔縄": 1250,
+   "河野原円心": 1190,
+   "久崎": 1070,
+   "佐用": 950,
+   "平福": 880,
+   "石井": 750,
+   "宮本武蔵": 690,
+   "大原": 630,
+   "西粟倉": 570,
+   "あわくら温泉": 500,
+   "山郷": 310,
+   "恋山形": 310
+  },
+  "observedKmYen": [
+   [
+    4.8,
+    240
+   ],
+   [
+    6.1,
+    310
+   ],
+   [
+    7.4,
+    310
+   ],
+   [
+    8.9,
+    310
+   ],
+   [
+    12.2,
+    430
+   ],
+   [
+    15.5,
+    500
+   ],
+   [
+    17.2,
+    500
+   ],
+   [
+    18.7,
+    570
+   ],
+   [
+    22.5,
+    630
+   ],
+   [
+    22.9,
+    630
+   ],
+   [
+    25.5,
+    690
+   ],
+   [
+    27.1,
+    750
+   ],
+   [
+    29.0,
+    750
+   ],
+   [
+    30.6,
+    810
+   ],
+   [
+    33.2,
+    880
+   ],
+   [
+    33.6,
+    880
+   ],
+   [
+    37.4,
+    950
+   ],
+   [
+    38.9,
+    950
+   ],
+   [
+    40.6,
+    1010
+   ],
+   [
+    43.9,
+    1070
+   ],
+   [
+    47.2,
+    1130
+   ],
+   [
+    48.7,
+    1190
+   ],
+   [
+    50.0,
+    1190
+   ],
+   [
+    51.3,
+    1250
+   ],
+   [
+    56.1,
+    1320
+   ]
+  ]
+ },
+ "jrFare": {
+  "_note": "adult yen; maxKm after rounding 営業キロ up to whole km. Source jr-group.jp/nishinihon-fare (private site, says revised 2026-03, updated 2026-10-12). Local table rows to 100 km also read from official JR West きっぷのルール 2026-07 ebook page; short-range local values match JR legs in the 若桜鉄道 official table (150/190/210/240). Child half, 5-yen fraction dropped.",
+  "trunk": [
+   [
+    3,
+    150
+   ],
+   [
+    6,
+    190
+   ],
+   [
+    10,
+    200
+   ],
+   [
+    15,
+    240
+   ],
+   [
+    20,
+    330
+   ],
+   [
+    25,
+    420
+   ],
+   [
+    30,
+    510
+   ],
+   [
+    35,
+    590
+   ],
+   [
+    40,
+    680
+   ],
+   [
+    45,
+    770
+   ],
+   [
+    50,
+    860
+   ],
+   [
+    60,
+    990
+   ],
+   [
+    70,
+    1170
+   ],
+   [
+    80,
+    1340
+   ],
+   [
+    90,
+    1520
+   ],
+   [
+    100,
+    1690
+   ],
+   [
+    120,
+    1980
+   ],
+   [
+    140,
+    2310
+   ],
+   [
+    160,
+    2640
+   ],
+   [
+    180,
+    3080
+   ],
+   [
+    200,
+    3410
+   ],
+   [
+    220,
+    3740
+   ],
+   [
+    240,
+    4070
+   ],
+   [
+    260,
+    4510
+   ],
+   [
+    280,
+    4840
+   ],
+   [
+    300,
+    5170
+   ],
+   [
+    320,
+    5500
+   ],
+   [
+    340,
+    5720
+   ],
+   [
+    360,
+    6050
+   ],
+   [
+    380,
+    6380
+   ],
+   [
+    400,
+    6600
+   ],
+   [
+    420,
+    6930
+   ]
+  ],
+  "local": [
+   [
+    3,
+    150
+   ],
+   [
+    6,
+    190
+   ],
+   [
+    10,
+    210
+   ],
+   [
+    15,
+    240
+   ],
+   [
+    20,
+    330
+   ],
+   [
+    23,
+    420
+   ],
+   [
+    28,
+    510
+   ],
+   [
+    32,
+    590
+   ],
+   [
+    37,
+    680
+   ],
+   [
+    41,
+    770
+   ],
+   [
+    46,
+    860
+   ],
+   [
+    55,
+    990
+   ],
+   [
+    64,
+    1170
+   ],
+   [
+    73,
+    1340
+   ],
+   [
+    82,
+    1520
+   ],
+   [
+    91,
+    1690
+   ],
+   [
+    100,
+    1880
+   ],
+   [
+    110,
+    1980
+   ],
+   [
+    128,
+    2310
+   ],
+   [
+    146,
+    2640
+   ],
+   [
+    164,
+    3080
+   ],
+   [
+    182,
+    3410
+   ],
+   [
+    200,
+    3740
+   ],
+   [
+    219,
+    4070
+   ],
+   [
+    237,
+    4510
+   ],
+   [
+    255,
+    4840
+   ],
+   [
+    273,
+    5170
+   ],
+   [
+    291,
+    5500
+   ],
+   [
+    310,
+    5720
+   ]
+  ]
+ },
+ "kanzan": "換算キロ = local-line 営業キロ x 1.1 (rounded to 0.1 km); trunk+local trip: trunk 営業キロ + local 換算キロ -> trunk table; if the whole trip is <=10 営業キロ use 営業キロ on the local table; local-only trips use 営業キロ on the local table.",
+ "expressFee": {
+  "_note": "JR West A特急料金 (JR West has no B特急料金 since 2023-04). Values from official JR West きっぷのルール 2026-07 ebook (garbled text) and ja.wikipedia 特別急行券; the 8-value sequence matches in both but band edges are inferred. Spot check: 鳥取-米子 (92.7 km) 自由席 total 2,890 = fare 1,690 + 1,200 (100 km band) matches.",
+  "unreserved": [
+   [
+    50,
+    760
+   ],
+   [
+    100,
+    1200
+   ],
+   [
+    150,
+    1860
+   ],
+   [
+    200,
+    2200
+   ],
+   [
+    300,
+    2420
+   ],
+   [
+    400,
+    2640
+   ],
+   [
+    600,
+    2960
+   ],
+   [
+    99999,
+    3300
+   ]
+  ],
+  "reservedNormal": [
+   [
+    50,
+    1290
+   ],
+   [
+    100,
+    1730
+   ],
+   [
+    150,
+    2390
+   ],
+   [
+    200,
+    2730
+   ],
+   [
+    300,
+    2950
+   ],
+   [
+    400,
+    3170
+   ],
+   [
+    600,
+    3490
+   ],
+   [
+    99999,
+    3830
+   ]
+  ],
+  "reservedExtra": 530,
+  "season": "reserved only: 閑散期 -200, 繁忙期 +200, 最繁忙期 +400; unreserved same all year",
+  "sanInSpecial": {
+   "sections": "stations both within 鳥取–出雲市, or both within 米子–益田 (not across e.g. 鳥取–益田)",
+   "unreserved": [
+    [
+     150,
+     1560
+    ],
+    [
+     99999,
+     1800
+    ]
+   ],
+   "note": "applies from 101 km; <=100 km uses normal A table. 鳥取–松江 自由席 total 3,870 = 2,310 + 1,560 matches."
+  },
+  "upcoming": "スーパーまつかぜ (鳥取–益田) unreserved cars to become all-reserved from spring 2027 (date TBD)"
+ }
+}

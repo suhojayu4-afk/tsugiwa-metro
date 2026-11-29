@@ -760,5 +760,19 @@
   "departLabel": "発車",
   "minutesLater": "あと{minutes}分",
   "@minutesLater": {"placeholders": {"minutes": {"type": "int"}}},
-  "boardLabel": "のりば"
+  "boardLabel": "のりば",
+  "factToilet": "トイレ 約{m}m",
+  "@factToilet": {"placeholders": {"m": {"type": "int"}}},
+  "factWheelchair": "車いす可",
+  "factPaid": "有料",
+  "factOpened": "{year}年{month}月開業 · {years}年目",
+  "@factOpened": {"placeholders": {"year": {"type": "int"}, "month": {"type": "int"}, "years": {"type": "int"}}},
+  "factSource": "出典: OpenStreetMap · Wikidata（目安）",
+  "fareAbout": "運賃 約{yen}円",
+  "@fareAbout": {"placeholders": {"yen": {"type": "String"}}},
+  "fareWithExpress": "特急自由席込み 約{total}円（運賃{fare}円）",
+  "@fareWithExpress": {"placeholders": {"total": {"type": "String"}, "fare": {"type": "String"}}},
+  "fareIcYes": "ICOCA使える",
+  "fareIcNo": "ICカード不可・きっぷを",
+  "fareIcPartly": "一部ICカード不可かも"
 }

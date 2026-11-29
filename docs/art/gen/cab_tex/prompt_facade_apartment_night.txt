@@ -1,0 +1,12 @@
+Use your image generation tool to create ONE image, then save the resulting PNG file to exactly this path:
+C:/dev/tsugiwa-metro/docs/art/gen/cab_tex/facade_apartment_night.png
+(copy it there from wherever the tool stores it, replacing any old file). Do not write or change any other files. Reply with the saved path only.
+
+Look at C:/dev/tsugiwa-metro/docs/art/gen/cab_tex/facade_apartment.png first (a pixel-art texture of a building front for a 3D game).
+
+Make the SAME picture with ONE change: it is NIGHT. Keep EVERYTHING else exactly the same: identical layout, the same
+windows, doors and details in exactly the same places and sizes, the same flat straight-on view, filling the whole
+picture. At night: the walls dark blue-purple in shadow, MANY windows lit warm yellow (some dark), lit shop fronts and
+entrance lamps glowing, curtains glowing from inside.
+- Landscape 1536x1024.
+- ABSOLUTELY NO text, letters, numbers, logos or signboards with writing.

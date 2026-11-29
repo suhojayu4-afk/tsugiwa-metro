@@ -1,0 +1,17 @@
+Use your image generation tool to create ONE image, then save the resulting PNG file to exactly this path:
+C:/dev/tsugiwa-metro/docs/art/gen/cab_tex/fence_hedge.png
+(copy it there from wherever the tool stores it, replacing any old file). Do not write or change any other files. Reply with the saved path only.
+
+Look at these first: C:/dev/tsugiwa-metro/docs/art/gen/stations/shinjuku_evening_raw.png and C:/dev/tsugiwa-metro/docs/art/gen/stations/tokyo_day_raw.png (Tokyo station platforms in a detailed 16-bit era pixel art style: crisp square pixels, almost no black outlines, hue-shifted shading, skyscrapers with many small lit windows, soft pixel clouds, round leafy trees). Use EXACTLY that style, the same pixel size and the same palette feel.
+
+It is a TEXTURE for a 3D game: a perfectly FLAT, ORTHOGRAPHIC front elevation, seen exactly straight on, NO
+perspective at all, NO vanishing point, nothing in front of it, no sky, no ground. It fills the WHOLE picture from edge
+to edge.
+Draw a SIDE VIEW of a low railway-side FENCE with a HEDGE behind it, exactly like the white fence with green hedges in the
+station pictures: a white steel railing (posts and two rails) in front, a dense rounded green hedge with a few small
+flowers just behind and above it; the fence stands on the bottom edge; ABOVE the hedge the picture is plain flat solid
+MAGENTA (#FF00FF) (keyed out later). The fence and hedge fill the bottom 55 percent. It must TILE HORIZONTALLY: the left edge continues seamlessly into the right edge (the same storey lines at the
+same heights at both edges). Crisp edges against the
+magenta, no glow.
+- Landscape 1536x1024.
+- ABSOLUTELY NO text, letters, numbers, logos or signboards with writing.

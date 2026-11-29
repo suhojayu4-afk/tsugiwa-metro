@@ -13,6 +13,7 @@ import 'package:tsugiwa_metro/app.dart';
 import 'package:tsugiwa_metro/core/japan_time.dart';
 import 'package:tsugiwa_metro/core/pixel/pixel_ui.dart';
 import 'package:tsugiwa_metro/core/services.dart';
+import 'package:tsugiwa_metro/data/fares.dart';
 import 'package:tsugiwa_metro/data/my_catalog.dart';
 import 'package:tsugiwa_metro/data/my_store.dart';
 import 'package:tsugiwa_metro/features/platform/departure_board.dart';
@@ -25,9 +26,8 @@ import 'package:tsugiwa_metro/features/trip/trip_estimator.dart';
 import 'package:tsugiwa_metro/features/trip/trip_plan.dart';
 import 'package:tsugiwa_metro/core/pixel/pixel_scene.dart';
 import 'package:tsugiwa_metro/features/trip/trip_screen.dart';
-import 'package:tsugiwa_metro/features/trip/widgets/layered_train_view.dart';
 import 'package:tsugiwa_metro/features/trip/widgets/side_train_view.dart';
-import 'package:tsugiwa_metro/features/trip/widgets/trip_props.dart';
+import 'package:tsugiwa_metro/features/trip/widgets/trip_scene_view.dart';
 import 'package:tsugiwa_metro/l10n/app_localizations.dart';
 import 'package:tsugiwa_metro/platform/live_status_bridge.dart';
 
@@ -43,9 +43,15 @@ void main() {
 
   // The trip view's pictures, loaded for real before a trip is shown.
   Future<void> art(WidgetTester tester) => tester.runAsync(() async {
-    await Train3dArt.load();
-    await Train3dArt.load(electric: false);
-    await Props3dArt.load(SceneArt.load);
+    await FareData.load('tottori');
+    for (final env in SideTrainArt.themes) {
+      for (final p in DayPart.values) {
+        await CabArt.load(env, p);
+      }
+    }
+    for (final p in DayPart.values) {
+      await SceneArt.load(SceneArt.background(p));
+    }
     // Tottori's scenery sets, at the time of day the view shows (the phone's clock).
     final part = dayPartOf(DateTime.now().toUtc().add(const Duration(hours: 9)));
     for (final t in ['city', 'seaside', 'country', 'mountain', 'oldtown', 'river', 'flower']) {
@@ -120,6 +126,7 @@ void main() {
       tester.view.devicePixelRatio = 2;
       addTearDown(tester.view.reset);
       await fonts(tester);
+      await art(tester);
       final route = RouteFinder(city).find('tottori.yonago', 'tottori.sakaiminato')!;
       await tester.pumpWidget(
         app(
@@ -194,7 +201,7 @@ void main() {
               )
             : GpsFix(lat: o.lat - 0.006, lng: o.lng + 0.004, accuracyM: 20, time: DateTime.now()),
       );
-      await settle(tester);
+      await settle(tester, 16);
       await save(tester, name);
       await tester.pumpWidget(const SizedBox());
       await settle(tester, 2);

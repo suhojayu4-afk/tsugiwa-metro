@@ -1,0 +1,11176 @@
+{
+"source": {
+"opened": "Wikidata (CC0)",
+"toilet": "(c) OpenStreetMap contributors, ODbL"
+},
+"stations": {
+"tokyo.tokyo": {
+"opened": "1914-12-20",
+"wd": "Q283196",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.kanda": {
+"opened": "1919-03-01",
+"wd": "Q800989",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.akihabara": {
+"opened": "1890-11-01",
+"wd": "Q800374",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.okachimachi": {
+"opened": "1925-11-01",
+"wd": "Q801296",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.ueno": {
+"opened": "1883-07-28",
+"wd": "Q801551",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.uguisudani": {
+"opened": "1912-07-11",
+"wd": "Q801546",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.nippori": {
+"opened": "1905-04-01",
+"wd": "Q801262",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.nishi_nippori": {
+"opened": "1969-12-20",
+"wd": "Q636845",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.tabata": {
+"opened": "1896-04-01",
+"wd": "Q801503",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.komagome": {
+"opened": "1910-11-15",
+"wd": "Q801032",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.sugamo": {
+"opened": "1903-01-01",
+"wd": "Q801500",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.otsuka": {
+"opened": "1903-04-01",
+"wd": "Q801696",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.ikebukuro": {
+"opened": "1903-04-01",
+"wd": "Q173919",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.mejiro": {
+"opened": "1885-03-16",
+"wd": "Q375154",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.shin_okubo": {
+"opened": "1914-11-15",
+"wd": "Q589599",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.shinjuku": {
+"opened": "1885-03-01",
+"wd": "Q801447",
+"toilet": {
+"m": 85,
+"wheelchair": true
+}
+},
+"tokyo.yoyogi": {
+"opened": "1906-09-23",
+"wd": "Q590162",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.harajuku": {
+"opened": "1906-01-01",
+"wd": "Q800894"
+},
+"tokyo.shibuya": {
+"opened": "1885-03-01",
+"wd": "Q428811",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.ebisu": {
+"opened": "1901-02-25",
+"wd": "Q800715",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.meguro": {
+"opened": "1885-01-01",
+"wd": "Q678461"
+},
+"tokyo.gotanda": {
+"opened": "1911-10-15",
+"wd": "Q736018",
+"toilet": {
+"m": 185,
+"wheelchair": true
+}
+},
+"tokyo.osaki": {
+"opened": "1901-01-01",
+"wd": "Q801695",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.shinagawa": {
+"opened": "1872-06-12",
+"wd": "Q801442"
+},
+"tokyo.takanawa_gateway": {
+"opened": "2020-03-14",
+"wd": "Q38278207",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.tamachi": {
+"opened": "1909-12-16",
+"wd": "Q801510"
+},
+"tokyo.hamamatsucho": {
+"opened": "1909-12-16",
+"wd": "Q800873"
+},
+"tokyo.shimbashi": {
+"opened": "1909-12-16",
+"wd": "Q801436",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.yurakucho": {
+"toilet": {
+"m": 45
+}
+},
+"tokyo.omotesando": {
+"opened": "1938-11-18",
+"wd": "Q1326733",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.gaiemmae": {
+"opened": "1938-11-18",
+"wd": "Q275433",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.aoyama_itchome": {
+"opened": "1938-11-18",
+"wd": "Q602410"
+},
+"tokyo.akasaka_mitsuke": {
+"opened": "1938-11-18",
+"wd": "Q602384"
+},
+"tokyo.tameike_sanno": {
+"opened": "1997-09-30",
+"wd": "Q277208",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.toranomon": {
+"opened": "1938-11-18",
+"wd": "Q347972",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.ginza": {
+"opened": "1934-03-03",
+"wd": "Q602372"
+},
+"tokyo.kyobashi": {
+"opened": "1932-12-24",
+"wd": "Q347981"
+},
+"tokyo.nihombashi": {
+"opened": "1932-12-24",
+"wd": "Q775847"
+},
+"tokyo.mitsukoshimae": {
+"opened": "1932-04-29",
+"wd": "Q76898",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.suehirocho": {
+"opened": "1930-01-01",
+"wd": "Q347988",
+"toilet": {
+"m": 130,
+"wheelchair": true
+}
+},
+"tokyo.ueno_hirokoji": {
+"opened": "1930-01-01",
+"wd": "Q1156446",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.inaricho": {
+"opened": "1927-12-30",
+"wd": "Q347996",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.tawaramachi": {
+"opened": "1927-12-30",
+"wd": "Q1196090",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.asakusa": {
+"opened": "1927-12-30",
+"wd": "Q800405",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.ogikubo": {
+"opened": "1891-12-21",
+"wd": "Q801294",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.minami_asagaya": {
+"opened": "1961-11-01",
+"wd": "Q1073001"
+},
+"tokyo.shin_koenji": {
+"opened": "1961-11-01",
+"wd": "Q1078400"
+},
+"tokyo.higashi_koenji": {
+"opened": "1964-09-18",
+"wd": "Q1078443",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.shin_nakano": {
+"opened": "1961-02-08",
+"wd": "Q1073232",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.nakano_sakaue": {
+"opened": "1961-02-08",
+"wd": "Q275436",
+"toilet": {
+"m": 175
+}
+},
+"tokyo.nishi_shinjuku": {
+"opened": "1996-05-28",
+"wd": "Q138555"
+},
+"tokyo.shinjuku_sanchome": {
+"opened": "1959-03-15",
+"wd": "Q1147009",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.shinjuku_gyoemmae": {
+"opened": "1959-03-15",
+"wd": "Q1132610",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.yotsuya_sanchome": {
+"opened": "1959-03-15",
+"wd": "Q1073207",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.yotsuya": {
+"opened": "1894-10-09",
+"wd": "Q801654",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.kokkai_gijido_mae": {
+"opened": "1959-03-15",
+"wd": "Q1192508",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.kasumigaseki": {
+"opened": "1958-10-15",
+"wd": "Q741614",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.otemachi": {
+"opened": "1956-07-20",
+"wd": "Q1326767"
+},
+"tokyo.awajicho": {
+"opened": "1956-03-20",
+"wd": "Q1078432",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.ochanomizu": {
+"opened": "1904-12-31",
+"wd": "Q801289",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.hongo_sanchome": {
+"opened": "1954-01-20",
+"wd": "Q80774"
+},
+"tokyo.korakuen": {
+"opened": "1954-01-20",
+"wd": "Q1156432",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.myogadani": {
+"opened": "1954-01-20",
+"wd": "Q1078367"
+},
+"tokyo.shin_otsuka": {
+"opened": "1954-01-20",
+"wd": "Q1078382"
+},
+"tokyo.nakano_shimbashi": {
+"opened": "1961-02-08",
+"wd": "Q1132589",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.nakano_fujimicho": {
+"opened": "1961-02-08",
+"wd": "Q1132601"
+},
+"tokyo.honancho": {
+"opened": "1962-03-23",
+"wd": "Q1078437",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.naka_meguro": {
+"opened": "1927-08-28",
+"wd": "Q1132605",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.hiroo": {
+"opened": "1964-03-25",
+"wd": "Q1156428",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.roppongi": {
+"opened": "1964-05-25",
+"wd": "Q1326723",
+"toilet": {
+"m": 155
+}
+},
+"tokyo.kamiyacho": {
+"opened": "1964-03-25",
+"wd": "Q1072953"
+},
+"tokyo.toranomon_hills": {
+"opened": "2020-06-06",
+"wd": "Q59452622",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.hibiya": {
+"opened": "1964-08-29",
+"wd": "Q511753",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.higashi_ginza": {
+"opened": "1963-02-28",
+"wd": "Q1078393",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.tsukiji": {
+"opened": "1963-02-28",
+"wd": "Q1072938",
+"toilet": {
+"m": 185,
+"wheelchair": true
+}
+},
+"tokyo.hatchobori": {
+"opened": "1963-02-28",
+"wd": "Q1073008",
+"toilet": {
+"m": 130,
+"wheelchair": true
+}
+},
+"tokyo.kayabacho": {
+"opened": "1963-02-28",
+"wd": "Q80566",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.ningyocho": {
+"opened": "1962-05-31",
+"wd": "Q1147003"
+},
+"tokyo.kodemmacho": {
+"opened": "1962-05-31",
+"wd": "Q1072970",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.naka_okachimachi": {
+"opened": "1961-03-28",
+"wd": "Q1072993",
+"toilet": {
+"m": 170,
+"wheelchair": true
+}
+},
+"tokyo.iriya": {
+"opened": "1961-03-28",
+"wd": "Q1073228"
+},
+"tokyo.minowa": {
+"opened": "1961-03-28",
+"wd": "Q1072979",
+"toilet": {
+"m": 100
+}
+},
+"tokyo.minami_senju": {
+"opened": "1896-12-25",
+"wd": "Q80570",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kita_senju": {
+"opened": "1896-12-25",
+"wd": "Q801026",
+"toilet": {
+"m": 85,
+"wheelchair": true
+}
+},
+"tokyo.nakano": {
+"opened": "1889-04-11",
+"wd": "Q801234",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.ochiai": {
+"opened": "1964-05-16",
+"wd": "Q80579"
+},
+"tokyo.waseda": {
+"opened": "1964-12-23",
+"wd": "Q1078459",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.kagurazaka": {
+"opened": "1964-12-23",
+"wd": "Q80573",
+"toilet": {
+"m": 95,
+"wheelchair": true
+}
+},
+"tokyo.iidabashi": {
+"opened": "1894-10-09",
+"wd": "Q800953",
+"toilet": {
+"m": 65,
+"wheelchair": true
+}
+},
+"tokyo.kudanshita": {
+"opened": "1964-12-23",
+"wd": "Q76899",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.takebashi": {
+"opened": "1966-03-16",
+"wd": "Q80564",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.monzen_nakacho": {
+"opened": "1967-09-14",
+"wd": "Q80576",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.kiba": {
+"opened": "1967-09-14",
+"wd": "Q126770",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.toyocho": {
+"opened": "1967-09-14",
+"wd": "Q126765",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.minami_sunamachi": {
+"opened": "1969-03-29",
+"wd": "Q126760",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.nishi_kasai": {
+"opened": "1979-10-01",
+"wd": "Q126768",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.kasai": {
+"opened": "1969-03-29",
+"wd": "Q126762",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.minami_gyotoku": {
+"opened": "1981-03-27",
+"wd": "Q128797",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.gyotoku": {
+"opened": "1969-03-29",
+"wd": "Q128806",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.myoden": {
+"opened": "2000-01-22",
+"wd": "Q128795"
+},
+"tokyo.baraki_nakayama": {
+"opened": "1969-03-29",
+"wd": "Q128808"
+},
+"tokyo.nishi_funabashi": {
+"opened": "1958-11-10",
+"wd": "Q128803"
+},
+"tokyo.yoyogi_uehara": {
+"opened": "1927-04-01",
+"wd": "Q1131825"
+},
+"tokyo.yoyogi_koen": {
+"opened": "1972-10-20",
+"wd": "Q347796",
+"toilet": {
+"m": 75,
+"wheelchair": true
+}
+},
+"tokyo.meiji_jingumae": {
+"opened": "1972-10-20",
+"wd": "Q80429",
+"toilet": {
+"m": 95,
+"wheelchair": true
+}
+},
+"tokyo.nogizaka": {
+"opened": "1972-10-20",
+"wd": "Q347791",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.akasaka": {
+"opened": "1972-10-20",
+"wd": "Q1042002",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.nijubashimae": {
+"opened": "1971-03-20",
+"wd": "Q390676",
+"toilet": {
+"m": 195,
+"wheelchair": true
+}
+},
+"tokyo.shin_ochanomizu": {
+"opened": "1969-12-20",
+"wd": "Q80433",
+"toilet": {
+"m": 100
+}
+},
+"tokyo.yushima": {
+"opened": "1969-12-20",
+"wd": "Q390694",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.nezu": {
+"opened": "1969-12-20",
+"wd": "Q390655"
+},
+"tokyo.sendagi": {
+"opened": "1969-12-20",
+"wd": "Q390662",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.machiya": {
+"opened": "1931-12-19",
+"wd": "Q390638"
+},
+"tokyo.ayase": {
+"opened": "1943-04-01",
+"wd": "Q390691",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.kita_ayase": {
+"opened": "1979-12-20",
+"wd": "Q1040951",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.wakoshi": {
+"opened": "1934-02-01",
+"wd": "Q128298",
+"toilet": {
+"m": 95,
+"wheelchair": true
+}
+},
+"tokyo.chikatetsu_narimasu": {
+"opened": "1983-06-24",
+"wd": "Q80506",
+"toilet": {
+"m": 110,
+"wheelchair": true
+}
+},
+"tokyo.chikatetsu_akatsuka": {
+"opened": "1983-06-24",
+"wd": "Q80412",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.heiwadai": {
+"opened": "1983-06-24",
+"wd": "Q80427",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.hikawadai": {
+"opened": "1983-06-24",
+"wd": "Q93680"
+},
+"tokyo.kotake_mukaihara": {
+"opened": "1983-10-01",
+"wd": "Q93684",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.senkawa": {
+"opened": "1983-06-24",
+"wd": "Q128304"
+},
+"tokyo.kanamecho": {
+"opened": "1983-06-24",
+"wd": "Q128296"
+},
+"tokyo.higashi_ikebukuro": {
+"opened": "1974-10-30",
+"wd": "Q331193",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.gokokuji": {
+"opened": "1974-10-30",
+"wd": "Q331941",
+"toilet": {
+"m": 150
+}
+},
+"tokyo.edogawabashi": {
+"opened": "1974-10-30",
+"wd": "Q331929",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.ichigaya": {
+"opened": "1895-03-06",
+"wd": "Q800947",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.kojimachi": {
+"opened": "1974-10-30",
+"wd": "Q331948"
+},
+"tokyo.nagatacho": {
+"opened": "1974-10-30",
+"wd": "Q1142211"
+},
+"tokyo.sakuradamon": {
+"opened": "1974-10-30",
+"wd": "Q277196"
+},
+"tokyo.ginza_itchome": {
+"opened": "1974-10-30",
+"wd": "Q331185",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.shintomicho": {
+"opened": "1980-03-27",
+"wd": "Q332002",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.tsukishima": {
+"opened": "1988-06-08",
+"wd": "Q112337",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.toyosu": {
+"opened": "1988-06-08",
+"wd": "Q1141968",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.tatsumi": {
+"opened": "1988-06-08",
+"wd": "Q331177",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.shin_kiba": {
+"opened": "1988-12-01",
+"wd": "Q1376066",
+"toilet": {
+"m": 165,
+"wheelchair": true
+}
+},
+"tokyo.hanzomon": {
+"opened": "1982-12-09",
+"wd": "Q80551",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.jimbocho": {
+"opened": "1972-06-30",
+"wd": "Q76805",
+"toilet": {
+"m": 165,
+"wheelchair": true
+}
+},
+"tokyo.suitengumae": {
+"opened": "1990-11-28",
+"wd": "Q80546",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.kiyosumi_shirakawa": {
+"opened": "2000-12-12",
+"wd": "Q80542",
+"toilet": {
+"m": 130,
+"wheelchair": true
+}
+},
+"tokyo.sumiyoshi": {
+"opened": "1978-12-21",
+"wd": "Q80536",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.kinshicho": {
+"opened": "1894-12-09",
+"wd": "Q801017",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.oshiage": {
+"opened": "1912-11-03",
+"wd": "Q80545",
+"toilet": {
+"m": 175,
+"wheelchair": true
+}
+},
+"tokyo.shirokanedai": {
+"opened": "2000-09-26",
+"wd": "Q112357",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.shirokane_takanawa": {
+"opened": "2000-09-26",
+"wd": "Q112323",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.azabu_juban": {
+"opened": "2000-09-26",
+"wd": "Q112382",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.roppongi_itchome": {
+"opened": "2000-09-26",
+"wd": "Q1073717",
+"toilet": {
+"m": 90,
+"wheelchair": true
+}
+},
+"tokyo.todaimae": {
+"opened": "1996-03-26",
+"wd": "Q1073411",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.hon_komagome": {
+"opened": "1996-03-26",
+"wd": "Q151419",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.nishigahara": {
+"opened": "1991-11-29",
+"wd": "Q151561"
+},
+"tokyo.oji": {
+"opened": "1883-07-28",
+"wd": "Q801689",
+"toilet": {
+"m": 110,
+"wheelchair": true
+}
+},
+"tokyo.oji_kamiya": {
+"opened": "1991-11-29",
+"wd": "Q151406",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.shimo": {
+"opened": "1991-11-29",
+"wd": "Q151416"
+},
+"tokyo.akabane_iwabuchi": {
+"opened": "1991-11-29",
+"wd": "Q151409"
+},
+"tokyo.zoshigaya": {
+"opened": "2008-06-14",
+"wd": "Q128312"
+},
+"tokyo.nishi_waseda": {
+"opened": "2008-06-14",
+"wd": "Q128305"
+},
+"tokyo.higashi_shinjuku": {
+"opened": "2000-12-12",
+"wd": "Q112503"
+},
+"tokyo.kitasando": {
+"opened": "2008-06-14",
+"wd": "Q128322"
+},
+"tokyo.nishi_magome": {
+"opened": "1968-11-15",
+"wd": "Q1038919"
+},
+"tokyo.magome": {
+"opened": "1968-11-15",
+"wd": "Q1040904",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.nakanobu": {
+"opened": "1927-07-06",
+"wd": "Q1040875",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.togoshi": {
+"opened": "1968-11-15",
+"wd": "Q1040884",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.takanawadai": {
+"opened": "1968-11-15",
+"wd": "Q1040769"
+},
+"tokyo.sengakuji": {
+"opened": "1968-06-21",
+"wd": "Q905742"
+},
+"tokyo.mita": {
+"opened": "1968-06-21",
+"wd": "Q905732",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.daimon": {
+"opened": "1964-10-01",
+"wd": "Q247129",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.takaracho": {
+"opened": "1963-02-28",
+"wd": "Q1040938",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.higashi_nihonbashi": {
+"opened": "1962-05-31",
+"wd": "Q906172",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.asakusabashi": {
+"opened": "1932-07-01",
+"wd": "Q800404",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.kuramae": {
+"opened": "1960-12-04",
+"wd": "Q112348"
+},
+"tokyo.honjo_azumabashi": {
+"opened": "1960-12-04",
+"wd": "Q910813"
+},
+"tokyo.shibakoen": {
+"opened": "1973-11-27",
+"wd": "Q905609",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.onarimon": {
+"opened": "1973-11-27",
+"wd": "Q1039085"
+},
+"tokyo.uchisaiwaicho": {
+"opened": "1973-11-27",
+"wd": "Q1038948"
+},
+"tokyo.suidobashi": {
+"opened": "1906-09-24",
+"wd": "Q801496"
+},
+"tokyo.kasuga": {
+"opened": "1972-06-30",
+"wd": "Q1073928"
+},
+"tokyo.hakusan": {
+"opened": "1972-06-30",
+"wd": "Q1039879",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.sengoku": {
+"opened": "1972-06-30",
+"wd": "Q1039142",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.nishi_sugamo": {
+"opened": "1968-12-27",
+"wd": "Q1039887"
+},
+"tokyo.shin_itabashi": {
+"opened": "1968-12-27",
+"wd": "Q1039904"
+},
+"tokyo.itabashi_kuyakushomae": {
+"opened": "1968-12-27",
+"wd": "Q1039760"
+},
+"tokyo.itabashi_honcho": {
+"opened": "1968-12-27",
+"wd": "Q1073933"
+},
+"tokyo.motohasunuma": {
+"opened": "1968-12-27",
+"wd": "Q1039257"
+},
+"tokyo.shimura_sakaue": {
+"opened": "1968-12-27",
+"wd": "Q1039780"
+},
+"tokyo.shimura_sanchome": {
+"opened": "1968-12-27",
+"wd": "Q1039149",
+"toilet": {
+"m": 155
+}
+},
+"tokyo.hasune": {
+"opened": "1968-12-27",
+"wd": "Q1038786"
+},
+"tokyo.nishidai": {
+"opened": "1968-12-27",
+"wd": "Q1039896",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.takashimadaira": {
+"opened": "1968-12-27",
+"wd": "Q1038971"
+},
+"tokyo.shin_takashimadaira": {
+"opened": "1976-05-06",
+"wd": "Q1039572"
+},
+"tokyo.nishi_takashimadaira": {
+"opened": "1976-05-06",
+"wd": "Q1039288"
+},
+"tokyo.akebonobashi": {
+"opened": "1980-03-16",
+"wd": "Q128308"
+},
+"tokyo.ogawamachi": {
+"toilet": {
+"m": 80
+}
+},
+"tokyo.iwamotocho": {
+"opened": "1978-12-21",
+"wd": "Q128319",
+"toilet": {
+"m": 195
+}
+},
+"tokyo.bakuro_yokoyama": {
+"opened": "1978-12-21",
+"wd": "Q128303",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.hamacho": {
+"opened": "1978-12-21",
+"wd": "Q128403",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.morishita": {
+"opened": "1978-12-21",
+"wd": "Q112723"
+},
+"tokyo.kikukawa": {
+"opened": "1978-12-21",
+"wd": "Q1043756"
+},
+"tokyo.nishi_ojima": {
+"opened": "1978-12-21",
+"wd": "Q1044267"
+},
+"tokyo.ojima": {
+"opened": "1978-12-21",
+"wd": "Q1040931",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.higashi_ojima": {
+"opened": "1978-12-21",
+"wd": "Q908010",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.funabori": {
+"opened": "1983-12-23",
+"wd": "Q1041252",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.ichinoe": {
+"opened": "1986-09-14",
+"wd": "Q1044276",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.mizue": {
+"opened": "1986-09-14",
+"wd": "Q1040898",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.shinozaki": {
+"opened": "1986-09-14",
+"wd": "Q1043876",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.motoyawata": {
+"opened": "1935-09-01",
+"wd": "Q1142065"
+},
+"tokyo.tochomae": {
+"opened": "1997-12-19",
+"wd": "Q246186",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.shinjuku_nishiguchi": {
+"opened": "2000-12-12",
+"wd": "Q246198",
+"toilet": {
+"m": 135,
+"wheelchair": true
+}
+},
+"tokyo.wakamatsu_kawada": {
+"opened": "2000-12-12",
+"wd": "Q246173"
+},
+"tokyo.ushigome_yanagicho": {
+"opened": "2000-12-12",
+"wd": "Q247099"
+},
+"tokyo.ushigome_kagurazaka": {
+"opened": "2000-12-20",
+"wd": "Q246195",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.ueno_okachimachi": {
+"opened": "2000-12-12",
+"wd": "Q80555",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.shin_okachimachi": {
+"opened": "2000-12-12",
+"wd": "Q80540"
+},
+"tokyo.ryogoku": {
+"opened": "1904-04-05",
+"wd": "Q801389",
+"toilet": {
+"m": 155,
+"wheelchair": true
+}
+},
+"tokyo.kachidoki": {
+"opened": "2000-12-12",
+"wd": "Q246191",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.tsukijishijo": {
+"opened": "2000-12-12",
+"wd": "Q246180",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.shiodome": {
+"opened": "2000-12-12",
+"wd": "Q1063299"
+},
+"tokyo.akabanebashi": {
+"opened": "2000-12-12",
+"wd": "Q246176",
+"toilet": {
+"m": 90,
+"wheelchair": true
+}
+},
+"tokyo.kokuritsu_kyogijo": {
+"opened": "2000-12-12",
+"wd": "Q275113",
+"toilet": {
+"m": 200,
+"wheelchair": true
+}
+},
+"tokyo.nishi_shinjuku_gochome": {
+"opened": "1997-12-19",
+"wd": "Q275541",
+"toilet": {
+"m": 150,
+"wheelchair": true
+}
+},
+"tokyo.higashi_nakano": {
+"opened": "1906-06-14",
+"wd": "Q800921"
+},
+"tokyo.nakai": {
+"opened": "1927-04-16",
+"wd": "Q275116",
+"toilet": {
+"m": 200
+}
+},
+"tokyo.ochiai_minami_nagasaki": {
+"opened": "1997-12-19",
+"wd": "Q275510"
+},
+"tokyo.shin_egota": {
+"opened": "1997-12-19",
+"wd": "Q275527"
+},
+"tokyo.toshimaen": {
+"opened": "1927-10-15",
+"wd": "Q906947"
+},
+"tokyo.nerima_kasugacho": {
+"opened": "1991-12-10",
+"wd": "Q275521"
+},
+"tokyo.hikarigaoka": {
+"opened": "1991-12-10",
+"wd": "Q1132210"
+},
+"tokyo.kitashinagawa": {
+"opened": "1904-05-08",
+"wd": "Q858214",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.shimbamba": {
+"opened": "1976-10-15",
+"wd": "Q863236"
+},
+"tokyo.aomono_yokocho": {
+"opened": "1904-05-08",
+"wd": "Q852188"
+},
+"tokyo.samezu": {
+"opened": "1904-05-08",
+"wd": "Q3019291",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.tachiaigawa": {
+"opened": "1904-05-08",
+"wd": "Q3019280",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.omori_kaigan": {
+"opened": "1901-02-01",
+"wd": "Q1592872",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.heiwajima": {
+"opened": "1901-02-01",
+"wd": "Q5367220",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.omorimachi": {
+"opened": "1901-02-01",
+"wd": "Q5362060"
+},
+"tokyo.umeyashiki": {
+"opened": "1901-02-01",
+"wd": "Q865643",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.keikyu_kamata": {
+"opened": "1901-02-01",
+"wd": "Q841552",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.kojiya": {
+"opened": "1902-06-28",
+"wd": "Q5361691"
+},
+"tokyo.otorii": {
+"opened": "1902-06-28",
+"wd": "Q5362449"
+},
+"tokyo.anamori_inari": {
+"opened": "1902-06-28",
+"wd": "Q4751212",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.tenkubashi": {
+"opened": "1993-04-01",
+"wd": "Q5367248"
+},
+"tokyo.haneda_airport_terminal_3": {
+"opened": "2010-10-21",
+"wd": "Q11284112",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.haneda_airport_terminal_12": {
+"opened": "1998-11-18",
+"wd": "Q906745",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.keisei_hikifune": {
+"opened": "1912-11-03",
+"wd": "Q5366562"
+},
+"tokyo.yahiro": {
+"opened": "1923-07-11",
+"wd": "Q8015247"
+},
+"tokyo.yotsugi": {
+"opened": "1912-11-03",
+"wd": "Q8015357"
+},
+"tokyo.keisei_tateishi": {
+"opened": "1912-11-03",
+"wd": "Q5366765"
+},
+"tokyo.aoto": {
+"opened": "1928-11-01",
+"wd": "Q4132960"
+},
+"tokyo.keisei_takasago": {
+"opened": "1912-11-03",
+"wd": "Q4162460",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.keisei_koiwa": {
+"opened": "1932-05-15",
+"wd": "Q6383844",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.edogawa": {
+"opened": "1912-11-03",
+"wd": "Q5340176",
+"toilet": {
+"m": 170,
+"wheelchair": true
+}
+},
+"tokyo.fudomae": {
+"opened": "1923-03-11",
+"wd": "Q852869",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.musashi_koyama": {
+"opened": "1923-03-11",
+"wd": "Q3097145",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.nishi_koyama": {
+"opened": "1928-08-01",
+"wd": "Q5370722",
+"toilet": {
+"m": 75,
+"wheelchair": true
+}
+},
+"tokyo.senzoku": {
+"opened": "1923-03-11",
+"wd": "Q7451439"
+},
+"tokyo.ookayama": {
+"opened": "1923-03-11",
+"wd": "Q843724",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.okusawa": {
+"opened": "1923-03-11",
+"wd": "Q7082777"
+},
+"tokyo.den_en_chofu": {
+"opened": "1923-03-11",
+"wd": "Q5256442"
+},
+"tokyo.tamagawa": {
+"opened": "1923-03-11",
+"wd": "Q7680540",
+"toilet": {
+"m": 110,
+"wheelchair": true
+}
+},
+"tokyo.hatsudai": {
+"opened": "1914-06-11",
+"wd": "Q4496691",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.hatagaya": {
+"opened": "1913-11-11",
+"wd": "Q4496513"
+},
+"tokyo.sasazuka": {
+"opened": "1913-04-15",
+"wd": "Q841861",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.daitabashi": {
+"opened": "1913-04-15",
+"wd": "Q4154095"
+},
+"tokyo.meidaimae": {
+"opened": "1913-04-15",
+"wd": "Q906793"
+},
+"tokyo.shimo_takaido": {
+"opened": "1913-04-15",
+"wd": "Q994285",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.sakurajosui": {
+"opened": "1926-04-28",
+"wd": "Q842009"
+},
+"tokyo.kami_kitazawa": {
+"opened": "1913-04-15",
+"wd": "Q4211559"
+},
+"tokyo.hachimanyama": {
+"opened": "1918-05-01",
+"wd": "Q4496530"
+},
+"tokyo.roka_koen": {
+"opened": "1913-04-15",
+"wd": "Q2717793"
+},
+"tokyo.chitose_karasuyama": {
+"opened": "1913-04-15",
+"wd": "Q841868",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.sengawa": {
+"opened": "1913-04-15",
+"wd": "Q906121"
+},
+"tokyo.tsutsujigaoka": {
+"opened": "1913-04-15",
+"wd": "Q841913",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.shibasaki": {
+"opened": "1913-04-15",
+"wd": "Q4418205"
+},
+"tokyo.kokuryo": {
+"opened": "1913-04-15",
+"wd": "Q4227494",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.fuda": {
+"opened": "1917-01-01",
+"wd": "Q4493273"
+},
+"tokyo.chofu": {
+"opened": "1913-04-15",
+"wd": "Q1063956",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.nishi_chofu": {
+"opened": "1916-09-01",
+"wd": "Q4321505",
+"toilet": {
+"m": 155
+}
+},
+"tokyo.tobitakyu": {
+"opened": "1916-09-01",
+"wd": "Q4459114",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.musashinodai": {
+"opened": "1916-10-31",
+"wd": "Q4308321"
+},
+"tokyo.tama_reien": {
+"opened": "1916-10-31",
+"wd": "Q7680496"
+},
+"tokyo.higashi_fuchu": {
+"opened": "1916-10-31",
+"wd": "Q4497461"
+},
+"tokyo.fuchu": {
+"opened": "1916-10-31",
+"wd": "Q4493756"
+},
+"tokyo.bubaigawara": {
+"opened": "1925-03-24",
+"wd": "Q857315"
+},
+"tokyo.nakagawara": {
+"opened": "1925-03-24",
+"wd": "Q4312482"
+},
+"tokyo.seiseki_sakuragaoka": {
+"opened": "1925-03-24",
+"wd": "Q1064646",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.mogusaen": {
+"opened": "1925-03-24",
+"wd": "Q4299262"
+},
+"tokyo.takahatafudo": {
+"opened": "1925-03-24",
+"wd": "Q1064614"
+},
+"tokyo.minamidaira": {
+"opened": "1926-04-28",
+"wd": "Q4294001"
+},
+"tokyo.hirayamajoshi_koen": {
+"opened": "1926-03-24",
+"wd": "Q4497858",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.naganuma": {
+"opened": "1925-03-24",
+"wd": "Q6958464"
+},
+"tokyo.kitano": {
+"opened": "1925-03-24",
+"wd": "Q4222444",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.keio_hachioji": {
+"opened": "1925-03-24",
+"wd": "Q906143",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.keisei_ueno": {
+"opened": "1933-10-10",
+"wd": "Q907059",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.airport_terminal_2": {
+"opened": "1992-12-03",
+"wd": "Q841454",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.narita_airport": {
+"opened": "1991-03-19",
+"wd": "Q906732",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.higashi_matsudo": {
+"opened": "1991-03-31",
+"wd": "Q3467990"
+},
+"tokyo.shin_kamagaya": {
+"opened": "1991-03-31",
+"wd": "Q842992"
+},
+"tokyo.chiba_new_town_chuo": {
+"opened": "1984-03-19",
+"wd": "Q855466"
+},
+"tokyo.inba_nihon_idai": {
+"opened": "2000-07-22",
+"wd": "Q859077"
+},
+"tokyo.narita_yukawa": {
+"opened": "2010-07-17",
+"wd": "Q859802",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.ofuna": {
+"opened": "1888-11-01",
+"wd": "Q1143863",
+"toilet": {
+"m": 155
+}
+},
+"tokyo.hongodai": {
+"opened": "1973-04-09",
+"wd": "Q844379",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.konandai": {
+"opened": "1973-04-09",
+"wd": "Q844457"
+},
+"tokyo.yokodai": {
+"opened": "1970-03-17",
+"wd": "Q844428"
+},
+"tokyo.shin_sugita": {
+"opened": "1970-03-17",
+"wd": "Q844465",
+"toilet": {
+"m": 185,
+"wheelchair": true
+}
+},
+"tokyo.isogo": {
+"opened": "1964-05-19",
+"wd": "Q79378",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.negishi": {
+"opened": "1964-05-19",
+"wd": "Q801241",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.yamate": {
+"opened": "1964-05-19",
+"wd": "Q801651"
+},
+"tokyo.ishikawacho": {
+"opened": "1964-05-19",
+"wd": "Q800960"
+},
+"tokyo.kannai": {
+"opened": "1964-05-19",
+"wd": "Q800982",
+"toilet": {
+"m": 175
+}
+},
+"tokyo.sakuragicho": {
+"opened": "1872-10-14",
+"wd": "Q801396",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.yokohama": {
+"opened": "1872-06-12",
+"wd": "Q801658",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.higashi_kanagawa": {
+"opened": "1908-09-23",
+"wd": "Q128205",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.shin_koyasu": {
+"opened": "1943-11-01",
+"wd": "Q128314",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.tsurumi": {
+"opened": "1872-10-14",
+"wd": "Q128164"
+},
+"tokyo.kawasaki": {
+"opened": "1872-07-10",
+"wd": "Q80562",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.kamata": {
+"opened": "1904-04-11",
+"wd": "Q800981",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.omori": {
+"opened": "1876-06-12",
+"wd": "Q80420",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.oimachi": {
+"opened": "1901-03-15",
+"wd": "Q801690",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.kami_nakazato": {
+"opened": "1933-07-01",
+"wd": "Q910858",
+"toilet": {
+"m": 90,
+"wheelchair": true
+}
+},
+"tokyo.higashi_jujo": {
+"opened": "1931-08-01",
+"wd": "Q800919",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.akabane": {
+"opened": "1885-03-01",
+"wd": "Q800369",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kawaguchi": {
+"opened": "1910-09-10",
+"wd": "Q735498",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.nishi_kawaguchi": {
+"opened": "1954-09-01",
+"wd": "Q801258",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.warabi": {
+"opened": "1893-07-16",
+"wd": "Q786349"
+},
+"tokyo.minami_urawa": {
+"opened": "1961-07-01",
+"wd": "Q268540",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.urawa": {
+"opened": "1883-07-28",
+"wd": "Q652141"
+},
+"tokyo.kita_urawa": {
+"opened": "1936-09-01",
+"wd": "Q801021",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.yono": {
+"opened": "1906-04-16",
+"wd": "Q801652",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.saitama_shintoshin": {
+"opened": "2000-04-01",
+"wd": "Q801393",
+"toilet": {
+"m": 85,
+"wheelchair": true
+}
+},
+"tokyo.omiya": {
+"opened": "1885-03-16",
+"wd": "Q801692",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.koenji": {
+"opened": "1922-07-15",
+"wd": "Q801056",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.asagaya": {
+"opened": "1922-07-15",
+"wd": "Q800402",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.nishi_ogikubo": {
+"opened": "1922-07-15",
+"wd": "Q801263"
+},
+"tokyo.kichijoji": {
+"opened": "1899-12-30",
+"wd": "Q801004",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.mitaka": {
+"opened": "1929-09-01",
+"wd": "Q546655",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.musashi_sakai": {
+"opened": "1889-04-11",
+"wd": "Q137550",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.higashi_koganei": {
+"opened": "1964-09-10",
+"wd": "Q800920"
+},
+"tokyo.musashi_koganei": {
+"opened": "1924-04-04",
+"wd": "Q801206",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kokubunji": {
+"opened": "1889-04-11",
+"wd": "Q251693",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.nishi_kokubunji": {
+"opened": "1973-04-01",
+"wd": "Q801259"
+},
+"tokyo.kunitachi": {
+"opened": "1926-03-01",
+"wd": "Q474512"
+},
+"tokyo.tachikawa": {
+"opened": "1889-04-11",
+"wd": "Q801501",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.hino": {
+"opened": "1890-01-06",
+"wd": "Q800923",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.toyoda": {
+"opened": "1901-02-22",
+"wd": "Q867338",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.hachioji": {
+"opened": "1889-08-11",
+"wd": "Q800868",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.nishi_hachioji": {
+"opened": "1939-04-01",
+"wd": "Q500790",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.takao": {
+"opened": "1901-08-01",
+"wd": "Q1065002",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.okubo": {
+"opened": "1895-05-05",
+"wd": "Q116259"
+},
+"tokyo.sendagaya": {
+"opened": "1904-08-21",
+"wd": "Q801428",
+"toilet": {
+"m": 90,
+"wheelchair": true
+}
+},
+"tokyo.shinanomachi": {
+"opened": "1894-10-09",
+"wd": "Q335677"
+},
+"tokyo.kameido": {
+"opened": "1894-03-29",
+"wd": "Q1036376",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.hirai": {
+"opened": "1899-04-28",
+"wd": "Q909531",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.shin_koiwa": {
+"opened": "1926-02-14",
+"wd": "Q1063750",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.koiwa": {
+"opened": "1899-05-24",
+"wd": "Q1067969",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.ichikawa": {
+"opened": "1894-07-20",
+"wd": "Q1067608"
+},
+"tokyo.shimosa_nakayama": {
+"opened": "1895-04-12",
+"wd": "Q1067586"
+},
+"tokyo.funabashi": {
+"opened": "1894-07-20",
+"wd": "Q800795",
+"toilet": {
+"m": 80,
+"wheelchair": true
+}
+},
+"tokyo.higashi_funabashi": {
+"opened": "1981-10-01",
+"wd": "Q908788"
+},
+"tokyo.tsudanuma": {
+"opened": "1895-09-21",
+"wd": "Q801534",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.makuhari_hongo": {
+"opened": "1981-10-01",
+"wd": "Q906124",
+"toilet": {
+"m": 85,
+"wheelchair": true
+}
+},
+"tokyo.makuhari": {
+"opened": "1984-12-09",
+"wd": "Q908755"
+},
+"tokyo.shin_kemigawa": {
+"opened": "1951-07-15",
+"wd": "Q908760",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.inage": {
+"opened": "1899-09-13",
+"wd": "Q909403",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.nishi_chiba": {
+"opened": "1942-10-01",
+"wd": "Q1067240",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.chiba": {
+"opened": "1894-07-20",
+"wd": "Q800625",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.kurihama": {
+"opened": "1944-04-01",
+"wd": "Q844268"
+},
+"tokyo.kinugasa": {
+"opened": "1944-04-01",
+"wd": "Q844272",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.yokosuka": {
+"opened": "1889-06-16",
+"wd": "Q844320"
+},
+"tokyo.taura": {
+"opened": "1904-05-01",
+"wd": "Q844260",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.higashi_zushi": {
+"opened": "1952-04-01",
+"wd": "Q844310",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.zushi": {
+"opened": "1927-06-16",
+"wd": "Q844325",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.kamakura": {
+"opened": "1889-06-16",
+"wd": "Q932895",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.kita_kamakura": {
+"opened": "1927-05-20",
+"wd": "Q910286",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.totsuka": {
+"opened": "1887-07-01",
+"wd": "Q801522",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.higashi_totsuka": {
+"opened": "1980-10-01",
+"wd": "Q844252",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.hodogaya": {
+"opened": "1887-07-11",
+"wd": "Q844185"
+},
+"tokyo.shin_kawasaki": {
+"opened": "1980-10-01",
+"wd": "Q801434"
+},
+"tokyo.musashi_kosugi": {
+"opened": "1927-11-01",
+"wd": "Q801207"
+},
+"tokyo.nishi_oi": {
+"opened": "1986-04-02",
+"wd": "Q844193",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.shin_nihombashi": {
+"opened": "1972-07-15",
+"wd": "Q844148"
+},
+"tokyo.bakurocho": {
+"opened": "1972-07-15",
+"wd": "Q844182"
+},
+"tokyo.atami": {
+"opened": "1925-03-25",
+"wd": "Q800412",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.yugawara": {
+"opened": "1924-10-01",
+"wd": "Q841936",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.manazuru": {
+"opened": "1922-12-21",
+"wd": "Q865802",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.nebukawa": {
+"opened": "1922-12-21",
+"wd": "Q865785"
+},
+"tokyo.hayakawa": {
+"opened": "1923-12-21",
+"wd": "Q865781"
+},
+"tokyo.odawara": {
+"opened": "1920-10-21",
+"wd": "Q801290"
+},
+"tokyo.kamonomiya": {
+"opened": "1923-06-01",
+"wd": "Q865791"
+},
+"tokyo.kozu": {
+"opened": "1887-07-11",
+"wd": "Q865280",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.ninomiya": {
+"opened": "1908-04-15",
+"wd": "Q511262",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.oiso": {
+"opened": "1887-07-11",
+"wd": "Q865175",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.hiratsuka": {
+"opened": "1887-07-11",
+"wd": "Q372513",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.chigasaki": {
+"opened": "1898-06-15",
+"wd": "Q800622"
+},
+"tokyo.tsujido": {
+"opened": "1916-12-01",
+"wd": "Q1049779",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.fujisawa": {
+"opened": "1887-07-11",
+"wd": "Q1133110"
+},
+"tokyo.oku": {
+"opened": "1929-06-20",
+"wd": "Q845113",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.toro": {
+"opened": "1983-10-01",
+"wd": "Q857902",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.higashi_omiya": {
+"opened": "1964-03-20",
+"wd": "Q861532",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.hasuda": {
+"opened": "1885-07-16",
+"wd": "Q872705",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.shiraoka": {
+"opened": "1908-05-01",
+"wd": "Q873198",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.shin_shiraoka": {
+"opened": "1987-02-26",
+"wd": "Q874047"
+},
+"tokyo.kuki": {
+"opened": "1885-07-16",
+"wd": "Q843719",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.higashi_washinomiya": {
+"opened": "1981-04-15",
+"wd": "Q845454"
+},
+"tokyo.kurihashi": {
+"opened": "1885-07-16",
+"wd": "Q846796"
+},
+"tokyo.koga": {
+"opened": "1885-07-16",
+"wd": "Q861558"
+},
+"tokyo.nogi": {
+"opened": "1963-02-16",
+"wd": "Q861563",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.mamada": {
+"opened": "1894-04-01",
+"wd": "Q873320"
+},
+"tokyo.oyama": {
+"opened": "1885-07-16",
+"wd": "Q801312",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.koganei": {
+"opened": "1893-03-25",
+"wd": "Q861505",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.jichi_medical_university": {
+"opened": "1983-04-27",
+"wd": "Q873156"
+},
+"tokyo.ishibashi": {
+"opened": "1885-07-16",
+"wd": "Q872787",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.suzumenomiya": {
+"opened": "1895-07-06",
+"wd": "Q872950",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.utsunomiya": {
+"opened": "1885-07-16",
+"wd": "Q801549"
+},
+"tokyo.okamoto": {
+"opened": "1897-02-25",
+"wd": "Q873979"
+},
+"tokyo.hoshakuji": {
+"opened": "1899-10-21",
+"wd": "Q872554"
+},
+"tokyo.ujiie": {
+"opened": "1897-02-25",
+"wd": "Q872732",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.kamasusaka": {
+"opened": "1920-11-02",
+"wd": "Q872618"
+},
+"tokyo.kataoka": {
+"opened": "1897-06-05",
+"wd": "Q873013"
+},
+"tokyo.yaita": {
+"opened": "1886-10-01",
+"wd": "Q872871"
+},
+"tokyo.nozaki": {
+"opened": "1897-02-25",
+"wd": "Q872751"
+},
+"tokyo.miyahara": {
+"opened": "1948-07-15",
+"wd": "Q845070",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.ageo": {
+"opened": "1883-07-28",
+"wd": "Q800360",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.kita_ageo": {
+"opened": "1988-12-17",
+"wd": "Q845123",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.okegawa": {
+"opened": "1885-03-01",
+"wd": "Q844901",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kitamoto": {
+"opened": "1918-08-16",
+"wd": "Q845066",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.konosu": {
+"opened": "1883-07-28",
+"wd": "Q801054",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.kita_konosu": {
+"opened": "1984-11-03",
+"wd": "Q845061"
+},
+"tokyo.fukiage": {
+"opened": "1885-03-01",
+"wd": "Q845096",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.gyoda": {
+"opened": "1966-07-01",
+"wd": "Q845058",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.kumagaya": {
+"opened": "1883-07-28",
+"wd": "Q735594",
+"toilet": {
+"m": 175
+}
+},
+"tokyo.kagohara": {
+"opened": "1909-12-16",
+"wd": "Q845092",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.fukaya": {
+"opened": "1883-10-21",
+"wd": "Q844895",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.okabe": {
+"opened": "1909-12-16",
+"wd": "Q845054",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.honjo": {
+"opened": "1883-10-21",
+"wd": "Q844906",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.jimbohara": {
+"opened": "1897-11-15",
+"wd": "Q845133",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.shinmachi": {
+"opened": "1883-12-27",
+"wd": "Q845085",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.kuragano": {
+"opened": "1894-05-01",
+"wd": "Q910582"
+},
+"tokyo.takasaki": {
+"opened": "1884-05-01",
+"wd": "Q801505",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.toride": {
+"opened": "1897-12-25",
+"wd": "Q847830",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.tennodai": {
+"opened": "1971-04-20",
+"wd": "Q1952908"
+},
+"tokyo.abiko": {
+"opened": "1896-12-25",
+"wd": "Q1043787",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.kashiwa": {
+"opened": "1896-12-25",
+"wd": "Q865156",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.matsudo": {
+"opened": "1896-12-25",
+"wd": "Q841460",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.mikawashima": {
+"opened": "1905-04-01",
+"wd": "Q865170",
+"toilet": {
+"m": 150
+}
+},
+"tokyo.kita_kashiwa": {
+"opened": "1970-04-10",
+"wd": "Q5364151"
+},
+"tokyo.minami_kashiwa": {
+"opened": "1953-10-01",
+"wd": "Q5363133"
+},
+"tokyo.kita_kogane": {
+"opened": "1911-03-18",
+"wd": "Q5364850"
+},
+"tokyo.shin_matsudo": {
+"opened": "1973-04-01",
+"wd": "Q6799406"
+},
+"tokyo.mabashi": {
+"opened": "1898-08-06",
+"wd": "Q865196"
+},
+"tokyo.kita_matsudo": {
+"opened": "1952-05-01",
+"wd": "Q5364690"
+},
+"tokyo.kanamachi": {
+"opened": "1897-12-27",
+"wd": "Q1952878",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.kameari": {
+"opened": "1897-05-17",
+"wd": "Q1952873",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.itabashi": {
+"opened": "1885-03-01",
+"wd": "Q800966",
+"toilet": {
+"m": 90,
+"wheelchair": true
+}
+},
+"tokyo.jujo": {
+"opened": "1905-11-01",
+"wd": "Q800975"
+},
+"tokyo.kita_akabane": {
+"opened": "1985-09-30",
+"wd": "Q844401"
+},
+"tokyo.ukimafunado": {
+"opened": "1985-09-30",
+"wd": "Q844434",
+"toilet": {
+"m": 155
+}
+},
+"tokyo.todakoen": {
+"opened": "1985-09-30",
+"wd": "Q844571"
+},
+"tokyo.toda": {
+"opened": "1985-09-30",
+"wd": "Q844437"
+},
+"tokyo.kita_toda": {
+"opened": "1985-09-30",
+"wd": "Q844358",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.musashi_urawa": {
+"opened": "1985-09-30",
+"wd": "Q801208",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.naka_urawa": {
+"opened": "1985-09-30",
+"wd": "Q844419"
+},
+"tokyo.minami_yono": {
+"opened": "1985-09-30",
+"wd": "Q844368",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.yono_hommachi": {
+"opened": "1985-09-30",
+"wd": "Q844390"
+},
+"tokyo.kita_yono": {
+"opened": "1985-09-30",
+"wd": "Q844444"
+},
+"tokyo.nisshin": {
+"opened": "1940-07-22",
+"wd": "Q844375",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.nishi_omiya": {
+"opened": "2009-03-14",
+"wd": "Q849342"
+},
+"tokyo.sashiogi": {
+"opened": "1940-07-22",
+"wd": "Q844454",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.minami_furuya": {
+"opened": "1940-07-22",
+"wd": "Q844387",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.kawagoe": {
+"opened": "1915-04-01",
+"wd": "Q800995",
+"toilet": {
+"m": 80,
+"wheelchair": true
+}
+},
+"tokyo.nishi_kawagoe": {
+"opened": "1940-07-22",
+"wd": "Q844431",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.matoba": {
+"opened": "1940-07-22",
+"wd": "Q844395"
+},
+"tokyo.kasahata": {
+"opened": "1940-07-22",
+"wd": "Q844363",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.musashi_takahagi": {
+"opened": "1940-07-22",
+"wd": "Q1129108",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.komagawa": {
+"opened": "1933-04-15",
+"wd": "Q910599",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.soga": {
+"opened": "1896-01-02",
+"wd": "Q844422",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.chiba_minato": {
+"opened": "1986-03-03",
+"wd": "Q2648818",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.inage_kaigan": {
+"opened": "1986-03-03",
+"wd": "Q2583249"
+},
+"tokyo.kemigawahama": {
+"opened": "1986-03-03",
+"wd": "Q2493887"
+},
+"tokyo.kaihim_makuhari": {
+"opened": "1986-03-03",
+"wd": "Q906715",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.makuhari_toyosuna": {
+"opened": "2023-03-18",
+"wd": "Q87064803"
+},
+"tokyo.shin_narashino": {
+"opened": "1986-03-03",
+"wd": "Q2370433",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.minami_funabashi": {
+"opened": "1988-03-03",
+"wd": "Q2259071"
+},
+"tokyo.futamata_shinmachi": {
+"opened": "1988-12-01",
+"wd": "Q2258179"
+},
+"tokyo.ichikawa_shiohama": {
+"opened": "1988-12-01",
+"wd": "Q844441"
+},
+"tokyo.shin_urayasu": {
+"opened": "1988-12-01",
+"wd": "Q844256",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.maihama": {
+"opened": "1988-12-01",
+"wd": "Q801154",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.kasai_rinkai_park": {
+"opened": "1988-12-01",
+"wd": "Q844280",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.shiomi": {
+"opened": "1990-03-10",
+"wd": "Q844315",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.etchujima": {
+"opened": "1990-03-10",
+"wd": "Q844276"
+},
+"tokyo.funabashi_hoten": {
+"opened": "1978-10-02",
+"wd": "Q2743695"
+},
+"tokyo.ichikawa_ono": {
+"opened": "1978-10-02",
+"wd": "Q2783576"
+},
+"tokyo.shin_yahashira": {
+"opened": "1978-10-02",
+"wd": "Q3525564"
+},
+"tokyo.minami_nagareyama": {
+"opened": "1973-04-01",
+"wd": "Q267770",
+"toilet": {
+"m": 150,
+"wheelchair": true
+}
+},
+"tokyo.misato": {
+"opened": "1973-04-01",
+"wd": "Q6875181",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.shim_misato": {
+"opened": "1985-03-14",
+"wd": "Q6139591",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.yoshikawa_minami": {
+"opened": "2012-03-17",
+"wd": "Q8056102"
+},
+"tokyo.yoshikawa": {
+"opened": "1973-04-01",
+"wd": "Q8013280"
+},
+"tokyo.koshigaya_laketown": {
+"opened": "2008-03-15",
+"wd": "Q6433119"
+},
+"tokyo.minami_koshigaya": {
+"opened": "1973-04-01",
+"wd": "Q842469"
+},
+"tokyo.higashi_kawaguchi": {
+"opened": "1973-04-01",
+"wd": "Q8015281",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.higashi_urawa": {
+"opened": "1973-04-01",
+"wd": "Q5753897",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.nishi_urawa": {
+"opened": "1973-04-01",
+"wd": "Q7040446"
+},
+"tokyo.kita_asaka": {
+"opened": "1973-04-01",
+"wd": "Q6417515",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.niiza": {
+"opened": "1973-04-01",
+"wd": "Q7034510"
+},
+"tokyo.higashi_tokorozawa": {
+"opened": "1973-04-01",
+"wd": "Q5753886"
+},
+"tokyo.shin_akitsu": {
+"opened": "1973-04-01",
+"wd": "Q7497083"
+},
+"tokyo.shin_kodaira": {
+"opened": "1973-04-01",
+"wd": "Q7497112"
+},
+"tokyo.kita_fuchu": {
+"opened": "1934-11-06",
+"wd": "Q6417528",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.fuchu_hommachi": {
+"opened": "1928-12-11",
+"wd": "Q800794"
+},
+"tokyo.shitte": {
+"opened": "1927-03-09",
+"wd": "Q5367537"
+},
+"tokyo.yako": {
+"opened": "1927-03-09",
+"wd": "Q5367593"
+},
+"tokyo.kashimada": {
+"opened": "1927-03-09",
+"wd": "Q5367917"
+},
+"tokyo.hirama": {
+"opened": "1927-03-09",
+"wd": "Q5366557"
+},
+"tokyo.mukaigawara": {
+"opened": "1927-03-09",
+"wd": "Q5366346"
+},
+"tokyo.musashi_nakahara": {
+"opened": "1927-03-09",
+"wd": "Q5367238",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.musashi_shinjo": {
+"opened": "1927-03-09",
+"wd": "Q5366887",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.musashi_mizonokuchi": {
+"opened": "1927-03-09",
+"wd": "Q5367854",
+"toilet": {
+"m": 65,
+"wheelchair": true
+}
+},
+"tokyo.tsudayama": {
+"opened": "1941-02-05",
+"wd": "Q211015"
+},
+"tokyo.kuji": {
+"opened": "1927-08-11",
+"wd": "Q5366826"
+},
+"tokyo.shukugawara": {
+"opened": "1927-03-09",
+"wd": "Q5366653"
+},
+"tokyo.noborito": {
+"opened": "1927-03-09",
+"wd": "Q801266",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.nakanoshima": {
+"opened": "1927-11-01",
+"wd": "Q5366675"
+},
+"tokyo.inadazutsumi": {
+"opened": "1927-11-01",
+"wd": "Q5368291"
+},
+"tokyo.yanokuchi": {
+"opened": "1927-11-01",
+"wd": "Q5366316"
+},
+"tokyo.inagi_naganuma": {
+"opened": "1927-11-01",
+"wd": "Q5366278"
+},
+"tokyo.minami_tama": {
+"opened": "1927-11-01",
+"wd": "Q5366901"
+},
+"tokyo.nishifu": {
+"opened": "2009-03-14",
+"wd": "Q5366323",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.yaho": {
+"opened": "1929-12-11",
+"wd": "Q5366778"
+},
+"tokyo.yagawa": {
+"opened": "1932-05-20",
+"wd": "Q5366364"
+},
+"tokyo.nishi_kunitachi": {
+"opened": "1929-12-11",
+"wd": "Q5366355"
+},
+"tokyo.hama_kawasaki": {
+"opened": "1918-05-10",
+"wd": "Q1581467"
+},
+"tokyo.odasakae": {
+"opened": "2016-03-26",
+"wd": "Q21020014"
+},
+"tokyo.kawasaki_shimmachi": {
+"opened": "1930-03-25",
+"wd": "Q6379722"
+},
+"tokyo.hatchonawate": {
+"opened": "1915-01-01",
+"wd": "Q5366338",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.oguchi": {
+"opened": "1947-12-20",
+"wd": "Q801688"
+},
+"tokyo.kikuna": {
+"opened": "1926-02-14",
+"wd": "Q801006",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.shin_yokohama": {
+"opened": "1964-10-01",
+"wd": "Q801437",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.kozukue": {
+"opened": "1908-09-23",
+"wd": "Q909994",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kamoi": {
+"opened": "1962-12-25",
+"wd": "Q844702",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.nakayama": {
+"opened": "1908-09-23",
+"wd": "Q844670",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.tokaichiba": {
+"opened": "1979-04-01",
+"wd": "Q844640",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.nagatsuta": {
+"opened": "1908-09-23",
+"wd": "Q801229",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.naruse": {
+"opened": "1979-04-01",
+"wd": "Q844689",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.machida": {
+"opened": "1908-09-23",
+"wd": "Q801146",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.kobuchi": {
+"opened": "1988-03-13",
+"wd": "Q844706",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.fuchinobe": {
+"opened": "1908-09-23",
+"wd": "Q844699",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.yabe": {
+"opened": "1950-09-01",
+"wd": "Q844663",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.sagamihara": {
+"opened": "1941-04-05",
+"wd": "Q844696",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.hashimoto": {
+"opened": "1908-09-23",
+"wd": "Q800895",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.aihara": {
+"opened": "1908-09-23",
+"wd": "Q844635",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.hachioji_minamino": {
+"opened": "1997-04-01",
+"wd": "Q844693",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.katakura": {
+"opened": "1942-11-14",
+"wd": "Q844653",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.ogimachi": {
+"opened": "1928-08-18",
+"wd": "Q1581492"
+},
+"tokyo.showa": {
+"opened": "1931-03-20",
+"wd": "Q1581652"
+},
+"tokyo.musashi_shiraishi": {
+"opened": "1931-07-25",
+"wd": "Q1581531"
+},
+"tokyo.anzen": {
+"opened": "1926-03-10",
+"wd": "Q1581479"
+},
+"tokyo.asano": {
+"opened": "1926-03-10",
+"wd": "Q4803534",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.bentembashi": {
+"opened": "1926-03-10",
+"wd": "Q1392590"
+},
+"tokyo.tsurumiono": {
+"opened": "1936-08-12",
+"wd": "Q869061"
+},
+"tokyo.kokudo": {
+"opened": "1930-10-28",
+"wd": "Q77872"
+},
+"tokyo.umi_shibaura": {
+"opened": "1940-11-01",
+"wd": "Q1052602"
+},
+"tokyo.shin_shibaura": {
+"opened": "1932-06-10",
+"wd": "Q1581516"
+},
+"tokyo.okawa": {
+"opened": "1926-03-10",
+"wd": "Q1581453",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.kita_chigasaki": {
+"opened": "1940-02-01",
+"wd": "Q6417522"
+},
+"tokyo.kagawa": {
+"opened": "1921-09-28",
+"wd": "Q6346410",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.samukawa": {
+"opened": "1921-09-28",
+"wd": "Q8192986",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.miyayama": {
+"opened": "1931-07-01",
+"wd": "Q265686",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kurami": {
+"opened": "1926-04-01",
+"wd": "Q6445569"
+},
+"tokyo.kadosawabashi": {
+"opened": "1931-07-01",
+"wd": "Q6345663"
+},
+"tokyo.shake": {
+"opened": "1926-07-15",
+"wd": "Q7462638"
+},
+"tokyo.atsugi": {
+"opened": "1926-05-12",
+"wd": "Q994477"
+},
+"tokyo.ebina": {
+"opened": "1943-04-01",
+"wd": "Q865932",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.sobusaishita": {
+"opened": "1931-04-29",
+"wd": "Q7667566"
+},
+"tokyo.shimomizo": {
+"opened": "1931-04-29",
+"wd": "Q7496979"
+},
+"tokyo.harataima": {
+"opened": "1931-04-29",
+"wd": "Q5654301",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.banda": {
+"opened": "1931-04-29",
+"wd": "Q4854306"
+},
+"tokyo.kamimizo": {
+"opened": "1931-04-29",
+"wd": "Q6358129",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.minami_hashimoto": {
+"opened": "1932-11-01",
+"wd": "Q6862886",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.nishi_tachikawa": {
+"opened": "1931-11-15",
+"wd": "Q7040422"
+},
+"tokyo.higashi_nakagami": {
+"opened": "1942-07-01",
+"wd": "Q8014532",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.nakagami": {
+"opened": "1908-05-16",
+"wd": "Q8013086",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.akishima": {
+"opened": "1938-01-25",
+"wd": "Q844152",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.haijima": {
+"opened": "1894-11-19",
+"wd": "Q1065988",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.ushihama": {
+"opened": "1944-03-01",
+"wd": "Q7901942",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.fussa": {
+"opened": "1894-11-19",
+"wd": "Q5510343",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.hamura": {
+"opened": "1894-11-19",
+"wd": "Q5646478",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.ozaku": {
+"opened": "1894-11-19",
+"wd": "Q7116441",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.kabe": {
+"opened": "1894-02-20",
+"wd": "Q6344018",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.higashi_ome": {
+"opened": "1932-10-01",
+"wd": "Q844198",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.ome": {
+"opened": "1894-11-19",
+"wd": "Q843019",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.miyanohira": {
+"opened": "1914-04-01",
+"wd": "Q8013443"
+},
+"tokyo.hinatawada": {
+"opened": "1895-12-28",
+"wd": "Q8013228",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.ishigamimae": {
+"opened": "1928-10-13",
+"wd": "Q8013316",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.futamatao": {
+"opened": "1920-01-01",
+"wd": "Q5510471",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.ikusabata": {
+"opened": "1929-09-01",
+"wd": "Q8013549",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.sawai": {
+"opened": "1929-09-01",
+"wd": "Q7428551",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.mitake": {
+"opened": "1929-09-01",
+"wd": "Q6880751",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.kawai": {
+"opened": "1944-07-01",
+"wd": "Q6379533"
+},
+"tokyo.kori": {
+"opened": "1944-07-01",
+"wd": "Q844141",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.hatonosu": {
+"opened": "1944-07-01",
+"wd": "Q8013671",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.shiromaru": {
+"opened": "1944-07-01",
+"wd": "Q7498943",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.oku_tama": {
+"opened": "1944-07-01",
+"wd": "Q842968",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.musashi_itsukaichi": {
+"opened": "1925-04-21",
+"wd": "Q6940131",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.musashi_masuko": {
+"opened": "1925-04-21",
+"wd": "Q6940139",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.musashi_hikida": {
+"opened": "1930-04-04",
+"wd": "Q6940130"
+},
+"tokyo.akigawa": {
+"opened": "1925-04-21",
+"wd": "Q4700907",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.higashi_akiru": {
+"opened": "1925-04-21",
+"wd": "Q5753453",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.kumagawa": {
+"opened": "1931-05-28",
+"wd": "Q6443378",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.kita_hachioji": {
+"opened": "1959-06-10",
+"wd": "Q844347"
+},
+"tokyo.komiya": {
+"opened": "1931-12-10",
+"wd": "Q844334"
+},
+"tokyo.higashi_fussa": {
+"opened": "1931-12-10",
+"wd": "Q844330",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.hakonegasaki": {
+"opened": "1931-10-12",
+"wd": "Q844354",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kaneko": {
+"opened": "1931-12-10",
+"wd": "Q844340"
+},
+"tokyo.higashi_hanno": {
+"opened": "1931-12-10",
+"wd": "Q842772"
+},
+"tokyo.moro": {
+"opened": "1933-04-15",
+"wd": "Q844988",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.ogose": {
+"opened": "1933-04-15",
+"wd": "Q845041",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.myokaku": {
+"opened": "1934-03-24",
+"wd": "Q845049"
+},
+"tokyo.ogawamachi_hachiko": {
+"opened": "1923-05-11",
+"wd": "Q844858"
+},
+"tokyo.takezawa": {
+"opened": "1934-10-06",
+"wd": "Q845007",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.orihara": {
+"opened": "1934-10-06",
+"wd": "Q845030"
+},
+"tokyo.yorii": {
+"opened": "1901-10-07",
+"wd": "Q910653",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.matsuhisa": {
+"opened": "1933-01-25",
+"wd": "Q845010"
+},
+"tokyo.kodama": {
+"opened": "1931-07-01",
+"wd": "Q845035"
+},
+"tokyo.tansho": {
+"opened": "1931-07-01",
+"wd": "Q845044",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.gunma_fujioka": {
+"opened": "1931-07-01",
+"wd": "Q845730"
+},
+"tokyo.kita_fujioka": {
+"opened": "1931-07-01",
+"wd": "Q844853",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.higashi_chiba": {
+"opened": "1965-12-20",
+"wd": "Q8013045"
+},
+"tokyo.tsuga": {
+"opened": "1912-11-01",
+"wd": "Q7849953"
+},
+"tokyo.yotsukaido": {
+"opened": "1894-12-09",
+"wd": "Q8013017",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.monoi": {
+"opened": "1911-03-04",
+"wd": "Q6901635"
+},
+"tokyo.sakura": {
+"opened": "1894-07-20",
+"wd": "Q7403176",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.shisui": {
+"opened": "1897-01-19",
+"wd": "Q7499126"
+},
+"tokyo.narita": {
+"opened": "1897-01-19",
+"wd": "Q845243",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.shimosa_manzaki": {
+"opened": "1901-08-10",
+"wd": "Q5363815",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.ajiki": {
+"opened": "1901-02-02",
+"wd": "Q864215",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.kobayashi": {
+"opened": "1901-08-10",
+"wd": "Q5363656"
+},
+"tokyo.kioroshi": {
+"opened": "1901-04-01",
+"wd": "Q6414520"
+},
+"tokyo.fusa": {
+"opened": "1901-04-01",
+"wd": "Q5366552"
+},
+"tokyo.araki": {
+"opened": "1958-04-01",
+"wd": "Q4783839"
+},
+"tokyo.kohoku": {
+"opened": "1901-04-01",
+"wd": "Q5366305"
+},
+"tokyo.higashi_abiko": {
+"opened": "1950-10-12",
+"wd": "Q5753445"
+},
+"tokyo.hon_chiba": {
+"opened": "1896-02-25",
+"wd": "Q4389608"
+},
+"tokyo.kamatori": {
+"opened": "1952-06-15",
+"wd": "Q5353463"
+},
+"tokyo.honda": {
+"opened": "1896-01-20",
+"wd": "Q5353370"
+},
+"tokyo.toke": {
+"opened": "1896-11-01",
+"wd": "Q5353420"
+},
+"tokyo.oami": {
+"opened": "1896-01-20",
+"wd": "Q5353488",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.nagata": {
+"opened": "1959-03-20",
+"wd": "Q564453",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.honno": {
+"opened": "1897-04-17",
+"wd": "Q564470"
+},
+"tokyo.shin_mobara": {
+"opened": "1955-09-15",
+"wd": "Q564465"
+},
+"tokyo.mobara": {
+"opened": "1897-04-17",
+"wd": "Q564427"
+},
+"tokyo.yatsumi": {
+"opened": "1898-03-25",
+"wd": "Q564445"
+},
+"tokyo.kazusa_ichinomiya": {
+"opened": "1899-04-17",
+"wd": "Q564483"
+},
+"tokyo.torami": {
+"opened": "1925-12-15",
+"wd": "Q564474"
+},
+"tokyo.taito": {
+"opened": "1899-12-13",
+"wd": "Q564210",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.chojamachi": {
+"opened": "1899-12-13",
+"wd": "Q564439"
+},
+"tokyo.mikado": {
+"opened": "1903-08-16",
+"wd": "Q564431"
+},
+"tokyo.ohara": {
+"opened": "1899-12-13",
+"wd": "Q552811"
+},
+"tokyo.namihana": {
+"opened": "1913-06-20",
+"wd": "Q552791"
+},
+"tokyo.onjuku": {
+"opened": "1913-06-20",
+"wd": "Q552783"
+},
+"tokyo.katsuura": {
+"opened": "1913-06-20",
+"wd": "Q553034"
+},
+"tokyo.ubara": {
+"opened": "1927-04-01",
+"wd": "Q553006"
+},
+"tokyo.kazusa_okitsu": {
+"opened": "1927-04-01",
+"wd": "Q553023",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.namegawa_island": {
+"opened": "1970-07-02",
+"wd": "Q552818"
+},
+"tokyo.awa_kominato": {
+"opened": "1929-04-15",
+"wd": "Q552825"
+},
+"tokyo.awa_amatsu": {
+"opened": "1929-04-15",
+"wd": "Q553048"
+},
+"tokyo.awa_kamogawa": {
+"opened": "1925-07-11",
+"wd": "Q552842",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.hamano": {
+"opened": "1912-03-28",
+"wd": "Q571740"
+},
+"tokyo.yawatajuku": {
+"opened": "1912-03-28",
+"wd": "Q573497"
+},
+"tokyo.goi": {
+"opened": "1912-03-28",
+"wd": "Q573427"
+},
+"tokyo.anegasaki": {
+"opened": "1912-03-28",
+"wd": "Q573432"
+},
+"tokyo.nagaura": {
+"opened": "1947-01-10",
+"wd": "Q573425",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.sodegaura": {
+"opened": "1947-08-21",
+"wd": "Q573413"
+},
+"tokyo.iwane": {
+"opened": "1947-11-21",
+"wd": "Q573420"
+},
+"tokyo.kisarazu": {
+"opened": "1912-08-21",
+"wd": "Q575433",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.kimitsu": {
+"opened": "1915-01-15",
+"wd": "Q575422",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.aohori": {
+"opened": "1915-01-15",
+"wd": "Q558935",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.onuki": {
+"opened": "1915-01-15",
+"wd": "Q558903"
+},
+"tokyo.sanukimachi": {
+"opened": "1915-01-15",
+"wd": "Q558870"
+},
+"tokyo.kazusa_minato": {
+"opened": "1915-01-15",
+"wd": "Q558554"
+},
+"tokyo.takeoka": {
+"opened": "1926-06-16",
+"wd": "Q558883"
+},
+"tokyo.hama_kanaya": {
+"opened": "1916-10-11",
+"wd": "Q558560",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.hota": {
+"opened": "1917-08-01",
+"wd": "Q558549",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.awa_katsuyama": {
+"opened": "1917-08-01",
+"wd": "Q558545"
+},
+"tokyo.iwai": {
+"opened": "1918-08-10",
+"wd": "Q556710",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.tomiura": {
+"opened": "1918-08-10",
+"wd": "Q556722"
+},
+"tokyo.nako_funakata": {
+"opened": "1918-08-10",
+"wd": "Q556700"
+},
+"tokyo.tateyama": {
+"opened": "1919-05-24",
+"wd": "Q553883",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.kokonoe": {
+"opened": "1921-06-01",
+"wd": "Q553860"
+},
+"tokyo.chikura": {
+"opened": "1921-06-01",
+"wd": "Q553855",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.chitose": {
+"opened": "1927-05-20",
+"wd": "Q553875"
+},
+"tokyo.minamihara": {
+"opened": "1921-06-01",
+"wd": "Q553865"
+},
+"tokyo.wadaura": {
+"opened": "1922-12-20",
+"wd": "Q553736",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.emi": {
+"opened": "1922-12-20",
+"wd": "Q553871",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.futomi": {
+"opened": "1924-07-25",
+"wd": "Q553805",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.daikan_yama": {
+"opened": "1927-08-28",
+"wd": "Q852326",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.yutenji": {
+"opened": "1927-08-28",
+"wd": "Q3178446"
+},
+"tokyo.gakugei_daigaku": {
+"opened": "1927-08-28",
+"wd": "Q5517709",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.toritsu_daigaku": {
+"opened": "1927-08-28",
+"wd": "Q7825831"
+},
+"tokyo.jiyugaoka": {
+"opened": "1927-08-28",
+"wd": "Q800972",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.shin_maruko": {
+"opened": "1926-02-14",
+"wd": "Q7497117"
+},
+"tokyo.motosumiyoshi": {
+"opened": "1926-02-14",
+"wd": "Q7937375"
+},
+"tokyo.hiyoshi": {
+"opened": "1926-02-14",
+"wd": "Q390392",
+"toilet": {
+"m": 65,
+"wheelchair": true
+}
+},
+"tokyo.tsunashima": {
+"opened": "1926-02-14",
+"wd": "Q7937387"
+},
+"tokyo.okurayama": {
+"opened": "1926-02-14",
+"wd": "Q8081588"
+},
+"tokyo.myorenji": {
+"opened": "1926-02-14",
+"wd": "Q6949405",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.hakuraku": {
+"opened": "1926-02-14",
+"wd": "Q5640648",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.higashi_hakuraku": {
+"opened": "1927-03-10",
+"wd": "Q5753538",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.tammachi": {
+"opened": "1926-02-14",
+"wd": "Q7681523"
+},
+"tokyo.ikejiri_ohashi": {
+"opened": "1977-04-07",
+"wd": "Q852141",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.sangen_jaya": {
+"opened": "1907-03-06",
+"wd": "Q7417938"
+},
+"tokyo.komazawa_daigaku": {
+"opened": "1977-04-07",
+"wd": "Q6428224"
+},
+"tokyo.sakura_shimmachi": {
+"opened": "1977-04-07",
+"wd": "Q261870"
+},
+"tokyo.yoga": {
+"opened": "1977-04-07",
+"wd": "Q5367233"
+},
+"tokyo.futako_tamagawa": {
+"opened": "1907-04-01",
+"wd": "Q1042466",
+"toilet": {
+"m": 115,
+"wheelchair": true
+}
+},
+"tokyo.futako_shinchi": {
+"opened": "1927-07-15",
+"wd": "Q5510461",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.takatsu": {
+"opened": "1927-07-15",
+"wd": "Q7677439"
+},
+"tokyo.mizonokuchi": {
+"opened": "1927-07-15",
+"wd": "Q5366296",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.kajigaya": {
+"opened": "1966-04-01",
+"wd": "Q11538785"
+},
+"tokyo.miyazakidai": {
+"opened": "1966-04-01",
+"wd": "Q6884463"
+},
+"tokyo.miyamaedaira": {
+"opened": "1966-04-01",
+"wd": "Q6884310"
+},
+"tokyo.saginuma": {
+"opened": "1966-04-01",
+"wd": "Q7399289"
+},
+"tokyo.tama_plaza": {
+"opened": "1966-04-01",
+"wd": "Q3299307"
+},
+"tokyo.azamino": {
+"opened": "1977-05-25",
+"wd": "Q852232",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.eda": {
+"opened": "1966-04-01",
+"wd": "Q5335639",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.ichigao": {
+"opened": "1966-04-01",
+"wd": "Q11479967",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.fujigaoka": {
+"opened": "1966-04-01",
+"wd": "Q5366756",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.aobadai": {
+"opened": "1966-04-01",
+"wd": "Q857586",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.tana": {
+"opened": "1966-04-01",
+"wd": "Q7682183",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.tsukushino": {
+"opened": "1968-04-01",
+"wd": "Q7850118"
+},
+"tokyo.suzukakedai": {
+"opened": "1972-04-01",
+"wd": "Q7651185"
+},
+"tokyo.minami_machida_grandberry_park": {
+"opened": "1976-10-15",
+"wd": "Q6862943",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.tsukimino": {
+"opened": "1976-10-15",
+"wd": "Q7850073"
+},
+"tokyo.chuo_rinkan": {
+"opened": "1929-04-01",
+"wd": "Q906671"
+},
+"tokyo.shimo_simmei": {
+"opened": "1927-07-06",
+"wd": "Q7496934",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.togoshi_koen": {
+"opened": "1927-07-06",
+"wd": "Q999134",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.ebara_machi": {
+"opened": "1927-07-06",
+"wd": "Q5331501",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.hatanodai": {
+"opened": "1927-07-06",
+"wd": "Q852281",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.kita_senzoku": {
+"opened": "1928-10-10",
+"wd": "Q6417605"
+},
+"tokyo.midorigaoka": {
+"opened": "1933-12-25",
+"wd": "Q6842941",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.kuhombutsu": {
+"opened": "1929-11-01",
+"wd": "Q6442177"
+},
+"tokyo.oyamadai": {
+"opened": "1930-04-01",
+"wd": "Q7116237"
+},
+"tokyo.todoroki": {
+"opened": "1929-11-01",
+"wd": "Q7812857",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.kaminoge": {
+"opened": "1929-11-01",
+"wd": "Q6357226"
+},
+"tokyo.osakihirokoji": {
+"opened": "1927-10-09",
+"wd": "Q8081686"
+},
+"tokyo.togoshi_ginza": {
+"opened": "1927-08-28",
+"wd": "Q11496630"
+},
+"tokyo.ebara_nakanobu": {
+"opened": "1927-08-28",
+"wd": "Q5331497",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.nagahara": {
+"opened": "1927-08-28",
+"wd": "Q6958330",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.senzoku_ike": {
+"opened": "1927-08-28",
+"wd": "Q7451436",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.ishikawa_dai": {
+"opened": "1927-08-28",
+"wd": "Q6080316",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.yukigaya_otsuka": {
+"opened": "1923-04-05",
+"wd": "Q8060692"
+},
+"tokyo.ontakesan": {
+"opened": "1923-05-04",
+"wd": "Q7094574",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.kugahara": {
+"opened": "1923-05-04",
+"wd": "Q6441939",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.chidoricho": {
+"opened": "1926-08-06",
+"wd": "Q5096628",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.ikegami": {
+"opened": "1922-10-06",
+"wd": "Q5995781"
+},
+"tokyo.hasunuma": {
+"opened": "1922-10-06",
+"wd": "Q5680732",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.numabe": {
+"opened": "1923-03-11",
+"wd": "Q11554639",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.unoki": {
+"opened": "1924-02-29",
+"wd": "Q7897240"
+},
+"tokyo.shimomaruko": {
+"opened": "1924-05-02",
+"wd": "Q7496927"
+},
+"tokyo.musashi_nitta": {
+"opened": "1923-11-01",
+"wd": "Q6940140",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.yaguchi_no_watashi": {
+"opened": "1923-11-01",
+"wd": "Q8046756",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.matsubara": {
+"opened": "1949-09-01",
+"wd": "Q6788018"
+},
+"tokyo.yamashita": {
+"opened": "1925-05-01",
+"wd": "Q8047952"
+},
+"tokyo.miyanosaka": {
+"opened": "1945-07-15",
+"wd": "Q6884414"
+},
+"tokyo.kamimachi": {
+"opened": "1925-05-01",
+"wd": "Q6358110",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.setagaya": {
+"opened": "1925-01-18",
+"wd": "Q7456328"
+},
+"tokyo.shoin_jinja_mae": {
+"opened": "1925-01-18",
+"wd": "Q7506130"
+},
+"tokyo.wakabayashi": {
+"opened": "1925-01-18",
+"wd": "Q7960749"
+},
+"tokyo.nishi_taishido": {
+"opened": "1925-05-01",
+"wd": "Q7040419"
+},
+"tokyo.onda": {
+"opened": "2000-03-29",
+"wd": "Q7092149"
+},
+"tokyo.kodomonokuni": {
+"opened": "1967-04-28",
+"wd": "Q6425421",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.shin_tsunashima": {
+"opened": "2023-03-18",
+"wd": "Q72526734"
+},
+"tokyo.minami_shinjuku": {
+"opened": "1927-04-01",
+"wd": "Q1135947",
+"toilet": {
+"m": 165,
+"wheelchair": true
+}
+},
+"tokyo.sangubashi": {
+"opened": "1927-04-01",
+"wd": "Q1010020",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.yoyogi_hachiman": {
+"opened": "1927-04-01",
+"wd": "Q1083866"
+},
+"tokyo.higashi_kitazawa": {
+"opened": "1927-04-01",
+"wd": "Q4497457"
+},
+"tokyo.shimo_kitazawa": {
+"opened": "1927-04-01",
+"wd": "Q1059947",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.setagaya_daita": {
+"opened": "1927-04-01",
+"wd": "Q4448445",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.umegaoka": {
+"opened": "1934-04-01",
+"wd": "Q4475573",
+"toilet": {
+"m": 180,
+"wheelchair": true
+}
+},
+"tokyo.gotokuji": {
+"opened": "1927-04-01",
+"wd": "Q4147064"
+},
+"tokyo.kyodo": {
+"opened": "1927-04-01",
+"wd": "Q4251372"
+},
+"tokyo.chitose_funabashi": {
+"opened": "1927-04-01",
+"wd": "Q4458343"
+},
+"tokyo.soshigaya_okura": {
+"opened": "1927-04-01",
+"wd": "Q4429457"
+},
+"tokyo.seijogakuen_mae": {
+"opened": "1927-04-01",
+"wd": "Q4448389"
+},
+"tokyo.kitami": {
+"opened": "1927-04-01",
+"wd": "Q4222438"
+},
+"tokyo.komae": {
+"opened": "1927-05-27",
+"wd": "Q4229429"
+},
+"tokyo.izumi_tamagawa": {
+"opened": "1927-04-01",
+"wd": "Q4197917"
+},
+"tokyo.mukogaoka_yuen": {
+"opened": "1927-04-01",
+"wd": "Q801204",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.ikuta": {
+"opened": "1927-04-01",
+"wd": "Q4199128"
+},
+"tokyo.yomiuriland_mae": {
+"opened": "1927-04-01",
+"wd": "Q4053762"
+},
+"tokyo.yurigaoka": {
+"opened": "1960-03-25",
+"wd": "Q4534822"
+},
+"tokyo.shin_yurigaoka": {
+"opened": "1974-06-01",
+"wd": "Q1061373",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.kakio": {
+"opened": "1927-04-01",
+"wd": "Q4208911"
+},
+"tokyo.tsurukawa": {
+"opened": "1927-04-01",
+"wd": "Q4506208"
+},
+"tokyo.tamagawagakuen_mae": {
+"opened": "1929-04-01",
+"wd": "Q7680544"
+},
+"tokyo.sagami_ono": {
+"opened": "1929-04-01",
+"wd": "Q1054659",
+"toilet": {
+"m": 65,
+"wheelchair": true
+}
+},
+"tokyo.odakyu_sagamihara": {
+"opened": "1938-03-01",
+"wd": "Q4331335",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.sobudai_mae": {
+"opened": "1927-04-01",
+"wd": "Q4426128"
+},
+"tokyo.zama": {
+"opened": "1927-07-28",
+"wd": "Q4160705"
+},
+"tokyo.hon_atsugi": {
+"opened": "1927-04-01",
+"wd": "Q4499730"
+},
+"tokyo.aiko_ishida": {
+"opened": "1927-04-01",
+"wd": "Q1107009",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.isehara": {
+"opened": "1927-04-01",
+"wd": "Q4205219",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.tsurumaki_onsen": {
+"opened": "1927-04-01",
+"wd": "Q4506211",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.tokaidaigaku_mae": {
+"opened": "1927-04-01",
+"wd": "Q4459449"
+},
+"tokyo.hadano": {
+"opened": "1927-04-01",
+"wd": "Q4494514"
+},
+"tokyo.shibusawa": {
+"opened": "1927-04-01",
+"wd": "Q4418411"
+},
+"tokyo.shin_matsuda": {
+"opened": "1927-04-01",
+"wd": "Q4419978"
+},
+"tokyo.kaisei": {
+"opened": "1985-03-14",
+"wd": "Q4208752"
+},
+"tokyo.kayama": {
+"opened": "1927-04-01",
+"wd": "Q4218388"
+},
+"tokyo.tomizu": {
+"opened": "1927-04-01",
+"wd": "Q7818992"
+},
+"tokyo.hotaruda": {
+"opened": "1952-04-01",
+"wd": "Q4500301"
+},
+"tokyo.ashigara": {
+"opened": "1927-04-01",
+"wd": "Q1108294"
+},
+"tokyo.higashi_rinkan": {
+"opened": "1929-04-01",
+"wd": "Q4497459",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.minami_rinkan": {
+"opened": "1929-04-01",
+"wd": "Q999127"
+},
+"tokyo.tsuruma": {
+"opened": "1929-04-01",
+"wd": "Q4506209"
+},
+"tokyo.yamato": {
+"opened": "1926-05-12",
+"wd": "Q1036368",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.sakuragaoka": {
+"opened": "1952-11-25",
+"wd": "Q4405554"
+},
+"tokyo.koza_shibuya": {
+"opened": "1929-04-01",
+"wd": "Q4226172"
+},
+"tokyo.chogo": {
+"opened": "1929-04-01",
+"wd": "Q4468045",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.shonandai": {
+"opened": "1966-11-07",
+"wd": "Q1036357"
+},
+"tokyo.mutsuai_nichidaimae": {
+"opened": "1929-04-01",
+"wd": "Q4309032",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.zengyo": {
+"opened": "1960-10-01",
+"wd": "Q4160904",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.fujisawa_hommachi": {
+"opened": "1929-04-01",
+"wd": "Q4493282",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.hon_kugenuma": {
+"opened": "1929-04-01",
+"wd": "Q4499731"
+},
+"tokyo.kugenuma_kaigan": {
+"opened": "1929-04-01",
+"wd": "Q4244329",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.katase_enoshima": {
+"opened": "1929-04-01",
+"wd": "Q1058370",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.karakida": {
+"opened": "1990-03-27",
+"wd": "Q4213880"
+},
+"tokyo.odakyu_tama_center": {
+"opened": "1975-04-23",
+"wd": "Q124477005"
+},
+"tokyo.odakyu_nagayama": {
+"opened": "1974-06-01",
+"wd": "Q124458677",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.haruhino": {
+"opened": "2004-12-11",
+"wd": "Q4496149"
+},
+"tokyo.kurokawa": {
+"opened": "1974-06-01",
+"wd": "Q4248710",
+"toilet": {
+"m": 100
+}
+},
+"tokyo.kurihira": {
+"opened": "1974-06-01",
+"wd": "Q4248427"
+},
+"tokyo.satsukidai": {
+"opened": "1974-06-01",
+"wd": "Q4409583"
+},
+"tokyo.keio_tamagawa": {
+"opened": "1916-06-01",
+"wd": "Q4251058",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.keio_inadazutsumi": {
+"opened": "1971-04-01",
+"wd": "Q4251057"
+},
+"tokyo.keio_yomiuri_land": {
+"opened": "1971-04-01",
+"wd": "Q4251055",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.inagi": {
+"opened": "1974-10-18",
+"wd": "Q4200479",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.wakabadai": {
+"opened": "1974-10-18",
+"wd": "Q4102591"
+},
+"tokyo.keio_nagayama": {
+"opened": "1974-10-18",
+"wd": "Q124458705",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.keio_tama_center": {
+"opened": "1974-10-18",
+"wd": "Q124477070"
+},
+"tokyo.keio_horinouchi": {
+"opened": "1988-05-21",
+"wd": "Q269149",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.minami_osawa": {
+"opened": "1988-05-21",
+"wd": "Q4293994",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.tamasakai": {
+"opened": "1991-04-06",
+"wd": "Q4450818"
+},
+"tokyo.keio_katakura": {
+"opened": "1931-03-20",
+"wd": "Q4251056"
+},
+"tokyo.mejirodai": {
+"opened": "1967-10-01",
+"wd": "Q6810499"
+},
+"tokyo.hazama": {
+"opened": "1967-10-01",
+"wd": "Q4494570"
+},
+"tokyo.takaosanguchi": {
+"opened": "1967-10-01",
+"wd": "Q4450115",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.shinsen": {
+"opened": "1933-08-01",
+"wd": "Q4389637",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.komaba_todaimae": {
+"opened": "1965-08-01",
+"wd": "Q4229113",
+"toilet": {
+"m": 110,
+"wheelchair": true
+}
+},
+"tokyo.ikenoue": {
+"opened": "1933-08-01",
+"wd": "Q4199142"
+},
+"tokyo.shindaita": {
+"opened": "1933-08-01",
+"wd": "Q263289"
+},
+"tokyo.higashi_matsubara": {
+"opened": "1933-08-01",
+"wd": "Q4389689"
+},
+"tokyo.eifukucho": {
+"opened": "1933-08-01",
+"wd": "Q4389461"
+},
+"tokyo.nishi_eifuku": {
+"opened": "1933-08-01",
+"wd": "Q31589",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.hamadayama": {
+"opened": "1933-08-01",
+"wd": "Q27101",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.takaido": {
+"opened": "1933-08-01",
+"wd": "Q31309",
+"toilet": {
+"m": 140,
+"wheelchair": true
+}
+},
+"tokyo.fujimigaoka": {
+"opened": "1933-08-01",
+"wd": "Q27285",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.kugayama": {
+"opened": "1933-08-01",
+"wd": "Q4244277"
+},
+"tokyo.mitakadai": {
+"opened": "1933-08-01",
+"wd": "Q4296577",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.inokashira_koen": {
+"opened": "1933-08-01",
+"wd": "Q4201277",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.fuchukeiba_seimonmae": {
+"opened": "1955-04-29",
+"wd": "Q4493753"
+},
+"tokyo.tama_dobutsukoen": {
+"opened": "1964-04-29",
+"wd": "Q4450752"
+},
+"tokyo.shiinamachi": {
+"opened": "1924-06-11",
+"wd": "Q7496494"
+},
+"tokyo.higashi_nagasaki": {
+"opened": "1915-04-15",
+"wd": "Q843275"
+},
+"tokyo.ekoda": {
+"opened": "1922-11-01",
+"wd": "Q5350525"
+},
+"tokyo.sakuradai": {
+"opened": "1936-07-10",
+"wd": "Q843041"
+},
+"tokyo.nakamurabashi": {
+"opened": "1924-06-11",
+"wd": "Q6960255"
+},
+"tokyo.fujimidai": {
+"opened": "1925-03-15",
+"wd": "Q5507443",
+"toilet": {
+"m": 195
+}
+},
+"tokyo.nerima_takanodai": {
+"opened": "1994-12-07",
+"wd": "Q843164"
+},
+"tokyo.shakujii_koen": {
+"opened": "1915-04-15",
+"wd": "Q8016003"
+},
+"tokyo.oizumi_gakuen": {
+"opened": "1924-11-01",
+"wd": "Q8016303"
+},
+"tokyo.hoya": {
+"opened": "1915-04-15",
+"wd": "Q843153"
+},
+"tokyo.hibarigaoka": {
+"opened": "1924-06-11",
+"wd": "Q8016226"
+},
+"tokyo.higashi_kurume": {
+"opened": "1915-04-15",
+"wd": "Q5753665",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.kiyose": {
+"opened": "1924-06-11",
+"wd": "Q6419078",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.akitsu": {
+"opened": "1917-12-12",
+"wd": "Q842513"
+},
+"tokyo.tokorozawa": {
+"opened": "1895-03-21",
+"wd": "Q842569",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.nishi_tokorozawa": {
+"opened": "1915-04-15",
+"wd": "Q7040433",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.kotesashi": {
+"opened": "1970-11-20",
+"wd": "Q6433936"
+},
+"tokyo.sayamagaoka": {
+"opened": "1915-04-15",
+"wd": "Q7429111"
+},
+"tokyo.musashi_fujisawa": {
+"opened": "1926-04-01",
+"wd": "Q8015433"
+},
+"tokyo.inariyama_koen": {
+"opened": "1933-04-01",
+"wd": "Q6013618",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.irumashi": {
+"opened": "1915-04-15",
+"wd": "Q6074023",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.bushi": {
+"opened": "1915-04-15",
+"wd": "Q5001507"
+},
+"tokyo.motokaji": {
+"opened": "1926-04-03",
+"wd": "Q6918030"
+},
+"tokyo.hanno": {
+"opened": "1915-04-15",
+"wd": "Q5649307",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.seibu_shinjuku": {
+"opened": "1952-03-25",
+"wd": "Q167299",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.shimo_ochiai": {
+"opened": "1927-04-16",
+"wd": "Q843464",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.araiyakushi_mae": {
+"opened": "1927-04-16",
+"wd": "Q843454"
+},
+"tokyo.numabukuro": {
+"opened": "1927-04-16",
+"wd": "Q843370"
+},
+"tokyo.nogata": {
+"opened": "1927-04-16",
+"wd": "Q260859"
+},
+"tokyo.toritsu_kasei": {
+"opened": "1937-12-25",
+"wd": "Q843447"
+},
+"tokyo.saginomiya": {
+"opened": "1927-04-16",
+"wd": "Q843170"
+},
+"tokyo.shimo_igusa": {
+"opened": "1927-04-16",
+"wd": "Q843437"
+},
+"tokyo.iogi": {
+"opened": "1927-04-16",
+"wd": "Q843289"
+},
+"tokyo.kami_igusa": {
+"opened": "1927-04-16",
+"wd": "Q5973346"
+},
+"tokyo.kami_shakujii": {
+"opened": "1927-04-16",
+"wd": "Q842904"
+},
+"tokyo.musashi_seki": {
+"opened": "1927-04-16",
+"wd": "Q843304"
+},
+"tokyo.higashi_fushimi": {
+"opened": "1927-04-16",
+"wd": "Q5753520"
+},
+"tokyo.seibu_yagisawa": {
+"opened": "1927-04-16",
+"wd": "Q8014478"
+},
+"tokyo.tanashi": {
+"opened": "1927-04-16",
+"wd": "Q843176",
+"toilet": {
+"m": 115,
+"wheelchair": true
+}
+},
+"tokyo.hana_koganei": {
+"opened": "1927-04-16",
+"wd": "Q5646738"
+},
+"tokyo.kodaira": {
+"opened": "1927-04-16",
+"wd": "Q6425085"
+},
+"tokyo.kumegawa": {
+"opened": "1927-04-16",
+"wd": "Q6443795"
+},
+"tokyo.higashi_murayama": {
+"opened": "1897-12-21",
+"wd": "Q5753740",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.koku_koen": {
+"opened": "1987-05-28",
+"wd": "Q6455205",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.shin_tokorozawa": {
+"opened": "1951-06-11",
+"wd": "Q7497140"
+},
+"tokyo.iriso": {
+"opened": "1895-03-21",
+"wd": "Q6071849"
+},
+"tokyo.sayamashi": {
+"opened": "1895-03-21",
+"wd": "Q7429114",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.shin_sayama": {
+"opened": "1964-11-15",
+"wd": "Q7497127"
+},
+"tokyo.minami_otsuka": {
+"opened": "1897-11-14",
+"wd": "Q8015394"
+},
+"tokyo.hon_kawagoe": {
+"opened": "1895-03-21",
+"wd": "Q842892",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.hagiyama": {
+"opened": "1928-04-06",
+"wd": "Q5638755"
+},
+"tokyo.ogawa": {
+"opened": "1894-12-21",
+"wd": "Q7079856"
+},
+"tokyo.higashiyamatoshi": {
+"opened": "1950-05-15",
+"wd": "Q5754181"
+},
+"tokyo.tamagawa_josui": {
+"opened": "1950-05-15",
+"wd": "Q842489"
+},
+"tokyo.musashi_sunagawa": {
+"opened": "1983-12-12",
+"wd": "Q8015376"
+},
+"tokyo.seibu_tachikawa": {
+"opened": "1968-05-15",
+"wd": "Q8014513"
+},
+"tokyo.hitotsubashi_gakuen": {
+"opened": "1928-04-06",
+"wd": "Q5872402",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.ome_kaido": {
+"opened": "1928-04-06",
+"wd": "Q8014548"
+},
+"tokyo.yasaka": {
+"opened": "1942-10-01",
+"wd": "Q8014496"
+},
+"tokyo.musashi_yamato": {
+"opened": "1930-01-23",
+"wd": "Q6940151"
+},
+"tokyo.tamako": {
+"opened": "1936-12-30",
+"wd": "Q7446596"
+},
+"tokyo.takanodai": {
+"opened": "1948-10-21",
+"wd": "Q7677190",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.koigakubo": {
+"opened": "1955-02-10",
+"wd": "Q6426270"
+},
+"tokyo.seibuen": {
+"opened": "1950-05-23",
+"wd": "Q7446611",
+"toilet": {
+"m": 150
+}
+},
+"tokyo.seibukyujo_mae": {
+"opened": "1929-05-01",
+"wd": "Q7446591",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.shimo_yamaguchi": {
+"opened": "1976-06-04",
+"wd": "Q7496941"
+},
+"tokyo.seibuen_yuenchi": {
+"opened": "1985-04-25",
+"wd": "Q8014583"
+},
+"tokyo.shin_sakuradai": {
+"opened": "1983-10-01",
+"wd": "Q7497126"
+},
+"tokyo.koremasa": {
+"opened": "1922-06-20",
+"wd": "Q5367981"
+},
+"tokyo.shiraitodai": {
+"opened": "1917-10-22",
+"wd": "Q5368205",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.tama": {
+"opened": "1929-01-05",
+"wd": "Q5368661"
+},
+"tokyo.shin_koganei": {
+"opened": "1917-10-22",
+"wd": "Q5368666"
+},
+"tokyo.tokyo_skytree": {
+"opened": "1902-04-01",
+"wd": "Q900250"
+},
+"tokyo.hikifune": {
+"opened": "1902-04-01",
+"wd": "Q842038",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.higashi_mukojima": {
+"opened": "1902-04-01",
+"wd": "Q5753733"
+},
+"tokyo.kanegafuchi": {
+"opened": "1902-04-01",
+"wd": "Q6361921",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.horikiri": {
+"opened": "1902-04-01",
+"wd": "Q5903267",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.ushida": {
+"opened": "1932-09-01",
+"wd": "Q7901940",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.kosuge": {
+"opened": "1924-10-01",
+"wd": "Q6433611",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.gotanno": {
+"opened": "1924-10-01",
+"wd": "Q5587720"
+},
+"tokyo.umejima": {
+"opened": "1924-10-01",
+"wd": "Q7881477"
+},
+"tokyo.nishiarai": {
+"opened": "1899-08-27",
+"wd": "Q841838",
+"toilet": {
+"m": 175
+}
+},
+"tokyo.takenotsuka": {
+"opened": "1900-03-21",
+"wd": "Q7678040",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.yatsuka": {
+"opened": "1925-10-01",
+"wd": "Q8050280"
+},
+"tokyo.soka": {
+"opened": "1899-08-27",
+"wd": "Q842450",
+"toilet": {
+"m": 165,
+"wheelchair": true
+}
+},
+"tokyo.dokkyodaigakumaesoka_matsubara": {
+"opened": "1962-12-01",
+"wd": "Q6788024"
+},
+"tokyo.shinden": {
+"opened": "1899-12-20",
+"wd": "Q8191166"
+},
+"tokyo.gamo": {
+"opened": "1899-12-20",
+"wd": "Q5520436"
+},
+"tokyo.shin_koshigaya": {
+"opened": "1974-07-23",
+"wd": "Q280550"
+},
+"tokyo.koshigaya": {
+"opened": "1920-04-17",
+"wd": "Q842666"
+},
+"tokyo.kita_koshigaya": {
+"opened": "1899-08-27",
+"wd": "Q842492"
+},
+"tokyo.obukuro": {
+"opened": "1899-10-01",
+"wd": "Q8081433"
+},
+"tokyo.sengendai": {
+"opened": "1967-04-15",
+"wd": "Q842516",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.takesato": {
+"opened": "1899-12-29",
+"wd": "Q7678100",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.ichinowari": {
+"opened": "1926-10-01",
+"wd": "Q5986273"
+},
+"tokyo.kasukabe": {
+"opened": "1899-08-27",
+"wd": "Q842446",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.kita_kasukabe": {
+"opened": "1966-09-01",
+"wd": "Q6417560",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.himemiya": {
+"opened": "1927-09-01",
+"wd": "Q8190066"
+},
+"tokyo.tobu_dobutsu_koen": {
+"opened": "1899-08-27",
+"wd": "Q843158"
+},
+"tokyo.kameidosuijin": {
+"opened": "1928-04-15",
+"wd": "Q6356576"
+},
+"tokyo.higashi_azuma": {
+"opened": "1928-04-15",
+"wd": "Q11523777",
+"toilet": {
+"m": 200
+}
+},
+"tokyo.omurai": {
+"opened": "1928-04-15",
+"wd": "Q7090805"
+},
+"tokyo.daishimae": {
+"opened": "1931-12-20",
+"wd": "Q5209614",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.kita_omiya": {
+"opened": "1930-04-12",
+"wd": "Q5367635",
+"toilet": {
+"m": 65,
+"wheelchair": true
+}
+},
+"tokyo.omiya_park": {
+"opened": "1929-11-17",
+"wd": "Q8081623"
+},
+"tokyo.owada": {
+"opened": "1929-11-17",
+"wd": "Q5368706"
+},
+"tokyo.nanasato": {
+"opened": "1929-11-17",
+"wd": "Q6962432"
+},
+"tokyo.iwatsuki": {
+"opened": "1929-11-17",
+"wd": "Q5368936"
+},
+"tokyo.higashi_iwatsuki": {
+"opened": "1969-12-01",
+"wd": "Q5753571"
+},
+"tokyo.toyoharu": {
+"opened": "1969-11-17",
+"wd": "Q5368674"
+},
+"tokyo.yagisaki": {
+"opened": "1929-11-17",
+"wd": "Q11391340"
+},
+"tokyo.fujino_ushijima": {
+"opened": "1930-10-01",
+"wd": "Q5367524"
+},
+"tokyo.minami_sakurai": {
+"opened": "1930-12-09",
+"wd": "Q5367953",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kawama": {
+"opened": "1930-10-01",
+"wd": "Q6379600"
+},
+"tokyo.nanakodai": {
+"opened": "1968-07-01",
+"wd": "Q6962405"
+},
+"tokyo.shimizu_koen": {
+"opened": "1929-09-01",
+"wd": "Q7496870"
+},
+"tokyo.atago": {
+"opened": "1929-09-01",
+"wd": "Q4812646"
+},
+"tokyo.nodashi": {
+"opened": "1911-05-09",
+"wd": "Q11645982"
+},
+"tokyo.umesato": {
+"opened": "1911-05-09",
+"wd": "Q7881495"
+},
+"tokyo.unga": {
+"opened": "1911-05-09",
+"wd": "Q7884435",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.edogawadai": {
+"opened": "1958-02-16",
+"wd": "Q5340181"
+},
+"tokyo.hatsuishi": {
+"opened": "1911-05-09",
+"wd": "Q5681846",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.nagareyama_otakanomori": {
+"opened": "2005-08-24",
+"wd": "Q841689",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.toyoshiki": {
+"opened": "1911-05-09",
+"wd": "Q7830720"
+},
+"tokyo.shin_kashiwa": {
+"opened": "1983-07-21",
+"wd": "Q7497105"
+},
+"tokyo.masuo": {
+"opened": "1923-12-27",
+"wd": "Q6785712"
+},
+"tokyo.sakasai": {
+"opened": "1933-07-29",
+"wd": "Q7402847"
+},
+"tokyo.takayanagi": {
+"opened": "1923-12-27",
+"wd": "Q7677472"
+},
+"tokyo.mutsumi": {
+"opened": "1923-12-27",
+"wd": "Q11392323"
+},
+"tokyo.kamagaya": {
+"opened": "1923-12-27",
+"wd": "Q6355264"
+},
+"tokyo.magomezawa": {
+"opened": "1923-12-27",
+"wd": "Q6732342"
+},
+"tokyo.tsukada": {
+"opened": "1923-12-27",
+"wd": "Q7850035"
+},
+"tokyo.shin_funabashi": {
+"opened": "1956-09-15",
+"wd": "Q7497087"
+},
+"tokyo.tamayodo": {
+"opened": "1934-04-01",
+"wd": "Q7680980"
+},
+"tokyo.hachigata": {
+"opened": "1925-10-07",
+"wd": "Q5637046",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.obusuma": {
+"opened": "1925-07-10",
+"wd": "Q7075604"
+},
+"tokyo.minami_yorii": {
+"opened": "2020-10-31",
+"wd": "Q85869544",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.tobu_takezawa": {
+"opened": "1932-07-23",
+"wd": "Q7862634"
+},
+"tokyo.musashi_ranzan": {
+"opened": "1923-11-05",
+"wd": "Q6940142"
+},
+"tokyo.tsukinowa": {
+"opened": "2002-03-26",
+"wd": "Q7850076"
+},
+"tokyo.shinrin_koen": {
+"opened": "1971-03-01",
+"wd": "Q5368656"
+},
+"tokyo.higashi_matsuyama": {
+"opened": "1923-10-01",
+"wd": "Q5753688"
+},
+"tokyo.takasaka": {
+"opened": "1923-10-01",
+"wd": "Q7677290",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.kita_sakado": {
+"opened": "1973-08-21",
+"wd": "Q6417594"
+},
+"tokyo.sakado": {
+"opened": "1923-10-27",
+"wd": "Q7402739"
+},
+"tokyo.wakaba": {
+"opened": "1979-04-02",
+"wd": "Q7960744",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.tsurugashima": {
+"opened": "1932-04-10",
+"wd": "Q7850270"
+},
+"tokyo.kasumigaseki_tobu_tojo": {
+"opened": "1916-10-27",
+"wd": "Q5614472",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.kawagoeshi": {
+"opened": "1914-05-01",
+"wd": "Q4702993"
+},
+"tokyo.shingashi": {
+"opened": "1914-06-17",
+"wd": "Q7497441",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kami_fukuoka": {
+"opened": "1914-05-01",
+"wd": "Q11360002",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.fujimino": {
+"opened": "1993-11-15",
+"wd": "Q5507442"
+},
+"tokyo.tsuruse": {
+"opened": "1914-05-01",
+"wd": "Q7850302",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.mizuhodai": {
+"opened": "1977-10-21",
+"wd": "Q6884805",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.yanasegawa": {
+"opened": "1979-11-08",
+"wd": "Q8048266",
+"toilet": {
+"m": 100
+}
+},
+"tokyo.shiki": {
+"opened": "1914-05-01",
+"wd": "Q5367643",
+"toilet": {
+"m": 85,
+"wheelchair": true
+}
+},
+"tokyo.asakadai": {
+"opened": "1974-08-06",
+"wd": "Q852274",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.asaka": {
+"opened": "1914-05-01",
+"wd": "Q4803419",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.narimasu": {
+"opened": "1914-05-01",
+"wd": "Q6965958",
+"toilet": {
+"m": 65,
+"wheelchair": true
+}
+},
+"tokyo.shimo_akatsuka": {
+"opened": "1930-12-29",
+"wd": "Q7496913",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.tobu_nerima": {
+"opened": "1931-12-29",
+"wd": "Q7862632"
+},
+"tokyo.kami_itabashi": {
+"opened": "1914-06-17",
+"wd": "Q6357144"
+},
+"tokyo.tokiwadai": {
+"opened": "1935-10-20",
+"wd": "Q7813626",
+"toilet": {
+"m": 130,
+"wheelchair": true
+}
+},
+"tokyo.naka_itabashi": {
+"opened": "1933-07-12",
+"wd": "Q6960085"
+},
+"tokyo.oyama_tobu_tojo": {
+"opened": "1931-08-25",
+"wd": "Q8081809"
+},
+"tokyo.shimo_itabashi": {
+"opened": "1914-05-01",
+"wd": "Q7496921",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.kita_ikebukuro": {
+"opened": "1934-05-01",
+"wd": "Q6417547"
+},
+"tokyo.nishi_oya": {
+"opened": "1936-02-28",
+"wd": "Q7040477"
+},
+"tokyo.kawakado": {
+"opened": "1934-12-16",
+"wd": "Q6379557"
+},
+"tokyo.bushu_nagase": {
+"opened": "1934-12-16",
+"wd": "Q5001625",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.higashi_moro": {
+"opened": "1934-12-16",
+"wd": "Q11527554"
+},
+"tokyo.bushu_karasawa": {
+"opened": "1934-12-16",
+"wd": "Q5001626"
+},
+"tokyo.keisei_narita": {
+"opened": "1925-12-24",
+"wd": "Q4502163",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.kozunomori": {
+"opened": "1994-04-01",
+"wd": "Q6455356"
+},
+"tokyo.sogosando": {
+"opened": "1928-04-01",
+"wd": "Q7667572"
+},
+"tokyo.keisei_shisui": {
+"opened": "1926-12-09",
+"wd": "Q6383847",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.osakura": {
+"opened": "1926-12-09",
+"wd": "Q8081685"
+},
+"tokyo.keisei_sakura": {
+"opened": "1926-12-09",
+"wd": "Q4502033",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.keisei_usui": {
+"opened": "1926-12-09",
+"wd": "Q6383832"
+},
+"tokyo.yukarigaoka": {
+"opened": "1982-11-01",
+"wd": "Q8062735"
+},
+"tokyo.shizu": {
+"opened": "1928-03-18",
+"wd": "Q7499472"
+},
+"tokyo.katsutadai": {
+"opened": "1968-05-01",
+"wd": "Q4502157"
+},
+"tokyo.keisei_owada": {
+"opened": "1926-12-09",
+"wd": "Q6383852"
+},
+"tokyo.yachiyodai": {
+"opened": "1956-03-20",
+"wd": "Q4373709",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.mimomi": {
+"opened": "1926-12-09",
+"wd": "Q6862305"
+},
+"tokyo.keisei_okubo": {
+"opened": "1926-12-09",
+"wd": "Q6383851"
+},
+"tokyo.keisei_tsudanuma": {
+"opened": "1916-07-17",
+"wd": "Q4389595"
+},
+"tokyo.yatsu": {
+"opened": "1921-07-17",
+"wd": "Q8050270"
+},
+"tokyo.funabashi_keibajo": {
+"opened": "1927-08-21",
+"wd": "Q5508710"
+},
+"tokyo.daijingu_shita": {
+"opened": "1921-07-17",
+"wd": "Q5209145"
+},
+"tokyo.keisei_funabashi": {
+"opened": "1916-12-30",
+"wd": "Q841409",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.kaijin": {
+"opened": "1919-10-25",
+"wd": "Q6347743"
+},
+"tokyo.keisei_nishifuna": {
+"opened": "1916-12-30",
+"wd": "Q6383831"
+},
+"tokyo.higashi_nakayama": {
+"opened": "1953-09-01",
+"wd": "Q8015446"
+},
+"tokyo.keisei_nakayama": {
+"opened": "1915-11-03",
+"wd": "Q6383846"
+},
+"tokyo.onigoe": {
+"opened": "1935-08-03",
+"wd": "Q7093901"
+},
+"tokyo.keisei_yawata": {
+"opened": "1915-11-03",
+"wd": "Q4502328",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.sugano": {
+"opened": "1916-02-09",
+"wd": "Q7634712"
+},
+"tokyo.ichikawamama": {
+"opened": "1914-08-30",
+"wd": "Q5986159"
+},
+"tokyo.konodai": {
+"opened": "1914-08-30",
+"wd": "Q6455240",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.ohanajaya": {
+"opened": "1931-12-19",
+"wd": "Q7080614",
+"toilet": {
+"m": 125,
+"wheelchair": true
+}
+},
+"tokyo.horikirishobuen": {
+"opened": "1931-12-19",
+"wd": "Q5903250",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.keisei_sekiya": {
+"opened": "1931-12-19",
+"wd": "Q6383849",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.senjuohashi": {
+"opened": "1931-12-19",
+"wd": "Q388969"
+},
+"tokyo.shim_mikawashima": {
+"opened": "1931-12-19",
+"wd": "Q5367894",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.keisei_kanamachi": {
+"opened": "1913-10-21",
+"wd": "Q6383841",
+"toilet": {
+"m": 160,
+"wheelchair": true
+}
+},
+"tokyo.shibamata": {
+"opened": "1899-12-17",
+"wd": "Q7496017",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.keisei_makuhari_hongo": {
+"toilet": {
+"m": 75,
+"wheelchair": true
+}
+},
+"tokyo.keisei_makuhari": {
+"opened": "1921-07-17",
+"wd": "Q6383845",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.kemigawa": {
+"opened": "1921-07-17",
+"wd": "Q6386953",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.keisei_inage": {
+"opened": "1921-07-17",
+"wd": "Q11374398"
+},
+"tokyo.midoridai": {
+"opened": "1923-02-22",
+"wd": "Q6842906",
+"toilet": {
+"m": 180,
+"wheelchair": true
+}
+},
+"tokyo.nishi_nobuto": {
+"opened": "1922-03-08",
+"wd": "Q7040665"
+},
+"tokyo.shin_chiba": {
+"opened": "1923-07-24",
+"wd": "Q7497084"
+},
+"tokyo.keisei_chiba": {
+"opened": "1967-12-01",
+"wd": "Q6383838",
+"toilet": {
+"m": 175,
+"wheelchair": true
+}
+},
+"tokyo.chiba_chuo": {
+"opened": "1921-07-17",
+"wd": "Q5095292"
+},
+"tokyo.chibadera": {
+"opened": "1992-04-01",
+"wd": "Q11405986"
+},
+"tokyo.omoridai": {
+"opened": "1992-04-01",
+"wd": "Q8081632"
+},
+"tokyo.gakuemmae": {
+"opened": "1995-04-01",
+"wd": "Q5517706"
+},
+"tokyo.oyumino": {
+"opened": "1995-04-01",
+"wd": "Q7116390"
+},
+"tokyo.chiharadai": {
+"opened": "1995-04-01",
+"wd": "Q5097270"
+},
+"tokyo.shin_tsudanuma": {
+"opened": "1947-12-27",
+"wd": "Q285362"
+},
+"tokyo.maebara": {
+"opened": "1955-04-21",
+"wd": "Q11397077"
+},
+"tokyo.yakuendai": {
+"opened": "1947-12-27",
+"wd": "Q8047226"
+},
+"tokyo.narashino": {
+"opened": "1948-08-10",
+"wd": "Q6965411"
+},
+"tokyo.kita_narashino": {
+"opened": "1966-04-11",
+"wd": "Q6417578"
+},
+"tokyo.takanekido": {
+"opened": "1948-10-08",
+"wd": "Q7677174"
+},
+"tokyo.takanekodan": {
+"opened": "1961-08-01",
+"wd": "Q7677176"
+},
+"tokyo.takifudo": {
+"opened": "1948-08-26",
+"wd": "Q11565062"
+},
+"tokyo.misaki": {
+"opened": "1949-01-08",
+"wd": "Q6875087"
+},
+"tokyo.futawamukodai": {
+"opened": "1949-03-16",
+"wd": "Q5510499"
+},
+"tokyo.kamagayadaibutsu": {
+"opened": "1949-01-08",
+"wd": "Q12060945",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.hatsutomi": {
+"opened": "1949-07-10",
+"wd": "Q5367450"
+},
+"tokyo.kita_hatsutomi": {
+"opened": "1955-04-21",
+"wd": "Q6417537"
+},
+"tokyo.kunugiyama": {
+"opened": "1955-04-21",
+"wd": "Q6445119"
+},
+"tokyo.motoyama": {
+"opened": "1955-04-21",
+"wd": "Q6918571"
+},
+"tokyo.goko": {
+"opened": "1955-04-21",
+"wd": "Q5578138"
+},
+"tokyo.tokiwadaira": {
+"opened": "1955-04-21",
+"wd": "Q7813628"
+},
+"tokyo.yabashira": {
+"opened": "1955-04-21",
+"wd": "Q5367230"
+},
+"tokyo.minoridai": {
+"opened": "1955-04-21",
+"wd": "Q6869225",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.matsudo_shinden": {
+"opened": "1955-04-21",
+"wd": "Q11530713",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.kamihongo": {
+"opened": "1955-04-21",
+"wd": "Q6357786",
+"toilet": {
+"m": 5,
+"wheelchair": true
+}
+},
+"tokyo.higashi_narita": {
+"opened": "1978-05-21",
+"wd": "Q846460"
+},
+"tokyo.shibayama_chiyoda": {
+"opened": "2002-10-27",
+"wd": "Q846391"
+},
+"tokyo.shin_shibamata": {
+"opened": "1991-03-31",
+"wd": "Q5370898"
+},
+"tokyo.yagiri": {
+"opened": "1991-03-31",
+"wd": "Q5370868",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.kita_kokubun": {
+"opened": "1991-03-31",
+"wd": "Q5366284"
+},
+"tokyo.akiyama": {
+"opened": "1991-03-31",
+"wd": "Q858983"
+},
+"tokyo.matsuhidai": {
+"opened": "1991-03-31",
+"wd": "Q6788097"
+},
+"tokyo.omachi": {
+"opened": "1991-03-31",
+"wd": "Q8081600"
+},
+"tokyo.nishi_shiroi": {
+"opened": "1979-03-09",
+"wd": "Q5367967"
+},
+"tokyo.shiroi": {
+"opened": "1979-03-09",
+"wd": "Q7498913"
+},
+"tokyo.komuro": {
+"opened": "1979-03-08",
+"wd": "Q6428666"
+},
+"tokyo.inzai_makinohara": {
+"opened": "1995-04-01",
+"wd": "Q5366605"
+},
+"tokyo.zoshiki": {
+"opened": "1901-02-01",
+"wd": "Q8076244",
+"toilet": {
+"m": 195
+}
+},
+"tokyo.rokugodote": {
+"opened": "1901-02-01",
+"wd": "Q7360103",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.keikyu_kawasaki": {
+"opened": "1902-09-01",
+"wd": "Q6383705",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.tsurumi_ichiba": {
+"opened": "1905-12-24",
+"wd": "Q5361946"
+},
+"tokyo.keikyu_tsurumi": {
+"opened": "1905-12-24",
+"wd": "Q5366409"
+},
+"tokyo.kagetsu_sojiji": {
+"opened": "1914-04-12",
+"wd": "Q6346519"
+},
+"tokyo.namamugi": {
+"opened": "1905-12-24",
+"wd": "Q6961267"
+},
+"tokyo.keikyu_shinkoyasu": {
+"opened": "1910-03-27",
+"wd": "Q6383710",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.koyasu": {
+"opened": "1905-12-24",
+"wd": "Q6435147"
+},
+"tokyo.kanagawa_shimmachi": {
+"opened": "1914-08-21",
+"wd": "Q5368901"
+},
+"tokyo.keikyu_higashi_kanagawa": {
+"opened": "1915-12-24",
+"wd": "Q6960205",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.kanagawa": {
+"opened": "1905-12-24",
+"wd": "Q5362069",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.tobe": {
+"opened": "1931-12-26",
+"wd": "Q7811562",
+"toilet": {
+"m": 200
+}
+},
+"tokyo.hinodecho": {
+"opened": "1931-12-26",
+"wd": "Q5767411",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.koganecho": {
+"opened": "1930-04-01",
+"wd": "Q6425766"
+},
+"tokyo.minami_ota": {
+"opened": "1930-04-01",
+"wd": "Q6863036"
+},
+"tokyo.idogaya": {
+"opened": "1930-04-01",
+"wd": "Q5989285",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.gumyoji": {
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kami_ooka": {
+"opened": "1930-04-01",
+"wd": "Q865627"
+},
+"tokyo.byobugaura": {
+"opened": "1930-04-01",
+"wd": "Q5004739"
+},
+"tokyo.sugita": {
+"opened": "1930-07-01",
+"wd": "Q7635125",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.keikyu_tomioka": {
+"opened": "1930-07-10",
+"wd": "Q12060974"
+},
+"tokyo.nokendai": {
+"opened": "1944-05-10",
+"wd": "Q7071606"
+},
+"tokyo.kanazawa_bunko": {
+"opened": "1930-04-01",
+"wd": "Q6360872",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.kanazawa_hakkei": {
+"opened": "1930-04-01",
+"wd": "Q6360870",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.oppama": {
+"opened": "1930-04-01",
+"wd": "Q7098536",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.keikyu_taura": {
+"opened": "1930-04-01",
+"wd": "Q6383711"
+},
+"tokyo.anjinzuka": {
+"opened": "1934-10-01",
+"wd": "Q4765822",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.hemi": {
+"opened": "1930-04-01",
+"wd": "Q5711388"
+},
+"tokyo.shioiri": {
+"opened": "1930-04-01",
+"wd": "Q7497872",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.yokosuka_chuo": {
+"opened": "1930-04-01",
+"wd": "Q8054669",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.kenritsu_daigaku": {
+"opened": "1930-04-01",
+"wd": "Q6391354",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.horinouchi": {
+"opened": "1930-04-01",
+"wd": "Q5370292",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.keikyu_otsu": {
+"opened": "1930-04-01",
+"wd": "Q5370884"
+},
+"tokyo.mabori_kaigan": {
+"opened": "1930-04-01",
+"wd": "Q5370891"
+},
+"tokyo.uraga": {
+"opened": "1930-04-01",
+"wd": "Q268790"
+},
+"tokyo.kojimashinden": {
+"opened": "1944-10-01",
+"wd": "Q6426486"
+},
+"tokyo.daishibashi": {
+"opened": "1944-06-01",
+"wd": "Q7418195",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.higashimonzen": {
+"opened": "1925-08-15",
+"wd": "Q5754076",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.kawasakidaishi": {
+"opened": "1899-01-21",
+"wd": "Q6379720"
+},
+"tokyo.suzukicho": {
+"opened": "1929-12-10",
+"wd": "Q7651381"
+},
+"tokyo.minatocho": {
+"opened": "1932-03-21",
+"wd": "Q6863265",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.kashiwadai": {
+"opened": "1975-08-17",
+"wd": "Q6374358"
+},
+"tokyo.sagamino": {
+"opened": "1975-08-17",
+"wd": "Q7398969"
+},
+"tokyo.sagami_otsuka": {
+"opened": "1926-05-12",
+"wd": "Q7398954"
+},
+"tokyo.seya": {
+"opened": "1926-05-12",
+"wd": "Q7458919"
+},
+"tokyo.mitsukyo": {
+"opened": "1926-05-12",
+"wd": "Q11354006"
+},
+"tokyo.kibogaoka": {
+"opened": "1948-05-26",
+"wd": "Q6404108"
+},
+"tokyo.futamatagawa": {
+"opened": "1926-05-12",
+"wd": "Q846471"
+},
+"tokyo.tsurugamine": {
+"opened": "1930-10-25",
+"wd": "Q11675875"
+},
+"tokyo.nishiya": {
+"opened": "1926-12-01",
+"wd": "Q7040756"
+},
+"tokyo.kami_hoshikawa": {
+"opened": "1926-12-01",
+"wd": "Q11359095"
+},
+"tokyo.wadamachi": {
+"opened": "1952-08-15",
+"wd": "Q7958950",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.hoshikawa": {
+"opened": "1927-05-31",
+"wd": "Q5908047"
+},
+"tokyo.tennocho": {
+"opened": "1930-09-10",
+"wd": "Q7700532",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.nishi_yokohama": {
+"opened": "1929-02-14",
+"wd": "Q11628832",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.hiranuma_bashi": {
+"opened": "1931-10-25",
+"wd": "Q5769436"
+},
+"tokyo.yumegaoka": {
+"opened": "1999-03-10",
+"wd": "Q5367513"
+},
+"tokyo.izumi_chuo": {
+"opened": "1990-04-04",
+"wd": "Q6102271",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.izumino": {
+"opened": "1976-04-08",
+"wd": "Q6102365"
+},
+"tokyo.yayoidai": {
+"opened": "1976-04-08",
+"wd": "Q8050550"
+},
+"tokyo.ryokuen_toshi": {
+"opened": "1976-04-08",
+"wd": "Q7385303"
+},
+"tokyo.minami_makigahara": {
+"opened": "1976-04-08",
+"wd": "Q6862945",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.hazawa_yokohama_kokudai": {
+"opened": "2019-11-30",
+"wd": "Q48755701"
+},
+"tokyo.tsukuba": {
+"opened": "2005-08-24",
+"wd": "Q1069714",
+"toilet": {
+"m": 130,
+"wheelchair": true
+}
+},
+"tokyo.kenkyu_gakuen": {
+"opened": "2005-08-24",
+"wd": "Q5366720",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.midorino": {
+"opened": "2005-08-24",
+"wd": "Q5366321",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.miraidaira": {
+"opened": "2005-08-24",
+"wd": "Q5366385"
+},
+"tokyo.moriya": {
+"opened": "1913-11-01",
+"wd": "Q5371869",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.kashiwa_tanaka": {
+"opened": "2005-08-24",
+"wd": "Q5366315"
+},
+"tokyo.kashiwanoha_campus": {
+"opened": "2005-08-24",
+"wd": "Q6374365",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.nagareyama_centralpark": {
+"opened": "2005-08-24",
+"wd": "Q850570"
+},
+"tokyo.misato_chuo": {
+"opened": "2005-08-24",
+"wd": "Q5368856"
+},
+"tokyo.yashio": {
+"opened": "2005-08-24",
+"wd": "Q8017379"
+},
+"tokyo.rokucho": {
+"opened": "2005-08-24",
+"wd": "Q5369300",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.aoi": {
+"opened": "2005-08-24",
+"wd": "Q850623",
+"toilet": {
+"m": 80,
+"wheelchair": true
+}
+},
+"tokyo.shinonome": {
+"opened": "1996-03-30",
+"wd": "Q849094",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.kokusai_tenjijo": {
+"opened": "1996-03-30",
+"wd": "Q841567",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.tokyo_teleport": {
+"opened": "1996-03-30",
+"wd": "Q906738",
+"toilet": {
+"m": 155,
+"wheelchair": true
+}
+},
+"tokyo.tennozu_isle": {
+"opened": "1992-06-19",
+"wd": "Q841425"
+},
+"tokyo.shinagawa_seaside": {
+"opened": "2002-12-01",
+"wd": "Q849106"
+},
+"tokyo.kawaguchi_motogo": {
+"opened": "2001-01-01",
+"wd": "Q3701469"
+},
+"tokyo.minami_hatogaya": {
+"opened": "2001-01-01",
+"wd": "Q5369132"
+},
+"tokyo.hatogaya": {
+"opened": "2001-01-01",
+"wd": "Q3701478"
+},
+"tokyo.araijuku": {
+"opened": "2001-01-01",
+"wd": "Q3701488"
+},
+"tokyo.tozuka_angyo": {
+"opened": "2001-01-01",
+"wd": "Q5369332"
+},
+"tokyo.urawa_misono": {
+"opened": "2001-01-01",
+"wd": "Q1042376"
+},
+"tokyo.higashi_kaijin": {
+"opened": "1996-04-27",
+"wd": "Q5366546"
+},
+"tokyo.hasama": {
+"opened": "1996-04-27",
+"wd": "Q5366376"
+},
+"tokyo.funabashi_nichidaimae": {
+"opened": "1996-04-27",
+"wd": "Q5366251"
+},
+"tokyo.yachiyo_midorigaoka": {
+"opened": "1996-04-27",
+"wd": "Q5367282"
+},
+"tokyo.yachiyo_chuo": {
+"opened": "1996-04-27",
+"wd": "Q5366268"
+},
+"tokyo.toyo_katsutadai": {
+"opened": "1996-04-27",
+"wd": "Q7862750"
+},
+"tokyo.nagareyama": {
+"opened": "1916-03-14",
+"wd": "Q11556674"
+},
+"tokyo.hiregasaki": {
+"opened": "1916-03-14",
+"wd": "Q11674329"
+},
+"tokyo.koganejoshi": {
+"opened": "1953-12-24",
+"wd": "Q11464338"
+},
+"tokyo.koya": {
+"opened": "1961-02-03",
+"wd": "Q11484081"
+},
+"tokyo.nishi_toride": {
+"opened": "1979-12-01",
+"wd": "Q11627383"
+},
+"tokyo.terahara": {
+"opened": "1913-11-01",
+"wd": "Q7701522"
+},
+"tokyo.shin_toride": {
+"opened": "1968-04-01",
+"wd": "Q7497136"
+},
+"tokyo.yumemino": {
+"opened": "2011-03-12",
+"wd": "Q11280891"
+},
+"tokyo.inatoi": {
+"opened": "1913-11-01",
+"wd": "Q11596625"
+},
+"tokyo.togashira": {
+"opened": "1975-03-26",
+"wd": "Q7813045"
+},
+"tokyo.minami_moriya": {
+"opened": "1960-11-15",
+"wd": "Q6862948"
+},
+"tokyo.shin_moriya": {
+"opened": "1982-03-27",
+"wd": "Q7497120"
+},
+"tokyo.kokinu": {
+"opened": "1913-11-01",
+"wd": "Q6426642"
+},
+"tokyo.mitsukaido": {
+"opened": "1913-11-01",
+"wd": "Q6883271"
+},
+"tokyo.kita_mitsukaido": {
+"opened": "1972-03-15",
+"wd": "Q11402295"
+},
+"tokyo.nakatsuma": {
+"opened": "1920-02-01",
+"wd": "Q6960360"
+},
+"tokyo.mitsuma": {
+"opened": "1913-11-01",
+"wd": "Q6883297"
+},
+"tokyo.minami_ishige": {
+"opened": "1931-11-05",
+"wd": "Q6862906"
+},
+"tokyo.ishige": {
+"opened": "1913-11-01",
+"wd": "Q6080189",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.tamamura": {
+"opened": "1931-11-05",
+"wd": "Q7680610"
+},
+"tokyo.sodo": {
+"opened": "1913-11-01",
+"wd": "Q7667565"
+},
+"tokyo.shimotsuma": {
+"opened": "1913-11-01",
+"wd": "Q7497019"
+},
+"tokyo.daiho": {
+"opened": "1917-01-01",
+"wd": "Q5209134"
+},
+"tokyo.tobanoe": {
+"opened": "1926-08-15",
+"wd": "Q11668545"
+},
+"tokyo.kurogo": {
+"opened": "1913-11-01",
+"wd": "Q6446299"
+},
+"tokyo.otago": {
+"opened": "1913-11-01",
+"wd": "Q8081743"
+},
+"tokyo.shimodate": {
+"opened": "1889-01-16",
+"wd": "Q7496954",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.wadazuka": {
+"opened": "1907-08-16",
+"wd": "Q858969",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.yuigahama": {
+"opened": "1907-08-16",
+"wd": "Q859070",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.hase": {
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.gokurakuji": {
+"opened": "1904-04-01",
+"wd": "Q858997",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.inamuragasaki": {
+"opened": "1904-04-01",
+"wd": "Q858991",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.shichirigahama": {
+"opened": "1903-06-20",
+"wd": "Q858960"
+},
+"tokyo.kamakurakokomae": {
+"opened": "1903-06-20",
+"wd": "Q859202",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.koshigoe": {
+"opened": "1903-06-20",
+"wd": "Q858923"
+},
+"tokyo.enoshima": {
+"opened": "1902-09-01",
+"wd": "Q846972"
+},
+"tokyo.shonankaigankoen": {
+"opened": "1904-09-01",
+"wd": "Q858964"
+},
+"tokyo.kugenuma": {
+"opened": "1902-09-01",
+"wd": "Q858839"
+},
+"tokyo.yanagikoji": {
+"opened": "1920-04-01",
+"wd": "Q859740"
+},
+"tokyo.ishigami": {
+"opened": "1920-04-01",
+"wd": "Q859782"
+},
+"tokyo.shimoiida": {
+"opened": "1999-08-29",
+"wd": "Q573742"
+},
+"tokyo.tateba": {
+"opened": "1999-08-29",
+"wd": "Q573441"
+},
+"tokyo.nakada": {
+"opened": "1999-08-29",
+"wd": "Q573641"
+},
+"tokyo.odoriba": {
+"opened": "1999-08-29",
+"wd": "Q852877"
+},
+"tokyo.maioka": {
+"opened": "1985-03-14",
+"wd": "Q904116"
+},
+"tokyo.shimonagaya": {
+"opened": "1985-03-14",
+"wd": "Q579066"
+},
+"tokyo.kaminagaya": {
+"opened": "1976-09-04",
+"wd": "Q841420",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.konan_chuo": {
+"opened": "1976-09-04",
+"wd": "Q573434"
+},
+"tokyo.maita": {
+"opened": "1972-12-16",
+"wd": "Q579091"
+},
+"tokyo.yoshinocho": {
+"opened": "1972-12-16",
+"wd": "Q579077"
+},
+"tokyo.bandobashi": {
+"opened": "1972-12-16",
+"wd": "Q852854"
+},
+"tokyo.isezaki_chojamachi": {
+"opened": "1972-12-16",
+"wd": "Q841434"
+},
+"tokyo.takashimacho": {
+"opened": "1976-09-04",
+"wd": "Q850673",
+"toilet": {
+"m": 155,
+"wheelchair": true
+}
+},
+"tokyo.mitsuzawa_shimocho": {
+"opened": "1985-03-14",
+"wd": "Q589920"
+},
+"tokyo.mitsuzawa_kamicho": {
+"opened": "1985-03-14",
+"wd": "Q903553",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.katakuracho": {
+"opened": "1985-03-14",
+"wd": "Q589860",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kishine_koen": {
+"opened": "1985-03-14",
+"wd": "Q589898",
+"toilet": {
+"m": 180,
+"wheelchair": true
+}
+},
+"tokyo.kita_shin_yokohama": {
+"opened": "1993-03-18",
+"wd": "Q852295"
+},
+"tokyo.nippa": {
+"opened": "1993-03-18",
+"wd": "Q841479"
+},
+"tokyo.nakamachidai": {
+"opened": "1993-03-18",
+"wd": "Q851025",
+"toilet": {
+"m": 100
+}
+},
+"tokyo.center_minami": {
+"opened": "1993-03-18",
+"wd": "Q844629",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.center_kita": {
+"opened": "1993-03-18",
+"wd": "Q847363",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.nakagawa": {
+"opened": "1993-03-18",
+"wd": "Q573443",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.hiyoshi_honcho": {
+"opened": "2008-03-30",
+"wd": "Q5872965"
+},
+"tokyo.takata": {
+"opened": "2008-03-30",
+"wd": "Q7677418",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.higashi_yamata": {
+"opened": "2008-03-30",
+"wd": "Q11103294"
+},
+"tokyo.kita_yamata": {
+"opened": "2008-03-30",
+"wd": "Q6417619",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.tsuzuki_fureainooka": {
+"opened": "2008-03-30",
+"wd": "Q7850400",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.kawawacho": {
+"opened": "2008-03-30",
+"wd": "Q6379900"
+},
+"tokyo.motomachi_chukagai": {
+"opened": "2004-02-01",
+"wd": "Q995359",
+"toilet": {
+"m": 80,
+"wheelchair": true
+}
+},
+"tokyo.nihon_odori": {
+"opened": "2004-02-01",
+"wd": "Q7034272",
+"toilet": {
+"m": 135,
+"wheelchair": true
+}
+},
+"tokyo.bashamichi": {
+"opened": "2004-02-01",
+"wd": "Q4866771"
+},
+"tokyo.minatomirai": {
+"opened": "2004-02-01",
+"wd": "Q3299269"
+},
+"tokyo.shin_takashima": {
+"opened": "2004-02-01",
+"wd": "Q854231"
+},
+"tokyo.oikeibajo_mae": {
+"opened": "1965-01-01",
+"wd": "Q5367547"
+},
+"tokyo.ryutsu_center": {
+"opened": "1969-01-01",
+"wd": "Q5367298"
+},
+"tokyo.showajima": {
+"opened": "1985-01-01",
+"wd": "Q5368842"
+},
+"tokyo.seibijo": {
+"opened": "1967-01-01",
+"wd": "Q7446588"
+},
+"tokyo.shinseibijo": {
+"opened": "1993-09-27",
+"wd": "Q5362517"
+},
+"tokyo.haneda_airport_terminal_1": {
+"opened": "1993-09-27",
+"wd": "Q5647752",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.haneda_airport_terminal_2": {
+"opened": "2004-12-01",
+"wd": "Q5647754",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.takeshiba": {
+"opened": "1995-11-01",
+"wd": "Q858876",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.hinode": {
+"opened": "1995-11-01",
+"wd": "Q5365974",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.shibaura_futo": {
+"opened": "1995-11-01",
+"wd": "Q858865"
+},
+"tokyo.odaiba_kaihinkoen": {
+"opened": "1995-11-01",
+"wd": "Q858883",
+"toilet": {
+"m": 160,
+"wheelchair": true
+}
+},
+"tokyo.daiba": {
+"opened": "1995-11-01",
+"wd": "Q906784",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.tokyo_international_cruise_terminal": {
+"opened": "1995-11-01",
+"wd": "Q852902",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.telecom_center": {
+"opened": "1995-11-01",
+"wd": "Q859177",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.aomi": {
+"opened": "1995-11-01",
+"wd": "Q1042051"
+},
+"tokyo.tokyo_big_sight": {
+"opened": "1995-11-01",
+"wd": "Q841620",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.ariake": {
+"opened": "1995-11-01",
+"wd": "Q17719",
+"toilet": {
+"m": 200,
+"wheelchair": true
+}
+},
+"tokyo.ariake_tennis_no_mori": {
+"opened": "2006-03-27",
+"wd": "Q373913",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.shijo_mae": {
+"opened": "2006-03-27",
+"wd": "Q859054",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.shin_toyosu": {
+"opened": "2006-03-27",
+"wd": "Q766348",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.minumadai_shinsuikoen": {
+"opened": "2008-03-30",
+"wd": "Q6869774",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.toneri": {
+"opened": "2008-03-30",
+"wd": "Q7820886"
+},
+"tokyo.toneri_koen": {
+"opened": "2008-03-30",
+"wd": "Q7820883",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.yazaike": {
+"opened": "2008-03-30",
+"wd": "Q8050564"
+},
+"tokyo.nishiaraidaishi_nishi": {
+"opened": "2008-03-30",
+"wd": "Q11628298"
+},
+"tokyo.kohoku_nippori_toneri": {
+"opened": "2008-03-30",
+"wd": "Q6455131",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.koya_nippori_toneri": {
+"opened": "2008-03-30",
+"wd": "Q6455332"
+},
+"tokyo.ogi_ohashi": {
+"opened": "2008-03-30",
+"wd": "Q8081475",
+"toilet": {
+"m": 170
+}
+},
+"tokyo.adachi_odai": {
+"opened": "2008-03-30",
+"wd": "Q4678340"
+},
+"tokyo.kumanomae": {
+"opened": "1913-04-01",
+"wd": "Q6443453",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.akado_shogakkomae": {
+"opened": "2008-03-30",
+"wd": "Q4700094"
+},
+"tokyo.minowabashi": {
+"toilet": {
+"m": 15
+}
+},
+"tokyo.arakawa_itchumae": {
+"toilet": {
+"m": 140
+}
+},
+"tokyo.arakawa_kuyakushomae": {
+"toilet": {
+"m": 90
+}
+},
+"tokyo.arakawa_nichome": {
+"toilet": {
+"m": 150
+}
+},
+"tokyo.machiya_nichome": {
+"toilet": {
+"m": 125
+}
+},
+"tokyo.higashi_ogu_sanchome": {
+"toilet": {
+"m": 115
+}
+},
+"tokyo.miyanomae": {
+"toilet": {
+"m": 95
+}
+},
+"tokyo.odai": {
+"toilet": {
+"m": 145
+}
+},
+"tokyo.arakawa_yuenchimae": {
+"toilet": {
+"m": 35
+}
+},
+"tokyo.oji_ekimae": {
+"toilet": {
+"m": 150,
+"wheelchair": true
+}
+},
+"tokyo.asukayama": {
+"toilet": {
+"m": 70
+}
+},
+"tokyo.shin_koshinzuka": {
+"toilet": {
+"m": 170
+}
+},
+"tokyo.koshinzuka": {
+"toilet": {
+"m": 25
+}
+},
+"tokyo.otsuka_ekimae": {
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.mukohara": {
+"toilet": {
+"m": 130
+}
+},
+"tokyo.higashi_ikebukuro_yonchome": {
+"toilet": {
+"m": 120
+}
+},
+"tokyo.toden_zoshigaya": {
+"toilet": {
+"m": 50
+}
+},
+"tokyo.omokagebashi": {
+"toilet": {
+"m": 85
+}
+},
+"tokyo.kamikitadai": {
+"opened": "1998-11-27",
+"wd": "Q6357916",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.sakurakaido": {
+"opened": "1998-11-27",
+"wd": "Q7403154"
+},
+"tokyo.sunagawa_nanaban": {
+"opened": "1998-11-27",
+"wd": "Q7638759"
+},
+"tokyo.izumi_taiikukan": {
+"opened": "1998-11-27",
+"wd": "Q6102266"
+},
+"tokyo.tachihi": {
+"opened": "1998-11-27",
+"wd": "Q7673726"
+},
+"tokyo.takamatsu": {
+"opened": "1998-11-27",
+"wd": "Q7677135",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.tachikawa_kita": {
+"opened": "1998-11-27",
+"wd": "Q844136"
+},
+"tokyo.tachikawa_minami": {
+"opened": "2000-01-10",
+"wd": "Q844178",
+"toilet": {
+"m": 155,
+"wheelchair": true
+}
+},
+"tokyo.shibasaki_taiikukan": {
+"opened": "2000-01-10",
+"wd": "Q7496025",
+"toilet": {
+"m": 115
+}
+},
+"tokyo.koshukaido": {
+"opened": "2000-01-10",
+"wd": "Q6455297"
+},
+"tokyo.manganji": {
+"opened": "2000-01-10",
+"wd": "Q6748797"
+},
+"tokyo.hodokubo": {
+"opened": "2000-01-10",
+"wd": "Q5876257"
+},
+"tokyo.chuo_daigakumeisei_daigaku": {
+"opened": "2000-01-10",
+"wd": "Q5119037"
+},
+"tokyo.otsukateikyo_daigaku": {
+"opened": "2000-01-10",
+"wd": "Q8011282"
+},
+"tokyo.matsugaya": {
+"opened": "2000-01-10",
+"wd": "Q6788096"
+},
+"tokyo.tama_center": {
+"opened": "1974-10-18",
+"wd": "Q988468"
+},
+"tokyo.tetsudo_hakubutsukan": {
+"opened": "1983-12-22",
+"wd": "Q7706853"
+},
+"tokyo.kamonomiya_new_shuttle": {
+"opened": "1983-12-22",
+"wd": "Q11398842"
+},
+"tokyo.higashi_miyahara": {
+"opened": "1983-12-22",
+"wd": "Q11526625",
+"toilet": {
+"m": 180
+}
+},
+"tokyo.komba": {
+"opened": "1983-12-22",
+"wd": "Q11377372"
+},
+"tokyo.yoshinohara": {
+"opened": "1983-12-22",
+"wd": "Q11414370"
+},
+"tokyo.haraichi": {
+"opened": "1983-12-22",
+"wd": "Q11284211"
+},
+"tokyo.shonan": {
+"opened": "1983-12-22",
+"wd": "Q11554443",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.maruyama": {
+"opened": "1983-12-22",
+"wd": "Q10877242"
+},
+"tokyo.shiku": {
+"opened": "1983-12-22",
+"wd": "Q11490824"
+},
+"tokyo.ina_chuo": {
+"opened": "1983-12-22",
+"wd": "Q11379278"
+},
+"tokyo.hanuki": {
+"opened": "1983-12-22",
+"wd": "Q11610375",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.uchijuku": {
+"opened": "1990-08-22",
+"wd": "Q10891265"
+},
+"tokyo.nojimakoen": {
+"opened": "1989-07-05",
+"wd": "Q7047813"
+},
+"tokyo.uminokoen_minamiguchi": {
+"opened": "1989-07-05",
+"wd": "Q7881587",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.uminokoen_shibaguchi": {
+"opened": "1989-07-05",
+"wd": "Q7881582",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.hakkeijima": {
+"opened": "1989-07-05",
+"wd": "Q5640543",
+"toilet": {
+"m": 40,
+"wheelchair": true
+}
+},
+"tokyo.shidai_igakubu": {
+"opened": "1989-07-05",
+"wd": "Q7496125"
+},
+"tokyo.fukuura": {
+"opened": "1989-07-05",
+"wd": "Q5507751"
+},
+"tokyo.sangyoshinko_center": {
+"opened": "1989-07-05",
+"wd": "Q7418197"
+},
+"tokyo.sachiura": {
+"opened": "1989-07-05",
+"wd": "Q7396765"
+},
+"tokyo.namiki_chuo": {
+"opened": "1989-07-05",
+"wd": "Q6961853"
+},
+"tokyo.namiki_kita": {
+"opened": "1989-07-05",
+"wd": "Q6961854"
+},
+"tokyo.torihama": {
+"opened": "1989-07-05",
+"wd": "Q7825788"
+},
+"tokyo.nambu_shijo": {
+"opened": "1989-07-05",
+"wd": "Q11408539",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.resort_gateway": {
+"toilet": {
+"m": 135
+}
+},
+"tokyo.tokyo_disneyland": {
+"toilet": {
+"m": 15
+}
+},
+"tokyo.bayside": {
+"toilet": {
+"m": 35
+}
+},
+"tokyo.tokyo_disneysea": {
+"toilet": {
+"m": 35
+}
+},
+"tokyo.chikucenter": {
+"opened": "1992-12-03",
+"wd": "Q11424114"
+},
+"tokyo.koen": {
+"opened": "1982-11-02",
+"wd": "Q11391979"
+},
+"tokyo.joshidai": {
+"opened": "1982-11-02",
+"wd": "Q11446373"
+},
+"tokyo.chugakko": {
+"opened": "1982-11-02",
+"wd": "Q11363857"
+},
+"tokyo.kencho_mae": {
+"opened": "1999-03-24",
+"wd": "Q6388822",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.yoshikawa_koen": {
+"opened": "1999-03-24",
+"wd": "Q11621166",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.shiyakushomae": {
+"opened": "1995-08-01",
+"wd": "Q7499454"
+},
+"tokyo.chishirodai": {
+"opened": "1988-03-28",
+"wd": "Q5102080"
+},
+"tokyo.chishirodai_kita": {
+"opened": "1988-03-28",
+"wd": "Q5102077"
+},
+"tokyo.oguradai": {
+"opened": "1988-03-28",
+"wd": "Q7080299"
+},
+"tokyo.sakuragi": {
+"opened": "1988-03-28",
+"wd": "Q7403200"
+},
+"tokyo.mitsuwadai": {
+"opened": "1988-03-28",
+"wd": "Q6883389"
+},
+"tokyo.dobutsu_koen": {
+"opened": "1988-03-28",
+"wd": "Q5321252"
+},
+"tokyo.sports_center": {
+"opened": "1988-03-28",
+"wd": "Q4268568"
+},
+"tokyo.anagawa": {
+"opened": "1991-06-12",
+"wd": "Q4750826"
+},
+"tokyo.tendai": {
+"opened": "1991-06-12",
+"wd": "Q7699571",
+"toilet": {
+"m": 145
+}
+},
+"tokyo.sakusabe": {
+"opened": "1991-06-12",
+"wd": "Q7403224"
+},
+"tokyo.chiba_koen": {
+"opened": "1991-06-12",
+"wd": "Q5095295",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.fujimicho": {
+"opened": "1970-03-07",
+"wd": "Q1094940"
+},
+"tokyo.shonan_machiya": {
+"opened": "1970-03-07",
+"wd": "Q1093346"
+},
+"tokyo.shonan_fukasawa": {
+"opened": "1970-03-07",
+"wd": "Q1094911"
+},
+"tokyo.nishi_kamakura": {
+"opened": "1970-03-07",
+"wd": "Q1094928"
+},
+"tokyo.kataseyama": {
+"opened": "1971-07-01",
+"wd": "Q4251612"
+},
+"tokyo.mejiroyamashita": {
+"opened": "1971-07-01",
+"wd": "Q1094934"
+},
+"tokyo.shonan_enoshima": {
+"opened": "1971-07-01",
+"wd": "Q1058486"
+},
+"tokyo.fujishiro": {
+"opened": "1896-12-25",
+"wd": "Q5365268"
+},
+"tokyo.ushiku": {
+"opened": "1896-12-25",
+"wd": "Q5363775",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.hitachino_ushiku": {
+"opened": "1998-03-14",
+"wd": "Q5364808"
+},
+"tokyo.arakawaoki": {
+"opened": "1896-12-25",
+"wd": "Q4783823"
+},
+"tokyo.tsuchiura": {
+"opened": "1895-11-04",
+"wd": "Q5364280"
+},
+"tokyo.kandatsu": {
+"opened": "1895-11-04",
+"wd": "Q5363063"
+},
+"tokyo.takahama": {
+"opened": "1895-11-04",
+"wd": "Q5365228"
+},
+"tokyo.ishioka": {
+"opened": "1895-11-04",
+"wd": "Q5363819",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.hatori": {
+"opened": "1895-12-01",
+"wd": "Q5363166"
+},
+"tokyo.iwama": {
+"opened": "1895-11-04",
+"wd": "Q2689418"
+},
+"tokyo.tomobe": {
+"opened": "1895-07-01",
+"wd": "Q5362908"
+},
+"tokyo.uchihara": {
+"opened": "1899-01-16",
+"wd": "Q5365679"
+},
+"tokyo.akatsuka": {
+"opened": "1894-01-04",
+"wd": "Q865269"
+},
+"tokyo.kairakuen": {
+"opened": "1925-02-02",
+"wd": "Q6348234",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.mito": {
+"opened": "1889-01-16",
+"wd": "Q909499",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.katsuta": {
+"opened": "1909-12-16",
+"wd": "Q859695"
+},
+"tokyo.sawa": {
+"opened": "1897-02-25",
+"wd": "Q8011234"
+},
+"tokyo.tokai": {
+"opened": "1898-04-01",
+"wd": "Q5366629",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.omika": {
+"opened": "1897-02-25",
+"wd": "Q39951"
+},
+"tokyo.hitachi_taga": {
+"opened": "1897-02-25",
+"wd": "Q40081"
+},
+"tokyo.hitachi": {
+"opened": "1897-02-25",
+"wd": "Q39929",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.ogitsu": {
+"opened": "1909-12-16",
+"wd": "Q5353557"
+},
+"tokyo.juo": {
+"opened": "1897-02-25",
+"wd": "Q5353561"
+},
+"tokyo.takahagi": {
+"opened": "1897-02-25",
+"wd": "Q5353567"
+},
+"tokyo.minami_nakago": {
+"opened": "1910-02-01",
+"wd": "Q5353339"
+},
+"tokyo.isohara": {
+"opened": "1897-02-25",
+"wd": "Q5353468",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.sagamiko": {
+"opened": "1901-08-01",
+"wd": "Q7398971",
+"toilet": {
+"m": 130,
+"wheelchair": true
+}
+},
+"tokyo.fujino": {
+"opened": "1943-07-15",
+"wd": "Q5507458"
+},
+"tokyo.uenohara": {
+"opened": "1943-08-01",
+"wd": "Q7877464",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.shiotsu": {
+"opened": "1910-12-15",
+"wd": "Q7497902"
+},
+"tokyo.yanagawa": {
+"opened": "1949-04-01",
+"wd": "Q8017468",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.torisawa": {
+"opened": "1902-06-01",
+"wd": "Q7825827",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.saruhashi": {
+"opened": "1902-10-01",
+"wd": "Q7424710"
+},
+"tokyo.otsuki": {
+"opened": "1902-10-01",
+"wd": "Q843189",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.hatsukari": {
+"opened": "1908-07-09",
+"wd": "Q5681866"
+},
+"tokyo.sasago": {
+"opened": "1903-02-01",
+"wd": "Q7424971"
+},
+"tokyo.kai_yamato": {
+"opened": "1903-02-01",
+"wd": "Q6347338",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.katsunumabudokyo": {
+"opened": "1903-04-01",
+"wd": "Q6378166",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.enzan": {
+"opened": "1903-06-11",
+"wd": "Q5381477",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.higashi_yamanashi": {
+"opened": "1957-02-05",
+"wd": "Q5753900",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.yamanashishi": {
+"opened": "1903-06-11",
+"wd": "Q8013369",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kasugaicho": {
+"opened": "1957-01-12",
+"wd": "Q6374879",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.isawa_onsen": {
+"opened": "1903-06-11",
+"wd": "Q8013159"
+},
+"tokyo.kofu": {
+"opened": "1903-06-11",
+"wd": "Q1066072",
+"toilet": {
+"m": 110,
+"wheelchair": true
+}
+},
+"tokyo.ryuo": {
+"opened": "1903-12-15",
+"wd": "Q7385664",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.shiozaki": {
+"opened": "1951-12-25",
+"wd": "Q7497906",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.nirasaki": {
+"opened": "1903-12-15",
+"wd": "Q8014441"
+},
+"tokyo.shimpu": {
+"opened": "1945-06-10",
+"wd": "Q7497041"
+},
+"tokyo.anayama": {
+"opened": "1913-08-01",
+"wd": "Q4752462",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.hinoharu": {
+"opened": "1904-12-21",
+"wd": "Q5767422"
+},
+"tokyo.nagasaka": {
+"opened": "1918-12-11",
+"wd": "Q6958595"
+},
+"tokyo.kobuchizawa": {
+"opened": "1904-12-21",
+"wd": "Q842899",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.kannami": {
+"opened": "1934-12-01",
+"wd": "Q852321"
+},
+"tokyo.mishima": {
+"opened": "1934-12-01",
+"wd": "Q375061",
+"toilet": {
+"m": 120
+}
+},
+"tokyo.numazu": {
+"opened": "1889-02-01",
+"wd": "Q870594",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.katahama": {
+"opened": "1987-03-21",
+"wd": "Q870836"
+},
+"tokyo.hara": {
+"opened": "1900-02-25",
+"wd": "Q871556"
+},
+"tokyo.higashi_tagonoura": {
+"opened": "1949-09-15",
+"wd": "Q871507"
+},
+"tokyo.yoshiwara": {
+"opened": "1889-02-01",
+"wd": "Q870968"
+},
+"tokyo.fuji": {
+"opened": "1909-04-21",
+"wd": "Q871632",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.fujikawa": {
+"opened": "1889-02-01",
+"wd": "Q871702"
+},
+"tokyo.shin_kambara": {
+"opened": "1968-10-01",
+"wd": "Q871526"
+},
+"tokyo.kambara": {
+"opened": "1968-05-16",
+"wd": "Q1053150"
+},
+"tokyo.yui": {
+"opened": "1916-04-15",
+"wd": "Q871110",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.okitsu": {
+"opened": "1889-02-01",
+"wd": "Q1046905"
+},
+"tokyo.shimizu": {
+"opened": "1889-02-01",
+"wd": "Q863065",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.kusanagi": {
+"opened": "1911-04-10",
+"wd": "Q871079"
+},
+"tokyo.higashi_shizuoka": {
+"opened": "1998-10-30",
+"wd": "Q863442"
+},
+"tokyo.shizuoka": {
+"opened": "1889-02-01",
+"wd": "Q801440",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.shimo_soga": {
+"opened": "1911-05-01",
+"wd": "Q5357301"
+},
+"tokyo.kami_oi": {
+"opened": "1948-06-01",
+"wd": "Q5357556"
+},
+"tokyo.sagami_kaneko": {
+"opened": "1956-12-25",
+"wd": "Q5357284"
+},
+"tokyo.matsuda": {
+"opened": "1889-12-01",
+"wd": "Q5357522"
+},
+"tokyo.higashi_yamakita": {
+"opened": "1956-12-25",
+"wd": "Q5357345",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.yamakita": {
+"opened": "1889-02-01",
+"wd": "Q5357538",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.yaga": {
+"opened": "1907-03-15",
+"wd": "Q5357267",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.suruga_oyama": {
+"opened": "1889-02-01",
+"wd": "Q5357361",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.ashigara_gotemba": {
+"toilet": {
+"m": 55
+}
+},
+"tokyo.gotemba": {
+"opened": "1889-02-01",
+"wd": "Q899797",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.minami_gotemba": {
+"opened": "1962-07-20",
+"wd": "Q5357375"
+},
+"tokyo.fujioka": {
+"opened": "1911-05-01",
+"wd": "Q5357596"
+},
+"tokyo.iwanami": {
+"opened": "1911-05-01",
+"wd": "Q5357457"
+},
+"tokyo.susono": {
+"opened": "1889-02-01",
+"wd": "Q5357490",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.nagaizumi_nameri": {
+"opened": "2002-09-07",
+"wd": "Q5357393"
+},
+"tokyo.shimo_togari": {
+"opened": "1898-06-15",
+"wd": "Q5357624"
+},
+"tokyo.ooka": {
+"opened": "1946-01-15",
+"wd": "Q900307"
+},
+"tokyo.ito": {
+"opened": "1938-12-15",
+"wd": "Q6095339",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.usami": {
+"opened": "1938-12-15",
+"wd": "Q7901707",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.ajiro": {
+"opened": "1935-03-30",
+"wd": "Q4699760",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.izutaga": {
+"opened": "1935-03-30",
+"wd": "Q11380555"
+},
+"tokyo.kinomiya": {
+"opened": "1933-03-30",
+"wd": "Q6414186",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.yunoki": {
+"opened": "1934-07-01",
+"wd": "Q8009579"
+},
+"tokyo.tatebori": {
+"opened": "1926-03-08",
+"wd": "Q7687989"
+},
+"tokyo.iriyamase": {
+"opened": "1913-07-20",
+"wd": "Q5356726"
+},
+"tokyo.fujine": {
+"opened": "1913-07-20",
+"wd": "Q5356707"
+},
+"tokyo.gendoji": {
+"opened": "1930-12-25",
+"wd": "Q5356028"
+},
+"tokyo.fujinomiya": {
+"opened": "1913-07-20",
+"wd": "Q5356094",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.nishi_fujinomiya": {
+"opened": "1927-07-15",
+"wd": "Q7040330"
+},
+"tokyo.numakubo": {
+"opened": "1929-03-10",
+"wd": "Q7069039"
+},
+"tokyo.shibakawa": {
+"opened": "1915-03-01",
+"wd": "Q5356141"
+},
+"tokyo.inako": {
+"opened": "1929-08-15",
+"wd": "Q5355742"
+},
+"tokyo.toshima": {
+"opened": "1918-08-10",
+"wd": "Q7862731"
+},
+"tokyo.ide": {
+"opened": "1929-03-26",
+"wd": "Q5355744",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.yorhihata": {
+"opened": "1931-11-01",
+"wd": "Q5355769"
+},
+"tokyo.utsubuna": {
+"opened": "1918-10-08",
+"wd": "Q7903273",
+"toilet": {
+"m": 55
+}
+},
+"tokyo.kai_oshima": {
+"opened": "1919-04-08",
+"wd": "Q5355357"
+},
+"tokyo.minobu": {
+"opened": "1920-05-18",
+"wd": "Q5356755"
+},
+"tokyo.shionosawa": {
+"opened": "1933-09-01",
+"wd": "Q5356207"
+},
+"tokyo.hadakajima": {
+"opened": "1927-12-17",
+"wd": "Q5355524"
+},
+"tokyo.shimobe_onsen": {
+"opened": "1927-12-17",
+"wd": "Q7496943"
+},
+"tokyo.kai_tokiwa": {
+"opened": "1927-12-17",
+"wd": "Q6347331",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.ichinose": {
+"opened": "1932-05-10",
+"wd": "Q11479975"
+},
+"tokyo.kunado": {
+"opened": "1927-12-17",
+"wd": "Q6444138"
+},
+"tokyo.kai_iwama": {
+"opened": "1927-12-17",
+"wd": "Q6347326"
+},
+"tokyo.ochii": {
+"opened": "1930-06-01",
+"wd": "Q7076320"
+},
+"tokyo.kajisawaguchi": {
+"opened": "1927-12-17",
+"wd": "Q6348996"
+},
+"tokyo.ichikawa_daimon": {
+"opened": "1927-12-17",
+"wd": "Q5986151"
+},
+"tokyo.ichikawa_honmachi": {
+"opened": "1930-10-01",
+"wd": "Q11480328",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.ashigawa": {
+"opened": "1929-02-11",
+"wd": "Q4805063"
+},
+"tokyo.kai_ueno": {
+"opened": "1928-03-30",
+"wd": "Q6347335"
+},
+"tokyo.higashi_hanawa": {
+"opened": "1928-03-30",
+"wd": "Q5753547",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.koikawa": {
+"opened": "1929-08-15",
+"wd": "Q6426275"
+},
+"tokyo.joei": {
+"opened": "1928-03-30",
+"wd": "Q6322172",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.kokubo": {
+"opened": "1928-03-30",
+"wd": "Q6426880"
+},
+"tokyo.kai_sumiyoshi": {
+"opened": "1931-04-01",
+"wd": "Q11577858"
+},
+"tokyo.minami_kofu": {
+"opened": "1928-03-30",
+"wd": "Q6862942"
+},
+"tokyo.zenkoji": {
+"opened": "1928-03-30",
+"wd": "Q8069148"
+},
+"tokyo.kanente": {
+"opened": "1929-08-15",
+"wd": "Q6362011"
+},
+"tokyo.takasakitonyamachi": {
+"opened": "2004-10-16",
+"wd": "Q1652478"
+},
+"tokyo.ino_ryomo": {
+"opened": "1944-10-11",
+"wd": "Q1652443"
+},
+"tokyo.shim_maebashi": {
+"opened": "1921-07-01",
+"wd": "Q1652844",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.maebashi": {
+"opened": "1884-08-20",
+"wd": "Q1062416",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.maebashi_oshima": {
+"opened": "1999-03-12",
+"wd": "Q6729071"
+},
+"tokyo.komagata": {
+"opened": "1889-11-20",
+"wd": "Q6428058"
+},
+"tokyo.isesaki": {
+"opened": "1889-11-20",
+"wd": "Q5963232",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.kunisada": {
+"opened": "1889-11-20",
+"wd": "Q426096"
+},
+"tokyo.iwajuku": {
+"opened": "1889-11-20",
+"wd": "Q6100339",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.kiryu": {
+"opened": "1888-11-15",
+"wd": "Q6416343",
+"toilet": {
+"m": 145,
+"wheelchair": true
+}
+},
+"tokyo.omata": {
+"opened": "1889-10-10",
+"wd": "Q7089903"
+},
+"tokyo.yamamae": {
+"opened": "1897-04-01",
+"wd": "Q8047852",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.ashikaga": {
+"opened": "1888-05-22",
+"wd": "Q1004362",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.ashikaga_flower_park": {
+"opened": "2018-04-01",
+"wd": "Q45875891",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.tomita": {
+"opened": "1893-02-18",
+"wd": "Q7818979",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.sano": {
+"opened": "1888-05-22",
+"wd": "Q7418881"
+},
+"tokyo.iwafune": {
+"opened": "1889-10-10",
+"wd": "Q11475586",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.ohirashita": {
+"opened": "1895-03-08",
+"wd": "Q8081496",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.tochigi": {
+"opened": "1888-05-22",
+"wd": "Q7811990",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.omoigawa": {
+"opened": "1911-04-10",
+"wd": "Q7090612",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.otabayashi": {
+"opened": "1955-04-01",
+"wd": "Q7108331"
+},
+"tokyo.yuki": {
+"opened": "1889-01-16",
+"wd": "Q8062742"
+},
+"tokyo.higashi_yuki": {
+"opened": "1937-12-01",
+"wd": "Q11528183"
+},
+"tokyo.kawashima": {
+"opened": "1889-04-16",
+"wd": "Q6379871"
+},
+"tokyo.tamado": {
+"opened": "1988-06-20",
+"wd": "Q7680526"
+},
+"tokyo.niihari": {
+"opened": "1895-09-25",
+"wd": "Q7034411",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.iwase": {
+"opened": "1889-01-16",
+"wd": "Q6100731",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.haguro": {
+"opened": "1904-04-01",
+"wd": "Q5638843",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.fukuhara": {
+"opened": "1890-12-01",
+"wd": "Q5507632"
+},
+"tokyo.inada": {
+"opened": "1897-06-05",
+"wd": "Q6013353"
+},
+"tokyo.kasama": {
+"opened": "1889-01-16",
+"wd": "Q6373988"
+},
+"tokyo.shishido": {
+"opened": "1889-01-16",
+"wd": "Q7499075"
+},
+"tokyo.gumma_soja": {
+"opened": "1921-07-01",
+"wd": "Q1705804",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.yagihara": {
+"opened": "1921-07-01",
+"wd": "Q1706435"
+},
+"tokyo.shibukawa": {
+"opened": "1921-07-01",
+"wd": "Q864146",
+"toilet": {
+"m": 50,
+"wheelchair": true
+}
+},
+"tokyo.shikishima": {
+"opened": "1924-03-31",
+"wd": "Q1705823",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.tsukuda": {
+"opened": "1943-10-01",
+"wd": "Q1705789"
+},
+"tokyo.iwamoto": {
+"opened": "1924-03-31",
+"wd": "Q775068"
+},
+"tokyo.numata": {
+"opened": "1924-03-31",
+"wd": "Q1706459",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.gokan": {
+"opened": "1926-11-20",
+"wd": "Q1770583"
+},
+"tokyo.kamimoku": {
+"opened": "1928-10-30",
+"wd": "Q1770591"
+},
+"tokyo.minakami": {
+"opened": "1928-10-30",
+"wd": "Q1770451"
+},
+"tokyo.kita_takasaki": {
+"opened": "1885-10-15",
+"wd": "Q900663",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.gunma_yawata": {
+"opened": "1924-10-15",
+"wd": "Q899937",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.annaka": {
+"opened": "1885-10-15",
+"wd": "Q861538"
+},
+"tokyo.isobe": {
+"opened": "1885-10-15",
+"wd": "Q900685"
+},
+"tokyo.matsuida": {
+"opened": "1885-10-15",
+"wd": "Q5357126"
+},
+"tokyo.nishi_matsuida": {
+"opened": "1965-04-01",
+"wd": "Q5356946"
+},
+"tokyo.yokokawa": {
+"opened": "1885-10-15",
+"wd": "Q5357064",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.hitachi_aoyagi": {
+"opened": "1897-11-16",
+"wd": "Q5871587"
+},
+"tokyo.hitachi_tsuda": {
+"opened": "1935-09-01",
+"wd": "Q5871609"
+},
+"tokyo.godai": {
+"opened": "1935-09-01",
+"wd": "Q5576119"
+},
+"tokyo.shimo_sugaya": {
+"opened": "1897-11-16",
+"wd": "Q7496935"
+},
+"tokyo.naka_sugaya": {
+"opened": "1935-09-01",
+"wd": "Q6960095"
+},
+"tokyo.kami_sugaya": {
+"opened": "1897-11-16",
+"wd": "Q6357196"
+},
+"tokyo.urizura": {
+"opened": "1918-06-12",
+"wd": "Q7900656"
+},
+"tokyo.shizu_suigun": {
+"opened": "1919-02-01",
+"wd": "Q7499473"
+},
+"tokyo.hitachi_omiya": {
+"opened": "1918-10-23",
+"wd": "Q5871607"
+},
+"tokyo.tamagawamura": {
+"opened": "1922-12-10",
+"wd": "Q7680541"
+},
+"tokyo.nogamihara": {
+"opened": "1956-11-19",
+"wd": "Q11644956"
+},
+"tokyo.yamagatajuku": {
+"opened": "1922-12-10",
+"wd": "Q8047626",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.naka_funyu": {
+"opened": "1956-11-19",
+"wd": "Q6960079"
+},
+"tokyo.shimo_ogawa": {
+"opened": "1925-08-15",
+"wd": "Q7496929"
+},
+"tokyo.saigane": {
+"opened": "1926-03-21",
+"wd": "Q7400054"
+},
+"tokyo.kami_ogawa": {
+"opened": "1925-08-15",
+"wd": "Q6357184"
+},
+"tokyo.fukuroda": {
+"opened": "1927-03-10",
+"wd": "Q5507709"
+},
+"tokyo.hitachi_daigo": {
+"opened": "1927-03-10",
+"wd": "Q11481693"
+},
+"tokyo.shimonomiya": {
+"opened": "1930-04-16",
+"wd": "Q7497007"
+},
+"tokyo.yamatsuriyama": {
+"opened": "1932-04-02",
+"wd": "Q8048000"
+},
+"tokyo.sawara": {
+"opened": "1898-02-03",
+"wd": "Q5359841",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.katori": {
+"opened": "1931-11-10",
+"wd": "Q6377809"
+},
+"tokyo.junikyo": {
+"opened": "1970-08-20",
+"wd": "Q6322340"
+},
+"tokyo.itako": {
+"opened": "1970-08-20",
+"wd": "Q11565715",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.nobukata": {
+"opened": "1970-08-20",
+"wd": "Q11486582"
+},
+"tokyo.kashima_jingu": {
+"opened": "1970-08-20",
+"wd": "Q5359650",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.kashima_soccer_stadium": {
+"opened": "1970-08-20",
+"wd": "Q6374316"
+},
+"tokyo.minami_shisui": {
+"opened": "1914-09-10",
+"wd": "Q5364222"
+},
+"tokyo.enokido": {
+"opened": "1914-04-01",
+"wd": "Q5364697"
+},
+"tokyo.yachimata": {
+"opened": "1897-05-01",
+"wd": "Q5364855"
+},
+"tokyo.hyuga": {
+"opened": "1899-10-12",
+"wd": "Q5363469"
+},
+"tokyo.naruto": {
+"opened": "1897-05-01",
+"wd": "Q6966490",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.matsuo": {
+"opened": "1898-02-25",
+"wd": "Q5365257",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.yokoshiba": {
+"opened": "1897-06-01",
+"wd": "Q5363081",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.iigura": {
+"opened": "1964-10-01",
+"wd": "Q5363230"
+},
+"tokyo.yokaichiba": {
+"opened": "1897-06-01",
+"wd": "Q5363766",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.higata": {
+"opened": "1898-02-25",
+"wd": "Q5363793",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.asahi": {
+"opened": "1897-06-01",
+"wd": "Q863457"
+},
+"tokyo.iioka": {
+"opened": "1897-06-01",
+"wd": "Q5364920"
+},
+"tokyo.kurahashi": {
+"opened": "1960-06-01",
+"wd": "Q5364298"
+},
+"tokyo.saruda": {
+"opened": "1898-01-25",
+"wd": "Q5364199"
+},
+"tokyo.matsugishi": {
+"opened": "1897-06-01",
+"wd": "Q5365309"
+},
+"tokyo.choshi": {
+"opened": "1897-06-01",
+"wd": "Q861084",
+"toilet": {
+"m": 35,
+"wheelchair": true
+}
+},
+"tokyo.namegawa": {
+"opened": "1897-12-29",
+"wd": "Q6961565",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.shimosa_kozaki": {
+"opened": "1897-02-03",
+"wd": "Q7497064"
+},
+"tokyo.suigo": {
+"opened": "1931-11-10",
+"wd": "Q7635422"
+},
+"tokyo.omigawa": {
+"opened": "1931-11-10",
+"wd": "Q7090185"
+},
+"tokyo.sasagawa": {
+"opened": "1931-11-10",
+"wd": "Q7424969"
+},
+"tokyo.shimosa_tachibana": {
+"opened": "1933-03-11",
+"wd": "Q7497065",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.shimosa_toyosato": {
+"opened": "1933-03-11",
+"wd": "Q7497068"
+},
+"tokyo.shiishiba": {
+"opened": "1933-03-11",
+"wd": "Q7496496"
+},
+"tokyo.gumyo": {
+"opened": "1911-11-01",
+"wd": "Q5353413",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.togane": {
+"opened": "1900-06-30",
+"wd": "Q5353531",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.fukutawara": {
+"opened": "1938-03-01",
+"wd": "Q5353408"
+},
+"tokyo.gion": {
+"opened": "1961-03-01",
+"wd": "Q5563370"
+},
+"tokyo.kazusa_kiyokawa": {
+"opened": "1912-12-28",
+"wd": "Q11360046"
+},
+"tokyo.higashi_kiyokawa": {
+"opened": "1978-10-02",
+"wd": "Q11527993"
+},
+"tokyo.yokota": {
+"opened": "1912-12-28",
+"wd": "Q8054678"
+},
+"tokyo.higashi_yokota": {
+"opened": "1937-04-20",
+"wd": "Q5753915"
+},
+"tokyo.makuta": {
+"opened": "1912-12-28",
+"wd": "Q6740491",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.shimogori": {
+"opened": "1937-04-20",
+"wd": "Q7496964",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.obitsu": {
+"opened": "1912-12-28",
+"wd": "Q7074984"
+},
+"tokyo.tawarada": {
+"opened": "1921-07-10",
+"wd": "Q7689221"
+},
+"tokyo.kururi": {
+"opened": "1912-12-28",
+"wd": "Q6447492",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.hirayama": {
+"opened": "1936-03-25",
+"wd": "Q11482566",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.kazusa_matsuoka": {
+"opened": "1936-03-25",
+"wd": "Q6381711"
+},
+"tokyo.kazusa_kameyama": {
+"opened": "1936-03-25",
+"wd": "Q6381705",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.misakiguchi": {
+"opened": "1975-04-26",
+"wd": "Q846713"
+},
+"tokyo.miura_kaigan": {
+"opened": "1966-07-07",
+"wd": "Q5371356",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.tsukuihama": {
+"opened": "1966-03-27",
+"wd": "Q7850103",
+"toilet": {
+"m": 85,
+"wheelchair": true
+}
+},
+"tokyo.keikyu_nagasawa": {
+"opened": "1966-03-27",
+"wd": "Q6383708"
+},
+"tokyo.yrp_nobi": {
+"opened": "1963-11-01",
+"wd": "Q8046018"
+},
+"tokyo.keikyu_kurihama": {
+"opened": "1942-12-01",
+"wd": "Q6383706"
+},
+"tokyo.kita_kurihama": {
+"opened": "1942-12-01",
+"wd": "Q5370713"
+},
+"tokyo.shin_otsu": {
+"opened": "1942-12-01",
+"wd": "Q5370229"
+},
+"tokyo.mutsuura": {
+"opened": "1943-03-01",
+"wd": "Q11312859"
+},
+"tokyo.jimmuji": {
+"opened": "1931-04-01",
+"wd": "Q6199430"
+},
+"tokyo.zushihayama": {
+"opened": "1985-03-02",
+"wd": "Q3266545",
+"toilet": {
+"m": 125
+}
+},
+"tokyo.hakone_itabashi": {
+"opened": "1935-10-01",
+"wd": "Q8281276",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.kazamatsuri": {
+"opened": "1935-10-01",
+"wd": "Q6380859",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.iriuda": {
+"opened": "1935-10-01",
+"wd": "Q6071878",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.hakone_yumoto": {
+"opened": "1919-06-01",
+"wd": "Q2593075",
+"toilet": {
+"m": 110
+}
+},
+"tokyo.tonosawa": {
+"opened": "1920-10-21",
+"wd": "Q8189833",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.ohiradai": {
+"opened": "1919-06-01",
+"wd": "Q8081501",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.miyanoshita": {
+"opened": "1919-06-01",
+"wd": "Q997348"
+},
+"tokyo.kowakidani": {
+"opened": "1919-06-01",
+"wd": "Q994123"
+},
+"tokyo.chokokunomori": {
+"opened": "1919-06-01",
+"wd": "Q3096249",
+"toilet": {
+"m": 185,
+"wheelchair": true
+}
+},
+"tokyo.gora": {
+"opened": "1919-06-01",
+"wd": "Q997926",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.midoricho": {
+"opened": "1935-06-14",
+"wd": "Q11607855"
+},
+"tokyo.isaida": {
+"opened": "1926-11-24",
+"wd": "Q6078639"
+},
+"tokyo.gohyakurakan": {
+"opened": "1923-10-15",
+"wd": "Q5577610"
+},
+"tokyo.anabe": {
+"opened": "1925-03-31",
+"wd": "Q4750577"
+},
+"tokyo.iidaoka": {
+"opened": "1926-05-19",
+"wd": "Q5994936"
+},
+"tokyo.sagami_numata": {
+"opened": "1926-10-15",
+"wd": "Q7398953"
+},
+"tokyo.iwahara": {
+"opened": "1925-10-15",
+"wd": "Q6100298"
+},
+"tokyo.tsukahara": {
+"opened": "1925-10-15",
+"wd": "Q7850037"
+},
+"tokyo.wadagahara": {
+"opened": "1925-10-15",
+"wd": "Q254831"
+},
+"tokyo.fujifilm_mae": {
+"opened": "1956-08-13",
+"wd": "Q5507389"
+},
+"tokyo.daiyuzan": {
+"opened": "1925-10-15",
+"wd": "Q5209846",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.mishima_hirokoji": {
+"opened": "1928-04-18",
+"wd": "Q6875540",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.mishima_tamachi": {
+"opened": "1898-05-20",
+"wd": "Q6875545"
+},
+"tokyo.mishima_futsukamachi": {
+"opened": "1932-12-15",
+"wd": "Q11355227"
+},
+"tokyo.daiba_izuhakone_sunzu": {
+"opened": "1898-05-20",
+"wd": "Q5209070"
+},
+"tokyo.izu_nitta": {
+"opened": "1921-07-01",
+"wd": "Q6102197"
+},
+"tokyo.baraki": {
+"opened": "1898-05-20",
+"wd": "Q4858278",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.nirayama": {
+"opened": "1900-08-05",
+"wd": "Q7039921"
+},
+"tokyo.izu_nagaoka": {
+"opened": "1898-05-20",
+"wd": "Q6102191",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.takyo": {
+"opened": "1899-07-17",
+"wd": "Q7678674"
+},
+"tokyo.ohito": {
+"opened": "1899-07-17",
+"wd": "Q8081500"
+},
+"tokyo.makinoko": {
+"opened": "1924-08-01",
+"wd": "Q11570358"
+},
+"tokyo.shuzenji": {
+"opened": "1924-08-01",
+"wd": "Q7505799",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.minamiito": {
+"opened": "1961-12-10",
+"wd": "Q6862914"
+},
+"tokyo.kawana": {
+"opened": "1961-12-10",
+"wd": "Q11478155"
+},
+"tokyo.futo": {
+"opened": "1961-12-10",
+"wd": "Q11456974",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.jogasakikaigan": {
+"opened": "1972-03-15",
+"wd": "Q11425939",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.izukogen": {
+"opened": "1961-12-10",
+"wd": "Q6102186",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.izu_okawa": {
+"opened": "1961-12-10",
+"wd": "Q6102208"
+},
+"tokyo.izu_hokkawa": {
+"opened": "1961-10-01",
+"wd": "Q6102174",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.izuatagawa": {
+"opened": "1961-12-10",
+"wd": "Q6102164"
+},
+"tokyo.kataseshirata": {
+"opened": "1961-12-10",
+"wd": "Q6375267"
+},
+"tokyo.izuinatori": {
+"opened": "1961-12-10",
+"wd": "Q6102179"
+},
+"tokyo.imaihamakaigan": {
+"opened": "1962-07-07",
+"wd": "Q6002975"
+},
+"tokyo.kawazu": {
+"opened": "1961-12-10",
+"wd": "Q6379913",
+"toilet": {
+"m": 25,
+"wheelchair": true
+}
+},
+"tokyo.inazusa": {
+"opened": "1961-12-10",
+"wd": "Q6013908"
+},
+"tokyo.rendaiji": {
+"opened": "1961-12-10",
+"wd": "Q7312783"
+},
+"tokyo.izukyushimoda": {
+"opened": "1961-12-10",
+"wd": "Q6102244",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.kamiotsuki": {
+"opened": "1929-09-16",
+"wd": "Q8139880"
+},
+"tokyo.tanokura": {
+"opened": "1929-06-19",
+"wd": "Q7683727"
+},
+"tokyo.kasei": {
+"opened": "1929-06-19",
+"wd": "Q6374100"
+},
+"tokyo.tsurushi": {
+"opened": "1929-09-16",
+"wd": "Q7850306"
+},
+"tokyo.yamuramachi": {
+"opened": "1929-06-19",
+"wd": "Q8013193"
+},
+"tokyo.tsurubunkadaigakumae": {
+"opened": "2004-11-16",
+"wd": "Q7850252"
+},
+"tokyo.higashikatsura": {
+"opened": "1929-06-16",
+"wd": "Q5753640"
+},
+"tokyo.mitsutouge": {
+"opened": "1929-08-14",
+"wd": "Q6883395"
+},
+"tokyo.kotobuki": {
+"opened": "1929-06-19",
+"wd": "Q6434150"
+},
+"tokyo.yoshiikeonsenmae": {
+"opened": "1930-01-21",
+"wd": "Q8013211"
+},
+"tokyo.shimoyoshida": {
+"opened": "1929-06-19",
+"wd": "Q7497026",
+"toilet": {
+"m": 140
+}
+},
+"tokyo.gekkoji": {
+"opened": "1931-10-01",
+"wd": "Q5530322",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.fujisan": {
+"opened": "1929-06-19",
+"wd": "Q5507478"
+},
+"tokyo.fujikyu_highland": {
+"opened": "1961-12-01",
+"wd": "Q843037",
+"toilet": {
+"m": 190
+}
+},
+"tokyo.kawaguchiko": {
+"opened": "1950-08-24",
+"wd": "Q6379504",
+"toilet": {
+"m": 60,
+"wheelchair": true
+}
+},
+"tokyo.shin_shimizu": {
+"opened": "1908-01-01",
+"wd": "Q7497132",
+"toilet": {
+"m": 135
+}
+},
+"tokyo.irieoka": {
+"opened": "1908-01-01",
+"wd": "Q11388944"
+},
+"tokyo.sakurabashi": {
+"opened": "1908-01-01",
+"wd": "Q7403189"
+},
+"tokyo.kitsunegasaki": {
+"opened": "1908-01-01",
+"wd": "Q6418373"
+},
+"tokyo.mikadodai": {
+"opened": "1908-01-01",
+"wd": "Q6845576"
+},
+"tokyo.pref_art_museum": {
+"opened": "1986-01-01",
+"wd": "Q6391352",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.pref_sports_park": {
+"opened": "1908-01-01",
+"wd": "Q6387205"
+},
+"tokyo.furusho": {
+"opened": "1908-12-09",
+"wd": "Q5509822"
+},
+"tokyo.kasugacho": {
+"opened": "1908-01-01",
+"wd": "Q6374873"
+},
+"tokyo.otowacho": {
+"opened": "1908-01-01",
+"wd": "Q7109022",
+"toilet": {
+"m": 185
+}
+},
+"tokyo.hiyoshicho": {
+"opened": "1908-01-01",
+"wd": "Q11505064"
+},
+"tokyo.shin_shizuoka": {
+"opened": "1908-01-01",
+"wd": "Q7497133"
+},
+"tokyo.gakunan_enoo": {
+"opened": "1953-01-01",
+"wd": "Q5517708"
+},
+"tokyo.kamiya": {
+"opened": "1953-01-01",
+"wd": "Q6358616"
+},
+"tokyo.sudo": {
+"opened": "1953-01-01",
+"wd": "Q7633905",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.gakunan_fujioka": {
+"opened": "1951-01-01",
+"wd": "Q5517710"
+},
+"tokyo.hina": {
+"opened": "1951-12-20",
+"wd": "Q5765592"
+},
+"tokyo.gakunan_harada": {
+"opened": "1951-01-01",
+"wd": "Q5517711"
+},
+"tokyo.hon_yoshiwara": {
+"opened": "1950-01-01",
+"wd": "Q5891947"
+},
+"tokyo.yoshiwara_honcho": {
+"opened": "1949-01-01",
+"wd": "Q8056327"
+},
+"tokyo.jatco_mae": {
+"opened": "1949-01-01",
+"wd": "Q6164530"
+},
+"tokyo.koma": {
+"opened": "1929-09-10",
+"wd": "Q6428027",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.musashi_yokote": {
+"opened": "1929-09-10",
+"wd": "Q8015462",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.higashi_agano": {
+"opened": "1929-09-10",
+"wd": "Q8016063"
+},
+"tokyo.agano": {
+"opened": "1929-09-10",
+"wd": "Q4691200",
+"toilet": {
+"m": 85
+}
+},
+"tokyo.nishi_agano": {
+"opened": "1969-10-14",
+"wd": "Q7040305",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.shomaru": {
+"opened": "1969-10-14",
+"wd": "Q8017361",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.yokoze": {
+"opened": "1969-10-14",
+"wd": "Q8016151",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.seibu_chichibu": {
+"opened": "1969-10-14",
+"wd": "Q7446590",
+"toilet": {
+"m": 165
+}
+},
+"tokyo.shin_isesaki": {
+"opened": "1910-03-27",
+"wd": "Q7497100"
+},
+"tokyo.goshi": {
+"opened": "1910-03-27",
+"wd": "Q5627764"
+},
+"tokyo.sakaimachi": {
+"opened": "1910-03-27",
+"wd": "Q258709"
+},
+"tokyo.serada": {
+"opened": "1927-10-01",
+"wd": "Q7452609",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.kizaki": {
+"opened": "1910-03-27",
+"wd": "Q6419173"
+},
+"tokyo.hosoya": {
+"opened": "1927-10-01",
+"wd": "Q5908238"
+},
+"tokyo.ota": {
+"opened": "1909-02-17",
+"wd": "Q8081729",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.niragawa": {
+"opened": "1932-10-25",
+"wd": "Q8191297"
+},
+"tokyo.yashu_yamabe": {
+"opened": "1925-07-20",
+"wd": "Q8049781"
+},
+"tokyo.ashikagashi": {
+"opened": "1907-08-27",
+"wd": "Q1000572",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.tobu_izumi": {
+"opened": "1935-09-20",
+"wd": "Q7862633",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.fukui": {
+"opened": "1907-08-27",
+"wd": "Q5507654"
+},
+"tokyo.agata": {
+"opened": "1928-05-01",
+"wd": "Q4691472"
+},
+"tokyo.tatara": {
+"opened": "1907-08-27",
+"wd": "Q7687888"
+},
+"tokyo.tatebayashi": {
+"opened": "1907-08-27",
+"wd": "Q865905",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.morinji_mae": {
+"opened": "1927-04-01",
+"wd": "Q8190293"
+},
+"tokyo.kawamata": {
+"opened": "1903-04-23",
+"wd": "Q6379607"
+},
+"tokyo.hanyu": {
+"opened": "1903-04-23",
+"wd": "Q843716",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.minami_hanyu": {
+"opened": "1903-09-13",
+"wd": "Q6862883",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.kazo": {
+"opened": "1902-09-06",
+"wd": "Q6381375",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.hanasaki": {
+"opened": "1927-04-01",
+"wd": "Q5646939"
+},
+"tokyo.washinomiya": {
+"opened": "1902-09-06",
+"wd": "Q844040"
+},
+"tokyo.wado": {
+"opened": "1899-12-20",
+"wd": "Q7959314"
+},
+"tokyo.sugito_takanodai": {
+"opened": "1986-08-26",
+"wd": "Q7635130"
+},
+"tokyo.satte": {
+"opened": "1929-04-01",
+"wd": "Q7426528",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.minami_kurihashi": {
+"opened": "1986-08-26",
+"wd": "Q846777"
+},
+"tokyo.shin_koga": {
+"opened": "1935-04-01",
+"wd": "Q7497111"
+},
+"tokyo.yagyu": {
+"opened": "1929-11-01",
+"wd": "Q11534548"
+},
+"tokyo.itakura_toyodai_mae": {
+"opened": "1997-03-25",
+"wd": "Q6092530"
+},
+"tokyo.fujioka_tobu_nikko": {
+"opened": "1929-04-01",
+"wd": "Q5507472"
+},
+"tokyo.shizuwa": {
+"opened": "1929-04-01",
+"wd": "Q7499516"
+},
+"tokyo.shin_ohirashita": {
+"opened": "1931-11-01",
+"wd": "Q7497153"
+},
+"tokyo.shin_tochigi": {
+"opened": "1929-04-01",
+"wd": "Q7497137"
+},
+"tokyo.kassemba": {
+"opened": "1929-04-01",
+"wd": "Q6374725",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.ienaka": {
+"opened": "1929-04-01",
+"wd": "Q5990042",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.tobu_kanasaki": {
+"opened": "1929-04-01",
+"wd": "Q7862636"
+},
+"tokyo.niregi": {
+"opened": "1929-04-01",
+"wd": "Q7039945"
+},
+"tokyo.momiyama": {
+"opened": "1929-04-01",
+"wd": "Q6897322"
+},
+"tokyo.shin_kanuma": {
+"opened": "1929-04-01",
+"wd": "Q7497103"
+},
+"tokyo.kita_kanuma": {
+"opened": "1931-12-10",
+"wd": "Q6417558"
+},
+"tokyo.itaga": {
+"opened": "1929-07-07",
+"wd": "Q6092365"
+},
+"tokyo.shimo_goshiro": {
+"opened": "1929-07-07",
+"wd": "Q11360791"
+},
+"tokyo.myojin": {
+"opened": "1929-11-01",
+"wd": "Q6949386"
+},
+"tokyo.shimo_imaichi": {
+"opened": "1929-07-07",
+"wd": "Q7496924"
+},
+"tokyo.kami_imaichi": {
+"opened": "1929-10-01",
+"wd": "Q6357139"
+},
+"tokyo.tobu_nikko": {
+"opened": "1929-10-01",
+"wd": "Q7862640",
+"toilet": {
+"m": 70,
+"wheelchair": true
+}
+},
+"tokyo.yashu_hirakawa": {
+"opened": "1944-10-01",
+"wd": "Q8049775"
+},
+"tokyo.yashu_otsuka": {
+"opened": "1931-11-01",
+"wd": "Q8049778"
+},
+"tokyo.mibu": {
+"opened": "1931-08-11",
+"wd": "Q6827788"
+},
+"tokyo.kuniya": {
+"opened": "1931-08-11",
+"wd": "Q11421382"
+},
+"tokyo.omocha_no_machi": {
+"opened": "1965-04-01",
+"wd": "Q7090437"
+},
+"tokyo.yasuzuka": {
+"opened": "1931-08-11",
+"wd": "Q8050142"
+},
+"tokyo.nishi_kawada": {
+"opened": "1931-08-11",
+"wd": "Q11628148"
+},
+"tokyo.esojima": {
+"opened": "1944-07-01",
+"wd": "Q5398613"
+},
+"tokyo.minami_utsunomiya": {
+"opened": "1932-04-17",
+"wd": "Q6862982"
+},
+"tokyo.tobu_utsunomiya": {
+"opened": "1931-08-11",
+"wd": "Q7862642",
+"toilet": {
+"m": 195
+}
+},
+"tokyo.sammaibashi": {
+"opened": "1913-03-19",
+"wd": "Q7409638",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.jiroembashi": {
+"opened": "1913-03-19",
+"wd": "Q6203113"
+},
+"tokyo.yabuzuka": {
+"opened": "1913-03-19",
+"wd": "Q8046412"
+},
+"tokyo.azami": {
+"opened": "1937-05-05",
+"wd": "Q289670"
+},
+"tokyo.shin_kiryu": {
+"opened": "1913-03-19",
+"wd": "Q7497107",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.aioi": {
+"opened": "1911-04-15",
+"wd": "Q4697556",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.akagi": {
+"opened": "1928-11-10",
+"wd": "Q4700146",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.watarase": {
+"opened": "1927-12-16",
+"wd": "Q7973000"
+},
+"tokyo.tajima": {
+"opened": "1914-08-02",
+"wd": "Q7676868"
+},
+"tokyo.sanoshi": {
+"opened": "1914-08-02",
+"wd": "Q7418896"
+},
+"tokyo.horigome": {
+"opened": "1889-06-23",
+"wd": "Q5903233"
+},
+"tokyo.yoshimizu": {
+"opened": "1889-07-01",
+"wd": "Q8056175",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.tanuma": {
+"opened": "1894-03-20",
+"wd": "Q7683909",
+"toilet": {
+"m": 90
+}
+},
+"tokyo.tada": {
+"opened": "1894-03-20",
+"wd": "Q7674268"
+},
+"tokyo.kuzu": {
+"opened": "1894-03-20",
+"wd": "Q845948"
+},
+"tokyo.narushima": {
+"opened": "1926-04-10",
+"wd": "Q6966471"
+},
+"tokyo.hon_nakano": {
+"opened": "1917-03-12",
+"wd": "Q5891922"
+},
+"tokyo.shinozuka": {
+"opened": "1917-03-12",
+"wd": "Q7497734"
+},
+"tokyo.higashi_koizumi": {
+"opened": "1941-12-01",
+"wd": "Q5753636",
+"toilet": {
+"m": 70
+}
+},
+"tokyo.koizumi_machi": {
+"opened": "1917-03-12",
+"wd": "Q6426398"
+},
+"tokyo.nishi_koizumi": {
+"opened": "1941-12-01",
+"wd": "Q11627702",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.chuo_maebashi": {
+"opened": "1928-11-10",
+"wd": "Q5119036",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.joto": {
+"opened": "1928-11-10",
+"wd": "Q11426223"
+},
+"tokyo.mitsumata": {
+"opened": "1928-11-10",
+"wd": "Q6883299"
+},
+"tokyo.katakai": {
+"opened": "1928-11-10",
+"wd": "Q6375029"
+},
+"tokyo.kamiizumi": {
+"opened": "1928-11-10",
+"wd": "Q6357816",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.shinzo_kekkan_center": {
+"opened": "1965-09-08",
+"wd": "Q7497852"
+},
+"tokyo.egi": {
+"opened": "1928-11-10",
+"wd": "Q5347958"
+},
+"tokyo.ogo": {
+"opened": "1928-11-10",
+"wd": "Q11438553"
+},
+"tokyo.higoshi": {
+"opened": "1928-11-10",
+"wd": "Q5760164"
+},
+"tokyo.kitahara": {
+"opened": "1939-07-11",
+"wd": "Q11401280"
+},
+"tokyo.araya": {
+"opened": "1928-11-10",
+"wd": "Q4784551"
+},
+"tokyo.kasukawa": {
+"opened": "1928-11-10",
+"wd": "Q6374886"
+},
+"tokyo.zen": {
+"opened": "1928-11-10",
+"wd": "Q8192788"
+},
+"tokyo.niisato": {
+"opened": "1928-11-10",
+"wd": "Q7034481",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.nikkawa": {
+"opened": "1928-11-10",
+"wd": "Q11502115",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.higashi_nikkawa": {
+"opened": "1993-10-19",
+"wd": "Q11527073",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kiryu_kyujo_mae": {
+"opened": "2006-10-01",
+"wd": "Q6416345",
+"toilet": {
+"m": 160
+}
+},
+"tokyo.tennojuku": {
+"opened": "1938-03-10",
+"wd": "Q7700534"
+},
+"tokyo.fujiyamashita": {
+"opened": "1928-11-10",
+"wd": "Q5507553"
+},
+"tokyo.maruyamashita": {
+"opened": "1928-11-10",
+"wd": "Q6778056"
+},
+"tokyo.nishikiryu": {
+"opened": "1928-11-10",
+"wd": "Q7040364",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.kazusa_murakami": {
+"opened": "1927-02-25",
+"wd": "Q6381713"
+},
+"tokyo.amaariki": {
+"opened": "1925-03-07",
+"wd": "Q4738981"
+},
+"tokyo.kazusa_mitsumata": {
+"opened": "1932-11-20",
+"wd": "Q6381715"
+},
+"tokyo.kazusa_yamada": {
+"opened": "1925-03-07",
+"wd": "Q6381726"
+},
+"tokyo.kofudai": {
+"opened": "1976-12-23",
+"wd": "Q11388598"
+},
+"tokyo.umatate": {
+"opened": "1925-03-07",
+"wd": "Q7881193"
+},
+"tokyo.kazusa_ushiku": {
+"opened": "1925-03-07",
+"wd": "Q6381724"
+},
+"tokyo.kazusa_kawama": {
+"opened": "1953-04-01",
+"wd": "Q6381703"
+},
+"tokyo.kazusa_tsurumai": {
+"opened": "1925-03-07",
+"wd": "Q6381721"
+},
+"tokyo.kazusa_kubo": {
+"opened": "1933-10-04",
+"wd": "Q6381709"
+},
+"tokyo.takataki": {
+"opened": "1925-03-07",
+"wd": "Q7677419"
+},
+"tokyo.satomi": {
+"opened": "1925-03-07",
+"wd": "Q7426357"
+},
+"tokyo.itabu": {
+"opened": "1926-09-01",
+"wd": "Q11666649"
+},
+"tokyo.tsukizaki": {
+"opened": "1926-09-01",
+"wd": "Q7850090"
+},
+"tokyo.kazusa_okubo": {
+"opened": "1928-05-16",
+"wd": "Q6381728"
+},
+"tokyo.yorokeikoku": {
+"opened": "1928-05-16",
+"wd": "Q8062673"
+},
+"tokyo.kazusa_nakano": {
+"opened": "1928-05-16",
+"wd": "Q6381719",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.nishi_ohara": {
+"opened": "1960-06-20",
+"wd": "Q7040469"
+},
+"tokyo.kazusa_azuma": {
+"opened": "1930-04-01",
+"wd": "Q11360043"
+},
+"tokyo.nittano": {
+"opened": "1960-06-20",
+"wd": "Q11503778"
+},
+"tokyo.kuniyoshi": {
+"opened": "1930-04-01",
+"wd": "Q6444797"
+},
+"tokyo.kazusa_nakagawa": {
+"opened": "1930-04-01",
+"wd": "Q6381717"
+},
+"tokyo.shiromigaoka": {
+"opened": "2008-08-09",
+"wd": "Q7498947"
+},
+"tokyo.otaki": {
+"opened": "1930-04-01",
+"wd": "Q11434170",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.koyamatsu": {
+"opened": "1960-06-20",
+"wd": "Q6435135"
+},
+"tokyo.higashi_fusamoto": {
+"opened": "1937-02-01",
+"wd": "Q5753509"
+},
+"tokyo.kugahara_isumi": {
+"opened": "1960-06-20",
+"wd": "Q6441938"
+},
+"tokyo.fusamoto": {
+"opened": "1933-08-25",
+"wd": "Q5509878"
+},
+"tokyo.nishihata": {
+"opened": "1937-02-01",
+"wd": "Q7040558"
+},
+"tokyo.nakanocho": {
+"opened": "1913-12-28",
+"wd": "Q6960280",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.kannon": {
+"opened": "1913-12-01",
+"wd": "Q6364091",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.moto_choshi": {
+"opened": "1913-12-01",
+"wd": "Q6917931",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.kasagami_kurohae": {
+"opened": "1925-07-01",
+"wd": "Q6373952",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.nishi_ashikajima": {
+"opened": "1970-05-01",
+"wd": "Q11629100"
+},
+"tokyo.ashikajima": {
+"opened": "1923-07-05",
+"wd": "Q4805079",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.kimigahama": {
+"opened": "1931-06-21",
+"wd": "Q6410125",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.inuboh": {
+"opened": "1935-08-14",
+"wd": "Q5696669",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.tokawa": {
+"opened": "1923-07-05",
+"wd": "Q5697162",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.kokimae": {
+"opened": "1962-04-01",
+"wd": "Q7035321"
+},
+"tokyo.kaneage": {
+"opened": "1928-07-17",
+"wd": "Q6361889"
+},
+"tokyo.nakane": {
+"opened": "1931-07-16",
+"wd": "Q6960259"
+},
+"tokyo.takadano_tekkyo": {
+"opened": "2014-10-01",
+"wd": "Q15376749"
+},
+"tokyo.nakaminato": {
+"opened": "1913-12-25",
+"wd": "Q11642790"
+},
+"tokyo.tonoyama": {
+"opened": "1928-07-17",
+"wd": "Q7821635"
+},
+"tokyo.hiraiso": {
+"opened": "1924-09-03",
+"wd": "Q5768904"
+},
+"tokyo.minohamagakuen": {
+"opened": "2021-03-13",
+"wd": "Q95520626"
+},
+"tokyo.isozaki": {
+"opened": "1924-09-03",
+"wd": "Q6086630"
+},
+"tokyo.ajigaura": {
+"opened": "1928-07-07",
+"wd": "Q4699733"
+},
+"tokyo.higashi_mito": {
+"opened": "1985-03-14",
+"wd": "Q11527562"
+},
+"tokyo.tsunezumi": {
+"opened": "1985-03-14",
+"wd": "Q7850224"
+},
+"tokyo.oarai": {
+"opened": "1985-03-14",
+"wd": "Q11437232",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.hinuma": {
+"opened": "1985-03-14",
+"wd": "Q5767758"
+},
+"tokyo.kashima_asahi": {
+"opened": "1985-03-14",
+"wd": "Q6374302"
+},
+"tokyo.tokushuku": {
+"opened": "1985-03-14",
+"wd": "Q7813773"
+},
+"tokyo.shin_hokota": {
+"opened": "1985-03-14",
+"wd": "Q7497093",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.kitaurakohan": {
+"opened": "1985-03-14",
+"wd": "Q6417920"
+},
+"tokyo.taiyo": {
+"opened": "1985-03-14",
+"wd": "Q7676666"
+},
+"tokyo.kashimanada": {
+"opened": "1985-03-14",
+"wd": "Q6374320"
+},
+"tokyo.kashima_ono": {
+"opened": "1985-03-14",
+"wd": "Q6374304"
+},
+"tokyo.chojagahama_shiosai_hamanasu_koenmae": {
+"opened": "1990-11-18",
+"wd": "Q5118991"
+},
+"tokyo.koyadai": {
+"opened": "1985-03-14",
+"wd": "Q6455333"
+},
+"tokyo.sanuki": {
+"opened": "1896-01-01",
+"wd": "Q865225"
+},
+"tokyo.ireji": {
+"opened": "1900-01-01",
+"wd": "Q6068466"
+},
+"tokyo.ryugasaki": {
+"opened": "1900-01-01",
+"wd": "Q7385617"
+},
+"tokyo.shimodate_nikomae": {
+"opened": "1988-04-11",
+"wd": "Q7496950"
+},
+"tokyo.orimoto": {
+"opened": "1912-04-01",
+"wd": "Q7102680"
+},
+"tokyo.higuchi": {
+"opened": "1992-03-14",
+"wd": "Q5760181"
+},
+"tokyo.kugeta": {
+"opened": "1912-04-01",
+"wd": "Q6441968"
+},
+"tokyo.terauchi": {
+"opened": "1912-04-01",
+"wd": "Q7701643"
+},
+"tokyo.mooka": {
+"opened": "1912-04-01",
+"wd": "Q6907305"
+},
+"tokyo.kita_moka": {
+"opened": "1955-04-01",
+"wd": "Q6417569"
+},
+"tokyo.nishidai_mooka": {
+"opened": "1913-07-11",
+"wd": "Q337972"
+},
+"tokyo.kitayama": {
+"opened": "1989-03-11",
+"wd": "Q6417936"
+},
+"tokyo.mashiko": {
+"opened": "1913-07-11",
+"wd": "Q6783153"
+},
+"tokyo.nanai": {
+"opened": "1913-07-11",
+"wd": "Q6962361"
+},
+"tokyo.tatara_mooka": {
+"opened": "1955-04-01",
+"wd": "Q7687886"
+},
+"tokyo.ichihana": {
+"opened": "1920-12-15",
+"wd": "Q5986130",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.sasaharada": {
+"opened": "1992-03-14",
+"wd": "Q7424980"
+},
+"tokyo.ten_yaba": {
+"opened": "1992-03-14",
+"wd": "Q7699102"
+},
+"tokyo.motegi": {
+"opened": "1920-12-15",
+"wd": "Q6917169"
+},
+"tokyo.nishi_hanyu": {
+"opened": "1981-09-01",
+"wd": "Q7040342"
+},
+"tokyo.shingo": {
+"opened": "1921-04-01",
+"wd": "Q7497502"
+},
+"tokyo.bushu_araki": {
+"opened": "1921-04-01",
+"wd": "Q5001622",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.higashi_gyoda": {
+"opened": "1932-11-20",
+"wd": "Q5753524"
+},
+"tokyo.gyodashi": {
+"opened": "1921-04-01",
+"wd": "Q5625685",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.mochida": {
+"opened": "1924-11-15",
+"wd": "Q3701544"
+},
+"tokyo.socio_distribution_center": {
+"opened": "2017-04-01",
+"wd": "Q28105552"
+},
+"tokyo.kami_kumagaya": {
+"opened": "1933-04-01",
+"wd": "Q6357161"
+},
+"tokyo.hirose_yacho_no_mori": {
+"opened": "2003-03-27",
+"wd": "Q5770745"
+},
+"tokyo.oaso": {
+"opened": "1901-10-07",
+"wd": "Q3701525"
+},
+"tokyo.aketo": {
+"opened": "1985-03-14",
+"wd": "Q4700660"
+},
+"tokyo.takekawa": {
+"opened": "1901-10-07",
+"wd": "Q7677997"
+},
+"tokyo.fukaya_hanazono": {
+"opened": "2018-10-20",
+"wd": "Q30302602"
+},
+"tokyo.omaeda": {
+"opened": "1901-10-07",
+"wd": "Q7089376",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.sakurazawa": {
+"opened": "1989-04-01",
+"wd": "Q3701568"
+},
+"tokyo.hagure": {
+"opened": "1903-04-01",
+"wd": "Q3701668",
+"toilet": {
+"m": 45
+}
+},
+"tokyo.higuchi_chichibu": {
+"opened": "1911-09-14",
+"wd": "Q11542163"
+},
+"tokyo.nogami": {
+"opened": "1911-09-14",
+"wd": "Q3701473",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.nagatoro": {
+"opened": "1911-09-14",
+"wd": "Q8013090",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kami_nagatoro": {
+"opened": "1915-12-29",
+"wd": "Q3701538"
+},
+"tokyo.oyahana": {
+"opened": "1914-10-27",
+"wd": "Q7116209"
+},
+"tokyo.minano": {
+"opened": "1914-10-27",
+"wd": "Q6863174"
+},
+"tokyo.wado_kuroya": {
+"opened": "1914-10-27",
+"wd": "Q7959369",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.onohara": {
+"opened": "1914-10-27",
+"wd": "Q8081669",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.chichibu": {
+"opened": "1914-10-27",
+"wd": "Q5096049"
+},
+"tokyo.ohanabatake": {
+"opened": "1917-09-27",
+"wd": "Q7080615",
+"toilet": {
+"m": 130
+}
+},
+"tokyo.kagemori": {
+"opened": "1917-09-27",
+"wd": "Q3701498"
+},
+"tokyo.urayamaguchi": {
+"opened": "1930-03-15",
+"wd": "Q3701527",
+"toilet": {
+"m": 80
+}
+},
+"tokyo.bushu_nakagawa": {
+"opened": "1930-03-15",
+"wd": "Q3701401"
+},
+"tokyo.bushu_hino": {
+"opened": "1930-03-15",
+"wd": "Q3701398",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.shiroku": {
+"opened": "1930-03-15",
+"wd": "Q3701539"
+},
+"tokyo.mitsumineguchi": {
+"opened": "1930-03-15",
+"wd": "Q5969031",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.minami_takasaki": {
+"opened": "1935-09-09",
+"wd": "Q11408788",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.sanonowatashi": {
+"opened": "2014-12-22",
+"wd": "Q17220552",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.negoya": {
+"opened": "1926-06-01",
+"wd": "Q11536283",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.takasaki_station_of_commerce_pre_university": {
+"opened": "2002-03-17",
+"wd": "Q11669741",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.yamana": {
+"opened": "1897-05-05",
+"wd": "Q11467648",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.nishi_yamana": {
+"opened": "1930-06-15",
+"wd": "Q11627819",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.maniwa": {
+"opened": "1897-05-05",
+"wd": "Q11667961",
+"toilet": {
+"m": 15,
+"wheelchair": true
+}
+},
+"tokyo.yoshii": {
+"opened": "1897-05-05",
+"wd": "Q11412619",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.nishi_yoshii": {
+"opened": "1971-12-15",
+"wd": "Q11627403",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.joshu_niiya": {
+"opened": "1915-07-31",
+"wd": "Q11358976",
+"toilet": {
+"m": 30,
+"wheelchair": true
+}
+},
+"tokyo.joshu_fukushima": {
+"opened": "1897-05-05",
+"wd": "Q11358979",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.higashi_tomioka": {
+"opened": "1990-04-01",
+"wd": "Q11526643",
+"toilet": {
+"m": 75
+}
+},
+"tokyo.joshu_tomioka": {
+"opened": "1897-07-02",
+"wd": "Q11358973",
+"toilet": {
+"m": 55,
+"wheelchair": true
+}
+},
+"tokyo.nishi_tomioka": {
+"opened": "1937-10-15",
+"wd": "Q11627679",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.joshu_nanokaichi": {
+"opened": "1912-04-15",
+"wd": "Q11358971",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.joshu_ichinomiya": {
+"opened": "1897-07-02",
+"wd": "Q11358969",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.kanohara": {
+"opened": "1897-07-02",
+"wd": "Q11590900"
+},
+"tokyo.nanjai": {
+"opened": "1897-07-02",
+"wd": "Q11408406"
+},
+"tokyo.sendaira": {
+"opened": "1918-08-18",
+"wd": "Q7450197"
+},
+"tokyo.shimonita": {
+"opened": "1897-09-08",
+"wd": "Q7497006",
+"toilet": {
+"m": 45,
+"wheelchair": true
+}
+},
+"tokyo.shimo_shinden": {
+"opened": "1992-03-14",
+"wd": "Q7496933"
+},
+"tokyo.undo_koen": {
+"opened": "1989-03-29",
+"wd": "Q11640412"
+},
+"tokyo.omama": {
+"opened": "1911-04-15",
+"wd": "Q8081605",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.kami_kambai": {
+"opened": "1912-05-09",
+"wd": "Q6357152"
+},
+"tokyo.motojuku": {
+"opened": "1989-03-29",
+"wd": "Q6918021"
+},
+"tokyo.mizunuma": {
+"opened": "1912-09-05",
+"wd": "Q6884893",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.hanawa": {
+"opened": "1912-12-31",
+"wd": "Q5646950"
+},
+"tokyo.konaka": {
+"opened": "1960-11-18",
+"wd": "Q6428729",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.godo": {
+"opened": "1912-09-05",
+"wd": "Q5627753"
+},
+"tokyo.sori": {
+"opened": "1912-12-31",
+"wd": "Q7667614",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.haramuko": {
+"opened": "1912-12-31",
+"wd": "Q5654104"
+},
+"tokyo.tsudo": {
+"opened": "1912-12-31",
+"wd": "Q7850448",
+"toilet": {
+"m": 5
+}
+},
+"tokyo.ashio": {
+"opened": "1912-12-31",
+"wd": "Q4805122"
+},
+"tokyo.mato": {
+"opened": "1914-11-01",
+"wd": "Q6792161",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.kanashima": {
+"opened": "1945-01-02",
+"wd": "Q6360686",
+"toilet": {
+"m": 35
+}
+},
+"tokyo.ubashima": {
+"opened": "1959-02-10",
+"wd": "Q7876424"
+},
+"tokyo.onogami": {
+"opened": "1945-11-20",
+"wd": "Q7094460",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.onogami_onsen": {
+"opened": "1992-03-14",
+"wd": "Q7094463"
+},
+"tokyo.ichishiro": {
+"opened": "1945-11-20",
+"wd": "Q5986324",
+"toilet": {
+"m": 25
+}
+},
+"tokyo.nakanojo": {
+"opened": "1945-01-02",
+"wd": "Q6960282",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.gunma_haramachi": {
+"opened": "1945-08-05",
+"wd": "Q5618867",
+"toilet": {
+"m": 10
+}
+},
+"tokyo.gobara": {
+"opened": "1946-04-20",
+"wd": "Q5627747",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.yagura": {
+"opened": "1959-11-10",
+"wd": "Q8046763"
+},
+"tokyo.iwashima": {
+"opened": "1945-01-02",
+"wd": "Q6100736",
+"toilet": {
+"m": 10,
+"wheelchair": true
+}
+},
+"tokyo.kawarayu_onsen": {
+"opened": "1946-04-20",
+"wd": "Q6379693"
+},
+"tokyo.naganohara_kusatsuguchi": {
+"opened": "1945-01-02",
+"wd": "Q6958449",
+"toilet": {
+"m": 105,
+"wheelchair": true
+}
+},
+"tokyo.gunma_otsu": {
+"opened": "1971-03-07",
+"wd": "Q5618868"
+},
+"tokyo.haneo": {
+"opened": "1971-03-07",
+"wd": "Q11610220"
+},
+"tokyo.fukurogura": {
+"opened": "1971-03-07",
+"wd": "Q5507710"
+},
+"tokyo.manza_kazawaguchi": {
+"opened": "1971-03-07",
+"wd": "Q6753421"
+},
+"tokyo.omae": {
+"opened": "1971-03-07",
+"wd": "Q3971398"
+},
+"tokyo.tsuruta": {
+"opened": "1902-09-13",
+"wd": "Q1305535"
+},
+"tokyo.kanuma": {
+"opened": "1890-06-01",
+"wd": "Q6365667"
+},
+"tokyo.fubasami": {
+"opened": "1890-06-01",
+"wd": "Q5506909"
+},
+"tokyo.shimotsuke_osawa": {
+"opened": "1929-11-01",
+"wd": "Q7497018"
+},
+"tokyo.imaichi": {
+"opened": "1890-08-01",
+"wd": "Q8190599"
+},
+"tokyo.nikko": {
+"opened": "1890-08-01",
+"wd": "Q1048777",
+"toilet": {
+"m": 20
+}
+},
+"tokyo.daiyamuko": {
+"opened": "1917-01-02",
+"wd": "Q5209838"
+},
+"tokyo.okuwa": {
+"opened": "1917-01-02",
+"wd": "Q8081590"
+},
+"tokyo.shin_takatoku": {
+"opened": "1917-11-01",
+"wd": "Q7497134"
+},
+"tokyo.kosagoe": {
+"opened": "1924-11-11",
+"wd": "Q6432945",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.tobu_world_square": {
+"opened": "2017-07-22",
+"wd": "Q27923776",
+"toilet": {
+"m": 115,
+"wheelchair": true
+}
+},
+"tokyo.kinugawa_onsen": {
+"opened": "1919-03-17",
+"wd": "Q6414419",
+"toilet": {
+"m": 140
+}
+},
+"tokyo._tobu_kinugawa": {
+"opened": "1939-05-01",
+"wd": "Q6414416",
+"toilet": {
+"m": 80
+}
+},
+"tokyo._tobu_kinugawa_2": {
+"opened": "1919-12-28",
+"wd": "Q7497085"
+},
+"tokyo.shimotsuke_hanaoka": {
+"opened": "1934-08-15",
+"wd": "Q7497017"
+},
+"tokyo.niita": {
+"opened": "1923-04-15",
+"wd": "Q7034487"
+},
+"tokyo.konoyama": {
+"opened": "1934-08-15",
+"wd": "Q6455244"
+},
+"tokyo.ogane": {
+"opened": "1923-04-15",
+"wd": "Q8081465",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.kobana": {
+"opened": "1934-08-15",
+"wd": "Q6424264"
+},
+"tokyo.taki": {
+"opened": "1954-06-01",
+"wd": "Q7678283"
+},
+"tokyo.karasuyama": {
+"opened": "1923-04-15",
+"wd": "Q6368662"
+},
+"tokyo.kai_koizumi": {
+"opened": "1933-07-29",
+"wd": "Q3525778",
+"toilet": {
+"m": 105
+}
+},
+"tokyo.kai_oizumi": {
+"opened": "1933-07-29",
+"wd": "Q3558352"
+},
+"tokyo.kiyasato": {
+"opened": "1933-07-29",
+"wd": "Q6419072",
+"toilet": {
+"m": 65
+}
+},
+"tokyo.nobeyama": {
+"opened": "1935-11-29",
+"wd": "Q3616013"
+},
+"tokyo.shinano_kawakami": {
+"opened": "1925-04-14",
+"wd": "Q7497257"
+},
+"tokyo.saku_hirose": {
+"opened": "1935-01-16",
+"wd": "Q7403127"
+},
+"tokyo.saku_uminokuchi": {
+"opened": "1932-12-27",
+"wd": "Q7403128"
+},
+"tokyo.umijiri": {
+"opened": "1932-12-27",
+"wd": "Q7881572"
+},
+"tokyo.matsubarako": {
+"opened": "1932-12-27",
+"wd": "Q6788020"
+},
+"tokyo.koumi": {
+"opened": "1919-03-11",
+"wd": "Q6434616"
+},
+"tokyo.managashi": {
+"opened": "1919-03-11",
+"wd": "Q6746622"
+},
+"tokyo.takaiwa": {
+"opened": "1919-03-11",
+"wd": "Q7677090"
+},
+"tokyo.yachiho": {
+"opened": "1919-03-11",
+"wd": "Q8046421"
+},
+"tokyo.kaize": {
+"opened": "1919-03-11",
+"wd": "Q6348734"
+},
+"tokyo.haguroshita": {
+"opened": "1915-12-25",
+"wd": "Q5638848"
+},
+"tokyo.aonuma": {
+"opened": "1915-12-08",
+"wd": "Q4778718",
+"toilet": {
+"m": 15
+}
+},
+"tokyo.usuda": {
+"opened": "1915-12-28",
+"wd": "Q7902246"
+},
+"tokyo.tatsuokajo": {
+"opened": "1915-12-08",
+"wd": "Q7688330"
+},
+"tokyo.otabe": {
+"opened": "1952-05-01",
+"wd": "Q8081739"
+},
+"tokyo.nakagomi": {
+"opened": "1915-08-08",
+"wd": "Q6960151"
+},
+"tokyo.namezu": {
+"opened": "1916-06-06",
+"wd": "Q6961680"
+},
+"tokyo.kita_nakagomi": {
+"opened": "1915-08-08",
+"wd": "Q6417576"
+},
+"tokyo.iwamurada": {
+"opened": "1915-08-08",
+"wd": "Q6100527",
+"toilet": {
+"m": 40
+}
+},
+"tokyo.sakudaira": {
+"opened": "1997-10-01",
+"wd": "Q1188565",
+"toilet": {
+"m": 50
+}
+},
+"tokyo.nakasato": {
+"opened": "1915-08-08",
+"wd": "Q6960311"
+},
+"tokyo.misato_koumi": {
+"opened": "1988-12-01",
+"wd": "Q6875171"
+},
+"tokyo.mitsuoka": {
+"opened": "1925-04-14",
+"wd": "Q6883336"
+},
+"tokyo.otome": {
+"opened": "1915-08-08",
+"wd": "Q7108977",
+"toilet": {
+"m": 195
+}
+},
+"tokyo.higashi_komoro": {
+"opened": "1952-07-10",
+"wd": "Q11526660"
+},
+"tokyo.komoro": {
+"opened": "1888-12-15",
+"wd": "Q6428516",
+"toilet": {
+"m": 120,
+"wheelchair": true
+}
+},
+"tokyo.karuizawa": {
+"opened": "1888-12-01",
+"wd": "Q1064215",
+"toilet": {
+"m": 90,
+"wheelchair": true
+}
+},
+"tokyo.naka_karuizawa": {
+"opened": "1910-07-15",
+"wd": "Q11367191",
+"toilet": {
+"m": 75,
+"wheelchair": true
+}
+},
+"tokyo.shinano_oiwake": {
+"opened": "1909-06-25",
+"wd": "Q7497263",
+"toilet": {
+"m": 95
+}
+},
+"tokyo.miyota": {
+"opened": "1888-12-01",
+"wd": "Q11488783",
+"toilet": {
+"m": 60
+}
+},
+"tokyo.hirahara": {
+"opened": "1921-10-10",
+"wd": "Q5768877"
+},
+"tokyo.shigeno": {
+"opened": "1923-10-01",
+"wd": "Q7496352"
+},
+"tokyo.tanaka": {
+"opened": "1888-12-01",
+"wd": "Q7682253"
+},
+"tokyo.oya": {
+"opened": "1896-01-20",
+"wd": "Q8081801",
+"toilet": {
+"m": 20,
+"wheelchair": true
+}
+},
+"tokyo.shinano_kokubunji": {
+"opened": "2002-03-29",
+"wd": "Q7497258"
+},
+"tokyo.ueda": {
+"opened": "1888-08-15",
+"wd": "Q1071375",
+"toilet": {
+"m": 30
+}
+},
+"tokyo.nishi_ueda": {
+"opened": "1920-06-01",
+"wd": "Q7040439"
+},
+"tokyo.tekuno_sakaki": {
+"opened": "1999-04-01",
+"wd": "Q7695516"
+},
+"tokyo.sakaki": {
+"opened": "1888-08-15",
+"wd": "Q7402787"
+},
+"tokyo.togura": {
+"opened": "1912-02-11",
+"wd": "Q11496243",
+"toilet": {
+"m": 30
+}
+}
+}
+}
