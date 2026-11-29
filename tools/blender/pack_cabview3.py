@@ -1,6 +1,6 @@
 """Packs the 3D cab view (tools/blender/cabview3.py: the scenes; cabview2.py:
 the masts and wires, the passing trains) for the app. Each picture is taken
-down to two thirds (512 x 213): finer pixels than the trip view's 384-wide
+down to 448 x 187: finer pixels than the trip view's 384-wide
 grid, so the detail of the textures stays.
 
   assets/art/train3d/cab3_{scene}_{part}.webp   64 frames, 8 across
@@ -19,7 +19,8 @@ from PIL import Image
 
 SRC = sys.argv[1]
 OUT = "assets/art/train3d"
-W, H = 512, 213
+# 448 wide and 64 colours: a third lighter than 512 / 96, the difference hard to see.
+W, H = 448, 187
 FRAMES, COLS = 64, 8
 PASS_FRAMES, PASS_COLS = 28, 7
 SCENES = ["city", "town", "oldtown", "country", "seaside", "mountain"]
@@ -30,7 +31,7 @@ _palettes = {}
 
 
 def palette(prefix):
-    """One palette for a whole loop (no flicker between frames): 96 colours from
+    """One palette for a whole loop (no flicker between frames): 64 colours from
     a few of its frames, like the station pictures' limited paint box."""
     if prefix not in _palettes:
         n = len([f for f in os.listdir(SRC) if f.startswith(prefix + "_")])
@@ -39,7 +40,7 @@ def palette(prefix):
         strip = Image.new("RGB", (W, H * len(pick)))
         for i, im in enumerate(pick):
             strip.paste(im, (0, i * H))
-        _palettes[prefix] = strip.quantize(96, method=Image.Quantize.MEDIANCUT)
+        _palettes[prefix] = strip.quantize(64, method=Image.Quantize.MEDIANCUT)
     return _palettes[prefix]
 
 
@@ -66,7 +67,7 @@ def sheet(prefix, frames, cols, out_name):
     return True
 
 
-meta = {"w": W, "h": H, "frames": FRAMES, "cols": COLS, "metres": 120.0, "horizon": 106,
+meta = {"w": W, "h": H, "frames": FRAMES, "cols": COLS, "metres": 120.0, "horizon": 93,
         "scenes": [], "pass": {"frames": PASS_FRAMES, "cols": PASS_COLS, "liveries": []}}
 # The scenes by day and by night only: the app paints the evening over the day
 # frames (each scene's frames are the heavy part of the app's pictures).
