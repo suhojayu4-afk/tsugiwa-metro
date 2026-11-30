@@ -1077,4 +1077,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fareIcPartly => 'IC cards may not work all the way';
+
+  @override
+  String nearestFar(String station, String km) {
+    return 'Nearest station $station: $km km';
+  }
 }

@@ -1057,4 +1057,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fareIcPartly => '일부 구간 IC카드 불가할 수 있어요';
+
+  @override
+  String nearestFar(String station, String km) {
+    return '가장 가까운 역 $station까지 ${km}km';
+  }
 }

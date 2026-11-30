@@ -124,9 +124,10 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       messenger.showSnackBar(SnackBar(content: Text(t.locationOff)));
       return;
     }
-    final near = nearestStation(widget.city, fix.lat, fix.lng);
+    // Anywhere on the map, not only by a station: the user finds the way from there.
+    final near = nearestStation(widget.city, fix.lat, fix.lng, maxMeters: _meReach);
     final stops = near == null ? const <MapStop>[] : _map!.stopsOf(near.station.id);
-    final place = placeOnMap(widget.city, _map!, fix.lat, fix.lng);
+    final place = placeOnMap(widget.city, _map!, fix.lat, fix.lng, maxMeters: _meReach);
     if (near == null || stops.isEmpty || place == null) {
       // Somewhere else: no marker on this city's map.
       _meFixes?.cancel();
@@ -144,10 +145,20 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     // The user's own spot in the middle, the nearest station beside it.
     final s = math.min(math.max(_scale, 1.4), _maxScaleAt(place.position));
     _animateTo(_matrixFor(place.position, s));
+    final name = near.station.name.of(langOf(context));
     messenger.showSnackBar(
-      SnackBar(content: Text(t.nearestFound(near.station.name.of(langOf(context)), near.meters.round()))),
+      SnackBar(
+        content: Text(
+          near.meters <= 3000
+              ? t.nearestFound(name, near.meters.round())
+              : t.nearestFar(name, (near.meters / 1000).toStringAsFixed(1)),
+        ),
+      ),
     );
   }
+
+  /// How far from the city's stations the user is still shown on its map.
+  static const _meReach = 60000.0;
 
   /// Keeps the marker where the user is and turned the way the phone
   /// points, while the map is open.
@@ -155,7 +166,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     final map = _map;
     if (map == null) return;
     _meFixes ??= Services.location.watch().listen((fix) {
-      final place = placeOnMap(widget.city, map, fix.lat, fix.lng);
+      final place = placeOnMap(widget.city, map, fix.lat, fix.lng, maxMeters: _meReach);
       if (!mounted || place == null) return;
       setState(() {
         _me = place;

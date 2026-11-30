@@ -299,5 +299,6 @@
   "fareWithExpress": "특급 자유석 포함 약 {total}엔 (운임 {fare}엔)",
   "fareIcYes": "ICOCA 사용 가능",
   "fareIcNo": "IC카드 불가 · 표를 사세요",
-  "fareIcPartly": "일부 구간 IC카드 불가할 수 있어요"
+  "fareIcPartly": "일부 구간 IC카드 불가할 수 있어요",
+  "nearestFar": "가장 가까운 역 {station}까지 {km}km"
 }

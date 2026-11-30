@@ -299,5 +299,6 @@
   "fareWithExpress": "About ¥{total} with the express (fare ¥{fare})",
   "fareIcYes": "ICOCA OK",
   "fareIcNo": "No IC cards: buy a ticket",
-  "fareIcPartly": "IC cards may not work all the way"
+  "fareIcPartly": "IC cards may not work all the way",
+  "nearestFar": "Nearest station {station}: {km} km"
 }

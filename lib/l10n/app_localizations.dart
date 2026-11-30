@@ -1857,6 +1857,12 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'一部ICカード不可かも'**
   String get fareIcPartly;
+
+  /// No description provided for @nearestFar.
+  ///
+  /// In ja, this message translates to:
+  /// **'最寄りの{station}駅まで {km}km'**
+  String nearestFar(String station, String km);
 }
 
 class _AppLocalizationsDelegate

@@ -774,5 +774,7 @@
   "@fareWithExpress": {"placeholders": {"total": {"type": "String"}, "fare": {"type": "String"}}},
   "fareIcYes": "ICOCA使える",
   "fareIcNo": "ICカード不可・きっぷを",
-  "fareIcPartly": "一部ICカード不可かも"
+  "fareIcPartly": "一部ICカード不可かも",
+  "nearestFar": "最寄りの{station}駅まで {km}km",
+  "@nearestFar": {"placeholders": {"station": {"type": "String"}, "km": {"type": "String"}}}
 }
