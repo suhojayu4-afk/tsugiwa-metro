@@ -445,8 +445,10 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     final w = b.max.dx - b.min.dx + 50, h = b.max.dy - b.min.dy + 60;
     // A phone held upright: fill the height (all of Kanto top to bottom) and
     // let the sides be panned, instead of a thin band in the middle.
-    // Tottori, long and thin, fits across instead.
-    final across = math.min((vp.width - 150) / w, (vp.height - 190) / h);
+    // Tottori, long and thin, fits across instead (with room for Sakaiminato's
+    // name on the west and the map buttons on the east).
+    final marginX = widget.city.id == 'tokyo' ? 150.0 : 175.0;
+    final across = math.min((vp.width - marginX) / w, (vp.height - 190) / h);
     final fit = vp.height > vp.width && widget.city.id == 'tokyo' ? (vp.height - 190) / h : across;
     return math.max(fit, _minScaleIn());
   }
@@ -462,16 +464,17 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     // prefecture fits across. Tokyo keeps its limits.
     final o = map.outer;
     if (widget.city.id == 'tokyo' || o == null || vp == null || vp.width <= 0) return a;
-    // Above the outer picture its sea goes on (see the ground painter).
+    // Where open sea lies all along the north, it goes on above the outer picture.
+    final sea = hasNorthSea(widget.city.id) ? outerReach : 0.0;
     final room = Rect.fromLTRB(
       o.origin.dx,
-      o.origin.dy - outerReach,
+      o.origin.dy - sea,
       map.size.width - o.origin.dx,
       map.size.height - o.origin.dy,
     );
     // Wide enough that "fit all" shows every line left of the map buttons
-    // (else the least zoom keeps the east end, Tottori station, under them).
-    final needW = (b.max.dx - b.min.dx + 50) * vp.width / math.max(1.0, vp.width - 175);
+    // and Sakaiminato's name on the west (else the least zoom cuts them).
+    final needW = (b.max.dx - b.min.dx + 50) * vp.width / math.max(1.0, vp.width - 185);
     if (a.width < needW) {
       final gx = math.min((needW - a.width) / 2, math.max(0.0, math.min(a.left - room.left, room.right - a.right)));
       a = Rect.fromLTRB(a.left - gx, a.top, a.right + gx, a.bottom);
@@ -551,9 +554,9 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     final vp = _viewport!;
     // A little below the middle, to leave room for the top bar.
     // Centred on the room left of the map buttons (a little below the top bar).
-    // Tottori: in the middle across, with room for Sakaiminato's name on the
-    // left as much as for the buttons on the right.
-    final x = widget.city.id == 'tokyo' ? (vp.width - 70) / 2 : vp.width / 2;
+    // Tottori: near the middle across, nudged slightly east so Sakaiminato's
+    // name on the left fits inside the screen while Tottori clears the buttons.
+    final x = widget.city.id == 'tokyo' ? (vp.width - 70) / 2 : vp.width / 2 + 6;
     final m = _matrixFor(center, _fitScale(), screenAt: Offset(x, vp.height / 2 + 30));
     if (animate) {
       _animateTo(m);
@@ -986,7 +989,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
                             constrained: false,
                             minScale: 0.02, // the whole of Kanto with a little round it
                             maxScale: _maxScale,
-                            boundaryMargin: const EdgeInsets.all(3000), // the surroundings reach 3000 units out
+                            boundaryMargin: const EdgeInsets.all(35000), // _keepInside holds the exact limits
                             onInteractionStart: (_) => _anim.stop(),
                             child: SizedBox(
                               width: map.size.width,
@@ -1008,6 +1011,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
                                             sets: map.tileSets,
                                             outer: _outer,
                                             outerAt: map.outer,
+                                            northSea: hasNorthSea(widget.city.id),
                                             origin: map.terrainOrigin,
                                             scale: map.terrainScale,
                                           ),
@@ -1306,6 +1310,7 @@ class _TerrainPainter extends CustomPainter {
     this.mapSize, {
     this.outer,
     this.outerAt,
+    this.northSea = false,
     this.origin = Offset.zero,
     this.scale = 2,
     this.tiles = const {},
@@ -1325,24 +1330,40 @@ class _TerrainPainter extends CustomPainter {
   final double scale;
   final ui.Image? outer;
   final ({String image, Offset origin, double scale})? outerAt;
+  final bool northSea;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (outer != null && outerAt != null) {
       final o = outer!, at = outerAt!;
+      final outerPaint = Paint()..filterQuality = FilterQuality.none;
+      final w = o.width * at.scale;
       canvas.drawImageRect(
         o,
         Rect.fromLTWH(0, 0, o.width.toDouble(), o.height.toDouble()),
-        at.origin & Size(o.width * at.scale, o.height * at.scale),
-        Paint()..filterQuality = FilterQuality.none,
+        at.origin & Size(w, o.height * at.scale),
+        outerPaint,
       );
-      // Its sea carried on above it (open sea to the north), so a tall
-      // phone can see the whole region across ("fit all").
-      final w = o.width * at.scale;
-      canvas.drawRect(
-        Rect.fromLTWH(at.origin.dx, at.origin.dy - outerReach, w, outerReach + 1),
-        Paint()..color = outerSea,
-      );
+      if (northSea) {
+        // Carry the sea northwards using the outer picture's own top sea band
+        // (flipped on alternate strips so row 0 meets row 0 with no seam).
+        canvas.drawRect(
+          Rect.fromLTWH(at.origin.dx, at.origin.dy - outerReach, w, outerReach + 1),
+          Paint()..color = outerSea,
+        );
+        final bandPx = math.min(40.0, o.height.toDouble());
+        final bandH = bandPx * at.scale;
+        final src = Rect.fromLTWH(0, 0, o.width.toDouble(), bandPx);
+        for (var k = 0, y = at.origin.dy - bandH; y + bandH > at.origin.dy - outerReach; k++, y -= bandH) {
+          final flipY = k.isEven;
+          final flipX = (k ~/ 2).isOdd;
+          canvas.save();
+          canvas.translate(flipX ? at.origin.dx + w : at.origin.dx, flipY ? y + bandH : y);
+          canvas.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+          canvas.drawImageRect(o, src, Rect.fromLTWH(0, 0, w, bandH + 0.5), outerPaint);
+          canvas.restore();
+        }
+      }
     }
     // The small overview of all Kanto (far zooms), then the loaded tiles,
     // coarse to fine (Kanto, then Tokyo) - only those near the view are loaded.
@@ -1376,7 +1397,11 @@ class _TerrainPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TerrainPainter old) =>
-      old.image != image || old.outer != outer || old.tileCount != tileCount || !identical(old.tiles, tiles);
+      old.image != image ||
+      old.outer != outer ||
+      old.northSea != northSea ||
+      old.tileCount != tileCount ||
+      !identical(old.tiles, tiles);
 }
 
 enum _Anchor { left, right, top, bottom }
@@ -2203,8 +2228,11 @@ class _MapOverlayPainter extends CustomPainter {
 double landmarksFrom(String cityId) => cityId == 'tokyo' ? 0.42 : 0.03;
 
 /// Railway companies for the chips, in the order shown.
-/// How far (map units) the outer picture's sea is carried on above it, and
-/// its colour (the top row of assets/art/tottori/map_outer.png).
+/// How far (map units) the outer picture's sea is carried on above it where a
+/// city has open sea all along the north, and its base colour.
+bool hasNorthSea(String cityId) => _northSea.contains(cityId);
+
+const _northSea = {'tottori'};
 const outerReach = 30000.0;
 const outerSea = Color(0xFF96C4E4);
 

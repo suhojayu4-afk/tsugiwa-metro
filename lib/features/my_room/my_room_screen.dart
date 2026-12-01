@@ -385,12 +385,18 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                   size: 12,
                   color: const Color(0xFFB7791F),
                 ),
+              const SizedBox(height: 4),
               // A home-screen widget (Android; iPhone later).
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
-                  icon: Icon(Icons.widgets_rounded, size: 18, color: PixelColors.ink),
-                  label: PixelText(t.widgetAdd, size: 13),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: Size.zero,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  icon: Icon(Icons.widgets_rounded, size: 16, color: PixelColors.ink),
+                  label: PixelText(t.widgetAdd, size: 12, color: PixelColors.ink),
                   onPressed: () async {
                     // Home-screen widgets are Android only for now (iPhone needs WidgetKit).
                     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {

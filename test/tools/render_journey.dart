@@ -94,10 +94,14 @@ void main() {
     });
 
     Future<void> scrollShots(String name, int pages) async {
-      final list = find.byType(Scrollable);
+      final states = tester
+          .stateList<ScrollableState>(find.byType(Scrollable))
+          .where((s) => s.position.axis == Axis.vertical)
+          .toList();
+      if (states.isEmpty) return;
+      final pos = states.first.position;
       for (var p = 1; p <= pages; p++) {
-        if (list.evaluate().isEmpty) return;
-        await tester.drag(list.first, const Offset(0, -700), warnIfMissed: false);
+        pos.jumpTo((pos.pixels + 560).clamp(0.0, pos.maxScrollExtent));
         await settle(25);
         await save('${name}_$p');
       }
@@ -122,7 +126,10 @@ void main() {
     }
     if (await tapText('MY')) {
       await save('3_my');
-      await scrollShots('3_my', 2);
+      await scrollShots('3_my', 1);
+      if (await tapText('전철')) {
+        await save('3_my_2');
+      }
     }
   });
 }

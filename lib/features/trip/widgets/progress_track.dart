@@ -295,6 +295,7 @@ class MiniTrainArt {
     this.leadExpress,
     this.leadExpressStripe,
     this.midExpress,
+    this.midExpressElectric,
     this.midExpressStripe,
   );
   final ui.Image lead;
@@ -305,10 +306,11 @@ class MiniTrainArt {
   /// The middle car with no pantograph (a line without wires).
   final ui.Image midDiesel;
 
-  /// The limited express's cab and car.
+  /// The limited express's cab and car (with or without a pantograph).
   final ui.Image leadExpress;
   final ui.Image leadExpressStripe;
   final ui.Image midExpress;
+  final ui.Image midExpressElectric;
   final ui.Image midExpressStripe;
 
   /// Set once [load] has finished.
@@ -324,9 +326,16 @@ class MiniTrainArt {
 
     final r = await Future.wait([
       for (final n in ['lead', 'lead_stripe', 'mid', 'mid_stripe', 'mid_diesel']) get(n),
-      for (final n in ['lead_express', 'lead_express_stripe', 'mid_express', 'mid_express_stripe']) get(n),
+      for (final n in [
+        'lead_express',
+        'lead_express_stripe',
+        'mid_express',
+        'mid_express_electric',
+        'mid_express_stripe',
+      ])
+        get(n),
     ]);
-    return ready = MiniTrainArt(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
+    return ready = MiniTrainArt(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]);
   }();
 }
 
@@ -375,7 +384,7 @@ class _MiniTrainPainter extends CustomPainter {
     // The gangway between the cars.
     canvas.drawRect(Rect.fromLTWH(gap - 1, top + 6, 3, 6), Paint()..color = const Color(0xFF2A2C36));
     if (express) {
-      car(a.midExpress, a.midExpressStripe, 0, bob > 0.7 ? 1 : 0);
+      car(electric ? a.midExpressElectric : a.midExpress, a.midExpressStripe, 0, bob > 0.7 ? 1 : 0);
       car(a.leadExpress, a.leadExpressStripe, gap + 1, bob < -0.7 ? 1 : 0);
     } else {
       car(electric ? a.mid : a.midDiesel, a.midStripe, 0, bob > 0.7 ? 1 : 0);

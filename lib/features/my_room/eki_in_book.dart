@@ -29,7 +29,7 @@ import '../../data/models/station.dart';
 
 // ---------------------------------------------------------------- strings
 
-const ekiInTitle = LocalizedText({'ja': '駅印帳', 'ko': '역인첩', 'en': 'Station Seal Book'});
+const ekiInTitle = LocalizedText({'ja': '駅印帳', 'ko': '역 도장첩', 'en': 'Station Seal Book'});
 const ekiInEmpty = LocalizedText({
   'ja': 'まだ駅印がありません。\n駅に着くと、ここに一枚ずつ増えていきます。',
   'ko': '아직 역인이 없어요.\n역에 도착하면 여기에 한 장씩 늘어나요.',

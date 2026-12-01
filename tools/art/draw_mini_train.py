@@ -6,7 +6,7 @@ and on the leading car a raked windscreen and a headlight. The line's stripe
 is a separate white mask the app paints in the line's colour.
 
   python tools/art/draw_mini_train.py [out_dir]
-  -> mini_car_{lead,mid,mid_diesel,lead_express,mid_express}.png and _stripe masks
+  -> mini_car_{lead,mid,mid_diesel,lead_express,mid_express,mid_express_electric}.png and _stripe masks
 """
 
 import os
@@ -197,14 +197,17 @@ def lead():
     return g
 
 
-def mid_express():
+def mid_express(pantograph_up=False):
     """A limited express car: one door at the end, a long band of windows,
-    no pantograph (the San'in expresses are diesels)."""
+    and a pantograph when the express runs under wires (Yakumo)."""
     g = blank()
     body(g, 0, W - 1)
     door(g, 3)
     window(g, 10, 36, people=(12, 17, 22, 27, 33))
-    roof_unit(g, 7, 10)
+    if pantograph_up:
+        pantograph(g, 9)
+    else:
+        roof_unit(g, 7, 10)
     roof_unit(g, 20, 27)
     under(g, 0, W - 1)
     bogie(g, 8)
@@ -249,7 +252,7 @@ def lead_express():
     return g
 
 
-def save(g, name):
+def save(g, name, stripe=True):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     st = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for y in range(H):
@@ -261,12 +264,14 @@ def save(g, name):
             if c == "S":
                 st.putpixel((x, y), (255, 255, 255, 255))
     im.save(os.path.join(OUT, f"mini_car_{name}.png"))
-    st.save(os.path.join(OUT, f"mini_car_{name}_stripe.png"))
+    if stripe:
+        st.save(os.path.join(OUT, f"mini_car_{name}_stripe.png"))
 
 
 save(mid(), "mid")
-save(mid(pantograph_up=False), "mid_diesel")
+save(mid(pantograph_up=False), "mid_diesel", stripe=False)
 save(lead(), "lead")
 save(mid_express(), "mid_express")
+save(mid_express(pantograph_up=True), "mid_express_electric", stripe=False)
 save(lead_express(), "lead_express")
 print("ok")
