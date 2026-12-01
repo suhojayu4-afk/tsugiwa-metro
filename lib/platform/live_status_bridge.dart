@@ -80,6 +80,9 @@ abstract class LiveStatusBridge {
 
   /// One stop before the destination, or arrived: a one-off buzz alert.
   Future<void> alert(LivePhase kind, LiveStatus status);
+
+  /// One stop before a change: a buzz and "change to [line] at [station]".
+  Future<void> alertTransfer(String station, String line, LiveStatus status);
   Future<void> end(LiveStatus status, {bool arrived = false});
 
   /// The user tapped 終了 on the notification.
@@ -94,6 +97,9 @@ class NoopLiveStatusBridge implements LiveStatusBridge {
   Future<void> update(LiveStatus status) async {}
   @override
   Future<void> alert(LivePhase kind, LiveStatus status) async {}
+
+  @override
+  Future<void> alertTransfer(String station, String line, LiveStatus status) async {}
   @override
   Future<void> end(LiveStatus status, {bool arrived = false}) async {}
   @override
@@ -150,6 +156,17 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
       'kind': arrived ? 'arrived' : 'approaching',
       'title': arrived ? t.alertArrivedTitle(status.destination) : t.alertApproachTitle(status.destination),
       'text': arrived ? t.alertArrivedBody : t.alertApproachBody,
+      'color': status.lineColor.toARGB32(),
+    });
+  }
+
+  @override
+  Future<void> alertTransfer(String station, String line, LiveStatus status) async {
+    final t = lookupAppLocalizations(Locale(status.lang));
+    await _call('alert', {
+      'kind': 'approaching',
+      'title': t.alertTransferTitle(station),
+      'text': t.alertTransferBody(line),
       'color': status.lineColor.toARGB32(),
     });
   }

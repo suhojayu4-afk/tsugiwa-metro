@@ -1,5 +1,3 @@
-import 'eki_in_book.dart';
-
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -329,12 +327,11 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                 onTap: () => _editPlate(lang),
               ),
               const SizedBox(height: 10),
+              // Four doors: the stamps (and the seal book inside), the trains
+              // seen, the postcards, and sharing. The name plate is edited by
+              // tapping the picture; the widget sits with the coin lines below.
               Row(
                 children: [
-                  Expanded(
-                    child: _ActionChip(icon: Icons.edit_rounded, label: t.plateEdit, onTap: () => _editPlate(lang)),
-                  ),
-                  const SizedBox(width: 8),
                   Expanded(
                     child: _ActionChip(
                       icon: Icons.approval_rounded,
@@ -347,55 +344,11 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _ActionChip(
-                      icon: Icons.ios_share_rounded,
-                      label: t.shareOpen,
-                      onTap: () =>
-                          _sheet(ShareCardSheet(city: widget.city, plate: _plate(lang), lineColor: myDefaultLine)),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: _ActionChip(
-                      icon: Icons.widgets_rounded,
-                      label: t.widgetAdd,
-                      onTap: () async {
-                        // Home-screen widgets are Android only for now (iPhone needs WidgetKit).
-                        if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_widgetSoon.of(lang))));
-                          return;
-                        }
-                        final kind = await _chooseWidget(t);
-                        if (kind == null || !context.mounted) return;
-                        if (await Services.homeWidget.requestPin(kind: kind) || !context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.widgetManual)));
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: _ActionChip(
                       icon: Icons.train_rounded,
                       label: trainDexTitle.of(lang),
                       onTap: () =>
                           Navigator.of(context)
                               .push(MaterialPageRoute<void>(builder: (_) => TrainDexScreen(city: widget.city))),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  // 駅印帳: the stamps as a 御朱印帳-style book.
-                  Expanded(
-                    child: _ActionChip(
-                      icon: Icons.menu_book_rounded,
-                      label: _ekiInTitle.of(lang),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => EkiInBookScreen(city: widget.city, stamps: _store.stamps),
-                        ),
-                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -409,6 +362,15 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                               .push(MaterialPageRoute<void>(builder: (_) => AlbumScreen(city: widget.city))),
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _ActionChip(
+                      icon: Icons.ios_share_rounded,
+                      label: t.shareOpen,
+                      onTap: () =>
+                          _sheet(ShareCardSheet(city: widget.city, plate: _plate(lang), lineColor: myDefaultLine)),
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 10),
@@ -416,6 +378,31 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                 t.myEarnRules(rules.perTrip, rules.firstVisit, rules.firstTripOfDay),
                 size: 12,
                 color: PixelColors.muted,
+              ),
+              if (_store.starterLeft > 0)
+                PixelText(
+                  t.myStarterRule(_store.starterLeft, rules.starterBonus),
+                  size: 12,
+                  color: const Color(0xFFB7791F),
+                ),
+              // A home-screen widget (Android; iPhone later).
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  icon: Icon(Icons.widgets_rounded, size: 18, color: PixelColors.ink),
+                  label: PixelText(t.widgetAdd, size: 13),
+                  onPressed: () async {
+                    // Home-screen widgets are Android only for now (iPhone needs WidgetKit).
+                    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_widgetSoon.of(lang))));
+                      return;
+                    }
+                    final kind = await _chooseWidget(t);
+                    if (kind == null || !context.mounted) return;
+                    if (await Services.homeWidget.requestPin(kind: kind) || !context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.widgetManual)));
+                  },
+                ),
               ),
               // A friend's invite code (from their share card): coins, once.
               if (!_store.inviteUsed)
@@ -982,5 +969,3 @@ const _widgetSoon = LocalizedText({
   'ko': 'iPhone 홈 화면 위젯은 준비 중이에요. 조금만 기다려 주세요 🚃',
   'en': 'Home screen widgets for iPhone are coming soon 🚃',
 });
-
-const _ekiInTitle = LocalizedText({'ja': '駅印帳', 'ko': '역 도장첩', 'en': 'Station Seal Book'});

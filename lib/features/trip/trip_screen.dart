@@ -3,6 +3,7 @@ import '../../core/localized_text.dart';
 import '../my_room/sticker_mark_sheet.dart';
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -95,6 +96,19 @@ class _TripScreenState extends State<TripScreen> {
     final t = AppLocalizations.of(context);
     final dest = c.city.station(c.plan.stops.last.stationId).name.of(langOf(context));
     _buzz();
+    if (event == TripEvent.transfer && c.transferAt != null) {
+      final stop = c.plan.stops[c.transferAt!];
+      final lang = langOf(context);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 6),
+          content: Text(
+            '${t.alertTransferTitle(c.city.station(stop.stationId).name.of(lang))}\n'
+            '${t.alertTransferBody(c.city.line(stop.transferToLineId!).name.of(lang))}',
+          ),
+        ),
+      );
+    }
     if (event == TripEvent.approaching) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -125,7 +139,7 @@ class _TripScreenState extends State<TripScreen> {
           body: PixelBackground(
             child: SafeArea(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
                 children: [
                   Row(
                     children: [
@@ -157,25 +171,25 @@ class _TripScreenState extends State<TripScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  // The train as a layered diorama: drag it to look around.
+                  const SizedBox(height: 12),
                   // At a station its のりば scene; on the way, the view from the cab.
-                  TripSceneView(
-                    city: city,
-                    stationId: plan.stops[s.currentIndex].stationId,
-                    lineId: line.id,
-                    atStation: s.atStation || s.arrived,
-                    theme: sceneryFor(city.id, line.id, s.currentIndex),
-                    electric: lineElectric(line.id),
-                    underground: sideTrainUnderground(plan, s),
-                    lineColor: line.color,
+                  // The GPS state sits on the picture.
+                  Stack(
+                    children: [
+                      TripSceneView(
+                        city: city,
+                        stationId: plan.stops[s.currentIndex].stationId,
+                        lineId: line.id,
+                        atStation: s.atStation || s.arrived,
+                        theme: sceneryFor(city.id, line.id, s.currentIndex),
+                        electric: lineElectric(line.id),
+                        underground: sideTrainUnderground(plan, s),
+                        lineColor: line.color,
+                      ),
+                      Positioned(left: 8, top: 8, child: _GpsChip(state: c.gpsState)),
+                    ],
                   ),
-                  const SizedBox(height: 16),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: _GpsChip(state: c.gpsState),
-                  ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 12),
                   if (s.arrived)
                     _ArrivedCard(
                       stationName: cur.name.of(langOf(context)),
@@ -186,104 +200,154 @@ class _TripScreenState extends State<TripScreen> {
                     )
                   else ...[
                     // Started away from the station: how far, and whether the train can be caught.
-                    if (c.approaching) ...[_ToStationCard(controller: c), const SizedBox(height: 16)],
-                    // Where the train is now, and the next stop: one card.
+                    if (c.approaching) ...[_ToStationCard(controller: c), const SizedBox(height: 12)],
+                    // Everything about the ride at a glance: where the train is, the next
+                    // stop and how soon, then the stops left, the arrival and how long.
                     PixelBox(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (!c.approaching) ...[
-                            PixelText(t.nowLabel, size: 14, color: PixelColors.muted),
-                            if (s.atStation)
-                              StationName(station: cur, size: 26)
-                            else
-                              PixelText(t.betweenStations(cur.name.ja, next!.name.ja), size: 26),
+                            Row(
+                              children: [
+                                PixelText(t.nowLabel, size: 13, color: PixelColors.muted),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: PixelText(
+                                    s.atStation
+                                        ? cur.name.of(lang)
+                                        : t.betweenStations(cur.name.of(lang), next!.name.of(lang)),
+                                    size: 17,
+                                    maxLines: 1,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
                           ],
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    PixelText(t.nextLabel, size: 14, color: line.color),
+                                    StationName(station: next!, size: 40),
+                                    if (c.toNextM case final m?)
+                                      Row(
+                                        children: [
+                                          Icon(Icons.near_me_rounded, size: 14, color: line.color),
+                                          const SizedBox(width: 4),
+                                          PixelText(distanceText(m), size: 14, color: PixelColors.muted),
+                                        ],
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              // How soon the next stop comes.
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  PixelText(t.toNextLabel, size: 12, color: PixelColors.muted),
+                                  PixelText(
+                                    _minutesText(t, plan.stops[s.nextIndex!].arriveSec - s.elapsedSec),
+                                    size: 32,
+                                    color: line.color,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                           // Waiting for a real train (Tottori): when it leaves, which one.
                           if (plan.trainLeaving(s.currentIndex) case final train?
                               when s.atStation && !c.approaching) ...[
-                            const SizedBox(height: 6),
-                            if (plan.stops[s.currentIndex].departSec - s.elapsedSec >= 30)
-                              PixelText(
-                                t.departsIn(
-                                  LineTimetable.clock(train.departMin),
-                                  ((plan.stops[s.currentIndex].departSec - s.elapsedSec) / 60).ceil(),
-                                ),
-                                size: 20,
-                                color: line.color,
-                              ),
+                            const SizedBox(height: 8),
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: () => showTrainSheet(context, city, plan.lineAt(s.currentIndex), train.run),
                               child: Row(
                                 children: [
-                                  Flexible(
+                                  Expanded(
                                     child: PixelText(
-                                      trainText(t, city, train, lang),
-                                      size: 14,
+                                      [
+                                        if (plan.stops[s.currentIndex].departSec - s.elapsedSec >= 30)
+                                          t.departsIn(
+                                            LineTimetable.clock(train.departMin),
+                                            ((plan.stops[s.currentIndex].departSec - s.elapsedSec) / 60).ceil(),
+                                          ),
+                                        trainText(t, city, train, lang),
+                                      ].join('  ·  '),
+                                      size: 13,
                                       color: PixelColors.muted,
+                                      maxLines: 2,
                                     ),
                                   ),
-                                  if (c.delayMin > 0) ...[
-                                    const SizedBox(width: 8),
-                                    PixelText(t.delayMin(c.delayMin), size: 14, color: PixelColors.danger),
-                                  ],
                                   Icon(Icons.chevron_right_rounded, size: 18, color: PixelColors.muted),
                                 ],
                               ),
                             ),
                           ],
-                          // On board a late train: say so.
-                          if (!s.atStation && c.delayMin > 0) ...[
-                            const SizedBox(height: 4),
-                            PixelText(t.delayMin(c.delayMin), size: 14, color: PixelColors.danger),
+                          if (c.delayMin > 0) ...[
+                            const SizedBox(height: 6),
+                            PixelText(t.delayMin(c.delayMin), size: 13, color: PixelColors.danger),
                           ],
-                          if (!c.approaching)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              child: Container(height: 2, color: PixelColors.soft),
-                            ),
-                          PixelText(t.nextLabel, size: 16, color: line.color),
-                          StationName(station: next!, size: 44),
-                          if (c.toNextM case final m?) ...[
-                            const SizedBox(height: 4),
-                            Row(
-                              children: [
-                                Icon(Icons.near_me_rounded, size: 16, color: line.color),
-                                const SizedBox(width: 6),
-                                PixelText(t.toNextDistance(distanceText(m)), size: 16, color: PixelColors.muted),
-                              ],
-                            ),
-                          ],
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Container(height: 2, color: PixelColors.soft),
+                          ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _Mini(label: t.remainingLabel, value: t.stopCount(s.remainingStops)),
+                              ),
+                              Expanded(
+                                child: _Mini(label: t.etaLabel, value: hm.format(_japanClock(s.eta))),
+                              ),
+                              Expanded(
+                                child: _Mini(
+                                  label: t.arriveInLabel,
+                                  value: _minutesText(t, plan.totalSec - s.elapsedSec),
+                                  color: line.color,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          ProgressTrack(
+                            plan: plan,
+                            progress: s.progress,
+                            moving: !s.atStation && !s.arrived,
+                            lineColorOf: (id) => city.line(id).color,
+                            nameOf: (i) => city.station(plan.stops[i].stationId).name.of(lang),
+                            electric: lineElectric(line.id),
+                            express: lineExpress(line.id),
+                          ),
                         ],
                       ),
                     ),
                   ],
+                  const SizedBox(height: 12),
+                  // The fare to the destination, when the city has fare tables.
+                  FareLine(city: city, route: plan.route, size: 13, boxed: true),
                   const SizedBox(height: 16),
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
+                      PixelText(t.stopsTitle, size: 15),
+                      const SizedBox(width: 8),
                       Expanded(
-                        child: _Stat(label: t.remainingLabel, value: t.stopCount(s.remainingStops)),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: _Stat(label: t.etaLabel, value: hm.format(_japanClock(s.eta))),
+                        child: PixelText(
+                          plan.timetabled ? t.realTimesNote : t.estimateNote,
+                          size: 11,
+                          color: PixelColors.muted,
+                          maxLines: 2,
+                        ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  FareLine(city: city, route: plan.route, size: 14),
-                  const SizedBox(height: 28),
-                  ProgressTrack(
-                    plan: plan,
-                    progress: s.progress,
-                    moving: !s.atStation && !s.arrived,
-                    lineColorOf: (id) => city.line(id).color,
-                  ),
                   const SizedBox(height: 8),
-                  PixelText(plan.timetabled ? t.realTimesNote : t.estimateNote, size: 13, color: PixelColors.muted),
-                  const SizedBox(height: 20),
                   PixelBox(
                     child: Column(
                       children: [
@@ -324,7 +388,7 @@ class _TripScreenState extends State<TripScreen> {
                     ),
                   ),
                   if (kDebugMode) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 20),
                     PixelText(t.testSpeed, size: 14, color: PixelColors.muted),
                     const SizedBox(height: 8),
                     Row(
@@ -345,7 +409,7 @@ class _TripScreenState extends State<TripScreen> {
                       ],
                     ),
                   ],
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
                   PixelButton(
                     expand: true,
                     color: s.arrived ? PixelColors.accent : PixelColors.card,
@@ -389,7 +453,7 @@ class _ToStationCard extends StatelessWidget {
     final left = (c.departAt.difference(DateTime.now()).inSeconds / 60).floor() + c.delayMin;
     final spare = walk == null ? null : left - walk;
     final divider = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Container(height: 2, color: PixelColors.soft),
     );
 
@@ -426,7 +490,7 @@ class _ToStationCard extends StatelessWidget {
     }
 
     return PixelBox(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -548,21 +612,25 @@ class _GpsChip extends StatelessWidget {
   }
 }
 
-class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value});
+/// "N min" for [sec] seconds from now, or "arriving" when under half a minute.
+String _minutesText(AppLocalizations t, int sec) =>
+    sec < 30 ? t.arrivingSoon : t.minutesShort(math.max(1, (sec / 60).ceil()));
+
+/// One of the three small figures in the ride card: a label over a value.
+class _Mini extends StatelessWidget {
+  const _Mini({required this.label, required this.value, this.color});
   final String label;
   final String value;
+  final Color? color;
 
   @override
-  Widget build(BuildContext context) => PixelBox(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        PixelText(label, size: 14, color: PixelColors.muted),
-        const SizedBox(height: 4),
-        PixelText(value, size: 26, maxLines: 1),
-      ],
-    ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      PixelText(label, size: 12, color: PixelColors.muted, maxLines: 1),
+      const SizedBox(height: 2),
+      PixelText(value, size: 20, color: color, maxLines: 1),
+    ],
   );
 }
 
@@ -589,7 +657,7 @@ class _StopRow extends StatelessWidget {
   final bool isLast;
   final String? transferNote;
 
-  static const _head = 38.0;
+  static const _head = 34.0;
   static const _timeW = 52.0;
   static const _railW = 28.0;
 
@@ -705,6 +773,8 @@ class _ArrivedCard extends StatelessWidget {
           if (reward != null && reward!.total > 0) ...[
             const SizedBox(height: 10),
             PixelText(t.myCoinsEarned(reward!.total), size: 22, bold: true, color: const Color(0xFFB7791F)),
+            if (reward!.starter > 0)
+              PixelText(t.myStarterBonus(reward!.starter), size: 13, color: const Color(0xFFB7791F)),
             if (reward!.limited) PixelText(t.myCoinsLimited, size: 12, color: PixelColors.muted),
           ],
           if (reward != null && reward!.stamped.isNotEmpty) ...[

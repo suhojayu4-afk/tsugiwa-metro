@@ -262,6 +262,7 @@ class GuideData {
     this.stationTips = const {},
     this.pool = const [],
     this.facts = const {},
+    this.history = const {},
   });
   final Map<String, List<StationExit>> exits;
   final List<GuideCourse> courses;
@@ -270,6 +271,10 @@ class GuideData {
 
   /// Opening day and nearest toilet of each station, where known.
   final Map<String, StationFact> facts;
+
+  /// The story of each station (`history.json`): when and how it came to be,
+  /// its old names, its nickname.
+  final Map<String, List<LocalizedText>> history;
 
   /// The exit nearest to [landmark] at [stationId], if the guide knows it.
   StationExit? exitFor(String stationId, String landmark) {
@@ -287,7 +292,11 @@ class GuideData {
     Map<String, dynamic>? tips,
     List<dynamic>? pool,
     Map<String, dynamic>? facts,
+    Map<String, dynamic>? history,
   }) => GuideData(
+    history: {
+      for (final e in (history ?? const {}).entries) e.key: [for (final t in e.value as List) _t(t)],
+    },
     facts: {
       for (final e in ((facts?['stations'] as Map<String, dynamic>?) ?? const {}).entries)
         e.key: StationFact.fromJson(e.value as Map<String, dynamic>),
@@ -342,6 +351,7 @@ class GuideData {
       tips: await read('tips.json') as Map<String, dynamic>?,
       pool: await read('attendant_tips.json') as List<dynamic>?,
       facts: await read('facts.json') as Map<String, dynamic>?,
+      history: await read('history.json') as Map<String, dynamic>?,
     );
   }();
 }

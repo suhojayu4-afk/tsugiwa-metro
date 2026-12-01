@@ -2,7 +2,9 @@
   "coinRules": {
     "perTrip": 10,
     "firstVisit": 20,
-    "firstTripOfDay": 5
+    "firstTripOfDay": 5,
+    "starterTrips": 3,
+    "starterBonus": 150
   },
   "coinPacks": [
     {

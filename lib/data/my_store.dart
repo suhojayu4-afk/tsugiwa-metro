@@ -14,6 +14,7 @@ class TripReward {
     required this.trip,
     required this.newStations,
     required this.firstOfDay,
+    this.starter = 0,
     this.stamped = const [],
     this.completedLines = const [],
     this.unlocked = const [],
@@ -26,6 +27,9 @@ class TripReward {
   final int newStations;
   final int firstOfDay;
 
+  /// The newcomer's bonus (CoinRules.starterBonus), on the first few trips.
+  final int starter;
+
   /// Stations stamped for the first time on this trip.
   final List<String> stamped;
 
@@ -35,7 +39,7 @@ class TripReward {
   /// Reward items given for those lines.
   final List<String> unlocked;
 
-  int get total => trip + newStations + firstOfDay;
+  int get total => trip + newStations + firstOfDay + starter;
 }
 
 enum BuyResult { ok, notEnoughCoins, alreadyOwned }
@@ -163,6 +167,16 @@ class MyStore extends ChangeNotifier {
   // Today's count for the limits above (Japan date).
   String? _limitDay;
   int _paidTrips = 0;
+
+  /// Paid trips that have had the newcomer's bonus (never more than CoinRules.starterTrips).
+  int _starterUsed = 0;
+
+  /// How many trips still bring the newcomer's bonus.
+  int get starterLeft {
+    final r = _catalog?.rules ?? const CoinRules();
+    return math.max(0, r.starterTrips - _starterUsed);
+  }
+
   int _paidUnconfirmedTrips = 0;
   int _paidUnconfirmedStations = 0;
 
@@ -301,6 +315,7 @@ class MyStore extends ChangeNotifier {
     _inviteUsed = prefs.getBool('$prefix.inviteUsed') ?? false;
     _limitDay = prefs.getString('$prefix.limitDay');
     _paidTrips = prefs.getInt('$prefix.paidTrips') ?? 0;
+    _starterUsed = prefs.getInt('$prefix.starterUsed') ?? 0;
     _paidUnconfirmedTrips = prefs.getInt('$prefix.paidUnconfirmedTrips') ?? 0;
     _paidUnconfirmedStations = prefs.getInt('$prefix.paidUnconfirmedStations') ?? 0;
     _invite = prefs.getString('$prefix.invite') ?? '';
@@ -424,7 +439,10 @@ class MyStore extends ChangeNotifier {
         _paidUnconfirmedStations += paidStations;
       }
     }
+    final starter = pays && _starterUsed < rules.starterTrips ? rules.starterBonus : 0;
+    if (starter > 0) _starterUsed++;
     final reward = TripReward(
+      starter: starter,
       trip: pays ? rules.perTrip : 0,
       newStations: paidStations * rules.firstVisit,
       firstOfDay: _lastTripDay == day || !pays ? 0 : rules.firstTripOfDay,
@@ -514,6 +532,7 @@ class MyStore extends ChangeNotifier {
     await prefs.setBool('$prefix.inviteUsed', _inviteUsed);
     if (_limitDay != null) await prefs.setString('$prefix.limitDay', _limitDay!);
     await prefs.setInt('$prefix.paidTrips', _paidTrips);
+    await prefs.setInt('$prefix.starterUsed', _starterUsed);
     await prefs.setInt('$prefix.paidUnconfirmedTrips', _paidUnconfirmedTrips);
     await prefs.setInt('$prefix.paidUnconfirmedStations', _paidUnconfirmedStations);
   }

@@ -16,7 +16,8 @@ import 'trip_plan.dart';
 
 enum GpsState { waiting, corrected, underground, off }
 
-enum TripEvent { approaching, arrived, endedFromNotification }
+/// [transfer]: one stop before a change (see [TripController.transferAt]).
+enum TripEvent { approaching, transfer, arrived, endedFromNotification }
 
 /// Runs one trip: ticks every second, applies GPS corrections, raises
 /// "next stop is yours" / "arrived" events, and feeds the native live views.
@@ -51,6 +52,12 @@ class TripController extends ChangeNotifier {
   double _elapsedMs = 0;
   int _correctionSec = 0;
   bool _approachingSent = false;
+
+  /// The changes already announced (stop indices).
+  final _transfersSent = <int>{};
+
+  /// The stop of the change last announced (for the screen's message).
+  int? transferAt;
   bool _arrivedSent = false;
 
   /// Started away from the first station: the trip waits there (no train
@@ -252,10 +259,22 @@ class TripController extends ChangeNotifier {
 
   void _checkEvents() {
     final last = plan.lastIndex;
-    if (!_approachingSent && !snapshot.arrived && snapshot.currentIndex >= last - 1) {
+    final running = !_approaching && !snapshot.atStation;
+    if (!_approachingSent && !snapshot.arrived && running && snapshot.currentIndex >= last - 1) {
       _approachingSent = true;
       _events.add(TripEvent.approaching);
       _bridge.alert(LivePhase.last, _liveStatus());
+    }
+    // One stop before a change (not a through train): say where and to what.
+    final next = snapshot.currentIndex + 1;
+    if (!snapshot.arrived && running && next < last) {
+      final stop = plan.stops[next];
+      final to = stop.transferToLineId;
+      if (to != null && !stop.through && _transfersSent.add(next)) {
+        transferAt = next;
+        _events.add(TripEvent.transfer);
+        _bridge.alertTransfer(_name(next), city.line(to).name.of(lang), _liveStatus());
+      }
     }
     if (!_arrivedSent && snapshot.arrived) {
       _arrivedSent = true;

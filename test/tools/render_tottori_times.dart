@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tsugiwa_metro/features/trip/widgets/progress_track.dart';
 import 'package:tsugiwa_metro/app.dart';
 import 'package:tsugiwa_metro/core/japan_time.dart';
 import 'package:tsugiwa_metro/core/pixel/pixel_ui.dart';
@@ -44,6 +45,7 @@ void main() {
   // The trip view's pictures, loaded for real before a trip is shown.
   Future<void> art(WidgetTester tester) => tester.runAsync(() async {
     await FareData.load('tottori');
+    await MiniTrainArt.load();
     for (final env in SideTrainArt.themes) {
       for (final p in DayPart.values) {
         await CabArt.load(env, p);

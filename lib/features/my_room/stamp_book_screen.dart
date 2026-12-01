@@ -8,7 +8,16 @@ import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
 import '../../data/models/city.dart';
 import '../../data/models/rail_line.dart';
+import '../../core/localized_text.dart';
 import '../../l10n/app_localizations.dart';
+import 'eki_in_book.dart';
+
+/// The 御朱印帳-style book of the same stamps (opened from the stamp book).
+const _ekiInOpen = LocalizedText({
+  'ja': '駅印帳で見る　御朱印帳のように一冊に',
+  'ko': '역 도장첩으로 보기 · 고슈인첩처럼 한 권으로',
+  'en': 'Open as a seal book, like a goshuin-cho',
+});
 
 /// 駅スタンプ帳: a stamp for every station reached, line by line. Finishing
 /// a line gives that line's reward item in MY駅.
@@ -37,6 +46,26 @@ class StampBookScreen extends StatelessWidget {
             PixelText(t.stampTotal(done, all.length), size: 16, color: PixelColors.muted),
             const SizedBox(height: 4),
             PixelText(t.stampHint, size: 12, color: PixelColors.muted),
+            const SizedBox(height: 12),
+            // The same stamps as a 駅印帳 (it used to be a button of its own in MY).
+            PixelButton(
+              expand: true,
+              color: PixelColors.card,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => EkiInBookScreen(city: city, stamps: store.stamps),
+                ),
+              ),
+              child: Row(
+                children: [
+                  Icon(Icons.menu_book_rounded, size: 20, color: PixelColors.ink),
+                  const SizedBox(width: 8),
+                  Expanded(child: PixelText(_ekiInOpen.of(langOf(context)), size: 14, maxLines: 1)),
+                  Icon(Icons.chevron_right_rounded, size: 20, color: PixelColors.muted),
+                ],
+              ),
+            ),
             for (final line in city.lines) _LineSection(city: city, line: line),
             if (kDebugMode)
               for (final line in city.lines)
@@ -194,10 +223,7 @@ class _StampPainter extends CustomPainter {
       canvas.drawCircle(Offset.zero, r - 5, ring..strokeWidth = 1);
       // A little train at the top.
       final p = Paint()..color = ink;
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(Rect.fromLTWH(-7, -r + 7, 14, 6), const Radius.circular(1.5)),
-        p,
-      );
+      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(-7, -r + 7, 14, 6), const Radius.circular(1.5)), p);
       canvas.drawRect(Rect.fromLTWH(-5, -r + 8.5, 3, 2), Paint()..color = PixelColors.card);
       canvas.drawRect(Rect.fromLTWH(2, -r + 8.5, 3, 2), Paint()..color = PixelColors.card);
       if (gold) {
@@ -265,6 +291,5 @@ class _StampPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_StampPainter old) =>
-      old.day != day || old.name != name || old.color != color || old.gold != gold;
+  bool shouldRepaint(_StampPainter old) => old.day != day || old.name != name || old.color != color || old.gold != gold;
 }

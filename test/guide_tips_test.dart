@@ -366,7 +366,7 @@ void main() {
     expect(one.where((t) => t.text.ja.startsWith('浅草：')), isNotEmpty);
     final none = tipsAt(jst(2026, 11, 18), from: null, to: null);
     expect(none.where((t) => names.any(t.text.ja.startsWith)), isEmpty);
-    expect(none.length, greaterThan(60));
+    expect(none.length, greaterThan(40));
   });
 
   test('rotation: warnings first, no tip twice in a row, categories mixed, the same every time', () {
@@ -399,7 +399,7 @@ void main() {
         final same = cats[i] != null && cats[i] == cats[i - 1] && cats[i] == cats[i - 2];
         expect(same, isFalse, reason: '${s.key}: three ${cats[i]} lines in a row at $i');
       }
-      expect(cats.whereType<String>().toSet().length, greaterThanOrEqualTo(5), reason: s.key);
+      expect(cats.whereType<String>().toSet().length, greaterThanOrEqualTo(4), reason: s.key);
       // A greeting closes the round.
       expect(tips.last, isA<PoolTip>().having((p) => p.cat, 'cat', 'greet'), reason: s.key);
     }
@@ -422,7 +422,7 @@ void main() {
     // Another day or another pair of stations: another order of the general lines.
     List<String> general(List<GuideTip> t) => [
       for (final x in t.whereType<PoolTip>())
-        if (x.cat == 'manners') x.key,
+        if (x.cat == 'trivia') x.key,
     ];
     expect(general(tipsAt(jst(2026, 11, 19))), isNot(general(a)));
     expect(general(tipsAt(jst(2026, 11, 19))).toSet(), general(a).toSet());

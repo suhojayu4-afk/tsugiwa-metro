@@ -346,6 +346,36 @@ abstract class AppLocalizations {
   /// **'到着予定'**
   String get etaLabel;
 
+  /// No description provided for @toNextLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'次の駅まで'**
+  String get toNextLabel;
+
+  /// No description provided for @arriveInLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'到着まで'**
+  String get arriveInLabel;
+
+  /// No description provided for @stopsTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'停車駅'**
+  String get stopsTitle;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In ja, this message translates to:
+  /// **'{minutes}分'**
+  String minutesShort(int minutes);
+
+  /// No description provided for @arrivingSoon.
+  ///
+  /// In ja, this message translates to:
+  /// **'まもなく'**
+  String get arrivingSoon;
+
   /// No description provided for @betweenStations.
   ///
   /// In ja, this message translates to:
@@ -579,6 +609,18 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'つぎで降ります。準備してね'**
   String get alertApproachBody;
+
+  /// No description provided for @alertTransferTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'まもなく {station}・乗り換え'**
+  String alertTransferTitle(String station);
+
+  /// No description provided for @alertTransferBody.
+  ///
+  /// In ja, this message translates to:
+  /// **'つぎで{line}に乗り換えです'**
+  String alertTransferBody(String line);
 
   /// No description provided for @alertArrivedTitle.
   ///
@@ -993,6 +1035,18 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'今日のコインは上限に達しました'**
   String get myCoinsLimited;
+
+  /// No description provided for @myStarterBonus.
+  ///
+  /// In ja, this message translates to:
+  /// **'はじめて乗車ボーナス +{coins}'**
+  String myStarterBonus(int coins);
+
+  /// No description provided for @myStarterRule.
+  ///
+  /// In ja, this message translates to:
+  /// **'あと{trips}回の移動は +{coins} ボーナス'**
+  String myStarterRule(int trips, int coins);
 
   /// No description provided for @myUse.
   ///

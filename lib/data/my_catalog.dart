@@ -151,10 +151,21 @@ class CoinPack {
 }
 
 class CoinRules {
-  const CoinRules({this.perTrip = 10, this.firstVisit = 20, this.firstTripOfDay = 5});
+  const CoinRules({
+    this.perTrip = 10,
+    this.firstVisit = 20,
+    this.firstTripOfDay = 5,
+    this.starterTrips = 3,
+    this.starterBonus = 150,
+  });
   final int perTrip;
   final int firstVisit;
   final int firstTripOfDay;
+
+  /// A newcomer's first [starterTrips] paid trips each give [starterBonus]
+  /// more, so the first scene is a dozen trips away, not a hundred.
+  final int starterTrips;
+  final int starterBonus;
 }
 
 /// Everything MY駅 sells (assets/my/catalog.json). Prices live in that one
@@ -187,6 +198,8 @@ class MyCatalog {
         perTrip: r['perTrip'] as int? ?? 10,
         firstVisit: r['firstVisit'] as int? ?? 20,
         firstTripOfDay: r['firstTripOfDay'] as int? ?? 5,
+        starterTrips: r['starterTrips'] as int? ?? 3,
+        starterBonus: r['starterBonus'] as int? ?? 150,
       ),
     );
   }

@@ -38,10 +38,27 @@ void main() {
     await store.load(catalog: catalog);
     final day = DateTime(2026, 11, 18, 9);
     final r1 = await store.rewardTrip(['a', 'b', 'c'], now: day);
-    expect(r1.total, 10 + 3 * 20 + 5);
+    // A newcomer's first trips also bring the starter bonus.
+    expect(r1.starter, 150);
+    expect(r1.total, 10 + 3 * 20 + 5 + 150);
     final r2 = await store.rewardTrip(['b', 'c', 'd'], now: day);
-    expect(r2.total, 10 + 20); // only d is new, not the first trip today
+    expect(r2.total, 10 + 20 + 150); // only d is new, not the first trip today
     expect(store.coins, r1.total + r2.total);
+  });
+
+  test('the starter bonus: the first three paid trips only, and it is remembered', () async {
+    final store = MyStore();
+    await store.load(catalog: catalog);
+    final day = DateTime(2026, 11, 18, 9);
+    expect(store.starterLeft, 3);
+    for (var i = 0; i < 3; i++) {
+      expect((await store.rewardTrip(['s$i'], now: day)).starter, 150, reason: 'trip $i');
+    }
+    expect(store.starterLeft, 0);
+    expect((await store.rewardTrip(['s9'], now: day)).starter, 0);
+    final again = MyStore();
+    await again.load(catalog: catalog);
+    expect(again.starterLeft, 0);
   });
 
   test('coins from riding have a daily limit, smaller when the location did not confirm the ride', () async {

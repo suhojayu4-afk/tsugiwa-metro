@@ -456,17 +456,34 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   /// ground, so the map does not pan or zoom out past it.
   Rect get _allowed {
     final map = _map!, vp = _viewport, b = map.contentBounds;
-    final a = Rect.fromLTRB(b.min.dx, b.min.dy, b.max.dx, b.max.dy).inflate(350);
+    var a = Rect.fromLTRB(b.min.dx, b.min.dy, b.max.dx, b.max.dy).inflate(350);
     // Tottori is long and thin: on a tall screen, let the view reach into
     // the ground drawn round the map (the outer picture) so the whole
     // prefecture fits across. Tokyo keeps its limits.
     final o = map.outer;
     if (widget.city.id == 'tokyo' || o == null || vp == null || vp.width <= 0) return a;
-    final room = Rect.fromLTRB(o.origin.dx, o.origin.dy, map.size.width - o.origin.dx, map.size.height - o.origin.dy);
+    // Above the outer picture its sea goes on (see the ground painter).
+    final room = Rect.fromLTRB(
+      o.origin.dx,
+      o.origin.dy - outerReach,
+      map.size.width - o.origin.dx,
+      map.size.height - o.origin.dy,
+    );
+    // Wide enough that "fit all" shows every line left of the map buttons
+    // (else the least zoom keeps the east end, Tottori station, under them).
+    final needW = (b.max.dx - b.min.dx + 50) * vp.width / math.max(1.0, vp.width - 175);
+    if (a.width < needW) {
+      final gx = math.min((needW - a.width) / 2, math.max(0.0, math.min(a.left - room.left, room.right - a.right)));
+      a = Rect.fromLTRB(a.left - gx, a.top, a.right + gx, a.bottom);
+    }
     final h = a.width * vp.height / vp.width;
     if (h <= a.height) return a;
-    final grow = math.min((h - a.height) / 2, math.max(0.0, math.min(a.top - room.top, room.bottom - a.bottom)));
-    return Rect.fromLTRB(a.left, a.top - grow, a.right, a.bottom + grow);
+    // Half above and half below where there is ground; what the south lacks
+    // goes to the sea in the north.
+    final need = h - a.height;
+    final down = math.min(need / 2, math.max(0.0, room.bottom - a.bottom));
+    final up = math.min(need - down, math.max(0.0, a.top - room.top));
+    return Rect.fromLTRB(a.left, a.top - up, a.right, a.bottom + down);
   }
 
   /// Least zoom: the allowed area still fills the whole screen.
@@ -534,7 +551,10 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     final vp = _viewport!;
     // A little below the middle, to leave room for the top bar.
     // Centred on the room left of the map buttons (a little below the top bar).
-    final m = _matrixFor(center, _fitScale(), screenAt: Offset((vp.width - 70) / 2, vp.height / 2 + 30));
+    // Tottori: in the middle across, with room for Sakaiminato's name on the
+    // left as much as for the buttons on the right.
+    final x = widget.city.id == 'tokyo' ? (vp.width - 70) / 2 : vp.width / 2;
+    final m = _matrixFor(center, _fitScale(), screenAt: Offset(x, vp.height / 2 + 30));
     if (animate) {
       _animateTo(m);
     } else {
@@ -657,7 +677,21 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
 
   void _zoomBy(double factor) {
     final vp = _viewport!;
-    final centre = _toWorld(Offset(vp.width / 2, vp.height / 2));
+    var centre = _toWorld(Offset(vp.width / 2, vp.height / 2));
+    // Zooming in on open sea or empty hills: go towards the nearest station
+    // instead, so "+" always ends up on the lines.
+    if (factor > 1 && _map != null) {
+      Offset? near;
+      var best = double.infinity;
+      for (final stop in _map!.allStops) {
+        final d = (stop.position - centre).distance;
+        if (d < best) {
+          best = d;
+          near = stop.position;
+        }
+      }
+      if (near != null && best * _scale > vp.shortestSide * 0.2) centre = near;
+    }
     final s = (_scale * factor).clamp(_minScaleIn(), math.max(_minScaleIn(), _maxScaleAt(centre))).toDouble();
     _animateTo(_matrixFor(centre, s));
   }
@@ -1301,6 +1335,13 @@ class _TerrainPainter extends CustomPainter {
         Rect.fromLTWH(0, 0, o.width.toDouble(), o.height.toDouble()),
         at.origin & Size(o.width * at.scale, o.height * at.scale),
         Paint()..filterQuality = FilterQuality.none,
+      );
+      // Its sea carried on above it (open sea to the north), so a tall
+      // phone can see the whole region across ("fit all").
+      final w = o.width * at.scale;
+      canvas.drawRect(
+        Rect.fromLTWH(at.origin.dx, at.origin.dy - outerReach, w, outerReach + 1),
+        Paint()..color = outerSea,
       );
     }
     // The small overview of all Kanto (far zooms), then the loaded tiles,
@@ -2162,6 +2203,11 @@ class _MapOverlayPainter extends CustomPainter {
 double landmarksFrom(String cityId) => cityId == 'tokyo' ? 0.42 : 0.03;
 
 /// Railway companies for the chips, in the order shown.
+/// How far (map units) the outer picture's sea is carried on above it, and
+/// its colour (the top row of assets/art/tottori/map_outer.png).
+const outerReach = 30000.0;
+const outerSea = Color(0xFF96C4E4);
+
 const _groups = <String, ({String ja, String ko, String en})>{
   'jr': (ja: 'JR', ko: 'JR', en: 'JR'),
   'metro': (ja: '東京メトロ', ko: '도쿄 메트로', en: 'Tokyo Metro'),

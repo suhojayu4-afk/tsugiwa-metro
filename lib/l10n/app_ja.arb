@@ -99,6 +99,12 @@
   "nextLabel": "つぎは",
   "remainingLabel": "のこり",
   "etaLabel": "到着予定",
+  "toNextLabel": "次の駅まで",
+  "arriveInLabel": "到着まで",
+  "stopsTitle": "停車駅",
+  "minutesShort": "{minutes}分",
+  "@minutesShort": {"placeholders": {"minutes": {"type": "int"}}},
+  "arrivingSoon": "まもなく",
   "betweenStations": "{from} → {to}",
   "@betweenStations": {
     "placeholders": {
@@ -176,6 +182,10 @@
   "liveEnd": "終了",
   "alertApproachTitle": "まもなく {dest}",
   "alertApproachBody": "つぎで降ります。準備してね",
+  "alertTransferTitle": "まもなく {station}・乗り換え",
+  "@alertTransferTitle": {"placeholders": {"station": {"type": "String"}}},
+  "alertTransferBody": "つぎで{line}に乗り換えです",
+  "@alertTransferBody": {"placeholders": {"line": {"type": "String"}}},
   "alertArrivedTitle": "{dest}に到着しました",
   "alertArrivedBody": "おつかれさま！",
   "channelTrip": "移動中の表示",
@@ -360,6 +370,10 @@
   "myEarnRules": "移動するたびに +{trip}・はじめての駅 +{visit}・その日はじめて +{day}",
   "myCoinsEarned": "+{coins} コイン",
   "myCoinsLimited": "今日のコインは上限に達しました",
+  "myStarterBonus": "はじめて乗車ボーナス +{coins}",
+  "@myStarterBonus": {"placeholders": {"coins": {"type": "int"}}},
+  "myStarterRule": "あと{trips}回の移動は +{coins} ボーナス",
+  "@myStarterRule": {"placeholders": {"trips": {"type": "int"}, "coins": {"type": "int"}}},
   "myUse": "つかう",
   "@myBuyCoins": {
     "placeholders": {

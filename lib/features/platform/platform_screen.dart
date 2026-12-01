@@ -574,6 +574,10 @@ class PlatformScreenState extends State<PlatformScreen> {
   /// two stations, one message line and the start button.
   static const _panelHeight = 232.0;
 
+  /// Before a route is chosen there is nothing to start: the panel is just
+  /// the two stations and its message line, and the platform above has room.
+  static const _pickHeight = 172.0;
+
   /// The panel pulled all the way down: a slim bar (from → to and ▶).
   static const _barHeight = 78.0;
   final _sheet = DraggableScrollableController();
@@ -625,7 +629,8 @@ class PlatformScreenState extends State<PlatformScreen> {
     }
     return LayoutBuilder(
       builder: (context, box) {
-        final minF = (_panelHeight / box.maxHeight).clamp(0.15, 0.7);
+        final panel = route == null ? _pickHeight : _panelHeight;
+        final minF = (panel / box.maxHeight).clamp(0.15, 0.7);
         _openF = minF;
         final barF = (_barHeight / box.maxHeight).clamp(0.05, minF - 0.01);
         // With a route the panel can be pulled up to show the details.
@@ -633,7 +638,7 @@ class PlatformScreenState extends State<PlatformScreen> {
         return Stack(
           children: [
             ListView(
-              padding: EdgeInsets.fromLTRB(20, 20, 20, (_folded ? _barHeight : _panelHeight) + 16),
+              padding: EdgeInsets.fromLTRB(20, 20, 20, (_folded ? _barHeight : panel) + 16),
               children: [
                 Row(
                   children: [
@@ -795,8 +800,8 @@ class PlatformScreenState extends State<PlatformScreen> {
                                   ),
                                 ),
                         ),
-                        _StartButton(label: t.startTrip, onPressed: route == null ? null : () => _start(route)),
                         if (route != null) ...[
+                          _StartButton(label: t.startTrip, onPressed: () => _start(route)),
                           const SizedBox(height: 16),
                           _RoutePreview(city: widget.city, route: route),
                           // Which car is handy for the change or the exit (目安).

@@ -33,6 +33,12 @@ const _diesel = {
   'tottori.hakuto',
 };
 
+/// Whether [lineId] is a limited express (the small train on the progress
+/// rail is drawn as one).
+bool lineExpress(String lineId) => _express.contains(lineId);
+
+const _express = {'tottori.matsukaze', 'tottori.hakuto', 'tottori.yakumo'};
+
 /// The light of [part] (or underground), multiplied into pictures drawn for every time of day.
 Color tripTint(DayPart part, bool underground) => underground
     ? const Color(0xFFB4B9CC)

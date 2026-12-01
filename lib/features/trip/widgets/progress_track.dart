@@ -1,6 +1,8 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/pixel/pixel_ui.dart';
@@ -18,9 +20,21 @@ class ProgressTrack extends StatefulWidget {
     required this.progress,
     required this.moving,
     required this.lineColorOf,
+    this.nameOf,
+    this.electric = true,
+    this.express = false,
   });
 
+  /// A limited express: the cars drawn as one (long nose, a band of windows).
+  final bool express;
+
+  /// Whether the line has overhead wires (else the cars carry no pantograph).
+  final bool electric;
+
   final TripPlan plan;
+
+  /// The name shown under stop i (none when null).
+  final String Function(int i)? nameOf;
   final double progress;
   final bool moving;
   final Color Function(String lineId) lineColorOf;
@@ -30,9 +44,11 @@ class ProgressTrack extends StatefulWidget {
 }
 
 class _ProgressTrackState extends State<ProgressTrack> with SingleTickerProviderStateMixin {
-  static const _trainW = 58.0;
-  static const _trainH = 22.0;
-  static const _railY = _trainH + 8;
+  // The pixel train: two 42 x 17 block cars and a one-block gangway, one
+  // block to a logical pixel.
+  static const _trainW = 85.0;
+  static const _trainH = 17.0;
+  static const _railY = _trainH + 6;
   static const _railH = 6.0;
 
   late final Ticker _ticker;
@@ -43,6 +59,7 @@ class _ProgressTrackState extends State<ProgressTrack> with SingleTickerProvider
     super.initState();
     _ticker = createTicker((e) => _time.value = e.inMicroseconds / 1e6);
     if (widget.moving) _ticker.start();
+    if (MiniTrainArt.ready == null) MiniTrainArt.load().then((_) => mounted ? setState(() {}) : null);
   }
 
   @override
@@ -66,13 +83,20 @@ class _ProgressTrackState extends State<ProgressTrack> with SingleTickerProvider
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
-        const left = _trainW - 6; // the nose at the first station
-        double xOf(double fraction) => left + (w - left - 8) * fraction;
-        double fractionOf(int i) => plan.totalSec == 0 ? 0 : plan.stops[i].arriveSec / plan.totalSec;
+        // The rail runs nearly edge to edge; the train's nose is where the
+        // trip is, the cars behind it running in from the edge at the start.
+        const left = 10.0;
+        double xOf(double fraction) => left + (w - left - 10) * fraction;
+        // The stops evenly spaced, not by time or distance: each one is easy
+        // to tell apart, and the train moves from dot to dot.
+        final gaps = math.max(1, plan.stops.length - 1);
+        double fractionOf(int i) => i / gaps;
+        final at = _evenProgress();
+        final labels = widget.nameOf == null ? const <(double, String, bool)>[] : _labels(xOf, fractionOf, w);
         return SizedBox(
-          height: _railY + _railH + 10,
+          height: _railY + _railH + 6 + (labels.isEmpty ? 0 : 16),
           child: Stack(
-            clipBehavior: Clip.none,
+            clipBehavior: Clip.hardEdge,
             children: [
               Positioned.fill(
                 child: CustomPaint(
@@ -90,22 +114,41 @@ class _ProgressTrackState extends State<ProgressTrack> with SingleTickerProvider
                         ),
                     ],
                     start: left,
-                    end: w - 8,
-                    filledTo: xOf(widget.progress),
+                    end: w - 10,
+                    filledTo: xOf(at),
                   ),
                 ),
               ),
+              for (final (x, name, strong) in labels)
+                Positioned(
+                  left: x - math.min(_labelW(name), w) / 2,
+                  width: math.min(_labelW(name), w),
+                  top: _railY + _railH + 6,
+                  child: PixelText(
+                    name,
+                    size: 11,
+                    color: strong ? PixelColors.ink : PixelColors.muted,
+                    maxLines: 1,
+                    align: TextAlign.center,
+                  ),
+                ),
               AnimatedPositioned(
                 duration: const Duration(milliseconds: 900),
                 curve: Curves.easeOutCubic,
-                left: xOf(widget.progress) - left,
+                left: xOf(at) - _trainW + 8,
                 top: 0,
                 width: _trainW,
                 height: _railY,
                 child: ValueListenableBuilder<double>(
                   valueListenable: _time,
                   builder: (context, t, _) => CustomPaint(
-                    painter: _MiniTrainPainter(color: color, bob: widget.moving ? math.sin(t * 9) : 0),
+                    painter: _MiniTrainPainter(
+                      art: MiniTrainArt.ready,
+                      electric: widget.electric,
+                      express: widget.express,
+                      color: color,
+                      bob: widget.moving ? math.sin(t * 9) : 0,
+                    ),
                   ),
                 ),
               ),
@@ -116,9 +159,62 @@ class _ProgressTrackState extends State<ProgressTrack> with SingleTickerProvider
     );
   }
 
+  /// Where the train is on the evenly spaced rail: at a stop while it waits
+  /// there, between two dots by the share of that run's time.
+  double _evenProgress() {
+    final plan = widget.plan;
+    final n = plan.stops.length;
+    if (n < 2) return widget.progress;
+    final elapsed = widget.progress * plan.totalSec;
+    for (var i = 0; i + 1 < n; i++) {
+      final b = plan.stops[i + 1].arriveSec;
+      if (elapsed >= b) continue;
+      final a = plan.stops[i].departSec;
+      final f = elapsed <= a || b <= a ? 0.0 : (elapsed - a) / (b - a);
+      return (i + f) / (n - 1);
+    }
+    return 1;
+  }
+
+  static double _labelW(String name) => name.runes.fold(6.0, (sum, r) => sum + (r < 0x2000 ? 6.5 : 11.0));
+
+  /// The names under the rail: the first and last stop, where the user
+  /// changes, and the next stop come first; others only where there is room.
+  List<(double, String, bool)> _labels(double Function(double) xOf, double Function(int) fractionOf, double w) {
+    final plan = widget.plan;
+    final n = plan.stops.length;
+    if (n == 0 || w <= 0) return const [];
+    final current = _currentIndex();
+    final next = math.min(current + 1, n - 1);
+    final order = <int>[
+      0,
+      n - 1,
+      next,
+      for (var i = 0; i < n; i++)
+        if (plan.stops[i].transferToLineId != null) i,
+      current,
+      for (var i = 1; i < n - 1; i++) i,
+    ];
+    final taken = <(double, double)>[];
+    final out = <(double, String, bool)>[];
+    final seen = <int>{};
+    for (final i in order) {
+      if (!seen.add(i)) continue;
+      final name = widget.nameOf!(i);
+      final x = xOf(fractionOf(i));
+      final lw = math.min(_labelW(name), w), half = lw / 2;
+      // Kept on the screen: the end names slide inwards.
+      final l = (x - half).clamp(0.0, w - lw), r = l + lw;
+      if (taken.any((t) => l < t.$2 + 4 && r > t.$1 - 4)) continue;
+      taken.add((l, r));
+      out.add((l + half, name, i == next || i == 0 || i == n - 1 || plan.stops[i].transferToLineId != null));
+    }
+    return out;
+  }
+
   int _currentIndex() {
     final plan = widget.plan;
-    final elapsed = widget.progress * plan.totalSec;
+    final elapsed = widget.progress * plan.totalSec + 1e-6;
     var current = 0;
     for (var i = 0; i < plan.stops.length; i++) {
       if (plan.stops[i].arriveSec <= elapsed) current = i;
@@ -187,68 +283,107 @@ class _RailPainter extends CustomPainter {
   bool shouldRepaint(_RailPainter old) => old.filledTo != filledTo || old.segments != segments || old.stops != stops;
 }
 
-/// Two short cars in the paper style of the top view, nose on the right.
+/// The pixel cars of the small train (tools/art/draw_mini_train.py), each
+/// with a white mask of its stripe.
+class MiniTrainArt {
+  const MiniTrainArt(
+    this.lead,
+    this.leadStripe,
+    this.mid,
+    this.midStripe,
+    this.midDiesel,
+    this.leadExpress,
+    this.leadExpressStripe,
+    this.midExpress,
+    this.midExpressStripe,
+  );
+  final ui.Image lead;
+  final ui.Image leadStripe;
+  final ui.Image mid;
+  final ui.Image midStripe;
+
+  /// The middle car with no pantograph (a line without wires).
+  final ui.Image midDiesel;
+
+  /// The limited express's cab and car.
+  final ui.Image leadExpress;
+  final ui.Image leadExpressStripe;
+  final ui.Image midExpress;
+  final ui.Image midExpressStripe;
+
+  /// Set once [load] has finished.
+  static MiniTrainArt? ready;
+  static Future<MiniTrainArt>? _loading;
+
+  static Future<MiniTrainArt> load() => _loading ??= () async {
+    Future<ui.Image> get(String name) async {
+      final data = await rootBundle.load('assets/art/mini_car_$name.png');
+      final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
+      return (await codec.getNextFrame()).image;
+    }
+
+    final r = await Future.wait([
+      for (final n in ['lead', 'lead_stripe', 'mid', 'mid_stripe', 'mid_diesel']) get(n),
+      for (final n in ['lead_express', 'lead_express_stripe', 'mid_express', 'mid_express_stripe']) get(n),
+    ]);
+    return ready = MiniTrainArt(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]);
+  }();
+}
+
+/// The two pixel cars, nose on the right, the stripe in the line's colour.
 class _MiniTrainPainter extends CustomPainter {
-  _MiniTrainPainter({required this.color, required this.bob});
+  _MiniTrainPainter({
+    required this.art,
+    required this.electric,
+    required this.express,
+    required this.color,
+    required this.bob,
+  });
+  final MiniTrainArt? art;
+  final bool electric;
+  final bool express;
   final Color color;
 
-  /// -1 … 1 while running: a gentle rock.
+  /// -1 … 1 while running: a gentle rattle.
   final double bob;
 
   @override
   void paint(Canvas canvas, Size size) {
-    const bodyH = 17.0;
-    final baseY = size.height - 3;
-    // Shadow on the rail.
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Rect.fromLTWH(2, baseY - 2, size.width - 4, 5), const Radius.circular(3)),
+    final a = art;
+    if (a == null) return;
+    final plain = Paint()..filterQuality = FilterQuality.none;
+    final stripe = Paint()
+      ..filterQuality = FilterQuality.none
+      ..colorFilter = ColorFilter.mode(color, BlendMode.modulate);
+    final h = a.mid.height.toDouble();
+    final top = size.height - h - 1;
+    // A hard shadow on the rail under the wheels.
+    canvas.drawRect(
+      Rect.fromLTWH(2, top + h, size.width - 4, 1),
       Paint()
-        ..color = const Color(0x33000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5),
+        ..isAntiAlias = false
+        ..color = const Color(0x33000000),
     );
-    const cars = 2;
-    const gap = 2.0;
-    final carW = (size.width - gap) / cars;
-    for (var i = 0; i < cars; i++) {
-      final x = i * (carW + gap);
-      final lead = i == cars - 1;
-      final y = baseY - 4 - bodyH + (bob > 0.6 && i == 0 ? -0.6 : 0) + (bob < -0.6 && lead ? -0.6 : 0);
-      final body = RRect.fromRectAndCorners(
-        Rect.fromLTWH(x, y, carW, bodyH),
-        topLeft: const Radius.circular(4),
-        bottomLeft: const Radius.circular(2),
-        topRight: Radius.circular(lead ? 9 : 4),
-        bottomRight: const Radius.circular(2),
-      );
-      final wheel = Paint()..color = const Color(0xFF2B2C33);
-      canvas.drawCircle(Offset(x + 6, baseY - 3), 2.4, wheel);
-      canvas.drawCircle(Offset(x + carW - 6, baseY - 3), 2.4, wheel);
-      canvas.drawRRect(body.shift(const Offset(0, 1.5)), Paint()..color = const Color(0x22000000));
-      canvas.drawRRect(body, Paint()..color = const Color(0xFFF4F5F7));
-      canvas.save();
-      canvas.clipRRect(body);
-      canvas.drawRect(Rect.fromLTWH(x, y + bodyH - 6, carW, 3), Paint()..color = color);
-      canvas.drawRect(Rect.fromLTWH(x, y, carW, 2), Paint()..color = const Color(0xFFD9DCE2));
-      canvas.restore();
-      final glass = Paint()..color = const Color(0xFF3D4D66);
-      for (var wx = x + 3.0; wx + 5 < x + carW - (lead ? 9 : 2); wx += 7) {
-        canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(wx, y + 4, 5, 5), const Radius.circular(1)), glass);
-      }
-      if (lead) {
-        canvas.drawPath(
-          Path()
-            ..moveTo(x + carW - 9, y + 4)
-            ..lineTo(x + carW - 4, y + 4)
-            ..quadraticBezierTo(x + carW - 1, y + 6, x + carW - 1, y + 9)
-            ..lineTo(x + carW - 9, y + 9)
-            ..close(),
-          glass,
-        );
-        canvas.drawCircle(Offset(x + carW - 2, y + bodyH - 4), 1.2, Paint()..color = const Color(0xFFFFF2B0));
-      }
+    void car(ui.Image img, ui.Image mask, double x, double lift) {
+      final src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
+      final dst = Rect.fromLTWH(x, top - lift, img.width.toDouble(), img.height.toDouble());
+      canvas.drawImageRect(img, src, dst, plain);
+      canvas.drawImageRect(mask, src, dst, stripe);
+    }
+
+    final gap = a.mid.width.toDouble();
+    // The gangway between the cars.
+    canvas.drawRect(Rect.fromLTWH(gap - 1, top + 6, 3, 6), Paint()..color = const Color(0xFF2A2C36));
+    if (express) {
+      car(a.midExpress, a.midExpressStripe, 0, bob > 0.7 ? 1 : 0);
+      car(a.leadExpress, a.leadExpressStripe, gap + 1, bob < -0.7 ? 1 : 0);
+    } else {
+      car(electric ? a.mid : a.midDiesel, a.midStripe, 0, bob > 0.7 ? 1 : 0);
+      car(a.lead, a.leadStripe, gap + 1, bob < -0.7 ? 1 : 0);
     }
   }
 
   @override
-  bool shouldRepaint(_MiniTrainPainter old) => old.color != color || old.bob != bob;
+  bool shouldRepaint(_MiniTrainPainter old) =>
+      old.art != art || old.electric != electric || old.express != express || old.color != color || old.bob != bob;
 }

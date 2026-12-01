@@ -153,6 +153,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get etaLabel => '到着予定';
 
   @override
+  String get toNextLabel => '次の駅まで';
+
+  @override
+  String get arriveInLabel => '到着まで';
+
+  @override
+  String get stopsTitle => '停車駅';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String get arrivingSoon => 'まもなく';
+
+  @override
   String betweenStations(String from, String to) {
     return '$from → $to';
   }
@@ -294,6 +311,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get alertApproachBody => 'つぎで降ります。準備してね';
+
+  @override
+  String alertTransferTitle(String station) {
+    return 'まもなく $station・乗り換え';
+  }
+
+  @override
+  String alertTransferBody(String line) {
+    return 'つぎで$lineに乗り換えです';
+  }
 
   @override
   String alertArrivedTitle(String dest) {
@@ -527,6 +554,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myCoinsLimited => '今日のコインは上限に達しました';
+
+  @override
+  String myStarterBonus(int coins) {
+    return 'はじめて乗車ボーナス +$coins';
+  }
+
+  @override
+  String myStarterRule(int trips, int coins) {
+    return 'あと$trips回の移動は +$coins ボーナス';
+  }
 
   @override
   String get myUse => 'つかう';

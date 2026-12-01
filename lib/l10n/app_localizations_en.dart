@@ -166,6 +166,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get etaLabel => 'Arrival';
 
   @override
+  String get toNextLabel => 'To next';
+
+  @override
+  String get arriveInLabel => 'Arrive in';
+
+  @override
+  String get stopsTitle => 'Stops';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get arrivingSoon => 'Arriving';
+
+  @override
   String betweenStations(String from, String to) {
     return '$from → $to';
   }
@@ -307,6 +324,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertApproachBody => 'Get off at the next stop';
+
+  @override
+  String alertTransferTitle(String station) {
+    return '$station next: change';
+  }
+
+  @override
+  String alertTransferBody(String line) {
+    return 'Change to the $line at the next stop';
+  }
 
   @override
   String alertArrivedTitle(String dest) {
@@ -542,6 +569,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myCoinsLimited => 'You\'ve reached today\'s coin limit';
+
+  @override
+  String myStarterBonus(int coins) {
+    return 'First-ride bonus +$coins';
+  }
+
+  @override
+  String myStarterRule(int trips, int coins) {
+    String _temp0 = intl.Intl.pluralLogic(
+      trips,
+      locale: localeName,
+      other: 'Your next $trips trips: +$coins bonus each',
+      one: 'Your next trip: +$coins bonus',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get myUse => 'Use';

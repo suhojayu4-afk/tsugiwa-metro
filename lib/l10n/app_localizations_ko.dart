@@ -153,6 +153,23 @@ class AppLocalizationsKo extends AppLocalizations {
   String get etaLabel => '도착 예정';
 
   @override
+  String get toNextLabel => '다음 역까지';
+
+  @override
+  String get arriveInLabel => '도착까지';
+
+  @override
+  String get stopsTitle => '정차역';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String get arrivingSoon => '곧 도착';
+
+  @override
   String betweenStations(String from, String to) {
     return '$from → $to';
   }
@@ -294,6 +311,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get alertApproachBody => '다음 역에서 내려요. 준비하세요';
+
+  @override
+  String alertTransferTitle(String station) {
+    return '곧 $station · 환승';
+  }
+
+  @override
+  String alertTransferBody(String line) {
+    return '다음 역에서 $line(으)로 갈아타요';
+  }
 
   @override
   String alertArrivedTitle(String dest) {
@@ -527,6 +554,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myCoinsLimited => '오늘 받을 수 있는 코인을 다 받았어요';
+
+  @override
+  String myStarterBonus(int coins) {
+    return '첫 승차 보너스 +$coins';
+  }
+
+  @override
+  String myStarterRule(int trips, int coins) {
+    return '앞으로 $trips번 이동은 +$coins 보너스';
+  }
 
   @override
   String get myUse => '사용하기';

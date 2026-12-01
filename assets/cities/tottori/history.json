@@ -1,0 +1,94 @@
+{
+ "tottori.yonago": [
+  {
+   "ja": "1902年、境〜御来屋間とともに開業。山陰でいちばん古い鉄道の駅のひとつです",
+   "ko": "1902년 사카이~미쿠리야 구간과 함께 개업한, 산인에서 가장 오래된 역 중 하나",
+   "en": "Opened in 1902 with the Sakai–Mikuriya line: among San'in's oldest"
+  },
+  {
+   "ja": "境線の駅には妖怪の愛称があり、米子駅は「ねずみ男駅」",
+   "ko": "사카이선 역에는 요괴 별명이 있는데, 요나고역은 「네즈미오토코 역」이에요",
+   "en": "Sakai Line stations have yokai nicknames: this is \"Nezumi-otoko\""
+  }
+ ],
+ "tottori.sakaiminato": [
+  {
+   "ja": "1902年、山陰で最初の鉄道はここ（当時の境駅）から走り出しました",
+   "ko": "1902년, 산인 지방 최초의 철도는 이곳(당시 사카이역)에서 출발했어요",
+   "en": "In 1902 San'in's first railway set off from here (then Sakai Station)"
+  },
+  {
+   "ja": "境線の終点。愛称は「鬼太郎駅」",
+   "ko": "사카이선의 종점. 별명은 「기타로 역」이에요",
+   "en": "The end of the Sakai Line, nicknamed \"Kitaro Station\""
+  }
+ ],
+ "tottori.mikuriya": [
+  {
+   "ja": "1902年の開業当時の駅舎が残る、山陰最古といわれる駅舎です",
+   "ko": "1902년 개업 당시의 역사가 남아 있는, 산인에서 가장 오래된 역사예요",
+   "en": "Its 1902 station building still stands, said to be the oldest in San'in"
+  }
+ ],
+ "tottori.kurayoshi": [
+  {
+   "ja": "もとの名は「上井（あげい）駅」。1972年に倉吉駅と改名しました",
+   "ko": "원래 이름은 「아게이 역」. 1972년에 구라요시역으로 이름을 바꿨어요",
+   "en": "Originally Agei Station, renamed Kurayoshi in 1972"
+  },
+  {
+   "ja": "ここから市街へ倉吉線が延びていましたが、1985年に廃止されました",
+   "ko": "여기서 시내까지 구라요시선이 이어졌지만 1985년에 폐지됐어요",
+   "en": "The Kurayoshi Line once ran from here into town; it closed in 1985"
+  }
+ ],
+ "tottori.yura": [
+  {
+   "ja": "名探偵コナンの作者の出身地・北栄町の駅で、愛称は「コナン駅」",
+   "ko": "명탐정 코난 작가의 고향 호쿠에이 마을의 역으로, 별명은 「코난 역」이에요",
+   "en": "The station of Hokuei, hometown of Detective Conan's creator: \"Conan Station\""
+  }
+ ],
+ "tottori.tottori": [
+  {
+   "ja": "1978年に高架駅になりました。それまでは地上に線路が走っていました",
+   "ko": "1978년에 고가역이 됐어요. 그전에는 선로가 땅 위를 달렸어요",
+   "en": "Raised onto a viaduct in 1978; the tracks used to run at street level"
+  }
+ ],
+ "tottori.yonago_kuko": [
+  {
+   "ja": "2008年に移転し「大篠津」から「米子空港駅」に改名しました",
+   "ko": "2008년에 자리를 옮기며 「오시노즈」에서 「요나고공항역」으로 바뀌었어요",
+   "en": "Moved in 2008 and renamed from Oshinozu to Yonago Airport Station"
+  }
+ ],
+ "tottori.chizu": [
+  {
+   "ja": "1994年、智頭急行が開業して京阪神へ特急が走るようになりました",
+   "ko": "1994년 지즈 급행이 개업하며 교토·오사카 방면 특급이 달리게 됐어요",
+   "en": "Since the Chizu Express opened in 1994, expresses run to Kyoto and Osaka"
+  }
+ ],
+ "tottori.koge": [
+  {
+   "ja": "若桜線は1987年にJRから若桜鉄道に引き継がれました。その分かれ道の駅です",
+   "ko": "와카사선은 1987년에 JR에서 와카사 철도로 넘어갔어요. 그 갈림길이 이 역이에요",
+   "en": "The Wakasa Line branches off here; it passed from JR to Wakasa Railway in 1987"
+  }
+ ],
+ "tottori.wakasa": [
+  {
+   "ja": "駅舎や給水塔などが国の登録有形文化財。構内には蒸気機関車C12が保存されています",
+   "ko": "역사와 급수탑이 등록유형문화재예요. 증기기관차 C12도 보존돼 있어요",
+   "en": "Building and water tower are cultural properties; a C12 steam engine is kept"
+  }
+ ],
+ "tottori.hayabusa": [
+  {
+   "ja": "同じ名前のバイクのファンが集まる駅。駅舎は登録有形文化財です",
+   "ko": "같은 이름의 오토바이 팬들이 모이는 역. 역사는 등록유형문화재예요",
+   "en": "Riders of the motorbike of the same name gather here; a cultural property"
+  }
+ ]
+}

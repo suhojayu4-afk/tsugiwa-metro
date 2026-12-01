@@ -6,7 +6,6 @@ import '../../data/last_train_alarm.dart' show minutesToLast;
 import '../../data/models/city.dart';
 import '../../data/weather/weather_source.dart';
 import '../trip/route_finder.dart';
-import 'first_ride_screen.dart' show FirstRideProgress;
 import 'guide_data.dart';
 
 export 'guide_data.dart' show GuideTip, TipKind;
@@ -19,7 +18,9 @@ LocalizedText _t(String ja, String ko, String en) => LocalizedText({'ja': ja, 'k
 /// The rotation takes one line from each of these in turn, so two lines of
 /// the same kind never follow each other while another kind still has some.
 /// What depends on the moment comes first (after the stations' own tips).
-const _rotation = ['weather', 'season', 'greet', 'crowd', 'manners', 'howto', 'app', 'trivia'];
+/// No how-to-ride or manners lines for visitors: the stations' own stories
+/// take their place.
+const _rotation = ['weather', 'season', 'greet', 'crowd', 'app', 'trivia'];
 
 /// A warning at the head comes back after this many other lines.
 const _warnEvery = 10;
@@ -98,7 +99,6 @@ List<GuideTip> guideTips({
     crowd,
     fromId == null ? null : stamped?.call(fromId),
     fromId == null ? null : stayed?.call(fromId),
-    FirstRideProgress.done.value,
   );
   if (key == _memoKey) return _memo;
 
@@ -208,21 +208,6 @@ List<GuideTip> guideTips({
     );
   }
 
-  // New to trains here: the first-ride guide (tap the bubble to open it).
-  if (!FirstRideProgress.done.value) {
-    tips.add(
-      GuideTip(
-        TipKind.help,
-        _t(
-          '電車がはじめての方へ。ここをタップで「日本の電車はじめて」',
-          '전철이 처음이라면, 여기를 눌러 「일본 전철 첫걸음」',
-          'New to Japanese trains? Tap here for the first-ride guide',
-        ),
-        id: firstRideTipId,
-      ),
-    );
-  }
-
   // Stamps.
   if (fromId != null && stamped != null && !stamped(fromId)) {
     tips.add(
@@ -245,26 +230,6 @@ List<GuideTip> guideTips({
     );
   }
 
-  // A course to try: one not finished yet, changing with the day.
-  final open = [
-    for (final c in data.courses)
-      if (stamped == null || !c.finished(stamped)) c,
-  ];
-  if (open.isNotEmpty) {
-    final c = open[(jst.day + jst.month) % open.length];
-    tips.add(
-      GuideTip(
-        TipKind.fun,
-        _t(
-          'おでかけなら「${c.name.of('ja')}」はいかが？ 路線図の「コース」からどうぞ',
-          '나들이라면 「${c.name.of('ko')}」 어때요? 노선도의 「코스」에서 볼 수 있어요',
-          'Going out? Try "${c.name.of('en')}" from Courses on the route map',
-        ),
-        id: 'course:${c.id}',
-      ),
-    );
-  }
-
   // The rotation, in an order of its own for each day and pair of stations.
   final moment = TipMoment.at(
     jst,
@@ -276,7 +241,7 @@ List<GuideTip> guideTips({
   );
   final seed = _hash('${jst.year}-${jst.month}-${jst.day}|$fromId|$toId');
   final queues = <List<GuideTip>>[
-    _stationTips(city, data, [?toId, ?fromId, ...changeAt], seed),
+    _stationTips(city, data, [?toId, ?fromId, ...changeAt], seed, jst),
     for (final (i, cat) in _rotation.indexed)
       [
         for (final p in data.pool)
@@ -313,24 +278,39 @@ List<GuideTip> guideTips({
   return _memo = List.unmodifiable(tips);
 }
 
-/// Tips of the stations of this trip, each with the station's name in front:
-/// the destination and the start in turn, then where trains are changed.
-List<GuideTip> _stationTips(CityData city, GuideData data, List<String> ids, int seed) {
+/// The stories of the stations of this trip, each with the station's name in
+/// front: the destination and the start in turn, then where trains are
+/// changed. With no trip, one station of the day. Each station's story is its
+/// history lines, how long it has been open, then its own tips.
+List<GuideTip> _stationTips(CityData city, GuideData data, List<String> ids, int seed, DateTime jst) {
+  if (ids.isEmpty) {
+    final told = data.history.keys.where(city.stations.containsKey).toList()..sort();
+    if (told.isNotEmpty) ids = [told[seed % told.length]];
+  }
   final lists = <List<GuideTip>>[];
   final done = <String>{};
   for (final id in ids) {
-    final lines = data.stationTips[id];
-    if (lines == null || !done.add(id)) continue;
+    if (!done.add(id) || !city.stations.containsKey(id)) continue;
     final n = city.station(id).name;
-    lists.add(
-      [
-        for (final l in lines)
-          GuideTip(
-            TipKind.help,
-            _t('${n.of('ja')}：${l.of('ja')}', '${n.of('ko')}: ${l.of('ko')}', '${n.of('en')}: ${l.of('en')}'),
-          ),
-      ]..shuffle(Random(seed ^ lists.length)),
-    );
+    final opened = data.facts[id]?.opened;
+    final lines = [
+      ...?data.history[id],
+      if (opened != null && jst.year - opened.year >= 10)
+        _t(
+          '${opened.year}年開業。今年で${jst.year - opened.year}年になります',
+          '${opened.year}년에 문을 열었어요. 올해로 ${jst.year - opened.year}년째예요',
+          'Opened in ${opened.year}: ${jst.year - opened.year} years this year',
+        ),
+      ...?data.stationTips[id],
+    ];
+    if (lines.isEmpty) continue;
+    lists.add([
+      for (final l in lines)
+        GuideTip(
+          TipKind.fun,
+          _t('${n.of('ja')}：${l.of('ja')}', '${n.of('ko')}: ${l.of('ko')}', '${n.of('en')}: ${l.of('en')}'),
+        ),
+    ]);
   }
   final out = <GuideTip>[];
   for (var i = 0, more = true; more; i++) {
