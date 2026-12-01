@@ -65,3 +65,8 @@ docs/art/gen/train3d/
 docs/art/gen/side_train/*_raw.png
 # GPT originals of the cab-view textures (the shrunk ones in px/ are kept)
 docs/art/gen/cab_tex/*.png
+
+# Raw OpenStreetMap dumps for the fine map tiles (large; re-fetch with
+# tools/tottori/fetch_fine.py / tools/fetch_tokyo_fine.py). The tiles they make are kept.
+tools/data/osm_tottori/fine_*_*.json
+tools/data/osm_tokyo_fine/

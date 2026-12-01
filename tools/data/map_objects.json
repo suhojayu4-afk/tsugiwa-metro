@@ -1,0 +1,241 @@
+{
+ "_about": "PixelLab map objects (create_map_object, high top-down) stood on the fine zoom tiles at their real places. tools/place_map_objects.py downloads them to assets/art/map_obj/ and adds them to each city's map.json as decor (unit = map units per picture pixel). Station buildings stand a little north-east of their station so the route map's station mark does not hide them.",
+ "tottori": [
+  {
+   "name": "yonago_station",
+   "id": "8397dae3-cde2-4349-a43e-8367a0cf0566",
+   "lat": 35.4215,
+   "lng": 133.344
+  },
+  {
+   "name": "yonago_city_hall",
+   "id": "e9bd442e-9787-4377-9882-69b2e699b6f0",
+   "lat": 35.4249,
+   "lng": 133.3288
+  },
+  {
+   "name": "yonago_department_store",
+   "id": "d56d1b0e-d384-4888-8aec-14216e382608",
+   "lat": 35.4284,
+   "lng": 133.3244
+  },
+  {
+   "name": "kaike_hotels",
+   "id": "58af64b4-6352-4016-9ba9-fd5b68d7c0f5",
+   "lat": 35.4544,
+   "lng": 133.3728
+  },
+  {
+   "name": "yonago_airport",
+   "id": "ecb215ca-7804-4802-8927-5736586e8889",
+   "lat": 35.493,
+   "lng": 133.244
+  },
+  {
+   "name": "yume_minato_tower",
+   "id": "21f3a2c4-763d-4101-a45d-c800b0fa3ef9",
+   "lat": 35.5247,
+   "lng": 133.2556
+  },
+  {
+   "name": "sakaiminato_fish_market",
+   "id": "1aa47dda-6e9c-4777-9f47-949571cce8d1",
+   "lat": 35.545,
+   "lng": 133.2376
+  },
+  {
+   "name": "mizuki_museum",
+   "id": "88c3f9cd-fef8-4239-b3f8-c81061246bb0",
+   "lat": 35.5401,
+   "lng": 133.2352
+  },
+  {
+   "name": "sakaiminato_station",
+   "id": "5fc59721-ed5c-485d-ae35-3df8659a586b",
+   "lat": 35.5434,
+   "lng": 133.228
+  },
+  {
+   "name": "hiezu_mall",
+   "id": "85871eef-08ff-41e7-8740-a77f04aa8311",
+   "lat": 35.4447,
+   "lng": 133.3813
+  },
+  {
+   "name": "yonago_waterbird_park",
+   "id": "534fcb14-1b46-4a70-b449-e1e212fd884b",
+   "lat": 35.4377,
+   "lng": 133.3053
+  },
+  {
+   "name": "tottori_station",
+   "id": "1813c40c-9437-445f-a99c-30bf323dfc31",
+   "lat": 35.5001,
+   "lng": 134.2269
+  },
+  {
+   "name": "tottori_pref_office",
+   "id": "200baf97-a2b3-4e71-b028-c6f4084ff1c2",
+   "lat": 35.507,
+   "lng": 134.2317
+  },
+  {
+   "name": "sand_museum",
+   "id": "73f480a6-b048-4c57-97c9-6348a8a088c1",
+   "lat": 35.5362,
+   "lng": 134.2421
+  },
+  {
+   "name": "warabekan",
+   "id": "ebd826e9-6466-41df-97dc-0dfeb5d5d02c",
+   "lat": 35.4969,
+   "lng": 134.2361
+  },
+  {
+   "name": "kurayoshi_station",
+   "id": "861ef8ec-6f07-4db4-a4cb-de0dce0458ba",
+   "lat": 35.4526,
+   "lng": 133.8565
+  },
+  {
+   "name": "utsubuki_park",
+   "id": "6b90ea6f-c486-4d67-b99c-3d83ac798de6",
+   "lat": 35.4282,
+   "lng": 133.8137
+  }
+ ],
+ "tokyo": [
+  {
+   "name": "national_diet",
+   "id": "29d44a2d-3107-4c57-b277-9087eba23375",
+   "lat": 35.6759,
+   "lng": 139.7448
+  },
+  {
+   "name": "budokan",
+   "id": "b91056fd-c964-47a1-86f8-12154e5510c2",
+   "lat": 35.6933,
+   "lng": 139.7499
+  },
+  {
+   "name": "yasukuni",
+   "id": "b7cedfb4-af83-4325-8edf-510674816527",
+   "lat": 35.6945,
+   "lng": 139.7438
+  },
+  {
+   "name": "akasaka_palace",
+   "id": "647fb7bf-de5f-4a04-ba2f-df2a1406c4a8",
+   "lat": 35.6802,
+   "lng": 139.7285
+  },
+  {
+   "name": "national_stadium",
+   "id": "f9ae4e6e-0fbe-488e-9fe4-675edc1ec076",
+   "lat": 35.6778,
+   "lng": 139.7146
+  },
+  {
+   "name": "yoyogi_gym",
+   "id": "8d2ecfdb-16a2-485b-90f5-a98eb836bd99",
+   "lat": 35.6676,
+   "lng": 139.7004
+  },
+  {
+   "name": "kabukiza",
+   "id": "48733869-933f-48c6-a740-9f46c723b32d",
+   "lat": 35.6695,
+   "lng": 139.7679
+  },
+  {
+   "name": "tsukiji_hongwanji",
+   "id": "df5d9aff-5844-4b47-a405-f808ef66dc0e",
+   "lat": 35.6666,
+   "lng": 139.7722
+  },
+  {
+   "name": "zojoji",
+   "id": "22e644e1-720c-46a9-b04e-eb1617483848",
+   "lat": 35.6575,
+   "lng": 139.7483
+  },
+  {
+   "name": "tokyo_national_museum",
+   "id": "daa75dc8-52d3-42ec-a892-77e5e79f617f",
+   "lat": 35.7188,
+   "lng": 139.7765
+  },
+  {
+   "name": "nikolai_do",
+   "id": "d27cdf44-b4f8-432e-838b-5a9acf46a36d",
+   "lat": 35.6993,
+   "lng": 139.7654
+  },
+  {
+   "name": "kanda_myojin",
+   "id": "a71cae64-f370-4a52-8400-838781dbc9fe",
+   "lat": 35.702,
+   "lng": 139.7679
+  },
+  {
+   "name": "yasuda_auditorium",
+   "id": "3f1a7970-50d5-43f8-9369-ea23bcb99803",
+   "lat": 35.7134,
+   "lng": 139.762
+  },
+  {
+   "name": "international_forum",
+   "id": "e757f89b-7168-4f73-a44c-630adb1c4ae3",
+   "lat": 35.6768,
+   "lng": 139.7639
+  },
+  {
+   "name": "hie_shrine",
+   "id": "218efe15-3c19-4168-bf30-88edc2bd052c",
+   "lat": 35.6747,
+   "lng": 139.7397
+  },
+  {
+   "name": "tokyo_midtown",
+   "id": "aaf0b425-fe4c-4d4d-a63c-4874af6863b2",
+   "lat": 35.6656,
+   "lng": 139.731
+  },
+  {
+   "name": "yebisu_garden_place",
+   "id": "f37a39bd-2836-4b9a-85b1-26374548e327",
+   "lat": 35.642,
+   "lng": 139.7137
+  },
+  {
+   "name": "gokokuji",
+   "id": "cd8740ad-e211-43d6-901b-30d1796e81f8",
+   "lat": 35.7186,
+   "lng": 139.7274
+  },
+  {
+   "name": "st_marys_cathedral",
+   "id": "fe520062-b9e6-4743-8b0d-b51bc6c577ff",
+   "lat": 35.7143,
+   "lng": 139.7263
+  },
+  {
+   "name": "okuma_auditorium",
+   "id": "002eb168-594b-42ae-95d0-eec0ee1a7d38",
+   "lat": 35.709,
+   "lng": 139.7212
+  },
+  {
+   "name": "shinagawa_station",
+   "id": "998751e6-1b59-4fb8-bdce-c59c270f11e5",
+   "lat": 35.6328,
+   "lng": 139.7417
+  },
+  {
+   "name": "shinjuku_gyoen_greenhouse",
+   "id": "8ba39691-6f48-4113-b435-026ddbd966c9",
+   "lat": 35.6852,
+   "lng": 139.7101
+  }
+ ]
+}

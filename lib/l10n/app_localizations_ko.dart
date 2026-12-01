@@ -98,10 +98,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get comingSoon => '준비 중…';
 
   @override
-  String get comingSoonMap => '노선도는 다음 단계에서 만들어져요';
+  String get comingSoonMap => '노선도는 곧 준비될 예정이에요';
 
   @override
-  String get comingSoonMy => 'MY룸은 조금 뒤에 열려요';
+  String get comingSoonMy => 'MY룸은 곧 열릴 예정이에요';
 
   @override
   String get from => '출발';
@@ -119,7 +119,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get swap => '바꾸기';
 
   @override
-  String get startTrip => '추적 시작';
+  String get startTrip => '안내 시작';
 
   @override
   String get endTrip => '종료';
@@ -199,7 +199,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String arrivedBody(String station) {
-    return '$station에 도착했어요. 수고했어요!';
+    return '$station에 도착했어요. 수고하셨어요!';
   }
 
   @override
@@ -207,7 +207,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String transferHere(String line) {
-    return '여기서 $line으로 환승';
+    return '여기서 $line 환승';
   }
 
   @override
@@ -254,7 +254,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String favRemoveConfirm(String route) {
-    return '「$route」를 즐겨찾기에서 뺄까요?';
+    return '「$route」 경로를 즐겨찾기에서 뺄까요?';
   }
 
   @override
@@ -319,7 +319,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String alertTransferBody(String line) {
-    return '다음 역에서 $line(으)로 갈아타요';
+    return '다음 역에서 $line 환승이에요';
   }
 
   @override
@@ -358,7 +358,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mapTips => '역 안내 팁';
 
   @override
-  String get mapTipsNote => '※ 참고용 정보예요. 현장 안내도 확인하세요';
+  String get mapTipsNote => '※ 참고용 정보예요. 현장 안내도 함께 확인해 주세요';
 
   @override
   String get mapNoTips => '이 역의 팁은 준비 중이에요';
@@ -424,7 +424,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get boardSoon => '곧 출발';
 
   @override
-  String get boardNote => '시간표로 추정한 시각이에요. 역 안내도 확인하세요';
+  String get boardNote => '시간표 기준 예상 시각이에요. 역 안내도 함께 확인해 주세요';
 
   @override
   String get boardPickStation => '출발역을 고르면 다음 열차가 표시돼요';
@@ -473,7 +473,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get myTitle => 'MY 역';
+  String get myTitle => 'MY역';
 
   @override
   String get myTabScene => '역';
@@ -505,10 +505,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myTabMark => '헤드마크';
 
   @override
-  String get myEquipped => '설치 중';
+  String get myEquipped => '적용 중';
 
   @override
-  String get myOwned => '보유';
+  String get myOwned => '보유 중';
 
   @override
   String get myFree => '무료';
@@ -532,19 +532,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get myCoinShop => '코인 사기';
 
   @override
-  String get myIapNotReady => '결제는 준비 중이에요 (출시 전에 지원)';
+  String get myIapNotReady => '결제는 지금 준비 중이에요';
 
   @override
   String get myTestCoins => '테스트용: 무료로 추가';
 
   @override
   String myGot(String name) {
-    return '$name을(를) 얻었어요!';
+    return '「$name」 획득!';
   }
 
   @override
   String myEarnRules(int trip, int visit, int day) {
-    return '이동할 때마다 +$trip · 처음 가는 역 +$visit · 그날 첫 이동 +$day';
+    return '탈 때마다 +$trip · 처음 가는 역 +$visit · 오늘 첫 승차 +$day';
   }
 
   @override
@@ -562,7 +562,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myStarterRule(int trips, int coins) {
-    return '앞으로 $trips번 이동은 +$coins 보너스';
+    return '앞으로 $trips번 탈 때마다 +$coins 보너스';
   }
 
   @override
@@ -576,7 +576,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myUnlockHint(String line) {
-    return '$line의 역을 모두 모으면 받을 수 있어요';
+    return '$line 모든 역을 모으면 받을 수 있어요';
   }
 
   @override
@@ -602,7 +602,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String stayStamped(String station, int coins) {
-    return '$station에 5분 머물러서 골드 스탬프! +$coins';
+    return '$station역에서 5분 머물러 골드 스탬프! +$coins';
   }
 
   @override
@@ -614,7 +614,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get stampHint => '처음 간 역마다 도장. 역에서 5분 머물면 골드 도장★ 노선을 다 모으면 한정 아이템!';
+  String get stampHint =>
+      '처음 간 역마다 스탬프! 역에서 5분 머무르면 골드 스탬프★ 노선을 다 모으면 한정 아이템을 드려요!';
 
   @override
   String stampReward(String item) {
@@ -623,7 +624,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String stampRewardGot(String item) {
-    return '정복! 「$item」 획득';
+    return '완주! 「$item」 획득';
   }
 
   @override
@@ -647,7 +648,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareStampUnit => '역';
 
   @override
-  String get shareLines => '정복한 노선';
+  String get shareLines => '완주한 노선';
 
   @override
   String get shareLineUnit => '노선';
@@ -668,7 +669,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String arrivedLineDone(String line, String item) {
-    return '$line 정복! 「$item」 획득';
+    return '$line 완주! 「$item」 획득';
   }
 
   @override
@@ -690,7 +691,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String transferWalkTo(String station, String line) {
-    return '$station까지 걸어서 $line(으)로 환승';
+    return '$station까지 걸어서 $line 환승';
   }
 
   @override
@@ -784,7 +785,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get nightWays => '전철 말고 가는 법 (예상)';
+  String get nightWays => '전철 외 이동 방법 (예상)';
 
   @override
   String get serviceEndedShort => '오늘 운행 종료';
@@ -884,7 +885,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareMyTrain => '내 열차';
 
   @override
-  String get shareLineProgress => '노선 제패';
+  String get shareLineProgress => '노선 완주';
 
   @override
   String get shareInvite => '초대 코드';
@@ -946,7 +947,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myInviteOk(int coins) {
-    return '$coins코인을 받았어요';
+    return '$coins코인을 받았어요!';
   }
 
   @override
@@ -1031,7 +1032,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get toStationHurry => '서둘러야 해요';
 
   @override
-  String get toStationMissed => '이 열차는 떠났어요. 역에 도착하면 다음 열차로 맞춰요';
+  String get toStationMissed => '이미 출발한 열차예요. 역에 도착하면 다음 열차에 맞춰 드려요';
 
   @override
   String get toStationHere => '역에 도착했어요';
@@ -1090,13 +1091,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fareIcYes => 'ICOCA 사용 가능';
 
   @override
-  String get fareIcNo => 'IC카드 불가 · 표를 사세요';
+  String get fareIcNo => 'IC카드 불가 · 승차권을 구매해 주세요';
 
   @override
-  String get fareIcPartly => '일부 구간 IC카드 불가할 수 있어요';
+  String get fareIcPartly => '일부 구간은 IC카드를 못 쓸 수 있어요';
 
   @override
   String nearestFar(String station, String km) {
-    return '가장 가까운 역 $station까지 ${km}km';
+    return '가장 가까운 $station역까지 ${km}km';
   }
 }

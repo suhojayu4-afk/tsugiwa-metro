@@ -774,7 +774,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   MapLandmark? _landmarkAt(Offset screen) {
     final map = _map;
     if (map == null) return null;
-    final px = (_scale * 1.1).clamp(0.5, 2.2);
+    final px = (_scale * 1.1).clamp(0.5, 1.6);
     MapLandmark? hit;
     var hitY = -double.infinity;
     for (final lm in map.landmarks) {
@@ -1453,13 +1453,14 @@ class _MovingPainter extends CustomPainter {
         if (img == null) continue;
         final p = sp(d.position);
         final fw = img.width / d.frames;
-        final w = fw * 2 * s, h = img.height * 2 * s;
+        final k = decorScale(d.unit, s);
+        final w = fw * k, h = img.height * k;
         canvas.drawImageRect(img, src(img, d.frames), Rect.fromLTWH(p.dx - w / 2, p.dy - h * 0.75, w, h), paint);
       }
     }
     final lmAlpha = ((s - 0.42) / 0.2).clamp(0.0, 1.0);
     if (lmAlpha <= 0) return;
-    final px = (s * 1.1).clamp(0.5, 2.2);
+    final px = (s * 1.1).clamp(0.5, 1.6);
     for (final lm in map.landmarks) {
       if (lm.frames <= 1 || !view.contains(lm.position)) continue;
       final img = images[lm.image];
@@ -1734,7 +1735,8 @@ class _MapOverlayPainter extends CustomPainter {
         final img = landmarks[d.image];
         if (img == null) continue;
         final p = sp(d.position);
-        final w = img.width * 2 * s, h = img.height * 2 * s;
+        final k = decorScale(d.unit, s);
+        final w = img.width * k, h = img.height * k;
         final dst = Rect.fromLTWH(p.dx - w / 2, p.dy - h * 0.75, w, h);
         canvas.drawImageRect(img, Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()), dst, paint);
       }
@@ -1750,7 +1752,7 @@ class _MapOverlayPainter extends CustomPainter {
     final namesFrom = from + (city.id == 'tokyo' ? 0.33 : 0.12);
     final lmNames = <(String, Offset)>[];
     {
-      final px = (s * 1.1).clamp(0.5, 2.2);
+      final px = (s * 1.1).clamp(0.5, 1.6);
       for (final lm in map.landmarks) {
         // Mt. Fuji is shown at every zoom; the others fade in when zooming.
         final lmAlpha = lm.giant ? 1.0 : lmAlphaAll;
@@ -2225,6 +2227,13 @@ class _MapOverlayPainter extends CustomPainter {
 /// Zoom from which the landmark pictures fade in: Tokyo is full of lines
 /// and names, so only when zoomed in; Tottori's few lines leave room for
 /// them almost from the start.
+/// Screen pixels per picture pixel of a decor picture at map zoom [s]. The
+/// small scenery (unit >= 1) grows with the map up to 1.8x so coarse sprites
+/// stay harmonious over the fine zoom tiles; the buildings of the fine tiles
+/// (unit below 1) stay between 0.75x and 1.3x their own pixels, so they
+/// neither blur into specks nor tower over the town.
+double decorScale(double unit, double s) => unit >= 1 ? (unit * s).clamp(0.0, 1.8) : (unit * s).clamp(0.75, 1.3);
+
 double landmarksFrom(String cityId) => cityId == 'tokyo' ? 0.42 : 0.03;
 
 /// Railway companies for the chips, in the order shown.

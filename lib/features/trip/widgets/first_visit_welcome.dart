@@ -17,7 +17,7 @@ import '../../route_map/landmark_sheet.dart';
 
 LocalizedText _t(String ja, String ko, String en) => LocalizedText({'ja': ja, 'ko': ko, 'en': en});
 
-LocalizedText _hello(String st) => _t('はじめまして、$st駅！', '처음 뵙겠습니다, $st역!', 'Nice to meet you, $st!');
+LocalizedText _hello(String st) => _t('はじめまして、$st駅！', '반가워요, $st역!', 'Nice to meet you, $st!');
 final _firstTime = _t('はじめて来た駅です。スタンプをどうぞ', '처음 온 역이에요. 스탬프를 드릴게요', 'Your first time here. Have a stamp!');
 final _nearby = _t('近くの名所', '근처 명소', 'Nearby');
 final _postcard = _t('はがきが届きました', '엽서가 도착했어요', 'A postcard has arrived');

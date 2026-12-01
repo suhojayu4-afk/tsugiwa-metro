@@ -57,6 +57,10 @@ WIDE_LAYERS = {
     'wide_water': (f'way["natural"="water"]["water"~"^(lake|lagoon|reservoir)$"](if:length()>8000){BW};out geom;'
                    f'rel["natural"="water"]["water"~"^(lake|lagoon)$"]{BW};out geom;'),
     'wide_places': f'node["place"~"^(city|town)$"]{BW};out;',
+    # The real shapes of the towns and the farmland in the valleys round the
+    # map (instead of round blobs on all-forest ground). Big pieces only.
+    'wide_town': (f'way["landuse"~"^(residential|commercial|retail|industrial)$"](if:length()>1500){BW};out geom;'),
+    'wide_fields': (f'way["landuse"~"^(farmland|orchard|meadow)$"](if:length()>2500){BW};out geom;'),
 }
 LAYERS.update(WIDE_LAYERS)
 

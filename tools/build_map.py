@@ -1338,6 +1338,9 @@ data['terrain'] = {
          'size': KANTO_TILE, 'from': KANTO_FROM, 'have': kanto_tiles},
         {'dir': 'assets/art/map_tiles', 'prefix': 'core_', 'origin': [CX0, CY0], 'scale': TERRAIN_SCALE,
          'size': KANTO_TILE, 'from': CORE_FROM, 'have': core_tiles},
+        # The fine tiles of central Tokyo (tools/build_tokyo_fine.py), kept as they are.
+        *(json.load(open(_fine, encoding='utf8')) if os.path.exists(
+            _fine := os.path.join(ROOT, 'tools', 'data', 'tokyo_fine_sets.json')) else []),
     ],
     # Full pictures for the preview tools (not in the app).
     'full': {'core': {'image': 'docs/art/gen/map_full/terrain.png', 'origin': [CX0, CY0], 'scale': TERRAIN_SCALE},

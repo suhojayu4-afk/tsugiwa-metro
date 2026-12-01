@@ -90,8 +90,8 @@ final _pages = [
     accent: const Color(0xFF2E9447),
     title: const LocalizedText({'ja': 'いつもの道は ☆ で登録', 'ko': '자주 가는 길은 ☆로 등록', 'en': 'Save your usual trips with ☆'}),
     body: const LocalizedText({
-      'ja': 'のりばで出発と到着をえらんで ☆ をタップ。「自宅へ」「会社へ」にしておけば、次からワンタップで追跡できます。',
-      'ko': '승강장에서 출발과 도착을 고르고 ☆를 탭하세요. \'집으로\' \'회사로\'로 등록해 두면 다음부터 한 번에 추적할 수 있어요.',
+      'ja': 'のりばで出発と到着をえらんで ☆ をタップ。「自宅へ」「会社へ」にしておけば、次からワンタップで案内できます。',
+      'ko': '승강장에서 출발과 도착을 고르고 ☆를 탭하세요. \'집으로\' \'회사로\'로 등록해 두면 다음부터 한 번에 안내받을 수 있어요.',
       'en': 'Pick From and To on the Platform tab, then tap ☆. Mark it Home or Work and start tracking in one tap.',
     }),
     tips: [
@@ -136,7 +136,7 @@ final _pages = [
     accent: const Color(0xFFD9577F),
     title: const LocalizedText({
       'ja': 'ホーム画面とMY駅で\nもっと楽しく',
-      'ko': '홈 화면과 MY 역으로\n더 즐겁게',
+      'ko': '홈 화면과 MY역으로\n더 즐겁게',
       'en': 'Your station, everywhere',
     }),
     body: const LocalizedText({
@@ -155,7 +155,7 @@ final _pages = [
       ),
       (
         Icons.ios_share_rounded,
-        const LocalizedText({'ja': 'MY駅カードでシェア', 'ko': 'MY 역 카드로 공유', 'en': 'Share your MY station card'}),
+        const LocalizedText({'ja': 'MY駅カードでシェア', 'ko': 'MY역 카드로 공유', 'en': 'Share your MY station card'}),
       ),
     ],
     art: (lang) => WidgetShareArt(lang: lang),

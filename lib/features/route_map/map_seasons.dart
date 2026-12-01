@@ -277,7 +277,8 @@ class MapObstacles {
     for (final d in map.decor) {
       // (Seasonal trees may stand among the map's own trees.)
       if (RegExp(r'/(green|sakura|momiji)_').hasMatch(d.image)) continue;
-      final r = Rect.fromLTWH(d.position.dx - 22, d.position.dy - 38, 44, 44);
+      final k = d.unit / 2;
+      final r = Rect.fromLTWH(d.position.dx - 22 * k, d.position.dy - 38 * k, 44 * k, 44 * k);
       _put(_solids, r, (r, d.image));
     }
   }

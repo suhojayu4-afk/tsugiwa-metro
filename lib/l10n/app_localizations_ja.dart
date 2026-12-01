@@ -19,10 +19,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get locating => '現在地をさがしています…';
 
   @override
-  String get nearestNone => '近くに対応している駅がありません';
+  String get nearestNone => '近くに案内できる駅がありません';
 
   @override
-  String get locationOff => '位置情報がオフです。設定で許可してください';
+  String get locationOff => '位置情報がオフになっています。設定で許可してください';
 
   @override
   String nearestFound(String station, int meters) {
@@ -95,13 +95,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tabMy => 'MY';
 
   @override
-  String get comingSoon => 'じゅんび中…';
+  String get comingSoon => '準備中…';
 
   @override
-  String get comingSoonMap => '路線図は次のステップでできあがります';
+  String get comingSoonMap => '路線図はもうすぐ登場します';
 
   @override
-  String get comingSoonMy => 'MYルームは もうすこし先で 開きます';
+  String get comingSoonMy => 'MYルームはもうすぐオープンします';
 
   @override
   String get from => '出発';
@@ -119,7 +119,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get swap => '入れかえ';
 
   @override
-  String get startTrip => '追跡スタート';
+  String get startTrip => '案内スタート';
 
   @override
   String get endTrip => '終了する';
@@ -192,14 +192,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get approachingBody => 'まもなく到着です。降りる準備をしましょう';
+  String get approachingBody => 'まもなく到着します。降りる準備をしましょう';
 
   @override
   String get arrivedTitle => '到着しました！';
 
   @override
   String arrivedBody(String station) {
-    return '$stationに着きました。おつかれさま！';
+    return '$stationに着きました。おつかれさまでした！';
   }
 
   @override
@@ -244,7 +244,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nextTrainTitle => 'つぎの電車';
 
   @override
-  String get favHint => '経路をえらんで ☆ をおすと、ここに登録されます';
+  String get favHint => 'ルートをえらんで ☆ をタップすると、ここに登録できます';
 
   @override
   String get favChooseTitle => 'どんなルート？';
@@ -310,7 +310,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get alertApproachBody => 'つぎで降ります。準備してね';
+  String get alertApproachBody => 'つぎの駅で降ります。降りる準備をしてね';
 
   @override
   String alertTransferTitle(String station) {
@@ -319,7 +319,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String alertTransferBody(String line) {
-    return 'つぎで$lineに乗り換えです';
+    return 'つぎの駅で$lineに乗り換えです';
   }
 
   @override
@@ -328,7 +328,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get alertArrivedBody => 'おつかれさま！';
+  String get alertArrivedBody => 'おつかれさまでした！';
 
   @override
   String get channelTrip => '移動中の表示';
@@ -361,7 +361,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapTipsNote => '※ 情報は目安です。現地の案内も確認してね';
 
   @override
-  String get mapNoTips => 'この駅のヒントは じゅんび中です';
+  String get mapNoTips => 'この駅のヒントは準備中です';
 
   @override
   String get mapSetFrom => '出発にする';
@@ -505,10 +505,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myTabMark => 'ヘッドマーク';
 
   @override
-  String get myEquipped => '設置中';
+  String get myEquipped => 'セット中';
 
   @override
-  String get myOwned => 'もってる';
+  String get myOwned => '持ってる';
 
   @override
   String get myFree => '無料';
@@ -532,19 +532,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myCoinShop => 'コインを買う';
 
   @override
-  String get myIapNotReady => 'お支払いは じゅんび中です（リリース前に対応）';
+  String get myIapNotReady => 'お支払いはただいま準備中です';
 
   @override
   String get myTestCoins => 'テスト用：無料で追加';
 
   @override
   String myGot(String name) {
-    return '$name を手に入れた！';
+    return '「$name」をゲットしました！';
   }
 
   @override
   String myEarnRules(int trip, int visit, int day) {
-    return '移動するたびに +$trip・はじめての駅 +$visit・その日はじめて +$day';
+    return '乗るたびに +$trip・はじめての駅 +$visit・今日のはじめて +$day';
   }
 
   @override
@@ -562,7 +562,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myStarterRule(int trips, int coins) {
-    return 'あと$trips回の移動は +$coins ボーナス';
+    return 'あと$trips回の乗車は +$coins ボーナス';
   }
 
   @override
@@ -580,7 +580,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get plateTitle => '行先LEDに駅名を';
+  String get plateTitle => '行先LEDの駅名をかえる';
 
   @override
   String get plateEdit => '駅名';
@@ -592,7 +592,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get plateKana => 'よみがな（8文字まで）';
 
   @override
-  String get plateKanaHint => 'れい：さくら';
+  String get plateKanaHint => '例：さくら';
 
   @override
   String get plateSave => '保存する';
@@ -602,7 +602,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stayStamped(String station, int coins) {
-    return '$stationに5分いたので ゴールドスタンプ！ +$coins';
+    return '$stationで5分すごしたので ゴールドスタンプ！ +$coins';
   }
 
   @override
@@ -610,7 +610,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String stampTotal(int done, int total) {
-    return '$done / $total 駅 あつめた';
+    return '$done / $total 駅 あつめました';
   }
 
   @override
@@ -695,7 +695,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String sceneGet(String name) {
-    return '$nameの景色をGET';
+    return '$nameの景色をゲット';
   }
 
   @override
@@ -838,7 +838,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get routeMissed => 'このルートは終電に間に合いません';
 
   @override
-  String get altRouteTitle => '別ルートならまだ間に合う';
+  String get altRouteTitle => '別ルートならまだ間に合います';
 
   @override
   String altRouteInfo(String time, String via) {
@@ -953,7 +953,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get myInviteOwn => '自分のコードは使えません';
 
   @override
-  String get myInviteUsed => '招待コードはもう使いました';
+  String get myInviteUsed => '招待コードは使用済みです';
 
   @override
   String get myInviteInvalid => 'コードが正しくありません';
@@ -972,7 +972,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get timetableBadge => '時刻表';
 
   @override
-  String get realTimesNote => '時刻は時刻表どおり (遅れはGPSで補正します)';
+  String get realTimesNote => '時刻は時刻表どおり（遅れはGPSで補正します）';
 
   @override
   String thenTrain(String time) {
@@ -993,7 +993,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get positionLive => '走行位置・遅れ: JR西日本';
+  String get positionLive => '走行位置・遅れ：JR西日本';
 
   @override
   String get positionPlan => '位置は時刻表からの推定です';
@@ -1031,10 +1031,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get toStationHurry => '急いで！';
 
   @override
-  String get toStationMissed => 'この電車は出たあと。駅に着いたら次の電車に合わせます';
+  String get toStationMissed => 'この電車は発車済みです。駅に着いたら次の電車に合わせます';
 
   @override
-  String get toStationHere => '駅に着いた';
+  String get toStationHere => '駅に着きました';
 
   @override
   String toNextDistance(String distance) {
@@ -1074,7 +1074,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get factSource => '出典: OpenStreetMap · Wikidata（目安）';
+  String get factSource => '出典：OpenStreetMap · Wikidata（目安）';
 
   @override
   String fareAbout(String yen) {
@@ -1087,13 +1087,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get fareIcYes => 'ICOCA使える';
+  String get fareIcYes => 'ICOCAが使えます';
 
   @override
-  String get fareIcNo => 'ICカード不可・きっぷを';
+  String get fareIcNo => 'ICカード不可・きっぷが必要です';
 
   @override
-  String get fareIcPartly => '一部ICカード不可かも';
+  String get fareIcPartly => '一部ICカードが使えない区間あり';
 
   @override
   String nearestFar(String station, String km) {

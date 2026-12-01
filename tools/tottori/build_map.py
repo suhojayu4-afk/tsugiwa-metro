@@ -216,6 +216,9 @@ def load_wide(name):
 wide_coast = lines_of(load_wide('wide_coast'))
 wide_water_o, wide_water_i = rings_of(load_wide('wide_water'))
 wide_places = [e for e in load_wide('wide_places') if 'name' in e.get('tags', {})]
+# The real shapes of the towns and of the farmland round the map (big pieces).
+wide_town = [e for e in load_wide('wide_town') if e.get('type') == 'way' and 'geometry' in e]
+wide_fields = [e for e in load_wide('wide_fields') if e.get('type') == 'way' and 'geometry' in e]
 BIG_RIVERS = {'千代川', '天神川', '日野川', '斐伊川', '八東川'}
 
 
@@ -312,6 +315,22 @@ def nature(scale, ox, oy, pw, ph, wide=False):
         lu = e['tags'].get('landuse')
         c = T_SHOP if lu in ('commercial', 'retail') else T_RES
         ud.polygon([tp(g['lat'], g['lon']) for g in e['geometry']], fill=1 + c)
+    fields = Image.new('L', (pw, ph), 0)
+    if wide:
+        # Round the map: the towns and the valley farmland as they really are.
+        fd = ImageDraw.Draw(fields)
+        for e in wide_fields:
+            pts = [tp(g['lat'], g['lon']) for g in e['geometry']]
+            if len(pts) > 2:
+                fd.polygon(pts, fill=1)
+        for e in wide_town:
+            lu = e['tags'].get('landuse')
+            c = T_SHOP if lu in ('commercial', 'retail') else T_RES
+            pts = [tp(g['lat'], g['lon']) for g in e['geometry']]
+            if len(pts) > 2:
+                ud.polygon(pts, fill=1 + c)
+                # A town always has some fields round it.
+                fd.polygon(pts, fill=1)
     # The real towns by population: shops in the middle, then houses, then suburbs.
     def blob(x, y, r, seed):
         return [(x + math.cos(t) * r * (1 + 0.16 * math.sin(3 * t + seed) + 0.09 * math.sin(5 * t + seed * 1.7)),
@@ -329,6 +348,8 @@ def nature(scale, ox, oy, pw, ph, wide=False):
 
     # Round the map only the bigger towns: a speck for every village reads as noise.
     town_places = places + ([e for e in wide_places if is_out(e) and big(e)] if wide else [])
+    from scipy import ndimage as _nd
+    drawn_town = _nd.binary_dilation(np.asarray(urban) > 0, iterations=max(1, round(3 / scale * 4)))
     for ring_k, c in ((1.0, T_SUB), (0.62, T_RES), (0.3, T_SHOP)):
         for e in town_places:
             t = e['tags']
@@ -342,7 +363,11 @@ def nature(scale, ox, oy, pw, ph, wide=False):
             if R * ring_k < 1.5:
                 continue
             x, y = tp(e['lat'], e['lon'])
-            ud.polygon(blob(x, y, R * ring_k, e['lat'] * 37 + e['lon'] * 11), fill=1 + c)
+            # Round the map, a town whose real shape is drawn gets no round blob.
+            if wide and is_out(e) and 0 <= int(x) < pw and 0 <= int(y) < ph and drawn_town[int(y), int(x)]:
+                continue
+            ud.polygon(blob(x, y, R * ring_k * (0.7 if wide and is_out(e) else 1), e['lat'] * 37 + e['lon'] * 11),
+                       fill=1 + c)
     # A little town round every station, bigger where lines meet.
     for sid, (qx, qy) in pos.items():
         r = (16 + 10 * min(through.get(sid, 1), 4)) / scale
@@ -380,6 +405,7 @@ def nature(scale, ox, oy, pw, ph, wide=False):
             md.ellipse([x - r, y - r, x + r, y + r], fill=255)
     mblur = mm.filter(ImageFilter.GaussianBlur(5 * K))
     return {'outside': outside, 'kind': kind, 'green': green, 'urban': urban, 'parks': parks, 'sand': sand, 'mblur': mblur,
+            'fields': fields,
             'mp': np.asarray(mblur) > 110, 'K': K}
 
 
@@ -396,9 +422,10 @@ def relief(img, nat, forest):
     d = pad[0:ph, 0:pw] - pad[2 * dd:2 * dd + ph, 2 * dd:2 * dd + pw]
     arr = np.asarray(img, dtype=np.float32).copy()
     on = nat['mp'] & forest
-    lit, shade = on & (d < -18), on & (d > 18)
-    arr[lit] += (np.array(SUNLIT, dtype=np.float32) - arr[lit]) * 0.14
-    arr[shade] *= 0.85
+    # Gentle: strong shade read as dark smudges on the forest.
+    lit, shade = on & (d < -22), on & (d > 22)
+    arr[lit] += (np.array(SUNLIT, dtype=np.float32) - arr[lit]) * 0.09
+    arr[shade] *= 0.93
     img.paste(Image.fromarray(np.rint(arr).astype(np.uint8), 'RGB'))
 
 
@@ -430,7 +457,9 @@ def paint_ground(scale, ox, oy, pw, ph, wide=False):
     up = np.asarray(nat['urban'])
     sandm = np.asarray(nat['sand']) > 0
     # Past the area the data covers: the forested Chugoku mountains.
-    forest = ~water & (up == 0) & ~sandm & ((np.asarray(nat['green']) > 0) | nat['outside'])
+    # Round the map: the valley farmland is open ground, not forest.
+    fieldm = np.asarray(nat['fields']) > 0 if 'fields' in nat else np.zeros_like(water)
+    forest = ~water & (up == 0) & ~sandm & ((np.asarray(nat['green']) > 0) | (nat['outside'] & ~fieldm))
     parkm = ~water & ~forest & (np.asarray(nat['parks']) > 0)
     kind = np.where(water, 1, np.where(forest | parkm, T_PARK, 0)).astype(np.uint8)
     cls = np.where(up > 0, up - 1, T_RURAL).astype(np.uint8)
@@ -510,6 +539,12 @@ def areas():
 
 
 # ---------------------------------------------------------------- build
+def fine_sets():
+    """The fine zoom tiles round Yonago (tools/tottori/build_fine.py), kept as they are."""
+    p = os.path.join(OSM, 'fine_sets.json')
+    return json.load(open(p, encoding='utf8')) if os.path.exists(p) else []
+
+
 def main():
     os.makedirs(os.path.join(ART, 'map_tiles'), exist_ok=True)
     os.makedirs(GEN, exist_ok=True)
@@ -553,7 +588,7 @@ def main():
         'terrain': {'image': 'assets/art/tottori/map_overview.png', 'origin': [0, 0], 'scale': OVERVIEW_SCALE,
                     'outer': {'image': 'assets/art/tottori/map_outer.png', 'origin': [-M, -M], 'scale': OUTER_SCALE},
                     'sets': [{'dir': 'assets/art/tottori/map_tiles', 'prefix': 'g_', 'origin': [0, 0], 'scale': SCALE,
-                              'size': TILE, 'from': 0.12, 'have': have}]},
+                              'size': TILE, 'from': 0.12, 'have': have}] + fine_sets()},
         'lines': out_lines,
         'landmarks': landmark_list(),
         'decor': [],

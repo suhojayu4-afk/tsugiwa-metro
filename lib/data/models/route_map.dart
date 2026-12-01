@@ -90,13 +90,7 @@ class MapTileSet {
 }
 
 class MapLandmark {
-  const MapLandmark({
-    required this.image,
-    required this.position,
-    required this.name,
-    this.frames = 1,
-    this.unit = 0,
-  });
+  const MapLandmark({required this.image, required this.position, required this.name, this.frames = 1, this.unit = 0});
   final String image;
 
   /// Map units per picture pixel when it is drawn at the map's own scale
@@ -161,9 +155,10 @@ class RouteMapData {
   final List<MapLine> lines;
   final List<MapLandmark> landmarks;
 
-  /// Small scenery (trees, houses, boats), shown only when zoomed in:
-  /// picture and the spot it stands on.
-  final List<({String image, Offset position, int frames})> decor;
+  /// Small scenery (trees, houses, boats, the buildings of the fine tiles),
+  /// shown only when zoomed in: picture, the spot it stands on, and map units
+  /// per picture pixel ([unit], 2 unless given).
+  final List<({String image, Offset position, int frames, double unit})> decor;
 
   /// Spots on open water where a little light glint twinkles.
   final List<Offset> glints;
@@ -255,8 +250,8 @@ class RouteMapData {
       },
       terrainScale: ((map['terrain'] as Map<String, dynamic>)['scale'] as num? ?? 2).toDouble(),
       tileSets: [
-        for (final t in ((map['terrain'] as Map<String, dynamic>)['sets'] as List? ?? const [])
-            .cast<Map<String, dynamic>>())
+        for (final t
+            in ((map['terrain'] as Map<String, dynamic>)['sets'] as List? ?? const []).cast<Map<String, dynamic>>())
           MapTileSet(
             dir: t['dir'] as String,
             prefix: t['prefix'] as String? ?? '',
@@ -299,6 +294,7 @@ class RouteMapData {
             image: ((d['seasons'] as Map<String, dynamic>?)?[season] as String?) ?? d['image'] as String,
             position: _pt(d),
             frames: d['frames'] as int? ?? 1,
+            unit: (d['unit'] as num?)?.toDouble() ?? 2,
           ),
       ],
       landmarks: [

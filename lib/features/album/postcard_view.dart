@@ -73,7 +73,7 @@ String postcardMessage(CityData city, Postcard c, String lang) {
   } else if (h < 10) {
     mood = [
       _t('朝の空気がすがすがしい。', '아침 공기가 상쾌해요.', 'The morning air felt fresh.'),
-      _t('いってきます、の朝でした。', '"다녀오겠습니다"의 아침이었어요.', 'A good morning to set off.'),
+      _t('いってきます、の朝でした。', '"다녀오겠습니다" 하고 나선 아침이었어요.', 'A good morning to set off.'),
     ];
   } else if (c.weather == WeatherKind.cloudy) {
     mood = [_t('くもり空も、わるくない。', '흐린 하늘도 나쁘지 않아요.', 'Cloudy skies are nice too.')];

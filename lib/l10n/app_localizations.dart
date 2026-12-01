@@ -121,13 +121,13 @@ abstract class AppLocalizations {
   /// No description provided for @nearestNone.
   ///
   /// In ja, this message translates to:
-  /// **'近くに対応している駅がありません'**
+  /// **'近くに案内できる駅がありません'**
   String get nearestNone;
 
   /// No description provided for @locationOff.
   ///
   /// In ja, this message translates to:
-  /// **'位置情報がオフです。設定で許可してください'**
+  /// **'位置情報がオフになっています。設定で許可してください'**
   String get locationOff;
 
   /// No description provided for @nearestFound.
@@ -253,19 +253,19 @@ abstract class AppLocalizations {
   /// No description provided for @comingSoon.
   ///
   /// In ja, this message translates to:
-  /// **'じゅんび中…'**
+  /// **'準備中…'**
   String get comingSoon;
 
   /// No description provided for @comingSoonMap.
   ///
   /// In ja, this message translates to:
-  /// **'路線図は次のステップでできあがります'**
+  /// **'路線図はもうすぐ登場します'**
   String get comingSoonMap;
 
   /// No description provided for @comingSoonMy.
   ///
   /// In ja, this message translates to:
-  /// **'MYルームは もうすこし先で 開きます'**
+  /// **'MYルームはもうすぐオープンします'**
   String get comingSoonMy;
 
   /// No description provided for @from.
@@ -301,7 +301,7 @@ abstract class AppLocalizations {
   /// No description provided for @startTrip.
   ///
   /// In ja, this message translates to:
-  /// **'追跡スタート'**
+  /// **'案内スタート'**
   String get startTrip;
 
   /// No description provided for @endTrip.
@@ -415,7 +415,7 @@ abstract class AppLocalizations {
   /// No description provided for @approachingBody.
   ///
   /// In ja, this message translates to:
-  /// **'まもなく到着です。降りる準備をしましょう'**
+  /// **'まもなく到着します。降りる準備をしましょう'**
   String get approachingBody;
 
   /// No description provided for @arrivedTitle.
@@ -427,7 +427,7 @@ abstract class AppLocalizations {
   /// No description provided for @arrivedBody.
   ///
   /// In ja, this message translates to:
-  /// **'{station}に着きました。おつかれさま！'**
+  /// **'{station}に着きました。おつかれさまでした！'**
   String arrivedBody(String station);
 
   /// No description provided for @backHome.
@@ -511,7 +511,7 @@ abstract class AppLocalizations {
   /// No description provided for @favHint.
   ///
   /// In ja, this message translates to:
-  /// **'経路をえらんで ☆ をおすと、ここに登録されます'**
+  /// **'ルートをえらんで ☆ をタップすると、ここに登録できます'**
   String get favHint;
 
   /// No description provided for @favChooseTitle.
@@ -607,7 +607,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertApproachBody.
   ///
   /// In ja, this message translates to:
-  /// **'つぎで降ります。準備してね'**
+  /// **'つぎの駅で降ります。降りる準備をしてね'**
   String get alertApproachBody;
 
   /// No description provided for @alertTransferTitle.
@@ -619,7 +619,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertTransferBody.
   ///
   /// In ja, this message translates to:
-  /// **'つぎで{line}に乗り換えです'**
+  /// **'つぎの駅で{line}に乗り換えです'**
   String alertTransferBody(String line);
 
   /// No description provided for @alertArrivedTitle.
@@ -631,7 +631,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertArrivedBody.
   ///
   /// In ja, this message translates to:
-  /// **'おつかれさま！'**
+  /// **'おつかれさまでした！'**
   String get alertArrivedBody;
 
   /// No description provided for @channelTrip.
@@ -697,7 +697,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapNoTips.
   ///
   /// In ja, this message translates to:
-  /// **'この駅のヒントは じゅんび中です'**
+  /// **'この駅のヒントは準備中です'**
   String get mapNoTips;
 
   /// No description provided for @mapSetFrom.
@@ -961,13 +961,13 @@ abstract class AppLocalizations {
   /// No description provided for @myEquipped.
   ///
   /// In ja, this message translates to:
-  /// **'設置中'**
+  /// **'セット中'**
   String get myEquipped;
 
   /// No description provided for @myOwned.
   ///
   /// In ja, this message translates to:
-  /// **'もってる'**
+  /// **'持ってる'**
   String get myOwned;
 
   /// No description provided for @myFree.
@@ -1003,7 +1003,7 @@ abstract class AppLocalizations {
   /// No description provided for @myIapNotReady.
   ///
   /// In ja, this message translates to:
-  /// **'お支払いは じゅんび中です（リリース前に対応）'**
+  /// **'お支払いはただいま準備中です'**
   String get myIapNotReady;
 
   /// No description provided for @myTestCoins.
@@ -1015,13 +1015,13 @@ abstract class AppLocalizations {
   /// No description provided for @myGot.
   ///
   /// In ja, this message translates to:
-  /// **'{name} を手に入れた！'**
+  /// **'「{name}」をゲットしました！'**
   String myGot(String name);
 
   /// No description provided for @myEarnRules.
   ///
   /// In ja, this message translates to:
-  /// **'移動するたびに +{trip}・はじめての駅 +{visit}・その日はじめて +{day}'**
+  /// **'乗るたびに +{trip}・はじめての駅 +{visit}・今日のはじめて +{day}'**
   String myEarnRules(int trip, int visit, int day);
 
   /// No description provided for @myCoinsEarned.
@@ -1045,7 +1045,7 @@ abstract class AppLocalizations {
   /// No description provided for @myStarterRule.
   ///
   /// In ja, this message translates to:
-  /// **'あと{trips}回の移動は +{coins} ボーナス'**
+  /// **'あと{trips}回の乗車は +{coins} ボーナス'**
   String myStarterRule(int trips, int coins);
 
   /// No description provided for @myUse.
@@ -1075,7 +1075,7 @@ abstract class AppLocalizations {
   /// No description provided for @plateTitle.
   ///
   /// In ja, this message translates to:
-  /// **'行先LEDに駅名を'**
+  /// **'行先LEDの駅名をかえる'**
   String get plateTitle;
 
   /// No description provided for @plateEdit.
@@ -1099,7 +1099,7 @@ abstract class AppLocalizations {
   /// No description provided for @plateKanaHint.
   ///
   /// In ja, this message translates to:
-  /// **'れい：さくら'**
+  /// **'例：さくら'**
   String get plateKanaHint;
 
   /// No description provided for @plateSave.
@@ -1117,7 +1117,7 @@ abstract class AppLocalizations {
   /// No description provided for @stayStamped.
   ///
   /// In ja, this message translates to:
-  /// **'{station}に5分いたので ゴールドスタンプ！ +{coins}'**
+  /// **'{station}で5分すごしたので ゴールドスタンプ！ +{coins}'**
   String stayStamped(String station, int coins);
 
   /// No description provided for @stampOpen.
@@ -1129,7 +1129,7 @@ abstract class AppLocalizations {
   /// No description provided for @stampTotal.
   ///
   /// In ja, this message translates to:
-  /// **'{done} / {total} 駅 あつめた'**
+  /// **'{done} / {total} 駅 あつめました'**
   String stampTotal(int done, int total);
 
   /// No description provided for @stampHint.
@@ -1267,7 +1267,7 @@ abstract class AppLocalizations {
   /// No description provided for @sceneGet.
   ///
   /// In ja, this message translates to:
-  /// **'{name}の景色をGET'**
+  /// **'{name}の景色をゲット'**
   String sceneGet(String name);
 
   /// No description provided for @lastTrainWarn.
@@ -1495,7 +1495,7 @@ abstract class AppLocalizations {
   /// No description provided for @altRouteTitle.
   ///
   /// In ja, this message translates to:
-  /// **'別ルートならまだ間に合う'**
+  /// **'別ルートならまだ間に合います'**
   String get altRouteTitle;
 
   /// No description provided for @altRouteInfo.
@@ -1693,7 +1693,7 @@ abstract class AppLocalizations {
   /// No description provided for @myInviteUsed.
   ///
   /// In ja, this message translates to:
-  /// **'招待コードはもう使いました'**
+  /// **'招待コードは使用済みです'**
   String get myInviteUsed;
 
   /// No description provided for @myInviteInvalid.
@@ -1723,7 +1723,7 @@ abstract class AppLocalizations {
   /// No description provided for @realTimesNote.
   ///
   /// In ja, this message translates to:
-  /// **'時刻は時刻表どおり (遅れはGPSで補正します)'**
+  /// **'時刻は時刻表どおり（遅れはGPSで補正します）'**
   String get realTimesNote;
 
   /// No description provided for @thenTrain.
@@ -1753,7 +1753,7 @@ abstract class AppLocalizations {
   /// No description provided for @positionLive.
   ///
   /// In ja, this message translates to:
-  /// **'走行位置・遅れ: JR西日本'**
+  /// **'走行位置・遅れ：JR西日本'**
   String get positionLive;
 
   /// No description provided for @positionPlan.
@@ -1813,13 +1813,13 @@ abstract class AppLocalizations {
   /// No description provided for @toStationMissed.
   ///
   /// In ja, this message translates to:
-  /// **'この電車は出たあと。駅に着いたら次の電車に合わせます'**
+  /// **'この電車は発車済みです。駅に着いたら次の電車に合わせます'**
   String get toStationMissed;
 
   /// No description provided for @toStationHere.
   ///
   /// In ja, this message translates to:
-  /// **'駅に着いた'**
+  /// **'駅に着きました'**
   String get toStationHere;
 
   /// No description provided for @toNextDistance.
@@ -1879,7 +1879,7 @@ abstract class AppLocalizations {
   /// No description provided for @factSource.
   ///
   /// In ja, this message translates to:
-  /// **'出典: OpenStreetMap · Wikidata（目安）'**
+  /// **'出典：OpenStreetMap · Wikidata（目安）'**
   String get factSource;
 
   /// No description provided for @fareAbout.
@@ -1897,19 +1897,19 @@ abstract class AppLocalizations {
   /// No description provided for @fareIcYes.
   ///
   /// In ja, this message translates to:
-  /// **'ICOCA使える'**
+  /// **'ICOCAが使えます'**
   String get fareIcYes;
 
   /// No description provided for @fareIcNo.
   ///
   /// In ja, this message translates to:
-  /// **'ICカード不可・きっぷを'**
+  /// **'ICカード不可・きっぷが必要です'**
   String get fareIcNo;
 
   /// No description provided for @fareIcPartly.
   ///
   /// In ja, this message translates to:
-  /// **'一部ICカード不可かも'**
+  /// **'一部ICカードが使えない区間あり'**
   String get fareIcPartly;
 
   /// No description provided for @nearestFar.
