@@ -1,0 +1,62 @@
+# iPhone test build on GitHub's Mac runners (no Apple developer account), the
+# same as codemagic.yaml: an unsigned .ipa, installed with Sideloadly on
+# Windows (signed there with a free Apple ID; the app then runs for 7 days).
+# Test build: coins never run out (TSUGIWA_UNLIMITED_COINS).
+#
+# Runs when a tag starting with "gh-ios-" is pushed (Codemagic takes "ios-*"),
+# or by hand from the Actions tab:
+#   git tag gh-ios-1 && git push origin gh-ios-1
+# The .ipa is under the run's "Artifacts" (tsugiwa-metro-unsigned-ipa).
+# Live train status: add ODPT_KEY under Settings > Secrets and variables >
+# Actions (without it the departure board just shows no badges).
+name: iPhone test (unsigned IPA)
+
+on:
+  push:
+    tags:
+      - 'gh-ios-*'
+  workflow_dispatch:
+
+concurrency:
+  group: ios-build
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.0
+          channel: stable
+          cache: true
+
+      - name: Packages
+        run: flutter pub get
+
+      - name: Build (no signing)
+        # Also creates ios/Podfile and runs pod install.
+        env:
+          ODPT_KEY: ${{ secrets.ODPT_KEY }}
+        run: >
+          flutter build ios --release --no-codesign
+          --dart-define=TSUGIWA_UNLIMITED_COINS=true
+          --dart-define=ODPT_KEY="${ODPT_KEY:-}"
+
+      - name: Pack the IPA
+        run: |
+          rm -rf Payload tsugiwa-metro-unsigned.ipa
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry tsugiwa-metro-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsugiwa-metro-unsigned-ipa
+          path: tsugiwa-metro-unsigned.ipa
+          retention-days: 14
