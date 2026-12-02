@@ -774,7 +774,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   MapLandmark? _landmarkAt(Offset screen) {
     final map = _map;
     if (map == null) return null;
-    final px = (_scale * 1.1).clamp(0.5, 1.6);
+    final px = (_scale * 0.68).clamp(0.42, 0.96);
     MapLandmark? hit;
     var hitY = -double.infinity;
     for (final lm in map.landmarks) {
@@ -1460,7 +1460,7 @@ class _MovingPainter extends CustomPainter {
     }
     final lmAlpha = ((s - 0.42) / 0.2).clamp(0.0, 1.0);
     if (lmAlpha <= 0) return;
-    final px = (s * 1.1).clamp(0.5, 1.6);
+    final px = (s * 0.68).clamp(0.42, 0.96);
     for (final lm in map.landmarks) {
       if (lm.frames <= 1 || !view.contains(lm.position)) continue;
       final img = images[lm.image];
@@ -1473,14 +1473,14 @@ class _MovingPainter extends CustomPainter {
       // Shadow leaned to the lower right, as for the still landmarks.
       canvas.save();
       canvas.translate(p.dx, p.dy);
-      canvas.transform(Float64List.fromList([1, 0, 0, 0, -0.9, -0.32, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
+      canvas.transform(Float64List.fromList([1, 0, 0, 0, -0.45, -0.20, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
       canvas.drawImageRect(
         img,
         from,
         dst.shift(-p),
         Paint()
           ..filterQuality = FilterQuality.none
-          ..colorFilter = ColorFilter.mode(Color.fromARGB((46 * lmAlpha).round(), 40, 36, 60), BlendMode.srcIn),
+          ..colorFilter = ColorFilter.mode(Color.fromARGB((26 * lmAlpha).round(), 40, 36, 60), BlendMode.srcIn),
       );
       canvas.restore();
       canvas.drawImageRect(
@@ -1752,7 +1752,7 @@ class _MapOverlayPainter extends CustomPainter {
     final namesFrom = from + (city.id == 'tokyo' ? 0.33 : 0.12);
     final lmNames = <(String, Offset)>[];
     {
-      final px = (s * 1.1).clamp(0.5, 1.6);
+      final px = (s * 0.68).clamp(0.42, 0.96);
       for (final lm in map.landmarks) {
         // Mt. Fuji is shown at every zoom; the others fade in when zooming.
         final lmAlpha = lm.giant ? 1.0 : lmAlphaAll;
@@ -1779,14 +1779,14 @@ class _MapOverlayPainter extends CustomPainter {
         if (!lm.giant) {
           canvas.save();
           canvas.translate(p.dx, p.dy);
-          canvas.transform(Float64List.fromList([1, 0, 0, 0, -0.9, -0.32, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
+          canvas.transform(Float64List.fromList([1, 0, 0, 0, -0.45, -0.20, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
           canvas.drawImageRect(
             img,
             src,
             dst.shift(-p),
             Paint()
               ..filterQuality = FilterQuality.none
-              ..colorFilter = ColorFilter.mode(Color.fromARGB((46 * lmAlpha).round(), 40, 36, 60), BlendMode.srcIn),
+              ..colorFilter = ColorFilter.mode(Color.fromARGB((26 * lmAlpha).round(), 40, 36, 60), BlendMode.srcIn),
           );
           canvas.restore();
         }
@@ -2228,11 +2228,11 @@ class _MapOverlayPainter extends CustomPainter {
 /// and names, so only when zoomed in; Tottori's few lines leave room for
 /// them almost from the start.
 /// Screen pixels per picture pixel of a decor picture at map zoom [s]. The
-/// small scenery (unit >= 1) grows with the map up to 1.8x so coarse sprites
-/// stay harmonious over the fine zoom tiles; the buildings of the fine tiles
-/// (unit below 1) stay between 0.75x and 1.3x their own pixels, so they
-/// neither blur into specks nor tower over the town.
-double decorScale(double unit, double s) => unit >= 1 ? (unit * s).clamp(0.0, 1.8) : (unit * s).clamp(0.75, 1.3);
+/// small scenery (unit >= 1) grows with the map up to 1.05x so coarse sprites
+/// stay delicate over the fine zoom tiles; the buildings of the fine tiles
+/// (unit below 1) stay between 0.55x and 0.92x their own pixels, harmonising
+/// with the landmarks without towering over streets or station names.
+double decorScale(double unit, double s) => unit >= 1 ? (unit * s).clamp(0.0, 1.05) : (unit * s).clamp(0.55, 0.92);
 
 double landmarksFrom(String cityId) => cityId == 'tokyo' ? 0.42 : 0.03;
 

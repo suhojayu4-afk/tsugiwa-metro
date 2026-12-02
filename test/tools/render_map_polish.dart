@@ -64,9 +64,12 @@ Future<ui.Image> renderMap({
     final img = await _img(asset);
     if (img != null) tiles[asset] = img;
   }
-  // The scenery and buildings that stand on the ground (decor) in view.
+  // The scenery, buildings (decor) and landmarks in view.
   for (final d in map.decor) {
     if (view.inflate(200).contains(d.position)) await _img(d.image);
+  }
+  for (final lm in map.landmarks) {
+    if (view.inflate(lm.giant ? 900 : 200).contains(lm.position)) await _img(lm.image);
   }
   final layers = debugMapLayers(
     map: map,
