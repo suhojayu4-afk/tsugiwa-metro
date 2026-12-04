@@ -8,6 +8,8 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>つぎは Metro</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>乗っている電車の位置を表示し、降りる駅を知らせるためにGPSを使います。追跡中は、アプリを閉じていても続けます。</string>
 	<key>UIBackgroundModes</key>

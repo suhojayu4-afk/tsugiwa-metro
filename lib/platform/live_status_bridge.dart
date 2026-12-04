@@ -215,6 +215,11 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
       'colors': [for (final c in s.segmentColors) c.toARGB32()],
       'current': s.currentIndex,
       'eta': s.eta.millisecondsSinceEpoch,
+      // For the iPhone's Dynamic Island: the next stop, the line's colour.
+      'next': next,
+      'nextLabel': t.nextLabel,
+      'dest': s.destination,
+      'color': s.lineColor.toARGB32(),
       'channelNames': {'trip': t.channelTrip, 'approach': t.channelApproach, 'arrive': t.channelArrive},
     };
   }

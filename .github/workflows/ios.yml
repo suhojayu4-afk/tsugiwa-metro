@@ -39,14 +39,25 @@ jobs:
       - name: Packages
         run: flutter pub get
 
+      - name: Trip Live Activity (lock screen / Dynamic Island)
+        # Adds the TripLive widget extension (ios/TripLive) to the Xcode project.
+        run: |
+          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj
+          ruby ios/scripts/add_trip_live.rb
+
       - name: Build (no signing)
-        # Also creates ios/Podfile and runs pod install.
+        # Also creates ios/Podfile and runs pod install. On failure the
+        # compiler's errors are shown as annotations on the run's page.
         env:
           ODPT_KEY: ${{ secrets.ODPT_KEY }}
-        run: >
-          flutter build ios --release --no-codesign
-          --dart-define=TSUGIWA_UNLIMITED_COINS=true
-          --dart-define=ODPT_KEY="${ODPT_KEY:-}"
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign             --dart-define=TSUGIWA_UNLIMITED_COINS=true             --dart-define=ODPT_KEY="${ODPT_KEY:-}" 2>&1 | tee build.log || {
+            grep -E "error:|Error \(Xcode\)|Cycle inside" build.log | sort -u | head -20 | while IFS= read -r l; do
+              echo "::error::${l}"
+            done
+            exit 1
+          }
 
       - name: Pack the IPA
         run: |

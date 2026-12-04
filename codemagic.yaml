@@ -26,6 +26,10 @@ workflows:
     scripts:
       - name: Packages
         script: flutter pub get
+      - name: Trip Live Activity (lock screen / Dynamic Island)
+        script: |
+          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj
+          ruby ios/scripts/add_trip_live.rb
       - name: Build (no signing)
         # Also creates ios/Podfile and runs pod install.
         script: flutter build ios --release --no-codesign --dart-define=TSUGIWA_UNLIMITED_COINS=true --dart-define=ODPT_KEY="${ODPT_KEY:-}"

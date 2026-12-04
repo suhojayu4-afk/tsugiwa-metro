@@ -1,3 +1,4 @@
+import ActivityKit
 import AVFoundation
 import Flutter
 import UIKit
@@ -28,7 +29,9 @@ import UserNotifications
 ///
 ///  - "tsugiwa/live": lastTrainAlarm / lastTrainAlarmOff / ensureNotificationPermission
 ///    (終電アラーム daily, 始発アラーム once; local notifications at a clock time
-///    in Japan). The lock-screen trip methods are not on iPhone yet.
+///    in Japan), and the trip on the lock screen / in the Dynamic Island:
+///    start / update / end (a Live Activity, TripLiveController; drawn by the
+///    TripLive widget extension, ios/TripLive).
 ///  - "tsugiwa/sound": play / stop (departure melodies, arrival sound).
 ///  - "tsugiwa/monthly": schedule / cancel / takeOpenMy, and "openMy" back to
 ///    Dart when the 月間乗車レポート notice is tapped.
@@ -129,6 +132,10 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
       center.requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in
         DispatchQueue.main.async { result(nil) }
       }
+      // And the trip on the lock screen / in the Dynamic Island.
+      if #available(iOS 16.2, *), !args.isEmpty {
+        TripLiveController.shared.start(args)
+      }
     case "alert":
       // "Next stop is yours" / "arrived": shown at once, also on the lock screen.
       let kind = args["kind"] as? String ?? "approaching"
@@ -141,11 +148,16 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
       center.add(request) { _ in }
       result(nil)
     case "update":
-      // The lock-screen trip view is not on iPhone yet; the trip itself runs on.
+      if #available(iOS 16.2, *), !args.isEmpty {
+        TripLiveController.shared.update(args)
+      }
       result(nil)
     case "end":
-      // The trip is over: its notices leave the lock screen.
+      // The trip is over: its notices and its live view leave the lock screen.
       center.removeDeliveredNotifications(withIdentifiers: ["tsugiwa.trip.approaching"])
+      if #available(iOS 16.2, *) {
+        TripLiveController.shared.end(args.isEmpty ? nil : args)
+      }
       result(nil)
     default:
       result(FlutterMethodNotImplemented)
@@ -330,5 +342,46 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
       DispatchQueue.main.async { self.openMy() }
     }
     completionHandler()
+  }
+}
+
+
+// MARK: - The trip as a Live Activity
+
+/// The one trip on the lock screen and in the Dynamic Island. Updated by the
+/// app while it runs (it keeps running in the background on a trip, for the
+/// location); no push updates.
+@available(iOS 16.2, *)
+final class TripLiveController {
+  static let shared = TripLiveController()
+  private var activity: Activity<TripLiveAttributes>?
+
+  func start(_ a: [String: Any]) {
+    guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+    // A trip left over (the app was stopped mid-way) goes first.
+    for old in Activity<TripLiveAttributes>.activities {
+      Task { await old.end(nil, dismissalPolicy: .immediate) }
+    }
+    let attributes = TripLiveAttributes(endLabel: a["endLabel"] as? String ?? "")
+    let content = ActivityContent(state: TripLiveAttributes.ContentState(a), staleDate: nil)
+    activity = try? Activity.request(attributes: attributes, content: content, pushType: nil)
+  }
+
+  func update(_ a: [String: Any]) {
+    guard let activity else {
+      start(a)
+      return
+    }
+    let content = ActivityContent(state: TripLiveAttributes.ContentState(a), staleDate: nil)
+    Task { await activity.update(content) }
+  }
+
+  /// Arrived ([a] = the last state): it stays a few minutes; stopped: gone at once.
+  func end(_ a: [String: Any]?) {
+    guard let activity else { return }
+    self.activity = nil
+    let content = a.map { ActivityContent(state: TripLiveAttributes.ContentState($0), staleDate: nil) }
+    let policy: ActivityUIDismissalPolicy = a == nil ? .immediate : .after(Date().addingTimeInterval(5 * 60))
+    Task { await activity.end(content, dismissalPolicy: policy) }
   }
 }
