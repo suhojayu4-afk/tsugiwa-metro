@@ -26,9 +26,39 @@ def hls(c):
 
 
 def is_pink(c):
-    """Blossom pinks (light to deep), not the vermilion of a pagoda."""
+    """Blossom pinks (cool pink and warm pastel sakura), not pagoda vermilion or bark."""
+    r, g, b, a = c
+    if a == 0 or (r - g) < 10:
+        return False
     h, l, s = hls(c)
-    return c[3] > 0 and 0.84 <= h <= 0.985 and s >= 0.25 and l >= 0.22
+    if s < 0.25:
+        return False
+    if 0.84 <= h <= 0.999 and l >= 0.60:
+        return True
+    return h <= 0.065 and s >= 0.35 and l >= 0.66
+
+
+def blossom_mask(im):
+    """Keep only connected pink canopy blobs (drops tiny highlights on panda/pagoda)."""
+    px = im.load()
+    w, h = im.size
+    cand = {(x, y) for y in range(h) for x in range(w) if is_pink(px[x, y])}
+    keep, seen = set(), set()
+    for p in cand:
+        if p in seen:
+            continue
+        comp, stack = set(), [p]
+        while stack:
+            x, y = stack.pop()
+            if (x, y) in seen or (x, y) not in cand:
+                continue
+            seen.add((x, y))
+            comp.add((x, y))
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                stack.append((x + dx, y + dy))
+        if len(comp) >= 24:
+            keep |= comp
+    return keep
 
 
 def palette(files, keep):
@@ -53,11 +83,10 @@ KOYO = palette(
 def recolour(name, pal):
     im = Image.open(os.path.join(ART, 'landmarks', name + '.png')).convert('RGBA')
     px = im.load()
+    mask = blossom_mask(im)
     count = {}
-    for y in range(im.height):
-        for x in range(im.width):
-            if is_pink(px[x, y]):
-                count[px[x, y]] = count.get(px[x, y], 0) + 1
+    for x, y in mask:
+        count[px[x, y]] = count.get(px[x, y], 0) + 1
     if not count:
         return im
     # By lightness rank: the darkest pinks to the darkest leaf colour, and so on.
@@ -66,10 +95,9 @@ def recolour(name, pal):
         t = (seen + count[c] / 2) / total
         seen += count[c]
         to[c] = pal[min(len(pal) - 1, int(t * len(pal)))] + (c[3],)
-    for y in range(im.height):
-        for x in range(im.width):
-            if px[x, y] in to:
-                px[x, y] = to[px[x, y]]
+    for x, y in mask:
+        if px[x, y] in to:
+            px[x, y] = to[px[x, y]]
     return im
 
 

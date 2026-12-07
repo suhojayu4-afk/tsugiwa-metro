@@ -64,6 +64,7 @@ Future<ui.Image> renderMap({
     final img = await _img(asset);
     if (img != null) tiles[asset] = img;
   }
+  if (map.outer != null) await _img(map.outer!.image);
   // The scenery, buildings (decor) and landmarks in view.
   for (final d in map.decor) {
     if (view.inflate(200).contains(d.position)) await _img(d.image);

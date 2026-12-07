@@ -45,8 +45,9 @@ GROUND = (35.06, 133.02, 35.66, 134.40)
 SCALE = 3                     # map units per pixel of the zoom tiles
 TILE = 512
 OVERVIEW_SCALE = 12
-OUTER_SCALE = 12
+OUTER_SCALE = 6
 OUTER_MARGIN = 5000            # map units of ground drawn round the map
+TEX_DIR = os.path.join(ROOT, 'docs', 'art', 'gen', 'map_tex')
 
 
 def to_map(lat, lng):
@@ -205,6 +206,8 @@ parks_o, _ = rings_of(load('parks'))
 peaks = sorted(((float(str(e['tags'].get('ele', '0')).split()[0].replace('m', '') or 0), (e['lat'], e['lon']))
                 for e in load('peaks') if e.get('tags', {}).get('ele')), reverse=True)
 places = [e for e in load('places') if 'name' in e.get('tags', {})]
+roads = lines_of(load('roads'))
+tracks = lines_of(load('tracks'))
 
 
 def load_wide(name):
@@ -451,6 +454,111 @@ def dunes(img, nat, ox, oy, scale):
         px[x, y] = c
 
 
+_TEX_CACHE = {}
+_TREE_PAL = np.array([(56, 104, 70), (84, 142, 84), (126, 182, 102), (168, 210, 128)], dtype=np.uint8)
+
+
+def _pixellab_tex(idx):
+    """Load an existing 64x64 seamless PixelLab ground texture from docs/art/gen/map_tex/."""
+    if idx in _TEX_CACHE:
+        return _TEX_CACHE[idx]
+    p = os.path.join(TEX_DIR, f'big_{idx}.png')
+    if not os.path.exists(p):
+        _TEX_CACHE[idx] = None
+        return None
+    t = np.asarray(Image.open(p).convert('RGB'))
+    if idx == 4:  # woods: remap to the map's four forest greens
+        lum = t.astype(np.float32) @ np.array([0.3, 0.59, 0.11], dtype=np.float32)
+        lvl = np.digitize(lum, np.quantile(lum, [0.2, 0.5, 0.85]))
+        t = _TREE_PAL[lvl]
+    elif idx == 6:  # park: fill pale paths with grass
+        t = t.copy()
+        pale = (t.min(axis=2) > 185) & (np.ptp(t, axis=2) < 20)
+        if pale.any():
+            t[pale] = np.median(t[~pale].reshape(-1, 3), axis=0).astype(np.uint8)
+    _TEX_CACHE[idx] = t
+    return t
+
+
+def _apply_pixellab_textures(img, nat, water, up, forest, parkm, sandm, ox, oy, scale):
+    """Apply the existing PixelLab seamless ground textures (1:1 pixel scale) to
+    rural plains, parks and dunes while preserving t_paint's organic forest canopy."""
+    arr = np.asarray(img).copy()
+    ph, pw, _ = arr.shape
+    yy, xx = np.mgrid[0:ph, 0:pw]
+    # Native 1:1 PixelLab texture coordinates (no downsampling/aliasing).
+    tx = (xx + int(round(ox / scale))) % 64
+    ty = (yy + int(round(oy / scale))) % 64
+
+    # 1. Rural plains & outer valley fields: varied rice paddies + farmland (no flat beige grid!).
+    rural = ~water & ~forest & ~parkm & ~sandm & (up == 0)
+    if rural.any():
+        t_paddy = _pixellab_tex(0)
+        t_wet = _pixellab_tex(1)
+        t_gold = _pixellab_tex(2)
+        t_farm = _pixellab_tex(3)
+        if t_paddy is not None:
+            bx = ((ox + xx * scale) // 160).astype(np.int32)
+            by = ((oy + yy * scale) // 160).astype(np.int32)
+            h = ((bx * 374761393 + by * 668265263) ^ ((bx * 1274126177) >> 13)) & 31
+            out = t_paddy[ty, tx].copy()
+            if t_wet is not None:
+                m = (h >= 0) & (h < 4)
+                out[m] = t_wet[ty[m], tx[m]]
+            if t_gold is not None:
+                m = (h >= 4) & (h < 8)
+                out[m] = t_gold[ty[m], tx[m]]
+            if t_farm is not None:
+                m = (h >= 8) & (h < 13)
+                out[m] = t_farm[ty[m], tx[m]]
+            arr[rural] = out[rural]
+
+    # 2. Parks: PixelLab park texture.
+    if parkm.any():
+        t_park = _pixellab_tex(6)
+        if t_park is not None:
+            arr[parkm] = t_park[ty[parkm], tx[parkm]]
+
+    # 3. Sand / dunes: PixelLab dune texture.
+    if sandm.any():
+        t_dune = _pixellab_tex(8)
+        if t_dune is not None:
+            arr[sandm] = t_dune[ty[sandm], tx[sandm]]
+
+    img.paste(Image.fromarray(arr, 'RGB'))
+
+
+def _draw_roads_and_rails(img, water, ox, oy, scale):
+    """Draw real OSM highways and railway tracks onto coarse and outer tiles."""
+    def tp(lat, lng):
+        x, y = to_map(lat, lng)
+        return (x - ox) / scale, (y - oy) / scale
+
+    d = ImageDraw.Draw(img)
+    # Subtle rail tracks first
+    rw = max(1, round(2 / scale))
+    for _, pts in tracks:
+        if len(pts) > 1:
+            d.line([tp(*q) for q in pts], fill=(122, 124, 134), width=rw)
+
+    # Major roads (trunk/primary) and motorways, matching build_fine.py's warm palette
+    specs = [
+        (('trunk', 'trunk_link', 'primary', 'primary_link'),
+         (250, 228, 160), (212, 176, 104), max(1, round(3.6 / scale))),
+        (('motorway', 'motorway_link'),
+         (244, 196, 120), (196, 140, 76), max(1, round(4.5 / scale))),
+    ]
+    for kinds, col, edge, wd in specs:
+        for tags, pts in roads:
+            if len(pts) < 2 or tags.get('highway') not in kinds or tags.get('tunnel') == 'yes':
+                continue
+            d.line([tp(*q) for q in pts], fill=edge, width=wd + 2)
+        for tags, pts in roads:
+            if len(pts) < 2 or tags.get('highway') not in kinds or tags.get('tunnel') == 'yes':
+                continue
+            d.line([tp(*q) for q in pts], fill=col, width=wd)
+
+
 def paint_ground(scale, ox, oy, pw, ph, wide=False):
     nat = nature(scale, ox, oy, pw, ph, wide=wide)
     water = np.asarray(nat['kind']) == 1
@@ -466,9 +574,41 @@ def paint_ground(scale, ox, oy, pw, ph, wide=False):
     pcls = np.where(forest, T_FOREST, np.where(parkm, T_GARDEN, 0)).astype(np.uint8)
     img = t_paint(Image.fromarray(kind, 'L'), Image.fromarray(cls, 'L'), Image.fromarray(pcls, 'L'),
                   lambda la, ln: (to_map(la, ln)[0] - ox, to_map(la, ln)[1] - oy), scale, origin=(ox, oy))
+    _apply_pixellab_textures(img, nat, water, up, forest, parkm, sandm, ox, oy, scale)
     relief(img, nat, forest)
     dunes(img, nat, ox, oy, scale)
+    _draw_roads_and_rails(img, water, ox, oy, scale)
     return img, water
+
+
+_BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
+
+
+def _feather(img, band=64):
+    """Organic wavy Bayer-dithered alpha fade along the perimeter."""
+    w, h = img.size
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    wx = 14.0 * np.sin(yy / 47.0) + 9.0 * np.sin(yy / 19.0 + 1.3)
+    wy = 14.0 * np.sin(xx / 43.0 + 0.7) + 9.0 * np.sin(xx / 17.0 + 2.1)
+    dx = np.minimum(xx, w - 1 - xx) + wx
+    dy = np.minimum(yy, h - 1 - yy) + wy
+    edge = np.clip(np.minimum(dx, dy) / band, 0.0, 1.0)
+    edge = edge * edge * (3.0 - 2.0 * edge)
+    keep = edge > _BAYER[yy.astype(np.int32) % 4, xx.astype(np.int32) % 4]
+    a = np.asarray(img.convert('RGBA')).copy()
+    a[..., 3] = np.where(keep, 255, 0)
+    return Image.fromarray(a, 'RGBA')
+
+
+def _save_rgba(img, path):
+    rgb = img.convert('RGB')
+    q = rgb.quantize(255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    idx = np.asarray(q).copy()
+    idx[np.asarray(img)[..., 3] == 0] = 255
+    out = Image.fromarray(idx, 'P')
+    pal = (q.getpalette() + [0] * 768)[:255 * 3] + [0, 0, 0]
+    out.putpalette(pal)
+    out.save(path, optimize=True, transparency=255)
 
 
 def save_png(img, path):
@@ -564,14 +704,23 @@ def main():
     tdir = os.path.join(ART, 'map_tiles')
     for f in os.listdir(tdir):
         os.remove(os.path.join(tdir, f))
+    # Feather outer perimeter of g_* tiles and map_overview so they dissolve into map_outer.
+    full_f = _feather(full, band=64)
     have = []
-    for ty in range(-(-full.height // TILE)):
-        for tx in range(-(-full.width // TILE)):
-            part = full.crop((tx * TILE, ty * TILE, min(full.width, (tx + 1) * TILE), min(full.height, (ty + 1) * TILE)))
-            save_png(part, os.path.join(tdir, f'g_{tx}_{ty}.png'))
+    max_tx = -(-full.width // TILE) - 1
+    max_ty = -(-full.height // TILE) - 1
+    for ty in range(max_ty + 1):
+        for tx in range(max_tx + 1):
+            is_edge = tx in (0, max_tx) or ty in (0, max_ty)
+            src = full_f if is_edge else full
+            part = src.crop((tx * TILE, ty * TILE, min(full.width, (tx + 1) * TILE), min(full.height, (ty + 1) * TILE)))
+            if is_edge:
+                _save_rgba(part, os.path.join(tdir, f'g_{tx}_{ty}.png'))
+            else:
+                save_png(part, os.path.join(tdir, f'g_{tx}_{ty}.png'))
             have.append(f'{tx}_{ty}')
     ov = full.reduce(OVERVIEW_SCALE // SCALE)
-    save_png(ov, os.path.join(ART, 'map_overview.png'))
+    _save_rgba(_feather(ov, band=16), os.path.join(ART, 'map_overview.png'))
     # Round the map (panned past its edge): the same ground, coarse.
     M = OUTER_MARGIN
     outer, _ = paint_ground(OUTER_SCALE, -M, -M, (W + 2 * M) // OUTER_SCALE, (H + 2 * M) // OUTER_SCALE, wide=True)

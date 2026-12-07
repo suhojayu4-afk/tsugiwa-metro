@@ -53,7 +53,7 @@ GROUND = conf.GROUND
 SCALE = 3                     # map units per pixel of the zoom tiles
 TILE = 512
 OVERVIEW_SCALE = 12
-OUTER_SCALE = 12
+OUTER_SCALE = 6
 OUTER_MARGIN = conf.OUTER_MARGIN
 KX = 90.9 * math.cos(math.radians((GROUND[0] + GROUND[2]) / 2)) / math.cos(math.radians(35.4))   # km per degree east
 
@@ -470,6 +470,78 @@ def paint_padded(scale, ox, oy, pw, ph, pad=12):
     return img.crop((pad, pad, pad + pw, pad + ph)), water[pad:pad + ph, pad:pad + pw]
 
 
+def _feather(img, band=64):
+    """Organic wavy Bayer-dithered alpha fade along the outer perimeter."""
+    rgba = img.convert('RGBA')
+    w, h = rgba.size
+    b = min(band, w // 3, h // 3)
+    if b <= 1:
+        return rgba
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    wave_y = np.sin(xx * 0.045) * 0.12 + np.sin(xx * 0.11 + 1.3) * 0.06
+    wave_x = np.sin(yy * 0.045 + 0.7) * 0.12 + np.sin(yy * 0.11 + 2.1) * 0.06
+    dx = np.minimum(xx, w - 1 - xx) + b * wave_x
+    dy = np.minimum(yy, h - 1 - yy) + b * wave_y
+    d = np.minimum(dx, dy)
+    t = np.clip(d / float(b), 0.0, 1.0)
+    bayer = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], dtype=np.float32) / 16.0
+    mask = (t > bayer[np.arange(h)[:, None] & 3, np.arange(w)[None, :] & 3]) | (t >= 0.999)
+    arr = np.asarray(rgba).copy()
+    arr[~mask, 3] = 0
+    return Image.fromarray(arr, 'RGBA')
+
+
+def _save_rgba(img, path):
+    arr = np.asarray(img.convert('RGBA'))
+    trans = arr[..., 3] == 0
+    if not trans.any():
+        save_png(img, path)
+        return
+    q = img.convert('RGB').quantize(255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = q.getpalette()[:255 * 3] + [0, 0, 0]
+    idx = np.asarray(q).copy()
+    idx[trans] = 255
+    out = Image.fromarray(idx, 'P')
+    out.putpalette(pal)
+    out.save(path, transparency=255, optimize=True)
+
+
+def _draw_corridors(img, water, scale, ox, oy):
+    """Draw cached major roads and rail lines gently onto coarse Osaka tiles."""
+    fine_dir = os.path.join(ROOT, 'tools', 'data', 'osm_osaka_fine')
+    roads_p = os.path.join(fine_dir, 'roads.json')
+    rail_p = os.path.join(fine_dir, 'rail.json')
+    if not os.path.exists(roads_p) and not os.path.exists(rail_p):
+        return
+    draw = ImageDraw.Draw(img)
+
+    def tp(lat, lng):
+        x, y = to_map(lat, lng)
+        return (x - ox) / scale, (y - oy) / scale
+
+    if os.path.exists(roads_p):
+        roads = json.load(open(roads_p, encoding='utf8')).get('elements', [])
+        for tier, width, col in (
+            (('secondary', 'secondary_link'), max(1, round(3 / scale)), (242, 232, 200)),
+            (('primary', 'primary_link'), max(1, round(4 / scale)), (248, 224, 152)),
+            (('trunk', 'trunk_link', 'motorway', 'motorway_link'), max(1, round(5 / scale)), (242, 198, 126)),
+        ):
+            for el in roads:
+                if el.get('tags', {}).get('highway') in tier and 'geometry' in el:
+                    pts = [tp(g['lat'], g['lon']) for g in el['geometry']]
+                    if len(pts) > 1:
+                        draw.line(pts, fill=col, width=width, joint='curve')
+    if os.path.exists(rail_p):
+        rails = json.load(open(rail_p, encoding='utf8')).get('elements', [])
+        w_rail = max(1, round(2 / scale))
+        for el in rails:
+            t = el.get('tags', {})
+            if t.get('railway') == 'rail' and t.get('tunnel') != 'yes' and 'geometry' in el:
+                pts = [tp(g['lat'], g['lon']) for g in el['geometry']]
+                if len(pts) > 1:
+                    draw.line(pts, fill=(138, 140, 148), width=w_rail)
+
+
 def save_png(img, path):
     img = img.convert('RGB')
     if img.getcolors(256) is not None:
@@ -537,6 +609,7 @@ def main():
     pw, ph = W // scale, H // scale
     print('painting', pw, 'x', ph, 'at', scale, 'units/px')
     full, water = paint_padded(scale, 0, 0, pw, ph)
+    _draw_corridors(full, water, scale, 0, 0)
     full.save(os.path.join(GEN, 'map_full.png' if not PREVIEW else 'map_preview.png'))
     if PREVIEW:
         M = OUTER_MARGIN
@@ -547,23 +620,25 @@ def main():
     tdir = os.path.join(ART, 'map_tiles')
     for f in os.listdir(tdir):
         os.remove(os.path.join(tdir, f))
+    full_feathered = _feather(full, band=64)
     have = []
     for ty in range(-(-full.height // TILE)):
         for tx in range(-(-full.width // TILE)):
-            part = full.crop((tx * TILE, ty * TILE, min(full.width, (tx + 1) * TILE), min(full.height, (ty + 1) * TILE)))
-            save_png(part, os.path.join(tdir, f'g_{tx}_{ty}.png'))
+            part = full_feathered.crop((tx * TILE, ty * TILE, min(full.width, (tx + 1) * TILE),
+                                        min(full.height, (ty + 1) * TILE)))
+            _save_rgba(part, os.path.join(tdir, f'g_{tx}_{ty}.png'))
             have.append(f'{tx}_{ty}')
-    ov = full.reduce(OVERVIEW_SCALE // SCALE)
-    save_png(ov, os.path.join(ART, 'map_overview.png'))
-    # Round the map (panned past its edge): the same ground, painted as finely
-    # as the tiles and then shrunk like the overview, so the two look the same
-    # where they meet (painted coarse, the woods come out darker).
+    ov = _feather(full.reduce(OVERVIEW_SCALE // SCALE), band=16)
+    _save_rgba(ov, os.path.join(ART, 'map_overview.png'))
+    # Round the map (panned past its edge): painted at tile resolution and reduced
+    # by 2x to OUTER_SCALE = 6 (2x sharper than before), with soft outer feathering.
     M = OUTER_MARGIN
     k = OUTER_SCALE // SCALE
     ow, oh = (W + 2 * M) // OUTER_SCALE, (H + 2 * M) // OUTER_SCALE
-    outer, _ = paint_ground(SCALE, -M, -M, ow * k, oh * k)
-    outer = outer.reduce(k)
-    save_png(outer, os.path.join(ART, 'map_outer.png'))
+    outer, outer_water = paint_ground(SCALE, -M, -M, ow * k, oh * k)
+    _draw_corridors(outer, outer_water, SCALE, -M, -M)
+    outer = _feather(outer.reduce(k), band=48)
+    _save_rgba(outer, os.path.join(ART, 'map_outer.png'))
     # Little glints on the open sea (well away from the shore).
     rnd = random.Random(5)
     far = ndimage.distance_transform_edt(water) * scale
@@ -573,12 +648,14 @@ def main():
         x, y = rnd.randrange(W), rnd.randrange(H)
         if far[min(y // scale, ph - 1), min(x // scale, pw - 1)] > 300:
             glints.append([x, y])
+    fine_p = os.path.join(OSM, 'fine_sets.json')
+    fine_sets = json.load(open(fine_p, encoding='utf8')) if os.path.exists(fine_p) else []
     data = {
         'size': [W, H],
         'terrain': {'image': f'assets/art/{C}/map_overview.png', 'origin': [0, 0], 'scale': OVERVIEW_SCALE,
                     'outer': {'image': f'assets/art/{C}/map_outer.png', 'origin': [-M, -M], 'scale': OUTER_SCALE},
                     'sets': [{'dir': f'assets/art/{C}/map_tiles', 'prefix': 'g_', 'origin': [0, 0], 'scale': SCALE,
-                              'size': TILE, 'from': 0.12, 'have': have}]},
+                              'size': TILE, 'from': 0.12, 'have': have}] + fine_sets},
         'lines': out_lines,
         'landmarks': landmark_list(),
         'decor': [],

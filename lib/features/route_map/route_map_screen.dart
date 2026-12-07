@@ -3305,6 +3305,9 @@ List<MapLayer> debugMapLayers({
       painter: _TerrainPainter(
         overview,
         map.size,
+        outer: map.outer == null ? null : images[map.outer!.image],
+        outerAt: map.outer,
+        northSea: city.id == 'tottori',
         tiles: tiles,
         tileCount: tiles.length,
         sets: map.tileSets,

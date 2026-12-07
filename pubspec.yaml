@@ -76,6 +76,7 @@ flutter:
     - assets/art/osaka/
     - assets/art/osaka/landmarks/
     - assets/art/osaka/map_tiles/
+    - assets/art/osaka/map_fine/
     - assets/art/fukuoka/
     - assets/art/fukuoka/landmarks/
     - assets/art/fukuoka/map_tiles/
