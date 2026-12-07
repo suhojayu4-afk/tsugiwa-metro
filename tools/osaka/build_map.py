@@ -498,7 +498,9 @@ def _save_rgba(img, path):
         save_png(img, path)
         return
     q = img.convert('RGB').quantize(255, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    pal = q.getpalette()[:255 * 3] + [0, 0, 0]
+    # Padded to 255 colours: with a shorter palette, index 255 gets no
+    # transparency entry and the feathered edge comes out opaque black.
+    pal = (q.getpalette() + [0] * 768)[:255 * 3] + [0, 0, 0]
     idx = np.asarray(q).copy()
     idx[trans] = 255
     out = Image.fromarray(idx, 'P')
@@ -649,7 +651,15 @@ def main():
         if far[min(y // scale, ph - 1), min(x // scale, pw - 1)] > 300:
             glints.append([x, y])
     fine_p = os.path.join(OSM, 'fine_sets.json')
-    fine_sets = json.load(open(fine_p, encoding='utf8')) if os.path.exists(fine_p) else []
+    if os.path.exists(fine_p):
+        fine_sets = json.load(open(fine_p, encoding='utf8'))
+    else:
+        # A fresh clone has no osm/ folder (git-ignored): keep the fine tile
+        # sets the drawn map already lists instead of silently dropping them.
+        old_p = os.path.join(CITY, 'map.json')
+        old_sets = json.load(open(old_p, encoding='utf8'))['terrain']['sets'] if os.path.exists(old_p) else []
+        fine_sets = [s for s in old_sets if s['prefix'] != 'g_']
+        print(f'no {fine_p}: kept {len(fine_sets)} fine tile set(s) from map.json', flush=True)
     data = {
         'size': [W, H],
         'terrain': {'image': f'assets/art/{C}/map_overview.png', 'origin': [0, 0], 'scale': OVERVIEW_SCALE,

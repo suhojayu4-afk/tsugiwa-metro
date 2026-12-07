@@ -76,9 +76,16 @@ void main() {
         expect(File(map.terrainImage).existsSync(), isTrue);
         for (final s in map.tileSets) {
           for (final h in s.have) {
-            expect(File('${s.dir}/${s.prefix}$h.png').existsSync(), isTrue, reason: h);
+            final f = File('${s.dir}/${s.prefix}$h.png');
+            expect(f.existsSync(), isTrue, reason: h);
+            // A tile with a see-through edge really has a see-through colour
+            // (a short palette once left that edge opaque black).
+            final alpha = _pngChunk(f.readAsBytesSync(), 'tRNS');
+            if (alpha != null) expect(alpha.contains(0), isTrue, reason: '${f.path}: nothing transparent');
           }
         }
+        // Osaka's close-up ground (tools/osaka/build_fine.py) stays listed.
+        if (id == 'osaka') expect(map.tileSets.any((s) => s.prefix == 'fo_'), isTrue);
         expect(map.landmarks.length, greaterThanOrEqualTo(8));
         for (final lm in map.landmarks) {
           expect(File(lm.image).existsSync(), isTrue, reason: lm.image);
@@ -94,3 +101,14 @@ const _defaultScene = {
   'sendai': 'sendai_aoba',
   'sapporo': 'sapporo_odori',
 };
+
+/// The data of the first [type] chunk of a PNG file, if it has one.
+List<int>? _pngChunk(List<int> png, String type) {
+  var i = 8;
+  while (i + 8 <= png.length) {
+    final n = (png[i] << 24) | (png[i + 1] << 16) | (png[i + 2] << 8) | png[i + 3];
+    if (String.fromCharCodes(png.sublist(i + 4, i + 8)) == type) return png.sublist(i + 8, i + 8 + n);
+    i += 12 + n;
+  }
+  return null;
+}

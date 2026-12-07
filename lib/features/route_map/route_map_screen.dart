@@ -644,12 +644,16 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     }
   }
 
-  /// Keep memory small: drop the tiles not seen for longest.
+  /// Keep memory small: drop the tiles not seen for longest, but never one
+  /// that is on screen now (a tablet at the fine zoom shows more than
+  /// [_keepTiles] at once; dropping those would reload them on every pan).
   void _forgetOldTiles() {
     if (_tiles.length <= _keepTiles) return;
-    final old = (_tiles.keys.toList()..sort((x, y) => (_tileUsed[x] ?? 0) - (_tileUsed[y] ?? 0)))
-        .take(_tiles.length - _keepTiles)
-        .toList();
+    final old =
+        (_tiles.keys.where((k) => (_tileUsed[k] ?? 0) < _tileClock).toList()
+              ..sort((x, y) => (_tileUsed[x] ?? 0) - (_tileUsed[y] ?? 0)))
+            .take(_tiles.length - _keepTiles)
+            .toList();
     for (final k in old) {
       _tiles.remove(k)?.dispose();
     }
@@ -3307,7 +3311,7 @@ List<MapLayer> debugMapLayers({
         map.size,
         outer: map.outer == null ? null : images[map.outer!.image],
         outerAt: map.outer,
-        northSea: city.id == 'tottori',
+        northSea: hasNorthSea(city.id),
         tiles: tiles,
         tileCount: tiles.length,
         sets: map.tileSets,

@@ -117,10 +117,15 @@ def main():
     for ty in range(-(-img.height // T)):
         for tx in range(-(-img.width // T)):
             part = img.crop((tx * T, ty * T, min(img.width, (tx + 1) * T), min(img.height, (ty + 1) * T)))
+            # A sliver that is all feathered edge (a few px wide, nearly all
+            # transparent) is not worth a tile of its own.
+            if np.asarray(part.convert('RGBA'))[..., 3].mean() < 255 * 0.05:
+                continue
             bf.save_rgba(part, os.path.join(OUT, f'fo_{tx}_{ty}.png'))
             have.append(f'{tx}_{ty}')
     sets = [{'dir': 'assets/art/osaka/map_fine', 'prefix': 'fo_', 'origin': [ox, oy], 'scale': FS, 'size': T,
              'from': 0.55, 'have': have}]
+    os.makedirs(os.path.join(HERE, 'osm'), exist_ok=True)
     json.dump(sets, open(os.path.join(HERE, 'osm', 'fine_sets.json'), 'w', encoding='utf8'), separators=(',', ':'))
     mp = os.path.join(CITY, 'map.json')
     m = json.load(open(mp, encoding='utf8'))

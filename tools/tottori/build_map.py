@@ -627,7 +627,7 @@ LANDMARKS = [
     ('sakyu', 35.5345, 134.2285, {'ja': '鳥取砂丘', 'ko': '돗토리 사구', 'en': 'Tottori Sand Dunes'}, 0),
     ('jinpukaku', 35.5085, 134.2400, {'ja': '仁風閣・鳥取城跡', 'ko': '진푸카쿠·돗토리성 터', 'en': 'Jinpukaku & Tottori Castle'}, 0),
     ('hakuto', 35.5155, 134.0730, {'ja': '白兎海岸', 'ko': '하쿠토 해안', 'en': 'Hakuto Coast'}, 0),
-    ('uradome', 35.5853, 134.3238, {'ja': '浦富海岸', 'ko': '우라도메 해안', 'en': 'Uradome Coast'}, 0),
+    ('uradome', 35.5925, 134.3238,{'ja': '浦富海岸', 'ko': '우라도메 해안', 'en': 'Uradome Coast'}, 0),
     ('kurayoshi', 35.4280, 133.8240, {'ja': '倉吉 白壁土蔵群', 'ko': '구라요시 시라카베 도조군', 'en': 'Kurayoshi White-Walled Storehouses'}, 0),
     ('nageiredo', 35.3880, 133.9440, {'ja': '三徳山 投入堂', 'ko': '미토쿠산 나게이레도', 'en': 'Mitokusan Nageiredo'}, 0),
     ('sakaiminato', 35.5363, 133.2452, {'ja': '境港', 'ko': '사카이미나토 항', 'en': 'Sakaiminato Port'}, 0),
@@ -635,8 +635,8 @@ LANDMARKS = [
     ('yonago_castle', 35.4150, 133.3000, {'ja': '米子城跡', 'ko': '요나고성 터', 'en': 'Yonago Castle Ruins'}, 0),
     ('kaike', 35.4487, 133.3590, {'ja': '皆生温泉', 'ko': '가이케 온천', 'en': 'Kaike Onsen'}, 0),
     ('misasa', 35.4086, 133.8931, {'ja': '三朝温泉', 'ko': '미사사 온천', 'en': 'Misasa Onsen'}, 0),
-    ('wakasa_sl', 35.3242, 134.3741, {'ja': '若桜駅のSLと転車台', 'ko': '와카사역 SL과 전차대', 'en': 'Wakasa Station Steam Engine'}, 0),
-    ('koi_yamagata', 35.2603, 134.3101, {'ja': '恋山形駅', 'ko': '고이야마가타역', 'en': 'Koi-Yamagata Station'}, 0),
+    ('wakasa_sl', 35.3453, 134.4093,{'ja': '若桜駅のSLと転車台', 'ko': '와카사역 SL과 전차대', 'en': 'Wakasa Station Steam Engine'}, 0),
+    ('koi_yamagata', 35.2562, 134.2899,{'ja': '恋山形駅', 'ko': '고이야마가타역', 'en': 'Koi-Yamagata Station'}, 0),
     ('chizu', 35.2751, 134.1841, {'ja': '智頭宿・石谷家住宅', 'ko': '지즈 역참 마을·이시타니가 주택', 'en': 'Chizu Post Town'}, 0),
     ('koyamaike', 35.4946, 134.1421, {'ja': '湖山池', 'ko': '고야마이케', 'en': 'Koyama-ike'}, 0),
     ('togo', 35.4719, 133.8731, {'ja': '東郷池・はわい温泉', 'ko': '도고 호수·하와이 온천', 'en': 'Lake Togo & Hawai Onsen'}, 0),
@@ -645,7 +645,7 @@ LANDMARKS = [
     ('hanakairo', 35.3455, 133.3560, {'ja': 'とっとり花回廊', 'ko': '돗토리 하나카이로', 'en': 'Tottori Hanakairo Flower Park'}, 0),
     ('nagashibina', 35.3430, 134.1631, {'ja': '用瀬の流しびな', 'ko': '모치가세 나가시비나', 'en': 'Mochigase Nagashi-bina'}, 0),
     ('hokuei_wind', 35.4708, 133.7721, {'ja': '北条砂丘の風車', 'ko': '호조 사구 풍차', 'en': 'Hojo Dunes Wind Farm'}, 0),
-    ('hayabusa', 35.4045, 134.3001, {'ja': '隼駅', 'ko': '하야부사역', 'en': 'Hayabusa Station'}, 0),
+    ('hayabusa', 35.3905, 134.2829,{'ja': '隼駅', 'ko': '하야부사역', 'en': 'Hayabusa Station'}, 0),
 ]
 
 
