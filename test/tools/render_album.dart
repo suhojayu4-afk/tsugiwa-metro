@@ -63,7 +63,7 @@ void main() {
         ('上野', '池袋', WeatherKind.sunny, DateTime(2025, 11, 23, 15, 10), false),
       ];
       for (final (st, from, w, at, gold) in cards) {
-        await store.rewardTrip([_id(city, from), _id(city, st)], now: at);
+        await store.rewardTrip([_id(city, from), _id(city, st)], now: at, confirmed: true);
         await book.add(my: store, station: _id(city, st), from: _id(city, from), weather: w, gold: gold, now: at);
       }
       await book.setMemo(book.cards[1].id, '雷門の前でおだんご食べた！');

@@ -87,6 +87,12 @@ class StayWatcher with WidgetsBindingObserver {
       _maybeReport(now);
       return;
     }
+    if (fix.mocked) {
+      // A mock-location app, not the real GPS: no stay stamp from it.
+      _station = null;
+      _since = null;
+      return;
+    }
     final near = nearestStation(city, fix.lat, fix.lng, maxMeters: radiusM);
     final id = near?.station.id;
     if (id != _station) {

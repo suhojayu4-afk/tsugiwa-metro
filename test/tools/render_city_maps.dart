@@ -2,6 +2,8 @@
 // picture round it, landmarks and the lines, simplified the way
 // render_map_seasons.dart draws them) into docs/captures/maps_<city>/:
 //   MAP_CITY=osaka flutter test test/tools/render_city_maps.dart
+// MAP_LM_ZOOM=1.5 takes the landmark close-ups at another zoom and MAP_OUT=<folder>
+// writes somewhere else (a second look without touching the kept captures).
 // Shots: the whole map, the picture round it, the middle at two zooms, and
 // each landmark close up.
 import 'dart:convert';
@@ -158,7 +160,8 @@ void main() {
         ) as List).cast<Map<String, dynamic>>())
           l['id'] as String: Color(int.parse((l['color'] as String).substring(1), radix: 16) | 0xFF000000),
       };
-      final out = Directory('docs/captures/maps_$city')..createSync(recursive: true);
+      final out = Directory(Platform.environment['MAP_OUT'] ?? 'docs/captures/maps_$city')..createSync(recursive: true);
+      final lmZoom = double.tryParse(Platform.environment['MAP_LM_ZOOM'] ?? '') ?? 1.0;
       final map = RouteMapData.fromJson(mapJson, const {});
       final size = map.size;
       final mid = Offset(size.width / 2, size.height / 2);
@@ -173,7 +176,7 @@ void main() {
       await _shot(map, colors, '${out.path}/centre_1.0.png', centre, 1.0);
       for (final lm in map.landmarks) {
         final name = lm.image.split('/').last.replaceAll('.png', '');
-        await _shot(map, colors, '${out.path}/lm_$name.png', lm.position, 1.0);
+        await _shot(map, colors, '${out.path}/lm_$name.png', lm.position, lmZoom);
       }
     });
   });

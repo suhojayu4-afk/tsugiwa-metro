@@ -12,13 +12,12 @@ import '../../core/localized_text.dart';
 const appVersion = '1.0.0';
 
 /// The day the texts below took effect.
-const legalEffectiveDate = '2026-11-22';
+const legalEffectiveDate = '2026-12-08';
 
-// TODO(owner): fill in before the store launch — the e-mail address (or
-// contact form URL) users write to about privacy and the app. It is shown in
-// the privacy policy, the terms and the ODPT credit. While it is empty those
-// pages point to "the contact on the app's store page" instead.
-const supportContact = '';
+// The address users write to about privacy and the app. It is shown in the
+// privacy policy, the terms, the ODPT credit and 設定. If it is ever empty,
+// those pages point to "the contact on the app's store page" instead.
+const supportContact = 'suhojayu4@gmail.com';
 
 const _contactFallback = LocalizedText({
   'ja': 'アプリのストアページにある連絡先',
@@ -71,27 +70,39 @@ const privacyDoc = LegalDoc(
       LocalizedText({'ja': '位置情報', 'ko': '위치 정보', 'en': 'Location'}),
       LocalizedText({
         'ja':
-            '位置情報は、次の2つのためだけに使います。\n'
+            '位置情報は、次の3つのためだけに使います。\n'
             '・いちばん近い駅をさがす\n'
-            '・乗車中に、いまどの駅のあたりかを追って、到着を知らせる\n\n'
-            '位置（緯度・経度）はスマホの中だけで計算に使います。開発者や外部のサーバーには送りません。位置そのものを保存することもありません。\n\n'
+            '・乗車中に、いまどの駅のあたりかを追って、到着を知らせる\n'
+            '・駅にしばらくいたときに「滞在スタンプ」を押す\n\n'
+            '滞在スタンプのために、位置情報が許可されていれば、アプリを開いているあいだ約1分ごとに位置を確かめます。'
+            'アプリを閉じると止まります。\n\n'
+            '位置（緯度・経度）はスマホの中だけで計算に使います。開発者や外部のサーバーには送りません。位置そのものを保存することもありません'
+            '（保存するのは、スタンプを押した駅と日付だけです）。\n\n'
             '乗車中は、画面を消していても案内を続けられるよう、通知を出したまま位置情報を使います。乗車を終えると止まります。'
             '「常に許可」は求めません。\n\n'
             '位置情報を許可しなくても、駅を自分で選べばアプリを使えます。許可はスマホの設定からいつでも取り消せます。',
         'ko':
-            '위치 정보는 다음 두 가지에만 써요.\n'
+            '위치 정보는 다음 세 가지에만 써요.\n'
             '・가장 가까운 역 찾기\n'
-            '・승차 중에 지금 어느 역 근처인지 따라가며 도착을 알리기\n\n'
-            '위치(위도·경도)는 휴대폰 안에서만 계산에 써요. 개발자나 외부 서버로 보내지 않아요. 위치 자체를 저장하지도 않아요.\n\n'
+            '・승차 중에 지금 어느 역 근처인지 따라가며 도착을 알리기\n'
+            '・역에 한동안 머물렀을 때 「체류 스탬프」 찍기\n\n'
+            '체류 스탬프를 위해, 위치 정보가 허용되어 있으면 앱을 열어 둔 동안 약 1분마다 위치를 확인해요. '
+            '앱을 닫으면 멈춰요.\n\n'
+            '위치(위도·경도)는 휴대폰 안에서만 계산에 써요. 개발자나 외부 서버로 보내지 않아요. 위치 자체를 저장하지도 않아요'
+            '(저장하는 것은 스탬프를 찍은 역과 날짜뿐이에요).\n\n'
             '승차 중에는 화면을 꺼도 안내가 이어지도록 알림을 띄운 채 위치 정보를 써요. 승차를 마치면 멈춰요. '
             '「항상 허용」은 요청하지 않아요.\n\n'
             '위치 정보를 허용하지 않아도 역을 직접 고르면 앱을 쓸 수 있어요. 허용은 휴대폰 설정에서 언제든 취소할 수 있어요.',
         'en':
-            'Location is used for two things only.\n'
+            'Location is used for three things only.\n'
             '・Finding the station nearest to you\n'
-            '・Following your ride, to tell you where you are and when you arrive\n\n'
+            '・Following your ride, to tell you where you are and when you arrive\n'
+            '・Giving you a "stay stamp" when you spend a while at a station\n\n'
+            'For the stay stamp, if location is allowed, the app checks your position about once a minute while it is '
+            'open. It stops when you close the app.\n\n'
             'Your position (latitude and longitude) is used for calculations on your phone only. It is not sent to the '
-            'developer or to any outside server, and the position itself is not saved.\n\n'
+            'developer or to any outside server, and the position itself is not saved (only the station that was '
+            'stamped, and the date).\n\n'
             'During a ride the app keeps using location with a notification showing, so the guidance goes on with the '
             'screen off. It stops when the ride ends. The app never asks for "Allow all the time".\n\n'
             'You can use the app without location by choosing stations yourself, and you can take the permission back '
@@ -108,7 +119,9 @@ const privacyDoc = LegalDoc(
             '送るのは「どの鉄道会社の運行情報か」「どの地域の天気か」と、アプリ用のアクセスキーだけです。'
             '天気の地域は東京などあらかじめ決まった地域で、あなたの位置ではありません。'
             '位置情報・乗車記録・あなたを特定する情報は送りません。\n\n'
-            'インターネット通信なので、通信先にはIPアドレスなどふつうの接続情報が伝わります。',
+            'インターネット通信なので、通信先にはIPアドレスなどふつうの接続情報が伝わります。\n\n'
+            'JR西日本の運行情報・列車走行位置（trafficinfo.westjr.co.jp、www.train-guide.westjr.co.jp）を読む機能は、'
+            '標準ではオフになっており、通信しません。',
         'ko':
             '이 앱이 통신하는 곳은 다음 두 곳뿐이에요.\n'
             '・공공교통 오픈데이터센터(api.odpt.org) — 운행 정보\n'
@@ -116,7 +129,9 @@ const privacyDoc = LegalDoc(
             '보내는 것은 「어느 철도 회사의 운행 정보인지」, 「어느 지역의 날씨인지」와 앱용 접속 키뿐이에요. '
             '날씨 지역은 도쿄처럼 미리 정해진 지역이며, 내 위치가 아니에요. '
             '위치 정보·승차 기록·나를 알아볼 수 있는 정보는 보내지 않아요.\n\n'
-            '인터넷 통신이므로 통신 상대에게는 IP 주소 같은 일반적인 접속 정보가 전달돼요.',
+            '인터넷 통신이므로 통신 상대에게는 IP 주소 같은 일반적인 접속 정보가 전달돼요.\n\n'
+            'JR서일본의 운행 정보·열차 주행 위치(trafficinfo.westjr.co.jp, www.train-guide.westjr.co.jp)를 읽는 기능은 '
+            '기본으로 꺼져 있으며, 통신하지 않아요.',
         'en':
             'The app connects to these two services only.\n'
             '・Public Transportation Open Data Center (api.odpt.org) — train service status\n'
@@ -124,7 +139,9 @@ const privacyDoc = LegalDoc(
             'It sends only which railway operator\'s status it wants, which region\'s weather it wants, and the app\'s '
             'access key. The weather region is a fixed one such as Tokyo, not your position. Your location, your rides '
             'and anything that identifies you are not sent.\n\n'
-            'As with any internet connection, those services see ordinary connection details such as your IP address.',
+            'As with any internet connection, those services see ordinary connection details such as your IP address.\n\n'
+            'The feature that reads JR West\'s service status and train positions (trafficinfo.westjr.co.jp, '
+            'www.train-guide.westjr.co.jp) is off by default and makes no connection.',
       }),
     ),
     LegalSection(

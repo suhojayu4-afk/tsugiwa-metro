@@ -48,7 +48,7 @@ void main() {
           jsonDecode(File('assets/my/catalog.json').readAsStringSync()) as Map<String, dynamic>,
         ),
       );
-      await store.rewardTrip(['tottori.koyama', 'tottori.tottori']);
+      await store.rewardTrip(['tottori.koyama', 'tottori.tottori'], confirmed: true);
       await PostcardBook.instance.add(my: store, station: 'tottori.tottori', from: 'tottori.koyama');
     });
     final out = Directory('docs/captures/first_ride')..createSync(recursive: true);

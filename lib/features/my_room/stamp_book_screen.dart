@@ -70,7 +70,7 @@ class StampBookScreen extends StatelessWidget {
             if (kDebugMode)
               for (final line in city.lines)
                 TextButton(
-                  onPressed: () => store.rewardTrip(line.stations),
+                  onPressed: () => store.rewardTrip(line.stations, confirmed: true),
                   child: Text('${t.myTestCoins}: ${line.name.of('ja')}'),
                 ),
           ],

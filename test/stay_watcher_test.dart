@@ -43,4 +43,17 @@ void main() {
     expect(got, isEmpty);
     expect(w.station, 'tokyo.tokyo');
   });
+
+  test('a mock-location app never earns a stay stamp', () {
+    var now = DateTime(2026, 11, 19, 12);
+    final got = <String>[];
+    final w = StayWatcher(city: city, location: const NoLocationSource(), onStay: got.add, clock: () => now);
+    GpsFix fake() => GpsFix(lat: shibuya.lat, lng: shibuya.lng, accuracyM: 10, time: now, mocked: true);
+    w.seen(fake());
+    expect(w.station, isNull);
+    now = now.add(const Duration(minutes: 6));
+    w.seen(fake());
+    w.seen(null);
+    expect(got, isEmpty);
+  });
 }

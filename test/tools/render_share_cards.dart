@@ -45,12 +45,14 @@ void main() {
           yamanote.stations.skip(d % 10).take(6).toList(),
           now: DateTime(2026, 11, d, 7, 30 + d),
           ridden: [yamanote.id],
+          confirmed: true,
         );
         if (d.isEven) {
           await store.rewardTrip(
             ginza.stations.take(5).toList(),
             now: DateTime(2026, 11, d, 23, 50),
             ridden: [ginza.id],
+            confirmed: true,
           );
         }
       }

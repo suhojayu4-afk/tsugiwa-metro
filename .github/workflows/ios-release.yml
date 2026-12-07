@@ -29,6 +29,10 @@ on:
           - 'true'
           - 'false'
 
+# The jobs only read the repository.
+permissions:
+  contents: read
+
 concurrency:
   group: ios-release
   cancel-in-progress: false
@@ -38,11 +42,11 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 1
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           flutter-version: 3.50.0
           channel: stable
@@ -53,7 +57,7 @@ jobs:
 
       - name: Configure TripLive extension, PrivacyInfo, and l10n
         run: |
-          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj
+          gem list -i xcodeproj -v 1.28.1 >/dev/null || sudo gem install xcodeproj -v 1.28.1
           ruby ios/scripts/add_trip_live.rb
 
       - name: Install Apple signing certificate & provisioning profiles
@@ -126,8 +130,6 @@ jobs:
           IPA=$(ls build/ios/ipa/*.ipa | head -n 1)
           xcrun altool --upload-app --type ios -f "$IPA" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tsugiwa-metro-signed-ipa
-          path: build/ios/ipa/*.ipa
-          retention-days: 14
+      # The signed IPA is NOT kept as a run artifact: this repository is
+      # public, and the build holds the app's API key. It goes to App Store
+      # Connect only.

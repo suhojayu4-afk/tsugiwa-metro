@@ -168,6 +168,11 @@ class MyStore extends ChangeNotifier {
   String? _limitDay;
   int _paidTrips = 0;
 
+  /// The latest Japan date a trip was ever rewarded on. A trip dated before
+  /// it means the phone's clock was set back (to get a new day's coins
+  /// again): it pays nothing and leaves the day's counts alone.
+  String? _seenDay;
+
   /// Paid trips that have had the newcomer's bonus (never more than CoinRules.starterTrips).
   int _starterUsed = 0;
 
@@ -314,6 +319,7 @@ class MyStore extends ChangeNotifier {
     }
     _inviteUsed = prefs.getBool('$prefix.inviteUsed') ?? false;
     _limitDay = prefs.getString('$prefix.limitDay');
+    _seenDay = prefs.getString('$prefix.seenDay');
     _paidTrips = prefs.getInt('$prefix.paidTrips') ?? 0;
     _starterUsed = prefs.getInt('$prefix.starterUsed') ?? 0;
     _paidUnconfirmedTrips = prefs.getInt('$prefix.paidUnconfirmedTrips') ?? 0;
@@ -401,7 +407,7 @@ class MyStore extends ChangeNotifier {
     List<String> stationIds, {
     DateTime? now,
     List<String> ridden = const [],
-    bool confirmed = true,
+    required bool confirmed,
   }) async {
     final rules = _catalog?.rules ?? const CoinRules();
     final jst = now ?? DateTime.now().toUtc().add(const Duration(hours: 9));
@@ -422,11 +428,16 @@ class MyStore extends ChangeNotifier {
     ];
     final unlocked = [for (final l in completed) ?rewardFor(l)?.id];
     _owned.addAll(unlocked);
-    if (_limitDay != day) {
-      _limitDay = day;
-      _paidTrips = _paidUnconfirmedTrips = _paidUnconfirmedStations = 0;
+    final clockBack = _seenDay != null && day.compareTo(_seenDay!) < 0;
+    if (!clockBack) {
+      _seenDay = day;
+      if (_limitDay != day) {
+        _limitDay = day;
+        _paidTrips = _paidUnconfirmedTrips = _paidUnconfirmedStations = 0;
+      }
     }
-    final pays = _paidTrips < coinTripsPerDay && (confirmed || _paidUnconfirmedTrips < unconfirmedCoinTripsPerDay);
+    final pays =
+        !clockBack && _paidTrips < coinTripsPerDay && (confirmed || _paidUnconfirmedTrips < unconfirmedCoinTripsPerDay);
     final paidStations = !pays
         ? 0
         : confirmed
@@ -451,7 +462,7 @@ class MyStore extends ChangeNotifier {
       completedLines: completed,
       unlocked: unlocked,
     );
-    _lastTripDay = day;
+    if (!clockBack) _lastTripDay = day;
     _coins += reward.total;
     await _save();
     return reward;
@@ -531,6 +542,7 @@ class MyStore extends ChangeNotifier {
     await prefs.setString('$prefix.trips', jsonEncode([for (final t in _trips) t.toJson()]));
     await prefs.setBool('$prefix.inviteUsed', _inviteUsed);
     if (_limitDay != null) await prefs.setString('$prefix.limitDay', _limitDay!);
+    if (_seenDay != null) await prefs.setString('$prefix.seenDay', _seenDay!);
     await prefs.setInt('$prefix.paidTrips', _paidTrips);
     await prefs.setInt('$prefix.starterUsed', _starterUsed);
     await prefs.setInt('$prefix.paidUnconfirmedTrips', _paidUnconfirmedTrips);

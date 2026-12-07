@@ -77,9 +77,13 @@ class TripController extends ChangeNotifier {
   double _movedM = 0;
   bool _nearEnd = false;
 
+  // A mock-location app fed this ride a position (Android): the ride still
+  // follows it on screen, but it is never a confirmed ride.
+  bool _mocked = false;
+
   /// The location showed a real ride: the phone moved a good way, or was
   /// seen at the station where the trip ends (not just where it began).
-  bool get rideConfirmed => _movedM >= 600 || (_nearEnd && _movedM >= 200);
+  bool get rideConfirmed => !_mocked && (_movedM >= 600 || (_nearEnd && _movedM >= 200));
 
   /// Coins earned by this trip, once arrived.
   TripReward? reward;
@@ -225,6 +229,7 @@ class TripController extends ChangeNotifier {
   DateTime? _lastFixAt;
 
   void _onFix(GpsFix fix) {
+    if (fix.mocked) _mocked = true;
     if (fix.accuracyM <= 150) {
       lastFix = fix;
       _lastFixAt = _clock();

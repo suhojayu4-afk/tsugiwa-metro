@@ -36,13 +36,14 @@ void main() {
         y.stations.skip(d).take(4).toList(),
         now: DateTime(2026, 11, d, d == 16 ? 5 : (d == 17 ? 0 : 8), 20),
         ridden: d == 18 ? ['tokyo.yamanote', 'tokyo.ginza', 'tokyo.marunouchi'] : [y.id],
+        confirmed: true,
       );
     }
     final got = earnedBadges(city, s);
     expect(got, containsAll(['first', 'early', 'lastTrain', 'transfer', 'streak7', 'stamps10']));
     expect(got, isNot(contains('rides10')));
     expect(got, isNot(contains('weekend'))); // only 2 weekend rides
-    await s.rewardTrip(y.stations, now: DateTime(2026, 11, 23, 9), ridden: [y.id]);
+    await s.rewardTrip(y.stations, now: DateTime(2026, 11, 23, 9), ridden: [y.id], confirmed: true);
     expect(earnedBadges(city, s), containsAll(['line1', 'yamanote', 'long']));
   });
 

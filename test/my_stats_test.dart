@@ -29,6 +29,7 @@ void main() {
       ['tokyo.tokyo', 'tokyo.kanda', 'tokyo.akihabara'],
       now: DateTime(2026, 11, 19, 7, 40),
       ridden: ['tokyo.yamanote'],
+      confirmed: true,
     );
     final b = MyStore();
     await b.load(catalog: catalog);
@@ -65,9 +66,9 @@ void main() {
     expect(st.level, 1);
     expect(st.title.ja, 'はじめての乗客');
     final yamanote = city.line('tokyo.yamanote');
-    await s.rewardTrip(yamanote.stations.take(8).toList(), now: DateTime(2026, 11, 3, 0, 40), ridden: [yamanote.id]);
-    await s.rewardTrip(yamanote.stations.take(3).toList(), now: DateTime(2026, 11, 4, 5, 10), ridden: [yamanote.id]);
-    await s.rewardTrip(['tokyo.shibuya'], now: DateTime(2026, 10, 30, 9), ridden: [yamanote.id]);
+    await s.rewardTrip(yamanote.stations.take(8).toList(), now: DateTime(2026, 11, 3, 0, 40), ridden: [yamanote.id], confirmed: true);
+    await s.rewardTrip(yamanote.stations.take(3).toList(), now: DateTime(2026, 11, 4, 5, 10), ridden: [yamanote.id], confirmed: true);
+    await s.rewardTrip(['tokyo.shibuya'], now: DateTime(2026, 10, 30, 9), ridden: [yamanote.id], confirmed: true);
     st = MyStats.of(city, s, now: DateTime(2026, 11, 19));
     expect(st.level, greaterThan(1));
     expect(st.title.ja, 'となり駅の旅人');
@@ -77,7 +78,7 @@ void main() {
     // 5:10 is the earliest, 0:40 (after midnight) the latest.
     expect(MonthRides.clock(st.month.earliest!), '05:10');
     expect(MonthRides.clock(st.month.latest!), '00:40');
-    await s.rewardTrip(yamanote.stations, now: DateTime(2026, 11, 20), ridden: [yamanote.id]);
+    await s.rewardTrip(yamanote.stations, now: DateTime(2026, 11, 20), ridden: [yamanote.id], confirmed: true);
     st = MyStats.of(city, s, now: DateTime(2026, 11, 20));
     expect(st.title.ja, '${yamanote.name.ja}マスター');
     expect(st.lineProgress.first.lineId, yamanote.id);
@@ -85,7 +86,7 @@ void main() {
 
   test('no rides yet this month: last month is still there to report', () async {
     final s = await fresh();
-    await s.rewardTrip(['tokyo.tokyo', 'tokyo.kanda'], now: DateTime(2026, 11, 28, 8), ridden: ['tokyo.yamanote']);
+    await s.rewardTrip(['tokyo.tokyo', 'tokyo.kanda'], now: DateTime(2026, 11, 28, 8), ridden: ['tokyo.yamanote'], confirmed: true);
     final dec = MonthRides.of(city, s.trips, DateTime(2026, 12, 1, 9));
     expect(dec.trips, 0);
     final nov = MonthRides.of(city, s.trips, DateTime(2026, 12, 0));

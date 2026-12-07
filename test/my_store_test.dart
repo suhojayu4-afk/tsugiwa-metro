@@ -37,11 +37,11 @@ void main() {
     final store = MyStore();
     await store.load(catalog: catalog);
     final day = DateTime(2026, 11, 18, 9);
-    final r1 = await store.rewardTrip(['a', 'b', 'c'], now: day);
+    final r1 = await store.rewardTrip(['a', 'b', 'c'], now: day, confirmed: true);
     // A newcomer's first trips also bring the starter bonus.
     expect(r1.starter, 150);
     expect(r1.total, 10 + 3 * 20 + 5 + 150);
-    final r2 = await store.rewardTrip(['b', 'c', 'd'], now: day);
+    final r2 = await store.rewardTrip(['b', 'c', 'd'], now: day, confirmed: true);
     expect(r2.total, 10 + 20 + 150); // only d is new, not the first trip today
     expect(store.coins, r1.total + r2.total);
   });
@@ -52,10 +52,10 @@ void main() {
     final day = DateTime(2026, 11, 18, 9);
     expect(store.starterLeft, 3);
     for (var i = 0; i < 3; i++) {
-      expect((await store.rewardTrip(['s$i'], now: day)).starter, 150, reason: 'trip $i');
+      expect((await store.rewardTrip(['s$i'], now: day, confirmed: true)).starter, 150, reason: 'trip $i');
     }
     expect(store.starterLeft, 0);
-    expect((await store.rewardTrip(['s9'], now: day)).starter, 0);
+    expect((await store.rewardTrip(['s9'], now: day, confirmed: true)).starter, 0);
     final again = MyStore();
     await again.load(catalog: catalog);
     expect(again.starterLeft, 0);
@@ -68,16 +68,16 @@ void main() {
     final a = MyStore(unlimited: false);
     await a.load(catalog: catalog);
     for (var i = 0; i < MyStore.coinTripsPerDay; i++) {
-      final r = await a.rewardTrip(['s$i', 't$i'], now: day);
+      final r = await a.rewardTrip(['s$i', 't$i'], now: day, confirmed: true);
       expect(r.trip, rules.perTrip, reason: 'trip $i');
       expect(r.limited, isFalse);
     }
-    final over = await a.rewardTrip(['x', 'y'], now: day);
+    final over = await a.rewardTrip(['x', 'y'], now: day, confirmed: true);
     expect(over.total, 0);
     expect(over.limited, isTrue);
     // ... but its stations are stamped all the same.
     expect(a.stamped('x'), isTrue);
-    expect((await a.rewardTrip(['x', 'z'], now: day.add(const Duration(days: 1)))).trip, rules.perTrip);
+    expect((await a.rewardTrip(['x', 'z'], now: day.add(const Duration(days: 1)), confirmed: true)).trip, rules.perTrip);
 
     // Unconfirmed rides: three a day pay, and first-visit coins for ten stations.
     SharedPreferences.setMockInitialValues({});
@@ -91,7 +91,7 @@ void main() {
     expect((await b.rewardTrip(['r', 's'], now: day, confirmed: false)).trip, rules.perTrip);
     expect((await b.rewardTrip(['t', 'u'], now: day, confirmed: false)).total, 0);
     // A confirmed ride the same day still pays in full.
-    final real = await b.rewardTrip(['v', 'w'], now: day);
+    final real = await b.rewardTrip(['v', 'w'], now: day, confirmed: true);
     expect(real.trip, rules.perTrip);
     expect(real.newStations, 2 * rules.firstVisit);
     // The count survives a restart.
@@ -144,12 +144,12 @@ void main() {
     expect(store.owns('train.lemon'), isFalse);
     expect(await store.buyWithCoins('train.lemon'), BuyResult.notEnoughCoins); // not for sale
 
-    final r1 = await store.rewardTrip(['a', 'b'], now: DateTime(2026, 11, 18, 9));
+    final r1 = await store.rewardTrip(['a', 'b'], now: DateTime(2026, 11, 18, 9), confirmed: true);
     expect(r1.stamped, ['a', 'b']);
     expect(r1.completedLines, isEmpty);
     expect(store.lineProgress('tokyo.ginza'), (done: 2, total: 3));
 
-    final r2 = await store.rewardTrip(['b', 'c'], now: DateTime(2026, 11, 19, 9));
+    final r2 = await store.rewardTrip(['b', 'c'], now: DateTime(2026, 11, 19, 9), confirmed: true);
     expect(r2.stamped, ['c']);
     expect(r2.completedLines, ['tokyo.ginza']);
     expect(r2.unlocked, ['train.lemon']);
@@ -158,7 +158,7 @@ void main() {
     expect(store.stamps['c'], '2026-11-19');
 
     // Already complete: not given again.
-    final r3 = await store.rewardTrip(['a'], now: DateTime(2026, 11, 20, 9));
+    final r3 = await store.rewardTrip(['a'], now: DateTime(2026, 11, 20, 9), confirmed: true);
     expect(r3.completedLines, isEmpty);
   });
 
@@ -189,5 +189,28 @@ void main() {
     await store.addCoins(1000);
     await store.buyWithCoins('scene.shinjuku');
     expect(store.lookFor('tokyo.shinjuku').images, catalog.item('scene.shinjuku').images);
+  });
+
+  test('setting the clock back does not open a new day of coins', () async {
+    final store = MyStore();
+    await store.load(catalog: catalog);
+    final today = DateTime(2026, 11, 18, 9);
+    for (var i = 0; i < MyStore.coinTripsPerDay; i++) {
+      await store.rewardTrip(['s$i'], now: today, confirmed: true);
+    }
+    expect((await store.rewardTrip(['x'], now: today, confirmed: true)).limited, isTrue);
+    final coins = store.coins;
+    // Yesterday again (the phone's date moved back): nothing, stamped or not.
+    final yesterday = today.subtract(const Duration(days: 1));
+    final back = await store.rewardTrip(['y', 'z'], now: yesterday, confirmed: true);
+    expect(back.total, 0);
+    expect(back.limited, isTrue);
+    expect((await store.rewardTrip(['p'], now: yesterday, confirmed: false)).total, 0);
+    expect(store.coins, coins);
+    // Remembered after a restart, and a real next day pays again.
+    final again = MyStore();
+    await again.load(catalog: catalog);
+    expect((await again.rewardTrip(['q'], now: yesterday, confirmed: true)).total, 0);
+    expect((await again.rewardTrip(['r'], now: today.add(const Duration(days: 1)), confirmed: true)).trip, greaterThan(0));
   });
 }

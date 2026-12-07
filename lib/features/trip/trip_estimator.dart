@@ -49,11 +49,21 @@ TripSnapshot estimateTrip(TripPlan plan, int elapsedSec, DateTime now) {
 }
 
 class GpsFix {
-  const GpsFix({required this.lat, required this.lng, required this.accuracyM, required this.time});
+  const GpsFix({
+    required this.lat,
+    required this.lng,
+    required this.accuracyM,
+    required this.time,
+    this.mocked = false,
+  });
   final double lat;
   final double lng;
   final double accuracyM;
   final DateTime time;
+
+  /// The position came from a mock-location app (Android tells us), not the
+  /// phone's real GPS. Such fixes never earn stamps or coins.
+  final bool mocked;
 }
 
 /// GPS correction: puts the trip where a good fix shows the phone. Near a

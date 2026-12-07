@@ -74,3 +74,6 @@ tools/data/osm_osaka_fine/
 tools/data/osm_fukuoka_fine/
 tools/data/osm_sendai_fine/
 tools/data/osm_sapporo_fine/
+
+# Image tool logs (they hold local paths and the PC user name)
+docs/art/gen/**/log_*.txt

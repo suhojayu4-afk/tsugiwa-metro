@@ -54,11 +54,12 @@ void main() {
     final yamanote = city.line('tokyo.yamanote');
     final keihin = city.line('tokyo.keihin_tohoku');
     final ginza = city.line('tokyo.ginza');
-    await store.rewardTrip(yamanote.stations.take(3).toList(), now: DateTime(2026, 11, 2, 8), ridden: [yamanote.id]);
+    await store.rewardTrip(yamanote.stations.take(3).toList(), now: DateTime(2026, 11, 2, 8), ridden: [yamanote.id], confirmed: true);
     await store.rewardTrip(
       ginza.stations.take(3).toList(),
       now: DateTime(2026, 11, 5, 8),
       ridden: [keihin.id, ginza.id, 'tokyo.no_such_line'],
+      confirmed: true,
     );
     final got = collected(store, city, yellow: false);
     expect(got, {'jr_commuter': '2026-11-02', 'subway_classic': '2026-11-05'});

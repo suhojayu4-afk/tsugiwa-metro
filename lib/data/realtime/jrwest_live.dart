@@ -8,10 +8,11 @@ import '../../core/localized_text.dart';
 import 'train_status.dart';
 
 /// JR西日本's own web data for Tottori: 運行情報 (trafficinfo) and 列車走行位置
-/// (train-guide: where each train is and how late). Not open data: for the
-/// owner's own use; check JR西日本's terms before a public release, or build
-/// with `--dart-define=JRWEST_LIVE=false` to leave it out.
-const jrWestLiveOn = bool.fromEnvironment('JRWEST_LIVE', defaultValue: true);
+/// (train-guide: where each train is and how late). Not open data, so it is
+/// OFF unless a build asks for it with `--dart-define=JRWEST_LIVE=true` (the
+/// owner's own test builds). Store builds leave it off: get JR西日本's
+/// permission first, then update the privacy policy in legal_texts.dart.
+const jrWestLiveOn = bool.fromEnvironment('JRWEST_LIVE');
 
 /// 運行情報 line names (中国エリア / 山陰地区) → our lines (expresses follow the line they run on).
 const jrWestTrafficLines = {
@@ -154,9 +155,7 @@ class JrWestLive extends ChangeNotifier {
 
   Future<Map<String, dynamic>?> _get(String url) async {
     try {
-      final res = await _client
-          .get(Uri.parse(url), headers: {'User-Agent': 'Mozilla/5.0'})
-          .timeout(const Duration(seconds: 12));
+      final res = await _client.get(Uri.parse(url)).timeout(const Duration(seconds: 12));
       if (res.statusCode != 200) return null;
       return jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
     } catch (_) {
@@ -166,20 +165,31 @@ class JrWestLive extends ChangeNotifier {
 
   Future<void> refresh() async {
     if (!enabled) return;
+    // The answers are not a published format: whatever shape they take one
+    // day, a page we cannot read is skipped and what we had is kept.
     final traffic = await _get('https://trafficinfo.westjr.co.jp/api/v1/trafficinfo.json');
-    if (traffic != null) _status?.putExtra(parseJrWestTraffic(traffic));
+    if (traffic != null) {
+      try {
+        _status?.putExtra(parseJrWestTraffic(traffic));
+      } catch (_) {}
+    }
     final next = <String, LiveTrain>{};
     var any = false;
     for (final line in jrWestGuideLines) {
-      final names = _names[line] ??= parseGuideStations(
-        await _get('https://www.train-guide.westjr.co.jp/api/v3/${line}_st.json') ?? const {},
-      );
-      if (names.isEmpty) _names.remove(line);
-      final json = await _get('https://www.train-guide.westjr.co.jp/api/v3/$line.json');
-      if (json == null) continue;
-      any = true;
-      for (final t in parseTrainGuide(json, names)) {
-        next[t.no] = t;
+      try {
+        final names = _names[line] ??= parseGuideStations(
+          await _get('https://www.train-guide.westjr.co.jp/api/v3/${line}_st.json') ?? const {},
+        );
+        if (names.isEmpty) _names.remove(line);
+        final json = await _get('https://www.train-guide.westjr.co.jp/api/v3/$line.json');
+        if (json == null) continue;
+        final seen = parseTrainGuide(json, names);
+        any = true;
+        for (final t in seen) {
+          next[t.no] = t;
+        }
+      } catch (_) {
+        _names.remove(line);
       }
     }
     if (any) {

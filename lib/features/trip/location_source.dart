@@ -76,14 +76,17 @@ class GeolocatorLocationSource implements LocationSource {
       p = await Geolocator.getLastKnownPosition();
     }
     if (p == null) return null;
-    return GpsFix(lat: p.latitude, lng: p.longitude, accuracyM: p.accuracy, time: p.timestamp);
+    return _fix(p);
   }
+
+  static GpsFix _fix(Position p) =>
+      GpsFix(lat: p.latitude, lng: p.longitude, accuracyM: p.accuracy, time: p.timestamp, mocked: p.isMocked);
 
   @override
   Stream<GpsFix> watch({GpsPower power = GpsPower.precise, bool background = false}) {
     return Geolocator.getPositionStream(
       locationSettings: settingsFor(power, defaultTargetPlatform, background: background),
-    ).map((p) => GpsFix(lat: p.latitude, lng: p.longitude, accuracyM: p.accuracy, time: p.timestamp));
+    ).map(_fix);
   }
 
   /// What is asked of the phone at each [power].

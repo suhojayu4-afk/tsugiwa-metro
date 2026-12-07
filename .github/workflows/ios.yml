@@ -7,8 +7,9 @@
 # or by hand from the Actions tab:
 #   git tag gh-ios-1 && git push origin gh-ios-1
 # The .ipa is under the run's "Artifacts" (tsugiwa-metro-unsigned-ipa).
-# Live train status: add ODPT_KEY under Settings > Secrets and variables >
-# Actions (without it the departure board just shows no badges).
+# No API key goes into this build: an unsigned .ipa anyone can download from a
+# public repository's run page must not carry one (so no live train status;
+# the departure board just shows no badges).
 name: iPhone test (unsigned IPA)
 
 on:
@@ -16,6 +17,10 @@ on:
     tags:
       - 'gh-ios-*'
   workflow_dispatch:
+
+# The jobs only read the repository.
+permissions:
+  contents: read
 
 concurrency:
   group: ios-build
@@ -26,11 +31,11 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 1
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           flutter-version: 3.50.0
           channel: stable
@@ -42,17 +47,15 @@ jobs:
       - name: Trip Live Activity (lock screen / Dynamic Island)
         # Adds the TripLive widget extension (ios/TripLive) to the Xcode project.
         run: |
-          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj
+          gem list -i xcodeproj -v 1.28.1 >/dev/null || sudo gem install xcodeproj -v 1.28.1
           ruby ios/scripts/add_trip_live.rb
 
       - name: Build (no signing)
         # Also creates ios/Podfile and runs pod install. On failure the
         # compiler's errors are shown as annotations on the run's page.
-        env:
-          ODPT_KEY: ${{ secrets.ODPT_KEY }}
         run: |
           set -o pipefail
-          flutter build ios --release --no-codesign             --dart-define=TSUGIWA_UNLIMITED_COINS=true             --dart-define=ODPT_KEY="${ODPT_KEY:-}" 2>&1 | tee build.log || {
+          flutter build ios --release --no-codesign --dart-define=TSUGIWA_UNLIMITED_COINS=true 2>&1 | tee build.log || {
             grep -E "error:|Error \(Xcode\)|Cycle inside" build.log | sort -u | head -20 | while IFS= read -r l; do
               echo "::error::${l}"
             done
@@ -66,8 +69,8 @@ jobs:
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qry tsugiwa-metro-unsigned.ipa Payload
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tsugiwa-metro-unsigned-ipa
           path: tsugiwa-metro-unsigned.ipa
-          retention-days: 14
+          retention-days: 2

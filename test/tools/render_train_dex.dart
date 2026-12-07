@@ -62,7 +62,7 @@ void main() {
             ];
       for (final (i, id) in ride.indexed) {
         final line = city.line(id);
-        await store.rewardTrip(line.stations.take(3).toList(), now: DateTime(2026, 10, 1 + i % 28, 8), ridden: [id]);
+        await store.rewardTrip(line.stations.take(3).toList(), now: DateTime(2026, 10, 1 + i % 28, 8), ridden: [id], confirmed: true);
       }
     });
     final out = Directory('docs/captures/train_dex')..createSync(recursive: true);

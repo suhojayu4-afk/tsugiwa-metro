@@ -30,7 +30,7 @@ void main() {
     final book = PostcardBook();
     await book.load(my);
     final morning = DateTime(2026, 11, 20, 9);
-    await my.rewardTrip(['a', 'b'], now: morning);
+    await my.rewardTrip(['a', 'b'], now: morning, confirmed: true);
     final c = await book.add(my: my, station: 'b', from: 'a', weather: WeatherKind.rain, now: morning);
     expect(c.first, isTrue);
     expect(c.weather, WeatherKind.rain);
@@ -61,8 +61,8 @@ void main() {
   test('past trips become postcards the first time', () async {
     SharedPreferences.setMockInitialValues({});
     final my = await myStore();
-    await my.rewardTrip(['a', 'b', 'c'], now: DateTime(2026, 10, 1, 8), ridden: ['l1']);
-    await my.rewardTrip(['c', 'a'], now: DateTime(2026, 10, 2, 18));
+    await my.rewardTrip(['a', 'b', 'c'], now: DateTime(2026, 10, 1, 8), ridden: ['l1'], confirmed: true);
+    await my.rewardTrip(['c', 'a'], now: DateTime(2026, 10, 2, 18), confirmed: true);
     final book = PostcardBook();
     await book.load(my);
     expect(book.cards.map((c) => c.station), ['a', 'c']);
