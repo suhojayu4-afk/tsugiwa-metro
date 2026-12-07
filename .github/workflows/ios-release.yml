@@ -1,0 +1,133 @@
+# Signed App Store / TestFlight release build on GitHub's macOS runner.
+# Runs when pushing a tag like `release-1.0.0` (or manually via workflow_dispatch).
+#
+# Required GitHub repository secrets (Settings > Secrets and variables > Actions):
+#   APPLE_TEAM_ID               - 10-char Apple Developer Team ID
+#   APPLE_CERT_P12_BASE64       - base64 of Apple Distribution .p12 certificate
+#   APPLE_CERT_PASSWORD         - password for the .p12 certificate
+#   APPLE_PROFILE_APP_BASE64    - base64 of App Store provisioning profile for jp.tsugiwa.tsugiwaMetro
+#   APPLE_PROFILE_WIDGET_BASE64 - base64 of App Store provisioning profile for jp.tsugiwa.tsugiwaMetro.TripLive
+#   ASC_KEY_ID                  - App Store Connect API Key ID
+#   ASC_ISSUER_ID               - App Store Connect Issuer ID (UUID)
+#   ASC_KEY_P8_BASE64           - base64 of AuthKey_<ID>.p8
+# Optional:
+#   ODPT_KEY                    - Tokyo public transit live status API key
+name: iOS App Store / TestFlight release
+
+on:
+  push:
+    tags:
+      - 'release-*'
+  workflow_dispatch:
+    inputs:
+      upload_testflight:
+        description: 'Upload signed IPA to App Store Connect / TestFlight'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.0
+          channel: stable
+          cache: true
+
+      - name: Packages
+        run: flutter pub get
+
+      - name: Configure TripLive extension, PrivacyInfo, and l10n
+        run: |
+          gem list -i xcodeproj >/dev/null || sudo gem install xcodeproj
+          ruby ios/scripts/add_trip_live.rb
+
+      - name: Install Apple signing certificate & provisioning profiles
+        env:
+          APPLE_CERT_P12_BASE64: ${{ secrets.APPLE_CERT_P12_BASE64 }}
+          APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+          APPLE_PROFILE_APP_BASE64: ${{ secrets.APPLE_PROFILE_APP_BASE64 }}
+          APPLE_PROFILE_WIDGET_BASE64: ${{ secrets.APPLE_PROFILE_WIDGET_BASE64 }}
+        run: |
+          KEYCHAIN=$RUNNER_TEMP/build.keychain-db
+          security create-keychain -p build "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p build "$KEYCHAIN"
+          echo "$APPLE_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security import "$RUNNER_TEMP/dist.p12" -P "$APPLE_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security list-keychain -d user -s "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k build "$KEYCHAIN"
+
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$APPLE_PROFILE_APP_BASE64" | base64 --decode > "$RUNNER_TEMP/app.mobileprovision"
+          echo "$APPLE_PROFILE_WIDGET_BASE64" | base64 --decode > "$RUNNER_TEMP/widget.mobileprovision"
+          APP_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/app.mobileprovision")")
+          WIDGET_UUID=$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/widget.mobileprovision")")
+          APP_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/app.mobileprovision")")
+          WIDGET_NAME=$(/usr/libexec/PlistBuddy -c 'Print :Name' /dev/stdin <<< "$(security cms -D -i "$RUNNER_TEMP/widget.mobileprovision")")
+          cp "$RUNNER_TEMP/app.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$APP_UUID.mobileprovision"
+          cp "$RUNNER_TEMP/widget.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$WIDGET_UUID.mobileprovision"
+          echo "APP_PROFILE_NAME=$APP_NAME" >> "$GITHUB_ENV"
+          echo "WIDGET_PROFILE_NAME=$WIDGET_NAME" >> "$GITHUB_ENV"
+
+      - name: Build signed App Store IPA (no unlimited coins)
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ODPT_KEY: ${{ secrets.ODPT_KEY }}
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>${APPLE_TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>manual</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>jp.tsugiwa.tsugiwaMetro</key>
+              <string>${APP_PROFILE_NAME}</string>
+              <key>jp.tsugiwa.tsugiwaMetro.TripLive</key>
+              <string>${WIDGET_PROFILE_NAME}</string>
+            </dict>
+          </dict>
+          </plist>
+          EOF
+          flutter build ipa --release \
+            --export-options-plist="$RUNNER_TEMP/ExportOptions.plist" \
+            --dart-define=ODPT_KEY="${ODPT_KEY:-}"
+
+      - name: Upload to App Store Connect / TestFlight
+        if: ${{ github.event_name == 'push' || inputs.upload_testflight == 'true' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p "$HOME/.private_keys"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$HOME/.private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          IPA=$(ls build/ios/ipa/*.ipa | head -n 1)
+          xcrun altool --upload-app --type ios -f "$IPA" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tsugiwa-metro-signed-ipa
+          path: build/ios/ipa/*.ipa
+          retention-days: 14

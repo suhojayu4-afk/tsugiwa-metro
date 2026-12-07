@@ -9,7 +9,7 @@ import '../../core/localized_text.dart';
 
 /// App version shown in 設定. Keep the same as `version:` in pubspec.yaml
 /// (test/settings_test.dart checks it).
-const appVersion = '0.1.0';
+const appVersion = '1.0.0';
 
 /// The day the texts below took effect.
 const legalEffectiveDate = '2026-11-22';

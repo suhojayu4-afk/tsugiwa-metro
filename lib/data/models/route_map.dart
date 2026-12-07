@@ -156,9 +156,21 @@ class RouteMapData {
   final List<MapLandmark> landmarks;
 
   /// Small scenery (trees, houses, boats, the buildings of the fine tiles),
-  /// shown only when zoomed in: picture, the spot it stands on, and map units
-  /// per picture pixel ([unit], 2 unless given).
-  final List<({String image, Offset position, int frames, double unit})> decor;
+  /// shown only when zoomed in: picture, the spot it stands on, map units
+  /// per picture pixel ([unit], 2 unless given), and optional [name]/[about]/
+  /// [stations] for named buildings (`map_obj`) that open a landmark card on tap.
+  final List<
+    ({
+      String image,
+      Offset position,
+      int frames,
+      double unit,
+      LocalizedText? name,
+      LocalizedText? about,
+      List<String> stations,
+    })
+  >
+  decor;
 
   /// Spots on open water where a little light glint twinkles.
   final List<Offset> glints;
@@ -295,6 +307,11 @@ class RouteMapData {
             position: _pt(d),
             frames: d['frames'] as int? ?? 1,
             unit: (d['unit'] as num?)?.toDouble() ?? 2,
+            name: d['name'] is Map<String, dynamic> ? LocalizedText.fromJson(d['name'] as Map<String, dynamic>) : null,
+            about: d['about'] is Map<String, dynamic>
+                ? LocalizedText.fromJson(d['about'] as Map<String, dynamic>)
+                : null,
+            stations: [for (final s in (d['stations'] as List? ?? const [])) s as String],
           ),
       ],
       landmarks: [

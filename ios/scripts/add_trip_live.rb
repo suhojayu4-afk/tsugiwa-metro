@@ -13,12 +13,53 @@ IOS = '16.2'
 
 project_path = File.expand_path('../Runner.xcodeproj', __dir__)
 project = Xcodeproj::Project.open(project_path)
+app = project.targets.find { |t| t.name == 'Runner' }
+runner_group = project.main_group.find_subpath('Runner', false)
+
+# Read marketing version & build number from pubspec.yaml so TripLive matches Runner
+# (App Store Connect rejects CFBundleShortVersionString / CFBundleVersion mismatches).
+pubspec = File.read(File.expand_path('../../pubspec.yaml', __dir__))
+ver_m = pubspec.match(/^version:\s*([^+\s]+)(?:\+(\d+))?/)
+pub_ver = ver_m ? ver_m[1] : '1.0.0'
+pub_build = (ver_m && ver_m[2]) ? ver_m[2] : '1'
+
+# Ensure PrivacyInfo.xcprivacy (App Store required privacy manifest) is bundled in Runner.
+if runner_group && File.exist?(File.expand_path('../Runner/PrivacyInfo.xcprivacy', __dir__))
+  has_priv = app.resources_build_phase.files_references.any? { |r| r.path.to_s.end_with?('PrivacyInfo.xcprivacy') }
+  unless has_priv
+    priv_ref = runner_group.new_reference('PrivacyInfo.xcprivacy')
+    app.resources_build_phase.add_file_reference(priv_ref, true)
+    puts 'Runner: added PrivacyInfo.xcprivacy'
+  end
+end
+
+# Ensure localized InfoPlist.strings (ja/ko/en) are bundled in Runner.
+lproj_langs = %w[ja ko en].select { |l| File.exist?(File.expand_path("../Runner/#{l}.lproj/InfoPlist.strings", __dir__)) }
+if runner_group && !lproj_langs.empty?
+  has_l10n = app.resources_build_phase.files_references.any? { |r| r.name == 'InfoPlist.strings' || r.path.to_s.end_with?('InfoPlist.strings') }
+  unless has_l10n
+    vg = runner_group.new_variant_group('InfoPlist.strings')
+    lproj_langs.each do |l|
+      ref = vg.new_reference("#{l}.lproj/InfoPlist.strings")
+      ref.name = l
+    end
+    app.resources_build_phase.add_file_reference(vg, true)
+    project.root_object.known_regions |= lproj_langs
+    puts "Runner: added InfoPlist.strings (#{lproj_langs.join(', ')})"
+  end
+end
+
 if project.targets.any? { |t| t.name == NAME }
-  puts "#{NAME}: already in the project"
+  ext = project.targets.find { |t| t.name == NAME }
+  ext.build_configurations.each do |c|
+    c.build_settings['MARKETING_VERSION'] = pub_ver
+    c.build_settings['CURRENT_PROJECT_VERSION'] = pub_build
+  end
+  project.save
+  puts "#{NAME}: already in the project (synced version #{pub_ver}+#{pub_build})"
   exit 0
 end
 
-app = project.targets.find { |t| t.name == 'Runner' }
 ext = project.new_target(:app_extension, NAME, :ios, IOS, nil, :swift)
 
 group = project.main_group.find_subpath(NAME, true)
@@ -48,8 +89,8 @@ ext.build_configurations.each do |c|
   s['SWIFT_VERSION'] = '5.0'
   s['TARGETED_DEVICE_FAMILY'] = '1,2'
   s['SKIP_INSTALL'] = 'YES'
-  s['MARKETING_VERSION'] = '1.0'
-  s['CURRENT_PROJECT_VERSION'] = '1'
+  s['MARKETING_VERSION'] = pub_ver
+  s['CURRENT_PROJECT_VERSION'] = pub_build
   s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']
   s['CODE_SIGN_STYLE'] = 'Automatic'
 end

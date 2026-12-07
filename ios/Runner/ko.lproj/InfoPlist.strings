@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "つぎは Metro";
+"NSLocationWhenInUseUsageDescription" = "탑승 중인 전철 위치를 표시하고 내릴 역을 알려드리기 위해 GPS를 사용합니다. 이동 추적 중에는 화면을 꺼도 안내를 이어갑니다.";

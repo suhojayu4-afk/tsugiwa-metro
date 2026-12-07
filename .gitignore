@@ -71,3 +71,6 @@ docs/art/gen/cab_tex/*.png
 tools/data/osm_tottori/fine_*_*.json
 tools/data/osm_tokyo_fine/
 tools/data/osm_osaka_fine/
+tools/data/osm_fukuoka_fine/
+tools/data/osm_sendai_fine/
+tools/data/osm_sapporo_fine/

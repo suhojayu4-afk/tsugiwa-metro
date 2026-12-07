@@ -173,16 +173,16 @@ class _PixelSceneBannerState extends State<PixelSceneBanner> with TickerProvider
       if (_arrive.value >= 1 && _depart.value == 0 && !_platform.isAnimating) _platform.forward(from: 0);
     });
     _load();
-    _tick = Timer.periodic(const Duration(milliseconds: 160), (_) {
+    _tick = Timer.periodic(const Duration(milliseconds: 80), (_) {
       if (!mounted) return;
       _ticks++;
       // Nothing moves while the tab is hidden or another screen is on top.
       if (!TickerMode.valuesOf(context).enabled) return;
       if (_falling) _frame.value++;
-      if (_ticks % 2 == 0) _life.value++;
-      if (_ticks % 2 == 0 && !MediaQuery.of(context).disableAnimations) _events.onLife(_eventConditions());
+      if (_ticks % 4 == 0) _life.value++;
+      if (_ticks % 4 == 0 && !MediaQuery.of(context).disableAnimations) _events.onLife(_eventConditions());
       // About once a minute: has the time of day changed?
-      if (_ticks % 375 == 0 && _currentPart() != _part) _load();
+      if (_ticks % 750 == 0 && _currentPart() != _part) _load();
     });
   }
 

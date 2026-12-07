@@ -732,9 +732,9 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       showTrainSheet(context, widget.city, train.run.line.id, train.train!);
       return;
     }
-    final lm = onPicture == null ? _landmarkAt(d.localPosition) : null;
-    if (lm != null) {
-      _openLandmark(lm);
+    final lmHit = onPicture == null ? _landmarkAt(d.localPosition) : null;
+    if (lmHit != null) {
+      _openLandmark(lmHit.lm, infoOverride: lmHit.info);
       return;
     }
     // A seasonal spot (お花見, 花火 ...): its name in a snackbar.
@@ -774,12 +774,12 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     return best;
   }
 
-  /// The landmark picture under [screen], if any (the front-most one).
-  MapLandmark? _landmarkAt(Offset screen) {
+  /// The landmark (or named `map_obj` building) under [screen], if any.
+  ({MapLandmark lm, LandmarkInfo? info})? _landmarkAt(Offset screen) {
     final map = _map;
     if (map == null) return null;
     final px = (_scale * 0.68).clamp(0.42, 0.96);
-    MapLandmark? hit;
+    ({MapLandmark lm, LandmarkInfo? info})? hit;
     var hitY = -double.infinity;
     for (final lm in map.landmarks) {
       if (_scale <= landmarksFrom(widget.city.id) + 0.03 && !lm.giant) continue;
@@ -793,14 +793,33 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       final grow = math.max(0.0, (44 - math.min(w, h)) / 2);
       final r = grow > 0 ? box.inflate(grow) : box.deflate(w * 0.1);
       if (r.contains(screen) && p.dy > hitY) {
-        hit = lm;
+        hit = (lm: lm, info: null);
         hitY = p.dy;
+      }
+    }
+    if (_scale > 0.55) {
+      for (final d in map.decor) {
+        if (d.name == null || d.frames > 1) continue;
+        final img = _landmarkImages[d.image];
+        if (img == null) continue;
+        final p = MatrixUtils.transformPoint(_controller.value, d.position);
+        final k = decorScale(d.unit, _scale);
+        final w = img.width * k, h = img.height * k;
+        final box = Rect.fromLTWH(p.dx - w / 2, p.dy - h * 0.75, w, h);
+        final grow = math.max(0.0, (40 - math.min(w, h)) / 2);
+        final r = grow > 0 ? box.inflate(grow) : box.deflate(w * 0.08);
+        if (r.contains(screen) && p.dy > hitY) {
+          final lm = MapLandmark(image: d.image, position: d.position, name: d.name!, frames: d.frames, unit: d.unit);
+          final info = d.about == null ? null : (about: d.about!, stations: d.stations);
+          hit = (lm: lm, info: info);
+          hitY = p.dy;
+        }
       }
     }
     return hit;
   }
 
-  Future<void> _openLandmark(MapLandmark lm) async {
+  Future<void> _openLandmark(MapLandmark lm, {LandmarkInfo? infoOverride}) async {
     final vp = _viewport!;
     final s = math.min(math.max(_scale, 1.2), _maxScaleAt(lm.position));
     _animateTo(_matrixFor(lm.position, s, screenAt: Offset(vp.width / 2, vp.height * 0.3)));
@@ -815,7 +834,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
         city: widget.city,
         landmark: lm,
         image: _landmarkImages[MapSeasons.landmarkArtAt(MapSeasons.now())[lm.image] ?? lm.image],
-        info: _lmInfo[landmarkKey(lm)],
+        info: infoOverride ?? _lmInfo[landmarkKey(lm)],
       ),
     );
     if (!mounted || picked == null) return;
@@ -1755,6 +1774,15 @@ class _MapOverlayPainter extends CustomPainter {
     // Names a little after the pictures (Tokyo: from 0.75).
     final namesFrom = from + (city.id == 'tokyo' ? 0.33 : 0.12);
     final lmNames = <(String, Offset)>[];
+    if (labels && s > 1.35) {
+      for (final d in map.decor) {
+        if (d.name == null || d.frames > 1 || !view.contains(d.position)) continue;
+        final img = landmarks[d.image];
+        if (img == null) continue;
+        final k = decorScale(d.unit, s);
+        lmNames.add((d.name!.of(lang), sp(d.position).translate(0, img.height * k * 0.25 + 6)));
+      }
+    }
     {
       final px = (s * 0.68).clamp(0.42, 0.96);
       for (final lm in map.landmarks) {

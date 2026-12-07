@@ -36,17 +36,24 @@ extension _SceneWeather on _ScenePainter {
         if (i.isEven) canvas.drawRect(Rect.fromLTWH(x, y, 1 + big, 1), p);
         continue;
       }
-      canvas.drawRect(Rect.fromLTWH(x, y, (flat || snow || rain ? 3 : 1) + big, (flat ? 1 : 3) + (snow ? 1 : 0)), p);
+      if (rain) {
+        // Fine mist spray, never chunky blocks.
+        p.color = c.withValues(alpha: (c.a * 0.55) * (1 - t * t * t));
+        canvas.drawRect(Rect.fromLTWH(x, y, 1 + big, 1), p);
+        continue;
+      }
+      canvas.drawRect(Rect.fromLTWH(x, y, (flat || snow ? 3 : 1) + big, (flat ? 1 : 3) + (snow ? 1 : 0)), p);
     }
   }
 
   /// Grey veil on cloudy, rainy and snowy days.
   void _weather(Canvas canvas) {
     if (underground) return;
+    final alreadyWet = weathered && SceneArt.wetSkies.contains(sky);
     final veil = switch (weather) {
-      WeatherKind.cloudy => const Color(0x2E7A7F8C),
-      WeatherKind.rain => const Color(0x40535A6B),
-      WeatherKind.snow => const Color(0x26D0D6E2),
+      WeatherKind.cloudy => alreadyWet ? null : const Color(0x2E7A7F8C),
+      WeatherKind.rain => alreadyWet ? const Color(0x14535A6B) : const Color(0x30535A6B),
+      WeatherKind.snow => alreadyWet ? const Color(0x10D0D6E2) : const Color(0x22D0D6E2),
       WeatherKind.sunny || WeatherKind.unknown => null,
     };
     if (veil == null) return;
@@ -54,9 +61,12 @@ extension _SceneWeather on _ScenePainter {
   }
 }
 
-/// Falling rain or snow. The particles are drawn once into a tile image;
-/// each frame only moves that tile (4 image draws), which keeps the
-/// animation cheap on any phone.
+/// Falling rain or snow.
+///
+/// Rain is drawn as delicate, organically scattered, anti-aliased hairline
+/// streaks in screen space (softening under the station canopy on the right)
+/// so it never looks like a coarse mosaic grid over the pixel-art platform.
+/// Snow keeps crisp tiny 1-art-px flakes on a cached tile.
 class _FallPainter extends CustomPainter {
   _FallPainter({required this.view, required this.weather, required this.frame, this.arrive})
     : super(repaint: arrive == null ? frame : Listenable.merge([frame, arrive]));
@@ -68,33 +78,83 @@ class _FallPainter extends CustomPainter {
   final WeatherKind weather;
   final ValueNotifier<int> frame;
 
-  static final _tiles = <WeatherKind, ui.Image>{};
+  static ui.Image? _snowTile;
 
-  static ui.Image _tile(WeatherKind weather) => _tiles[weather] ??= () {
+  static ui.Image _snow() => _snowTile ??= () {
     const w = SceneArt.width, h = SceneArt.height;
     final recorder = ui.PictureRecorder();
     final c = Canvas(recorder);
-    final rain = weather == WeatherKind.rain;
-    final p = Paint()..color = rain ? const Color(0x99C8D8EE) : const Color(0xE6FFFFFF);
-    final (stepY, stepX, len) = rain ? (9, 11, 3.0) : (8, 10, 1.0);
-    for (var y = 0; y < h; y += stepY) {
-      for (var x = (y * (rain ? 5 : 3)) % stepX; x < w; x += stepX) {
-        c.drawRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, len), p);
-      }
+    final p = Paint()..color = const Color(0xCCE8F0FA);
+    for (var i = 0; i < 140; i++) {
+      final hx = ((i * 73856093) ^ (i * 19349663)) & 0x7fffffff;
+      final hy = ((i * 83492791) ^ (i * 297121507)) & 0x7fffffff;
+      final x = hx % w;
+      final y = hy % h;
+      c.drawRect(Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1), p);
     }
     return recorder.endRecording().toImageSync(w, h);
   }();
 
+  void _paintRain(Canvas canvas, Size size) {
+    if (size.width <= 0 || size.height <= 0) return;
+    final f = frame.value.toDouble();
+    final gust = _gust(arrive?.value ?? 1);
+    final paint = Paint()
+      ..strokeCap = StrokeCap.round
+      ..isAntiAlias = true;
+
+    // Two subtle depth layers: faint distant drizzle + slender midground rain.
+    const layers = [
+      (count: 34, speedY: 9.5, slant: -2.0, lenMin: 5.5, lenSpan: 4.0, width: 0.75, alpha: 0.17, seed: 101),
+      (count: 32, speedY: 14.5, slant: -3.2, lenMin: 9.5, lenSpan: 5.5, width: 0.95, alpha: 0.28, seed: 409),
+    ];
+
+    final pad = 20.0;
+    final spanW = size.width + pad * 2;
+    final spanH = size.height + pad * 2;
+
+    for (final layer in layers) {
+      paint.strokeWidth = layer.width;
+      final slantX = layer.slant + gust * 7.5;
+      final driftX = f * (layer.slant * 0.85 + gust * 4.0);
+      final driftY = f * layer.speedY;
+
+      for (var i = 0; i < layer.count; i++) {
+        final h1 = ((i + layer.seed) * 2654435761) & 0x7fffffff;
+        final h2 = ((i + layer.seed * 3) * 2246822519) & 0x7fffffff;
+        final h3 = ((i + layer.seed * 7) * 3266489917) & 0x7fffffff;
+        final u = (h1 % 10000) / 10000.0;
+        final v = (h2 % 10000) / 10000.0;
+        final k = (h3 % 1000) / 1000.0;
+
+        final x = ((u * spanW + driftX) % spanW + spanW) % spanW - pad;
+        final y = ((v * spanH + driftY) % spanH + spanH) % spanH - pad;
+        final len = layer.lenMin + k * layer.lenSpan;
+
+        // Soften rain gently over the covered platform canopy on the right.
+        final rightT = ((x / size.width - 0.60) / 0.32).clamp(0.0, 1.0);
+        final canopyFade = 1.0 - rightT * 0.72;
+        final a = (layer.alpha * (0.78 + 0.22 * k) * canopyFade).clamp(0.0, 1.0);
+        if (a < 0.03) continue;
+
+        paint.color = Color.fromRGBO(218, 232, 248, a);
+        canvas.drawLine(Offset(x, y), Offset(x + slantX * (len / 12.0), y + len), paint);
+      }
+    }
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
+    if (weather == WeatherKind.rain) {
+      _paintRain(canvas, size);
+      return;
+    }
     const w = SceneArt.width, h = SceneArt.height;
-    final f = frame.value;
-    final rain = weather == WeatherKind.rain;
-    // Rain falls fast and slants; snow drifts down and sways a little.
-    final dy = (rain ? f * 3 : f) % h;
-    final push = (_gust(arrive?.value ?? 1) * (rain ? 9 : 14)).round();
-    final dx = ((rain ? -f : ((f ~/ 4) % 3) - 1) + push) % w;
-    final tile = _tile(weather);
+    final f = frame.value ~/ 2;
+    final dy = f % h;
+    final push = (_gust(arrive?.value ?? 1) * 14).round();
+    final dx = ((((f ~/ 4) % 3) - 1) + push) % w;
+    final tile = _snow();
     final paint = Paint()..filterQuality = FilterQuality.none;
     canvas.save();
     canvas.scale(view.scale);

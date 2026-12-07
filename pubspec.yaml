@@ -1,7 +1,7 @@
 name: tsugiwa_metro
 description: "Tsugiwa Metro - Japan train trip companion"
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0+1
 
 environment:
   sdk: ^3.14.0
@@ -80,12 +80,15 @@ flutter:
     - assets/art/fukuoka/
     - assets/art/fukuoka/landmarks/
     - assets/art/fukuoka/map_tiles/
+    - assets/art/fukuoka/map_fine/
     - assets/art/sendai/
     - assets/art/sendai/landmarks/
     - assets/art/sendai/map_tiles/
+    - assets/art/sendai/map_fine/
     - assets/art/sapporo/
     - assets/art/sapporo/landmarks/
     - assets/art/sapporo/map_tiles/
+    - assets/art/sapporo/map_fine/
     - assets/my/
     - assets/sounds/
     - assets/fonts/licenses/

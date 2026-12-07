@@ -510,7 +510,7 @@ def _save_rgba(img, path):
 
 def _draw_corridors(img, water, scale, ox, oy):
     """Draw cached major roads and rail lines gently onto coarse Osaka tiles."""
-    fine_dir = os.path.join(ROOT, 'tools', 'data', 'osm_osaka_fine')
+    fine_dir = os.path.join(ROOT, 'tools', 'data', f'osm_{C}_fine')
     roads_p = os.path.join(fine_dir, 'roads.json')
     rail_p = os.path.join(fine_dir, 'rail.json')
     if not os.path.exists(roads_p) and not os.path.exists(rail_p):
