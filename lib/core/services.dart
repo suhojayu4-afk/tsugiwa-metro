@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/realtime/jrwest_live.dart';
+import '../data/realtime/odpt_live.dart';
 import '../data/realtime/realtime_provider.dart';
 import '../data/realtime/train_status.dart';
 import '../data/last_train_alarm.dart';
@@ -27,6 +28,12 @@ class Services {
 
   /// JR西日本's 運行情報 and train delays (Tottori only).
   static JrWestLive jrwest = JrWestLive();
+
+  /// 都営・横浜市営's train positions and delays (Tokyo).
+  static OdptLive odptLive = OdptLive();
+
+  /// Every live train, by line and number (JR西日本 + ODPT).
+  static LiveTrains liveTrains = LiveTrains(jrwest, odptLive);
   static RouteStore routes = RouteStore();
   static MyStore my = MyStore();
 

@@ -21,7 +21,7 @@ void main() {
     final vanishing = jsonDecode(File('assets/art/vanishing.json').readAsStringSync()) as Map<String, dynamic>;
     for (final item in seasonal) {
       expect(item.slot, MySlot.scene);
-      expect(item.price, inInclusiveRange(800, 1200), reason: item.id);
+      expect(item.price, 5000, reason: item.id); // ノーマル
       expect(item.images.keys, containsAll(DayPart.values), reason: item.id);
       for (final path in item.images.values) {
         expect(path, startsWith('assets/art/scenes_season/'));

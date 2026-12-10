@@ -407,8 +407,8 @@ class TrainSim {
     final order = run.line.stations;
     for (final r in trains) {
       final st = r.stops;
-      // Late trains (JR西日本's 走行位置) run that much later.
-      final minute = now - Services.jrwest.delayOf(r.no);
+      // Late trains (JR西日本 走行位置, 都営・横浜市営 列車ロケーション) run that much later.
+      final minute = now - Services.liveTrains.delayOf(run.line.id, r.no);
       if (minute < st.first.departMin - 1 || minute > st.last.arriveMin + 0.5) continue;
       for (var k = 0; k < st.length; k++) {
         final a = order.indexOf(st[k].stationId);

@@ -169,7 +169,7 @@ void main() {
   test('test builds: unlimited coins, buying costs nothing', () async {
     final store = MyStore(unlimited: true);
     await store.load(catalog: catalog);
-    final item = catalog.items.firstWhere((i) => i.price > 0 && i.unlock == null);
+    final item = catalog.items.firstWhere((i) => i.price > 0 && i.unlock == null && i.tier == null);
     expect(await store.buyWithCoins(item.id), BuyResult.ok);
     expect(store.owns(item.id), isTrue);
     expect(store.coins, unlimitedCoinsShown);
@@ -178,14 +178,14 @@ void main() {
   test('buying, equipping and the look survive a restart', () async {
     final a = MyStore();
     await a.load(catalog: catalog);
-    expect(await a.buyWithCoins('scene.tokyo'), BuyResult.notEnoughCoins);
-    await a.addCoins(1200);
-    expect(await a.buyWithCoins('scene.tokyo'), BuyResult.ok);
+    // Graded scenes are bought with money (or won in the slot), not coins.
+    expect(await a.buyWithCoins('scene.tokyo'), BuyResult.notForCoins);
+    await a.grant('scene.tokyo');
     await a.equip('scene.tokyo');
     await a.addCoins(200);
     expect(await a.buyWithCoins('roof.lanterns'), BuyResult.ok);
     await a.equip('roof.lanterns');
-    expect(a.coins, 1200 - 1000 + 200 - 150);
+    expect(a.coins, 200 - 150);
 
     final b = MyStore();
     await b.load(catalog: catalog);
@@ -247,8 +247,7 @@ void main() {
     expect(store.lookFor('tokyo.shinjuku').key, store.look.key);
     // Shibuya is free, so leaving from Shibuya shows Shibuya.
     expect(store.lookFor('tokyo.shibuya').images, catalog.item('scene.shibuya').images);
-    await store.addCoins(1000);
-    await store.buyWithCoins('scene.shinjuku');
+    await store.grant('scene.shinjuku');
     expect(store.lookFor('tokyo.shinjuku').images, catalog.item('scene.shinjuku').images);
   });
 

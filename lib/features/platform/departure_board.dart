@@ -140,7 +140,7 @@ class _DepartureBoardState extends State<DepartureBoard> {
   void initState() {
     super.initState();
     Services.status.addListener(_onStatus);
-    Services.jrwest.addListener(_onStatus);
+    Services.liveTrains.addListener(_onStatus);
     // Twice a second: the clock, the blinking 「まもなく」 and the ticker.
     _timer = Timer.periodic(const Duration(milliseconds: 500), (_) {
       if (mounted && TickerMode.valuesOf(context).enabled) setState(() => _tick++);
@@ -154,7 +154,7 @@ class _DepartureBoardState extends State<DepartureBoard> {
   @override
   void dispose() {
     Services.status.removeListener(_onStatus);
-    Services.jrwest.removeListener(_onStatus);
+    Services.liveTrains.removeListener(_onStatus);
     _timer?.cancel();
     super.dispose();
   }
@@ -248,7 +248,7 @@ class _DepartureBoardState extends State<DepartureBoard> {
         : d.terminusId == null
         ? d.line.directionName(d.forward).of(lang)
         : t.boardBound(widget.city.station(d.terminusId!).name.of(lang));
-    final late = d.run == null ? 0 : Services.jrwest.delayOf(d.run!.no);
+    final late = d.run == null ? 0 : Services.liveTrains.delayOf(d.line.id, d.run!.no);
     final row = Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(

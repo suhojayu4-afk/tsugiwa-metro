@@ -78,10 +78,10 @@ void main() {
       expect(store.look.images, store.cityScene, reason: e.key);
       expect(store.lookFor(station).images, store.cityScene, reason: e.key);
       // Owned: that station shows its scene.
-      expect(await store.buyWithCoins('scene.${e.key}'), BuyResult.ok);
+      await store.grant('scene.${e.key}');
       expect(store.lookFor(station).images, pictures(e.key), reason: e.key);
       // A Tokyo scene equipped does not replace the city's picture.
-      await store.buyWithCoins('scene.tokyo');
+      await store.grant('scene.tokyo');
       await store.equip('scene.tokyo');
       expect(store.look.images, store.cityScene, reason: e.key);
       // Its own scene equipped does.
@@ -104,7 +104,7 @@ void main() {
         await store.load(catalog: catalog);
         store.cityId = city;
         store.cityScene = def == null ? const {} : pictures(def);
-        await store.buyWithCoins('scene.xmas');
+        await store.grant('scene.xmas');
         await store.equip('scene.xmas');
         expect(store.hasActiveEquippedScene, isTrue, reason: city);
         expect(store.look.images, catalog.item('scene.xmas').images, reason: city);
@@ -115,7 +115,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final tokyo = MyStore(unlimited: true);
       await tokyo.load(catalog: catalog);
-      await tokyo.buyWithCoins('scene.tokyo');
+      await tokyo.grant('scene.tokyo');
       await tokyo.equip('scene.tokyo');
       expect(tokyo.lookFor('tokyo.shibuya').images, catalog.item('scene.tokyo').images);
     },

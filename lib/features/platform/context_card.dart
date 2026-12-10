@@ -460,7 +460,7 @@ class _NextTrain extends StatelessWidget {
           final d = real.first;
           main = t.departsIn(LineTimetable.clock(d.departMin), d.departMin - nowMin);
           extra.add(trainText(t, city, d, lang));
-          final late = Services.jrwest.delayOf(d.run.no);
+          final late = Services.liveTrains.delayOf(leg.lineId, d.run.no);
           if (late > 0) extra.add(t.delayMin(late));
           if (real.length > 1) extra.add(t.thenTrain(LineTimetable.clock(real[1].departMin)));
         } else if (tt != null && !tt.inService(jst)) {

@@ -343,6 +343,10 @@ def main():
     for o in out.values():
         for day in ('weekday', 'holiday'):
             o[day].sort(key=lambda r: r[3][1])
+    # ODPT station -> app station, for the live train positions (odpt:Train
+    # gives ODPT station ids; lib/data/realtime/odpt_live.dart).
+    with open(os.path.join(CITY, 'odpt_stations.json'), 'w', encoding='utf-8') as f:
+        json.dump(dict(sorted(to_app.items())), f, ensure_ascii=False, separators=(',', ':'))
     path = os.path.join(CITY, 'trains.json')
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, separators=(',', ':'))

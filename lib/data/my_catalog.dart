@@ -9,6 +9,9 @@ import '../core/pixel/pixel_scene.dart';
 /// Where an item goes in MY駅.
 enum MySlot { scene, plate, train, mark, roof, sky, platform, effect, melody, sticker }
 
+/// Shop grades (MyItem.tier).
+enum ItemTier { basic, normal, premier, rare }
+
 class MyItem {
   const MyItem({
     required this.id,
@@ -49,6 +52,19 @@ class MyItem {
 
   /// Price in coins; 0 = free from the start.
   final int price;
+
+  /// The shop grade by price (1 coin ≈ 1 won): ベーシック 3,000,
+  /// ノーマル 5,000, プレミア 7,000, レア 10,000. Cheaper things (decor,
+  /// melodies…) have no grade.
+  ItemTier? get tier => price >= 10000
+      ? ItemTier.rare
+      : price >= 7000
+      ? ItemTier.premier
+      : price >= 5000
+      ? ItemTier.normal
+      : price >= 3000
+      ? ItemTier.basic
+      : null;
 
   /// Can also be bought straight away with money (in-app purchase), in yen.
   final int? priceYen;

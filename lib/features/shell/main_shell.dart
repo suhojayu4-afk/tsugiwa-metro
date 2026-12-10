@@ -118,6 +118,8 @@ class _MainShellState extends State<MainShell> {
     Services.status.start();
     // Tottori: JR西日本's 運行情報 and how late each train is.
     if (widget.city.id == 'tottori') Services.jrwest.start(Services.status);
+    // Tokyo: 都営・横浜市営's trains, where they are and how late.
+    if (widget.city.id == 'tokyo') Services.odptLive.start((id) => widget.city.station(id).name.ja);
     // Keep the home screen widget's pictures in step with MY駅.
     _widgetSync = HomeWidgetSync(
       bridge: Services.homeWidget,
@@ -155,6 +157,7 @@ class _MainShellState extends State<MainShell> {
     _stay?.stop();
     Services.status.stop();
     Services.jrwest.stop();
+    Services.odptLive.stop();
     super.dispose();
   }
 

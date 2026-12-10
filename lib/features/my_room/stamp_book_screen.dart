@@ -9,6 +9,7 @@ import '../../core/services.dart';
 import '../../data/models/city.dart';
 import '../../data/models/rail_line.dart';
 import '../../data/my_store.dart';
+import '../../data/stamp_extras.dart';
 import '../../core/localized_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../guide/guide_data.dart';
@@ -88,6 +89,8 @@ class _StampBookScreenState extends State<StampBookScreen> {
                   _StampLegendDot(color: const Color(0xFFC9951E), label: t.stampLegendGold, gold: true),
                 ],
               ),
+              const SizedBox(height: 10),
+              _ExtrasCard(stations: all, city: city),
               const SizedBox(height: 6),
               PixelText(t.stampHint, size: 12, color: PixelColors.muted),
               const SizedBox(height: 12),
@@ -121,6 +124,127 @@ class _StampBookScreenState extends State<StampBookScreen> {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+const _seasonTitle = LocalizedText({'ja': '{s}のスタンプ', 'ko': '{s} 스탬프', 'en': '{s} stamps'});
+const _seasonHint = LocalizedText({
+  'ja': '季節ごとに同じ駅でもう一度押せます（+${MyStore.seasonCoins}コイン）',
+  'ko': '계절마다 같은 역에서 한 번 더 찍을 수 있어요 (+${MyStore.seasonCoins}코인)',
+  'en': 'Each season every station can be stamped again (+${MyStore.seasonCoins} coins)',
+});
+const _regularTitle = LocalizedText({'ja': '常連の駅', 'ko': '단골 역', 'en': 'Regular stations'});
+const _regularHint = LocalizedText({
+  'ja': '乗り降りした日を数えます。10・30・100・300日でランクアップ',
+  'ko': '타고 내린 날을 세요. 10·30·100·300일에 등급이 올라가요',
+  'en': 'Days you got on or off. Levels at 10, 30, 100 and 300 days',
+});
+const _regularNone = LocalizedText({
+  'ja': 'まだありません。同じ駅で10日乗り降りすると「顔なじみ」',
+  'ko': '아직 없어요. 같은 역에서 10일 타고 내리면 「낯익은 손님」',
+  'en': 'None yet. 10 days at one station makes you a familiar face',
+});
+const _daysLabel = LocalizedText({'ja': '{n}日', 'ko': '{n}일', 'en': '{n} days'});
+const _nextLabel = LocalizedText({'ja': 'あと{n}日', 'ko': '{n}일 남음', 'en': '{n} to go'});
+
+/// This season's stamps and the 常連 stations, above the lines.
+class _ExtrasCard extends StatelessWidget {
+  const _ExtrasCard({required this.stations, required this.city});
+  final CityData city;
+  final Set<String> stations;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = langOf(context);
+    final store = Services.my;
+    final season = StampSeason.of(DateTime.now().toUtc().add(const Duration(hours: 9)));
+    final stamped = stations.where(store.stamped).toList();
+    final inSeason = stamped.where((id) => store.seasonsAt(id).contains(season)).length;
+    final regulars = stations.where((id) => store.regularDays(id) > 0).toList()
+      ..sort((a, b) => store.regularDays(b).compareTo(store.regularDays(a)));
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: PixelColors.card,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: PixelColors.line),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              PixelText(season.emoji, size: 16),
+              const SizedBox(width: 6),
+              Expanded(
+                child: PixelText(_seasonTitle.of(lang).replaceAll('{s}', season.name.of(lang)), size: 15, bold: true),
+              ),
+              PixelText('$inSeason/${stamped.length}', size: 15, bold: true, color: season.color),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: stamped.isEmpty ? 0 : inSeason / stamped.length,
+              minHeight: 6,
+              color: season.color,
+              backgroundColor: PixelColors.line,
+            ),
+          ),
+          const SizedBox(height: 4),
+          PixelText(_seasonHint.of(lang), size: 11, color: PixelColors.muted, maxLines: 2),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Icon(Icons.diamond_rounded, size: 16, color: Color(0xFF3F7FD0)),
+              const SizedBox(width: 6),
+              Expanded(child: PixelText(_regularTitle.of(lang), size: 15, bold: true)),
+            ],
+          ),
+          const SizedBox(height: 4),
+          if (regulars.isEmpty)
+            PixelText(_regularNone.of(lang), size: 12, color: PixelColors.muted, maxLines: 2)
+          else
+            for (final id in regulars.take(5))
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  children: [
+                    Expanded(child: PixelText(city.station(id).name.of(lang), size: 13, maxLines: 1)),
+                    if (store.regularLevel(id) > 0) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                        decoration: BoxDecoration(
+                          color: Regulars.colors[store.regularLevel(id) - 1],
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: PixelText(
+                          Regulars.names[store.regularLevel(id) - 1].of(lang),
+                          size: 11,
+                          bold: true,
+                          color: PixelColors.card,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                    PixelText(
+                      _daysLabel.of(lang).replaceAll('{n}', '${store.regularDays(id)}'),
+                      size: 12,
+                      color: PixelColors.muted,
+                    ),
+                    if (Regulars.toNext(store.regularDays(id)) case final n?) ...[
+                      const SizedBox(width: 6),
+                      PixelText(_nextLabel.of(lang).replaceAll('{n}', '$n'), size: 11, color: PixelColors.muted),
+                    ],
+                  ],
+                ),
+              ),
+          const SizedBox(height: 4),
+          PixelText(_regularHint.of(lang), size: 11, color: PixelColors.muted, maxLines: 2),
+        ],
       ),
     );
   }
@@ -349,6 +473,8 @@ class _LineSection extends StatelessWidget {
                   color: line.color,
                   seed: id.hashCode,
                   gold: store.stayed(id),
+                  seasons: store.seasonsAt(id),
+                  regular: store.regularLevel(id),
                 ),
             ],
           ),
@@ -368,10 +494,19 @@ class StationStamp extends StatelessWidget {
     required this.color,
     this.seed = 0,
     this.gold = false,
+    this.seasons = const {},
+    this.regular = 0,
   });
 
   /// Stayed there 5 minutes: gold ink and a star.
   final bool gold;
+
+  /// 季節スタンプ got here: a small mark in each corner (春 top left, 夏 top
+  /// right, 秋 bottom right, 冬 bottom left).
+  final Set<StampSeason> seasons;
+
+  /// 常連 level (0–4): that many small diamonds on the ring.
+  final int regular;
 
   final String name;
 
@@ -382,25 +517,69 @@ class StationStamp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    painter: _StampPainter(name: name, day: day, color: gold ? _gold : color, seed: seed, gold: gold),
+    painter: _StampPainter(
+      name: name,
+      day: day,
+      color: gold ? _gold : color,
+      seed: seed,
+      gold: gold,
+      seasons: seasons,
+      regular: regular,
+    ),
   );
 }
 
 const _gold = Color(0xFFC9951E);
 
 class _StampPainter extends CustomPainter {
-  _StampPainter({required this.name, required this.day, required this.color, required this.seed, this.gold = false});
+  _StampPainter({
+    required this.name,
+    required this.day,
+    required this.color,
+    required this.seed,
+    this.gold = false,
+    this.seasons = const {},
+    this.regular = 0,
+  });
   final String name;
   final String? day;
   final Color color;
   final int seed;
   final bool gold;
+  final Set<StampSeason> seasons;
+  final int regular;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2 - 3;
     final got = day != null;
+    if (got) {
+      // 季節スタンプ in the corners of the cell, outside the round stamp:
+      // filled when got, a faint ring when not yet.
+      const corners = {
+        StampSeason.spring: Offset(-1, -1),
+        StampSeason.summer: Offset(1, -1),
+        StampSeason.autumn: Offset(1, 1),
+        StampSeason.winter: Offset(-1, 1),
+      };
+      final d = size.shortestSide / 2 - 4;
+      for (final e in corners.entries) {
+        final at = c + e.value * d;
+        if (seasons.contains(e.key)) {
+          canvas.drawCircle(at, 3.6, Paint()..color = e.key.color);
+        } else {
+          canvas.drawCircle(
+            at,
+            3,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 1
+              ..color = PixelColors.line,
+          );
+        }
+      }
+    }
     canvas.save();
     canvas.translate(c.dx, c.dy);
     // Real stamps are never quite straight.
@@ -460,6 +639,24 @@ class _StampPainter extends CustomPainter {
         r,
       );
     }
+    if (got && regular > 0) {
+      // 常連: one diamond per level, in that level's colour, on the ring.
+      final p = Paint()..color = Regulars.colors[regular - 1];
+      const gap = 7.0;
+      for (var i = 0; i < regular; i++) {
+        final x = (i - (regular - 1) / 2) * gap;
+        final y = r - 1;
+        canvas.drawPath(
+          Path()
+            ..moveTo(x, y - 3.5)
+            ..lineTo(x + 3, y)
+            ..lineTo(x, y + 3.5)
+            ..lineTo(x - 3, y)
+            ..close(),
+          p,
+        );
+      }
+    }
     canvas.restore();
   }
 
@@ -482,5 +679,11 @@ class _StampPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_StampPainter old) => old.day != day || old.name != name || old.color != color || old.gold != gold;
+  bool shouldRepaint(_StampPainter old) =>
+      old.day != day ||
+      old.name != name ||
+      old.color != color ||
+      old.gold != gold ||
+      !setEquals(old.seasons, seasons) ||
+      old.regular != regular;
 }

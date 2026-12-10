@@ -51,7 +51,7 @@ class PlatformInfoCard extends StatelessWidget {
         } else if (real.isNotEmpty) {
           final d = real.first;
           main = t.departsIn(LineTimetable.clock(d.departMin), d.departMin - LineTimetable.serviceMinute(now));
-          final late = Services.jrwest.delayOf(d.run.no);
+          final late = Services.liveTrains.delayOf(leg.lineId, d.run.no);
           sub = [
             trainText(t, city, d, lang),
             if (late > 0) t.delayMin(late),

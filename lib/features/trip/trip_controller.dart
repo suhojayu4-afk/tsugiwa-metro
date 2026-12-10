@@ -157,17 +157,22 @@ class TripController extends ChangeNotifier {
   int get _elapsedSec => _elapsedMs ~/ 1000 + _correctionSec - _delaySec;
 
   /// How late the real train being waited for / ridden runs (JR西日本's
-  /// 走行位置, Tottori), while no GPS fix has put the trip right.
+  /// 走行位置 in Tottori, 都営・横浜市営's 列車ロケーション in Tokyo), while no
+  /// GPS fix has put the trip right (underground there usually is none).
   int get _delaySec {
     if (_lastGoodFix != null && _clock().difference(_lastGoodFix!).inSeconds < 90) return 0;
-    final train = plan.trainLeaving(snapshot.currentIndex);
-    return train == null ? 0 : Services.jrwest.delayOf(train.run.no) * 60;
+    return delayMin * 60;
   }
 
   /// Minutes late of the train now waited for or ridden (0 = on time / unknown).
   int get delayMin {
-    final train = plan.trainLeaving(snapshot.currentIndex);
-    return train == null ? 0 : Services.jrwest.delayOf(train.run.no);
+    final i = snapshot.currentIndex;
+    final train = plan.trainLeaving(i);
+    if (train == null || i >= plan.stops.length) return 0;
+    final stop = plan.stops[i];
+    // Waiting at a change: the next line's train.
+    final lineId = stop.transferToLineId != null && !stop.through ? stop.transferToLineId! : stop.lineId;
+    return Services.liveTrains.delayOf(lineId, train.run.no);
   }
 
   void start() {

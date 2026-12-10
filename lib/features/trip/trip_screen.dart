@@ -17,6 +17,7 @@ import '../../core/services.dart';
 import '../../data/models/city.dart';
 import '../../data/models/timetable.dart';
 import '../../data/my_store.dart';
+import '../../data/stamp_extras.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/station_name.dart';
 import '../guide/guide_data.dart';
@@ -813,6 +814,30 @@ class _ArrivedCard extends StatelessWidget {
               ],
             ),
           ],
+          // 季節スタンプ on stations already in the book.
+          if (reward != null && reward!.seasonStamped.isNotEmpty && reward!.season != null) ...[
+            const SizedBox(height: 8),
+            PixelText(
+              '${reward!.season!.emoji} ${_arrivedSeason.of(langOf(context)).replaceAll('{s}', reward!.season!.name.of(langOf(context))).replaceAll('{n}', '${reward!.seasonStamped.length}')}'
+              '${reward!.seasonCoins > 0 ? '  +${reward!.seasonCoins}' : ''}',
+              size: 15,
+              color: reward!.season!.color,
+              maxLines: 2,
+            ),
+          ],
+          // 常連: a new level at the station got on or off at.
+          if (reward != null)
+            for (final up in reward!.regularUps)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: PixelText(
+                  '◆ ${_arrivedRegular.of(langOf(context)).replaceAll('{st}', city.station(up.station).name.of(langOf(context))).replaceAll('{lv}', Regulars.names[up.level - 1].of(langOf(context)))}  +${up.coins}',
+                  size: 16,
+                  bold: true,
+                  color: Regulars.colors[up.level - 1],
+                  maxLines: 2,
+                ),
+              ),
           if (reward != null && reward!.completedCourses.isNotEmpty)
             FutureBuilder<GuideData>(
               future: GuideData.load(city.id),
@@ -883,3 +908,14 @@ class _ArrivedCard extends StatelessWidget {
 
 /// Clock times are shown in Japan time, whatever time zone the phone is in.
 DateTime _japanClock(DateTime t) => t.toUtc().add(const Duration(hours: 9));
+
+const _arrivedSeason = LocalizedText({
+  'ja': '{s}のスタンプ {n}駅',
+  'ko': '{s} 스탬프 {n}개 역',
+  'en': '{s} stamps at {n} stations',
+});
+const _arrivedRegular = LocalizedText({
+  'ja': '{st}の「{lv}」になりました！',
+  'ko': '{st}의 「{lv}」이(가) 되었어요!',
+  'en': 'You are now a “{lv}” at {st}!',
+});

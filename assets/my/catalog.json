@@ -6,23 +6,7 @@
     "starterTrips": 3,
     "starterBonus": 150
   },
-  "coinPacks": [
-    {
-      "id": "coins_500",
-      "coins": 500,
-      "priceYen": 160
-    },
-    {
-      "id": "coins_1200",
-      "coins": 1200,
-      "priceYen": 320
-    },
-    {
-      "id": "coins_3000",
-      "coins": 3000,
-      "priceYen": 730
-    }
-  ],
+  "coinPacks": [],
   "slots": [
     "scene",
     "plate",
@@ -70,8 +54,8 @@
         "ko": "도쿄",
         "en": "Tokyo"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/scenes/tokyo_day.webp",
         "evening": "assets/art/scenes/tokyo_evening.webp",
@@ -87,8 +71,8 @@
         "ko": "신주쿠",
         "en": "Shinjuku"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/scenes/shinjuku_day.webp",
         "evening": "assets/art/scenes/shinjuku_evening.webp",
@@ -104,8 +88,8 @@
         "ko": "아사쿠사",
         "en": "Asakusa"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/scenes/asakusa_day.webp",
         "evening": "assets/art/scenes/asakusa_evening.webp",
@@ -121,8 +105,8 @@
         "ko": "긴자",
         "en": "Ginza"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/scenes/ginza_day.webp",
         "evening": "assets/art/scenes/ginza_evening.webp",
@@ -138,7 +122,8 @@
         "ko": "벚꽃 역",
         "en": "Cherry Blossom Station"
       },
-      "price": 1000,
+      "price": 5000,
+      "priceYen": 530,
       "images": {
         "day": "assets/art/scenes_season/sakura_day.webp",
         "evening": "assets/art/scenes_season/sakura_evening.webp",
@@ -157,7 +142,8 @@
         "ko": "불꽃놀이의 밤",
         "en": "Fireworks Night"
       },
-      "price": 1200,
+      "price": 5000,
+      "priceYen": 530,
       "images": {
         "day": "assets/art/scenes_season/hanabi_day.webp",
         "evening": "assets/art/scenes_season/hanabi_evening.webp",
@@ -176,7 +162,8 @@
         "ko": "크리스마스 역",
         "en": "Christmas Station"
       },
-      "price": 1200,
+      "price": 5000,
+      "priceYen": 530,
       "images": {
         "day": "assets/art/scenes_season/xmas_day.webp",
         "evening": "assets/art/scenes_season/xmas_evening.webp",
@@ -195,8 +182,8 @@
         "ko": "돗토리",
         "en": "Tottori"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/tottori/scenes/tottori_day.webp",
         "evening": "assets/art/tottori/scenes/tottori_evening.webp",
@@ -212,8 +199,8 @@
         "ko": "요나고",
         "en": "Yonago"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/tottori/scenes/yonago_day.webp",
         "evening": "assets/art/tottori/scenes/yonago_evening.webp",
@@ -229,8 +216,8 @@
         "ko": "사카이미나토",
         "en": "Sakaiminato"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/tottori/scenes/sakaiminato_day.webp",
         "evening": "assets/art/tottori/scenes/sakaiminato_evening.webp",
@@ -246,8 +233,8 @@
         "ko": "고이야마가타",
         "en": "Koi-Yamagata"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/tottori/scenes/koiyamagata_day.webp",
         "evening": "assets/art/tottori/scenes/koiyamagata_evening.webp",
@@ -263,8 +250,8 @@
         "ko": "오사카 우메다",
         "en": "Osaka Umeda"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/osaka_umeda_day.webp",
         "evening": "assets/art/cities/scenes/osaka_umeda_evening.webp",
@@ -280,8 +267,8 @@
         "ko": "오사카성",
         "en": "Osaka Castle"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/osaka_castle_day.webp",
         "evening": "assets/art/cities/scenes/osaka_castle_evening.webp",
@@ -297,8 +284,8 @@
         "ko": "신세카이",
         "en": "Shinsekai"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/osaka_shinsekai_day.webp",
         "evening": "assets/art/cities/scenes/osaka_shinsekai_evening.webp",
@@ -314,8 +301,8 @@
         "ko": "나카스",
         "en": "Nakasu"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/fukuoka_nakasu_day.webp",
         "evening": "assets/art/cities/scenes/fukuoka_nakasu_evening.webp",
@@ -331,8 +318,8 @@
         "ko": "모모치 해변",
         "en": "Momochi Seaside"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/fukuoka_momochi_day.webp",
         "evening": "assets/art/cities/scenes/fukuoka_momochi_evening.webp",
@@ -348,8 +335,8 @@
         "ko": "센다이",
         "en": "Sendai"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/sendai_aoba_day.webp",
         "evening": "assets/art/cities/scenes/sendai_aoba_evening.webp",
@@ -365,8 +352,8 @@
         "ko": "마쓰시마",
         "en": "Matsushima"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/sendai_matsushima_day.webp",
         "evening": "assets/art/cities/scenes/sendai_matsushima_evening.webp",
@@ -382,8 +369,8 @@
         "ko": "오도리 공원",
         "en": "Odori Park"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/sapporo_odori_day.webp",
         "evening": "assets/art/cities/scenes/sapporo_odori_evening.webp",
@@ -399,8 +386,8 @@
         "ko": "오타루 운하",
         "en": "Otaru Canal"
       },
-      "price": 1000,
-      "priceYen": 250,
+      "price": 3000,
+      "priceYen": 320,
       "images": {
         "day": "assets/art/cities/scenes/sapporo_otaru_day.webp",
         "evening": "assets/art/cities/scenes/sapporo_otaru_evening.webp",
@@ -631,7 +618,8 @@
         "ko": "류세이호",
         "en": "Ryusei"
       },
-      "price": 5000,
+      "price": 10000,
+      "priceYen": 1100,
       "color": "#2F7DE1",
       "art": "assets/art/shinkansen"
     },
@@ -643,7 +631,8 @@
         "ko": "야행호",
         "en": "Night Sleeper"
       },
-      "price": 3500,
+      "price": 5000,
+      "priceYen": 530,
       "art": "assets/art/trains/yako",
       "color": "#E8B93C"
     },
@@ -655,7 +644,8 @@
         "ko": "전망호",
         "en": "Panorama Express"
       },
-      "price": 3500,
+      "price": 5000,
+      "priceYen": 530,
       "art": "assets/art/trains/tenbo",
       "color": "#F2C230"
     },
@@ -667,7 +657,8 @@
         "ko": "도깨비호",
         "en": "Oni Express"
       },
-      "price": 6000,
+      "price": 7000,
+      "priceYen": 750,
       "art": "assets/art/trains/oni",
       "color": "#F5B92E"
     },
@@ -692,6 +683,7 @@
         "en": "Easygoing railcar"
       },
       "price": 3000,
+      "priceYen": 320,
       "art": "assets/art/tottori/diesel"
     },
     {

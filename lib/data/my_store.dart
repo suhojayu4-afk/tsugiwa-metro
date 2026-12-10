@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/pixel/pixel_scene.dart';
 import 'my_catalog.dart';
+import 'stamp_extras.dart';
+import 'station_slot.dart';
 
 /// What a finished trip earned.
 class TripReward {
@@ -22,7 +24,23 @@ class TripReward {
     this.unlocked = const [],
     this.limited = false,
     this.confirmed = true,
+    this.season,
+    this.seasonStamped = const [],
+    this.seasonCoins = 0,
+    this.regularUps = const [],
   });
+
+  /// The season of this trip's 季節スタンプ.
+  final StampSeason? season;
+
+  /// Stations (already in the book) that got this season's stamp on this
+  /// trip; new stations get it too but are counted in [stamped].
+  final List<String> seasonStamped;
+  final int seasonCoins;
+
+  /// Stations that reached a new 常連 level.
+  final List<RegularUp> regularUps;
+  int get regularCoins => regularUps.fold(0, (s, u) => s + u.coins);
 
   /// Today's coin limit cut this trip's coins (see MyStore.coinTripsPerDay).
   final bool limited;
@@ -52,10 +70,10 @@ class TripReward {
   /// Reward items given for those lines.
   final List<String> unlocked;
 
-  int get total => trip + newStations + firstOfDay + starter + courseBonus;
+  int get total => trip + newStations + firstOfDay + starter + courseBonus + seasonCoins + regularCoins;
 }
 
-enum BuyResult { ok, notEnoughCoins, alreadyOwned }
+enum BuyResult { ok, notEnoughCoins, alreadyOwned, notForCoins }
 
 /// One finished trip, for the monthly ride report on the share card.
 @immutable
@@ -160,6 +178,16 @@ class MyStore extends ChangeNotifier {
 
   /// Mini stamp rally course keys (e.g. 'tokyo.asakusa') already rewarded.
   final Set<String> _claimedCourses = {};
+
+  /// 季節スタンプ: station id → the seasons it has been stamped in.
+  final Map<String, Set<StampSeason>> _seasons = {};
+
+  /// 常連: station id → days the user got on or off there, and the last one.
+  final Map<String, int> _regular = {};
+  final Map<String, String> _regularDay = {};
+
+  /// Coins for each 季節スタンプ on a station already in the book.
+  static const seasonCoins = 10;
 
   /// Course keys completed by the most recent [stampStay] call.
   List<String> lastStayCompletedCourses = const [];
@@ -287,6 +315,49 @@ class MyStore extends ChangeNotifier {
 
   bool stamped(String stationId) => _visited.containsKey(stationId);
 
+  /// The seasons [stationId] has been stamped in.
+  Set<StampSeason> seasonsAt(String stationId) => Set.unmodifiable(_seasons[stationId] ?? const {});
+
+  /// Days the user got on or off at [stationId], and its 常連 level (0–4).
+  int regularDays(String stationId) => _regular[stationId] ?? 0;
+  int regularLevel(String stationId) => Regulars.level(regularDays(stationId));
+
+  void _addSeason(String id, StampSeason s) => (_seasons[id] ??= {}).add(s);
+
+  /// Counts [id] as a day got on / off at, once per [day]. Returns the new
+  /// level when it went up.
+  int? _countRegular(String id, String day) {
+    if (_regularDay[id] == day) return null;
+    final before = Regulars.level(_regular[id] ?? 0);
+    _regular[id] = (_regular[id] ?? 0) + 1;
+    _regularDay[id] = day;
+    final after = Regulars.level(_regular[id]!);
+    return after > before ? after : null;
+  }
+
+  /// Older saves have neither: give each stamp its first visit's season,
+  /// each ridden station the seasons of its trips, and count 常連 days from
+  /// the kept trips (no coins for levels reached that way).
+  void _migrateExtras() {
+    for (final e in _visited.entries) {
+      final s = StampSeason.ofDay(e.value);
+      if (s != null) _addSeason(e.key, s);
+    }
+    for (final t in _trips) {
+      final s = StampSeason.ofDay(t.day);
+      if (s != null) {
+        for (final id in t.stations) {
+          if (_visited.containsKey(id)) _addSeason(id, s);
+        }
+      }
+      if (t.stations.isNotEmpty) {
+        for (final id in {t.stations.first, t.stations.last}) {
+          _countRegular(id, t.day);
+        }
+      }
+    }
+  }
+
   /// Gold stamp: the user stayed at this station (StayWatcher).
   bool stayed(String stationId) => _stayed.contains(stationId);
 
@@ -308,6 +379,7 @@ class MyStore extends ChangeNotifier {
       _visited[stationId] = jst.toIso8601String().substring(0, 10);
       coins += rules.firstVisit;
     }
+    _addSeason(stationId, StampSeason.of(jst));
     _stayed.add(stationId);
     for (final l in lines.keys) {
       if (!doneLinesBefore[l]! && lineComplete(l)) {
@@ -357,6 +429,30 @@ class MyStore extends ChangeNotifier {
     } catch (_) {
       // The ride report is a nicety; start it again.
     }
+    _seasons.clear();
+    _regular.clear();
+    _regularDay.clear();
+    final seasonsRaw = prefs.getString('$prefix.seasons');
+    if (seasonsRaw == null) {
+      _migrateExtras();
+    } else {
+      try {
+        for (final e in (jsonDecode(seasonsRaw) as Map<String, dynamic>).entries) {
+          _seasons[e.key] = StampSeason.decode(e.value as String?);
+        }
+        for (final e in (jsonDecode(prefs.getString('$prefix.regular') ?? '{}') as Map<String, dynamic>).entries) {
+          final v = e.value as List;
+          _regular[e.key] = (v[0] as num).toInt();
+          _regularDay[e.key] = v[1] as String;
+        }
+      } catch (_) {
+        _seasons.clear();
+        _regular.clear();
+        _regularDay.clear();
+        _migrateExtras();
+      }
+    }
+    _slotSince = prefs.getInt('$prefix.slotSince') ?? 0;
     _inviteUsed = prefs.getBool('$prefix.inviteUsed') ?? false;
     _limitDay = prefs.getString('$prefix.limitDay');
     _seenDay = prefs.getString('$prefix.seenDay');
@@ -395,11 +491,40 @@ class MyStore extends ChangeNotifier {
   Future<BuyResult> buyWithCoins(String id) async {
     final item = _catalog!.item(id);
     if (owns(id)) return BuyResult.alreadyOwned;
+    // Graded items: money or the 駅スロット, never coins.
+    if (item.tier != null) return BuyResult.notForCoins;
     if (item.unlock != null || coins < item.price) return BuyResult.notEnoughCoins;
     if (!unlimited) _coins -= item.price;
     _owned.add(id);
     await _save();
     return BuyResult.ok;
+  }
+
+  /// Spins since the last graded item from the 駅スロット (for its pity).
+  int _slotSince = 0;
+  int get slotSinceGraded => _slotSince;
+
+  /// Spins left until a graded item is certain.
+  int get slotToPity => math.max(1, StationSlot.pity - _slotSince);
+
+  /// One 駅スロット spin: [StationSlot.cost] coins; the item won is owned at
+  /// once, points are added. Null when there are not enough coins.
+  Future<SlotResult?> spinSlot({math.Random? random, DateTime? now}) async {
+    if (_catalog == null || coins < StationSlot.cost) return null;
+    final jst = now ?? DateTime.now().toUtc().add(const Duration(hours: 9));
+    final result = StationSlot.draw(
+      catalog: _catalog!,
+      owns: owns,
+      jst: jst,
+      sinceGraded: _slotSince,
+      random: random,
+    );
+    if (!unlimited) _coins -= StationSlot.cost;
+    _coins += result.points;
+    if (result.item != null) _owned.add(result.item!.id);
+    _slotSince = result.prize.graded ? 0 : _slotSince + 1;
+    await _save();
+    return result;
   }
 
   /// After a successful in-app purchase of [id] (money, not coins).
@@ -531,6 +656,23 @@ class MyStore extends ChangeNotifier {
     for (final id in fresh) {
       _visited[id] = day;
     }
+    // 季節スタンプ: every station passed gets this season's stamp once.
+    final season = StampSeason.of(jst);
+    final seasonStamped = [
+      for (final id in stationIds.toSet())
+        if (!fresh.contains(id) && !(_seasons[id]?.contains(season) ?? false)) id,
+    ];
+    for (final id in stationIds.toSet()) {
+      _addSeason(id, season);
+    }
+    // 常連: where the user got on and off, once a day each.
+    final regularUps = <RegularUp>[];
+    if (!clockBack && stationIds.isNotEmpty) {
+      for (final id in {stationIds.first, stationIds.last}) {
+        final up = _countRegular(id, day);
+        if (up != null) regularUps.add((station: id, level: up, coins: Regulars.coins[up - 1]));
+      }
+    }
     final completed = [
       for (final l in lines.keys)
         if (!doneBefore[l]! && lineComplete(l)) l,
@@ -556,6 +698,10 @@ class MyStore extends ChangeNotifier {
       completedLines: completed,
       completedCourses: completedCourses,
       unlocked: unlocked,
+      season: season,
+      seasonStamped: seasonStamped,
+      seasonCoins: pays ? seasonStamped.length * seasonCoins : 0,
+      regularUps: regularUps,
     );
     if (!clockBack) _lastTripDay = day;
     _coins += reward.total;
@@ -650,11 +796,20 @@ class MyStore extends ChangeNotifier {
     await prefs.setStringList('$prefix.stayed', _stayed.toList());
     await prefs.setStringList('$prefix.claimedCourses', _claimedCourses.toList());
     await prefs.setString('$prefix.visitedAt', jsonEncode(_visited));
+    await prefs.setString(
+      '$prefix.seasons',
+      jsonEncode({for (final e in _seasons.entries) e.key: StampSeason.encode(e.value)}),
+    );
+    await prefs.setString(
+      '$prefix.regular',
+      jsonEncode({for (final e in _regular.entries) e.key: [e.value, _regularDay[e.key] ?? '']}),
+    );
     if (_lastTripDay != null) await prefs.setString('$prefix.lastTripDay', _lastTripDay!);
     await prefs.setString('$prefix.equipped', jsonEncode({for (final e in _equipped.entries) e.key.name: e.value}));
     await prefs.setString('$prefix.plate', jsonEncode(_plate.toJson()));
     await prefs.setString('$prefix.trips', jsonEncode([for (final t in _trips) t.toJson()]));
     await prefs.setBool('$prefix.inviteUsed', _inviteUsed);
+    await prefs.setInt('$prefix.slotSince', _slotSince);
     if (_limitDay != null) await prefs.setString('$prefix.limitDay', _limitDay!);
     if (_seenDay != null) await prefs.setString('$prefix.seenDay', _seenDay!);
     await prefs.setInt('$prefix.paidTrips', _paidTrips);

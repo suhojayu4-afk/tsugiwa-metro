@@ -8,11 +8,11 @@ import 'package:tsugiwa_metro/data/my_catalog.dart';
 void main() {
   final cat = MyCatalog.fromJson(jsonDecode(File('assets/my/catalog.json').readAsStringSync()) as Map<String, dynamic>);
 
-  test('流星号 is sold for 5,000 coins and has all its pictures', () {
+  test('流星号 is sold for 10,000 coins (レア) and has all its pictures', () {
     final item = cat.item('train.ryusei');
     expect(item.slot, MySlot.train);
-    expect(item.price, 5000);
-    expect(item.priceYen, isNull);
+    expect(item.price, 10000);
+    expect(item.priceYen, 1100);
     expect(item.art, 'assets/art/shinkansen');
   });
 

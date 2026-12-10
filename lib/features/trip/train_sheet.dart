@@ -23,7 +23,7 @@ Future<void> showTrainSheet(BuildContext context, CityData city, String lineId, 
         initialChildSize: 0.6,
         maxChildSize: 0.92,
         builder: (context, scroll) => ListenableBuilder(
-          listenable: Services.jrwest,
+          listenable: Services.liveTrains,
           builder: (context, _) => TrainSheet(city: city, lineId: lineId, run: run, scroll: scroll),
         ),
       ),
@@ -52,7 +52,7 @@ class TrainSheet extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final lang = langOf(context);
     final line = city.line(lineId);
-    final live = Services.jrwest.trains[run.no];
+    final live = Services.liveTrains.train(lineId, run.no);
     final delay = live?.delayMin ?? 0;
     final jst = japanNow();
     final minute = LineTimetable.serviceMinute(jst) + jst.second / 60 - delay;

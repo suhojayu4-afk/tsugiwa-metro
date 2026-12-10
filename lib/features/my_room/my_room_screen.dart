@@ -18,6 +18,7 @@ import 'plate_editor.dart';
 import 'share_card.dart';
 import 'stamp_book_screen.dart';
 import 'station_plate.dart';
+import 'station_slot_sheet.dart';
 import 'train_dex_screen.dart';
 
 const _green = Color(0xFF2E9447);
@@ -28,6 +29,20 @@ const myDefaultLine = Color(0xFF80C241);
 
 /// Badge on seasonal items (期間限定).
 const _limitedLabel = LocalizedText({'ja': '期間限定', 'ko': '기간 한정', 'en': 'Limited'});
+
+/// Shop grade badges: name and colour.
+const _tierLabel = {
+  ItemTier.basic: LocalizedText({'ja': 'ベーシック', 'ko': '베이직', 'en': 'Basic'}),
+  ItemTier.normal: LocalizedText({'ja': 'ノーマル', 'ko': '노말', 'en': 'Normal'}),
+  ItemTier.premier: LocalizedText({'ja': 'プレミア', 'ko': '프리미어', 'en': 'Premier'}),
+  ItemTier.rare: LocalizedText({'ja': 'レア', 'ko': '레어', 'en': 'Rare'}),
+};
+const _tierColor = {
+  ItemTier.basic: Color(0xFF6B8E5A),
+  ItemTier.normal: Color(0xFF3F7FD0),
+  ItemTier.premier: Color(0xFF8A4FC8),
+  ItemTier.rare: Color(0xFFD9A21B),
+};
 
 /// The items the shop shows: seasonal items only in their season, unless
 /// already owned. [jst] is the Japan date.
@@ -327,6 +342,8 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                 onTap: () => _editPlate(lang),
               ),
               const SizedBox(height: 10),
+              const StationSlotBanner(),
+              const SizedBox(height: 10),
               // Four doors: the stamps (and the seal book inside), the trains
               // seen, the postcards, and sharing. The name plate is edited by
               // tapping the picture; the widget sits with the coin lines below.
@@ -534,7 +551,7 @@ class _CoinChip extends StatelessWidget {
           PixelText('$coins', size: 20, bold: true),
           const SizedBox(width: 8),
           // The + promises a shop: only while coins can be bought.
-          if (Services.purchases.available)
+          if (Services.purchases.available && (Services.my.catalog?.packs.isNotEmpty ?? false))
             Container(
               width: 24,
               height: 24,
@@ -631,6 +648,19 @@ class _ItemCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   _Thumb(item: item),
+                  if (item.tier case final tier?)
+                    Positioned(
+                      right: 6,
+                      top: 6,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: _tierColor[tier],
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: PixelText(_tierLabel[tier]!.of(lang), size: 11, bold: true, color: PixelColors.card),
+                      ),
+                    ),
                   if (item.season != null)
                     Positioned(
                       left: 6,
@@ -660,6 +690,13 @@ class _ItemCard extends StatelessWidget {
                     Icon(Icons.lock_rounded, size: 14, color: PixelColors.muted),
                     const SizedBox(width: 2),
                     PixelText(t.myLocked, size: 12, color: PixelColors.muted),
+                  ] else if (item.tier != null) ...[
+                    // Graded: money or the 駅スロット, not coins.
+                    const Icon(Icons.casino_rounded, size: 15, color: Color(0xFFE2A61E)),
+                    if (item.priceYen != null && Services.purchases.available) ...[
+                      const SizedBox(width: 4),
+                      PixelText('¥${item.priceYen}', size: 14, bold: true),
+                    ],
                   ] else ...[
                     const CoinIcon(),
                     const SizedBox(width: 4),
@@ -857,7 +894,30 @@ class _BuySheet extends StatelessWidget {
                   ],
                 ),
               ),
-            if (item.price > 0 && item.unlock == null)
+            // Graded items: money, or won in the 駅スロット with points.
+            if (item.tier != null && item.unlock == null) ...[
+              Container(
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),
+                child: Row(
+                  children: [
+                    const Icon(Icons.casino_rounded, color: Color(0xFFE2A61E)),
+                    const SizedBox(width: 10),
+                    Expanded(child: PixelText(slotOnlyHint.of(lang), size: 14, maxLines: 3)),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              _BigButton(
+                color: _green,
+                onTap: () {
+                  Navigator.pop(context);
+                  openStationSlot(context);
+                },
+                child: PixelText(slotOpenLabel.of(lang), size: 18, color: PixelColors.card),
+              ),
+            ],
+            if (item.price > 0 && item.unlock == null && item.tier == null)
               _BigButton(
                 color: missing > 0 ? PixelColors.soft : _green,
                 onTap: missing > 0
@@ -887,7 +947,7 @@ class _BuySheet extends StatelessWidget {
                 child: PixelText(t.myBuyYen(item.priceYen!), size: 18, color: PixelColors.card),
               ),
             ],
-            if (missing > 0) ...[
+            if (missing > 0 && item.tier == null) ...[
               const SizedBox(height: 10),
               TextButton(
                 onPressed: () {
@@ -917,7 +977,7 @@ class _CoinShop extends StatelessWidget {
     final packs = store.catalog?.packs ?? const [];
     // No money purchases in this build: no packs and no prices, only how
     // coins are earned (a price with a "not yet" under it is not shippable).
-    if (!Services.purchases.available) {
+    if (!Services.purchases.available || packs.isEmpty) {
       final lang = langOf(context);
       final rules = store.catalog?.rules;
       return SafeArea(

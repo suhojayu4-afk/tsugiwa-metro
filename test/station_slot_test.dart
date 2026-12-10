@@ -1,0 +1,89 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math' as math;
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tsugiwa_metro/data/my_catalog.dart';
+import 'package:tsugiwa_metro/data/my_store.dart';
+import 'package:tsugiwa_metro/data/station_slot.dart';
+
+/// 駅スロット: graded items for money or points-only spins.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final catalog = MyCatalog.fromJson(
+    jsonDecode(File('assets/my/catalog.json').readAsStringSync()) as Map<String, dynamic>,
+  );
+  final jst = DateTime(2026, 10, 1, 12);
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  test('the chances add up to 100 and coins cannot be bought', () {
+    expect(StationSlot.odds.values.fold(0, (a, b) => a + b), 100);
+    expect(catalog.packs, isEmpty);
+  });
+
+  test('graded items: money or the slot, never coins', () async {
+    final s = MyStore();
+    await s.load(catalog: catalog);
+    await s.addCoins(20000);
+    expect(await s.buyWithCoins('scene.tokyo'), BuyResult.notForCoins);
+    expect(await s.buyWithCoins('roof.lanterns'), BuyResult.ok);
+    for (final i in catalog.items.where((i) => i.tier != null && i.unlock == null)) {
+      expect(i.priceYen, isNotNull, reason: '${i.id} must be sold for money');
+    }
+  });
+
+  test('over many spins the chances are about right', () {
+    final r = math.Random(1);
+    final seen = <SlotPrize, int>{};
+    const n = 20000;
+    for (var k = 0; k < n; k++) {
+      final res = StationSlot.draw(catalog: catalog, owns: (_) => false, jst: jst, sinceGraded: 0, random: r);
+      seen[res.prize] = (seen[res.prize] ?? 0) + 1;
+    }
+    for (final e in StationSlot.odds.entries) {
+      expect((seen[e.key] ?? 0) / n * 100, closeTo(e.value, 1.2), reason: e.key.name);
+    }
+  });
+
+  test('never something owned; nothing graded left gives small goods or points', () {
+    final r = math.Random(2);
+    final owned = {for (final i in catalog.items) if (i.tier != null) i.id};
+    for (var k = 0; k < 500; k++) {
+      final res = StationSlot.draw(
+        catalog: catalog,
+        owns: owned.contains,
+        jst: jst,
+        sinceGraded: 0,
+        random: r,
+      );
+      expect(res.prize.graded, isFalse);
+      if (res.item != null) expect(owned.contains(res.item!.id), isFalse);
+    }
+  });
+
+  test('pity: the 15th spin without a graded item is a graded one', () async {
+    final s = MyStore();
+    await s.load(catalog: catalog);
+    await s.addCoins(StationSlot.cost * 40);
+    final r = math.Random(3);
+    var since = 0;
+    for (var k = 0; k < 40; k++) {
+      final before = s.coins;
+      final res = (await s.spinSlot(random: r, now: jst))!;
+      expect(s.coins, before - StationSlot.cost + res.points);
+      if (res.item != null) expect(s.owns(res.item!.id), isTrue);
+      since = res.prize.graded ? 0 : since + 1;
+      expect(since, lessThan(StationSlot.pity));
+      expect(s.slotSinceGraded, since);
+    }
+  });
+
+  test('not enough coins: no spin', () async {
+    final s = MyStore();
+    await s.load(catalog: catalog);
+    expect(await s.spinSlot(now: jst), isNull);
+    expect(s.coins, 0);
+  });
+}
