@@ -212,6 +212,8 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
 
   /// Shake the machine by [size] art pixels, with a buzz to go with it.
   void _jolt(double size) {
+    // Reduce motion (system setting): the buzz stays, the cabinet keeps still.
+    if (MediaQuery.disableAnimationsOf(context)) return;
     _shakeSize = size;
     _shake.forward(from: 0);
   }
@@ -511,6 +513,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                     const SizedBox(width: 5),
                     PixelText('${store.coins}', size: 15, bold: true, color: Colors.white),
                     IconButton(
+                      tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                       onPressed: () => Navigator.of(context).maybePop(),
                       icon: const Icon(Icons.close_rounded, color: Color(0xFFBFE4FF)),
                     ),
@@ -774,6 +777,28 @@ class _Machine extends StatelessWidget {
   /// A switch button (AUTO, SKIP): the button itself lights up when on, and
   /// under its name an LED chip says ON (green) or OFF (dark), so its state
   /// reads at a glance.
+  /// Where a switch takes a tap: the button and the name plate under it
+  /// (people press either), read out as a toggle by screen readers.
+  static Widget _switchTap(String name, Rect r, bool on, VoidCallback onTap, Rect Function(Rect) at, double k) {
+    final area = Rect.fromLTRB(r.left - 4, r.top - 4, r.right + 4, 264);
+    return Positioned.fromRect(
+      rect: at(area),
+      child: Semantics(
+        button: true,
+        toggled: on,
+        label: name,
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            HapticFeedback.selectionClick();
+            onTap();
+          },
+        ),
+      ),
+    );
+  }
+
   static List<Widget> _switch(String name, String lit, Rect r, bool on, Rect Function(Rect) at, double k) {
     // Like a ticket machine: the button says ON/OFF, a name plate under it
     // says what it is (the word in the pixel font is wider than the button).
@@ -799,8 +824,12 @@ class _Machine extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'SPIN',
+    child: GestureDetector(
     onTap: onSpin,
+    // The whole machine is the spin button (the lever, SPIN, the reels).
     child: LayoutBuilder(
       builder: (context, box) {
         // Whole screen pixels per art pixel, so every art pixel is the same
@@ -840,10 +869,7 @@ class _Machine extends StatelessWidget {
             ),
             _label('${coins}P', at(_pointsRect), const Color(0xFFBFF2FF), k, px: 22),
             // AUTO: its own tap; lit with an ON chip while it runs.
-            Positioned.fromRect(
-              rect: at(_betRect).inflate(4 * k),
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onAuto),
-            ),
+            _switchTap('AUTO', _betRect, auto, onAuto, at, k),
             ..._switch('AUTO', _litButton('auto'), _betRect, auto, at, k),
             _label('SPIN', at(_spinRect.shift(const Offset(0, -3))), const Color(0xFF3A1A00), k, px: 22),
             // The lever: one rendered picture for each step of the pull.
@@ -859,10 +885,7 @@ class _Machine extends StatelessWidget {
               ),
             ),
             // SKIP: its own tap; lit with an ON chip when on.
-            Positioned.fromRect(
-              rect: at(_skipRect).inflate(4 * k),
-              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onSkip),
-            ),
+            _switchTap('SKIP', _skipRect, skip, onSkip, at, k),
             ..._switch('SKIP', _litButton('skip'), _skipRect, skip, at, k),
           ],
         );
@@ -896,6 +919,7 @@ class _Machine extends StatelessWidget {
         );
       },
     ),
+  ),
   );
 }
 
