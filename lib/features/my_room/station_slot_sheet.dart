@@ -259,7 +259,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
   void initState() {
     super.initState();
     for (var i = 0; i < 3; i++) {
-      _pos.add(_random.nextInt(_symbols.length).toDouble());
+      _pos.add(0); // At rest the reels show the top prize: three Ryusei.
       _from.add(0);
       _to.add(0);
     }
