@@ -8,6 +8,7 @@ import '../../app.dart';
 import '../../core/localized_text.dart';
 import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
+import '../../data/my_catalog.dart';
 import '../../data/station_slot.dart';
 import 'my_room_screen.dart' show CoinIcon;
 
@@ -58,6 +59,7 @@ const _rules = LocalizedText({
 });
 const _gotItem = LocalizedText({'ja': '当たり！', 'ko': '당첨!', 'en': 'You won!'});
 const _gotPoints = LocalizedText({'ja': '{n}コイン もどってきた', 'ko': '{n}코인 돌려받았어요', 'en': '{n} coins back'});
+const _coinLine = LocalizedText({'ja': '└ {n}コイン', 'ko': '└ {n}코인', 'en': '└ {n} coins'});
 const _oddsTitle = LocalizedText({'ja': '3つそろうと', 'ko': '3개 맞으면', 'en': 'Three in a row'});
 
 const prizeNames = {
@@ -66,7 +68,7 @@ const prizeNames = {
   SlotPrize.normal: LocalizedText({'ja': 'ノーマル', 'ko': '노말', 'en': 'Normal'}),
   SlotPrize.basic: LocalizedText({'ja': 'ベーシック', 'ko': '베이직', 'en': 'Basic'}),
   SlotPrize.small: LocalizedText({'ja': '小物（装飾・メロディ）', 'ko': '소품 (장식·멜로디)', 'en': 'Small goods'}),
-  SlotPrize.points: LocalizedText({'ja': 'コイン 60〜150', 'ko': '코인 60~150', 'en': '60–150 coins'}),
+  SlotPrize.points: LocalizedText({'ja': 'コイン 10〜1000', 'ko': '코인 10~1000', 'en': '10–1000 coins'}),
 };
 const prizeColors = {
   SlotPrize.rare: Color(0xFFD9A21B),
@@ -77,46 +79,37 @@ const prizeColors = {
   SlotPrize.points: Color(0xFF8A8F98),
 };
 
-/// One reel picture per prize, in [SlotPrize] order: gold shinkansen, steam
-/// locomotive, commuter train, departure bell, ticket, train coin.
-const _symbols = [
-  'assets/art/slot/sym_rare.png',
-  'assets/art/slot/sym_premier.png',
-  'assets/art/slot/sym_normal.png',
-  'assets/art/slot/sym_basic.png',
-  'assets/art/slot/sym_small.png',
-  'assets/art/slot/sym_points.png',
-];
-const _scene = 'assets/art/slot/slot_scene.png';
-const _leverKnob = 'assets/art/slot/lever_knob.png';
-const _leverBox = 'assets/art/slot/lever_box.png';
+/// One reel picture per prize, in [SlotPrize] order: the trains they win
+/// (Ryusei, Oni Express, Night Sleeper, easygoing railcar), ticket, coin.
+const _prizeFiles = ['rare', 'premier', 'normal', 'basic', 'small', 'points'];
+const _art = 'assets/art/slot3d';
+final _symbols = [for (final n in _prizeFiles) '$_art/gpt_$n.png'];
+const _scene = '$_art/bg.png';
 
-/// The lever: its box bolted to the cabinet side (art 23×42), a steel rod
-/// from the hub and a round knob (26×26) at its end. Pulling turns the rod
-/// towards you and down, so seen from the front it shortens, the knob comes
-/// closer (bigger), then it grows again below the hub.
-const _leverBoxRect = Rect.fromLTWH(168, 146, 23, 42);
-const _leverPivot = Offset(184, 168);
-const _leverLength = 77.0;
-const _knobSize = 26.0;
+/// The ticket-machine cabinet, painted as pixel art: [_idleFrames] pictures
+/// of its lights going round, and [_leverFrames] of the lever from sprung
+/// back (-0.25) to pulled down (1).
+const _idleFrames = 12, _leverFrames = 20;
+String _machineFrame(int i) => '$_art/gpt_machine_${i.toString().padLeft(2, '0')}.png';
 
-/// How far the rod turns at the bottom (about 173°: it ends pointing down).
-const _leverSwing = math.pi * 0.96;
+/// A switch button drawn lit, over the machine (transparent elsewhere).
+String _litButton(String name) => '$_art/gpt_${name}_on.png';
+String _leverFrame(int i) => '$_art/gpt_lever_${i.toString().padLeft(2, '0')}.png';
 const _icon = 'assets/art/slot/machine_icon.png';
 
-/// The station scene is 228×260; where things sit in it.
-const _artW = 228.0, _artH = 260.0;
+/// The scene is 304×336; where things sit in it (from the model's camera).
+const _artW = 304.0, _artH = 336.0;
 const _windows = [
-  Rect.fromLTWH(46, 83, 25, 52),
-  Rect.fromLTWH(77, 83, 26, 52),
-  Rect.fromLTWH(109, 83, 25, 52),
+  Rect.fromLTWH(50, 99, 53, 82),
+  Rect.fromLTWH(107, 99, 53, 82),
+  Rect.fromLTWH(165, 99, 53, 82),
 ];
-const _tabs = [Rect.fromLTWH(48, 66, 20, 11), Rect.fromLTWH(80, 66, 20, 11), Rect.fromLTWH(112, 66, 20, 11)];
-const _boardRect = Rect.fromLTWH(48, 22, 104, 21);
-const _betRect = Rect.fromLTWH(36, 166, 23, 13);
-const _spinRect = Rect.fromLTWH(75, 164, 30, 17);
-const _skipRect = Rect.fromLTWH(121, 166, 23, 13);
-const _pointsRect = Rect.fromLTWH(108, 215, 42, 13);
+const _tabs = [Rect.fromLTWH(64, 77, 24, 12), Rect.fromLTWH(122, 77, 24, 12), Rect.fromLTWH(179, 77, 24, 12)];
+const _boardRect = Rect.fromLTWH(81, 27, 143, 34);
+const _betRect = Rect.fromLTWH(32, 199, 56, 28);
+const _spinRect = Rect.fromLTWH(93, 198, 80, 31);
+const _skipRect = Rect.fromLTWH(179, 199, 55, 28);
+const _pointsRect = Rect.fromLTWH(141, 276, 89, 23);
 
 /// The window's colours: the machine's steel and its blue neon.
 const _navy = Color(0xFF18202C);
@@ -129,8 +122,11 @@ Future<void> openStationSlot(BuildContext context) => showGeneralDialog<void>(
   barrierLabel: 'close',
   barrierColor: const Color(0x99000000),
   transitionDuration: const Duration(milliseconds: 260),
+  // Pinned to the top, so the machine stays put when the result card below
+  // it appears or grows (AUTO and SKIP stay under your finger).
   pageBuilder: (context, _, _) => SafeArea(
-    child: Center(
+    child: Align(
+      alignment: Alignment.topCenter,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 24),
         child: ConstrainedBox(
@@ -209,6 +205,52 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
   final List<double> _to = [];
   /// 0 = up, 1 = pulled all the way down; a little below 0 when it springs back.
   late final AnimationController _lever = AnimationController(vsync: this, lowerBound: -0.25, value: 0);
+
+  /// The cabinet shakes: a small jolt when a reel stops, a big one on a win.
+  late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 320));
+  double _shakeSize = 0;
+
+  /// Shake the machine by [size] art pixels, with a buzz to go with it.
+  void _jolt(double size) {
+    _shakeSize = size;
+    _shake.forward(from: 0);
+  }
+
+  /// The buzz for a prize, sized to what it costs in the shop: a ¥1,100
+  /// rare rumbles longest, a ¥320 basic gives a short double tap.
+  Future<void> _winBuzz(SlotPrize prize) async {
+    final (beats, gap) = switch (prize) {
+      SlotPrize.rare => (9, 90),
+      SlotPrize.premier => (6, 100),
+      SlotPrize.normal => (4, 110),
+      SlotPrize.basic => (2, 130),
+      SlotPrize.small => (1, 0),
+      SlotPrize.points => (0, 0),
+    };
+    for (var b = 0; b < beats; b++) {
+      if (!mounted) return;
+      if (prize == SlotPrize.small || prize == SlotPrize.basic) {
+        HapticFeedback.mediumImpact();
+      } else {
+        HapticFeedback.heavyImpact();
+      }
+      await Future<void>.delayed(Duration(milliseconds: gap));
+    }
+  }
+
+  /// How far the cabinet jumps for a prize (art pixels), by its price.
+  static double _winShake(SlotPrize prize) => switch (prize) {
+    SlotPrize.rare => 8,
+    SlotPrize.premier => 6,
+    SlotPrize.normal => 4,
+    SlotPrize.basic => 2,
+    SlotPrize.small => 2,
+    SlotPrize.points => 0,
+  };
+
+  /// Reel ticks: a tiny click each time a symbol passes the middle line.
+  final List<int> _lastTick = [0, 0, 0];
+  int _tickAt = 0;
   bool _busy = false;
   SlotResult? _result;
   String? _board;
@@ -231,11 +273,23 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    precacheImage(const AssetImage(_leverKnob), context);
-    precacheImage(const AssetImage(_leverBox), context);
-    for (final s in _symbols) {
-      precacheImage(AssetImage(s), context);
+    _precacheLook();
+  }
+
+  /// Load the machine's pictures before they are needed (machine
+  /// and lever frames, lit buttons, reel pictures), so nothing blinks in.
+  void _precacheLook() {
+    void pre(String a) => precacheImage(AssetImage(a), context);
+    pre(_scene);
+    for (var i = 0; i < _idleFrames; i++) {
+      pre(_machineFrame(i));
     }
+    for (var i = 0; i < _leverFrames; i++) {
+      pre(_leverFrame(i));
+    }
+    pre(_litButton('auto'));
+    pre(_litButton('skip'));
+    _symbols.forEach(pre);
   }
 
   @override
@@ -245,6 +299,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     }
     _idle.dispose();
     _lever.dispose();
+    _shake.dispose();
     super.dispose();
   }
 
@@ -252,7 +307,17 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
 
   void _roll(int i) {
     final t = _stopCurve.transform(_reels[i].value);
-    setState(() => _pos[i] = _from[i] + (_to[i] - _from[i]) * t);
+    // No setState: only this reel repaints (it listens to its controller).
+    _pos[i] = _from[i] + (_to[i] - _from[i]) * t;
+    final cell = _pos[i].floor();
+    if (cell != _lastTick[i]) {
+      _lastTick[i] = cell;
+      final now = DateTime.now().millisecondsSinceEpoch;
+      if (!_auto && now - _tickAt > 60) {
+        _tickAt = now;
+        HapticFeedback.selectionClick();
+      }
+    }
   }
 
   /// AUTO: one press spins up to this many times in a row.
@@ -339,42 +404,72 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
       _busy = false;
       return;
     }
-    final target = result.prize.index;
+    // The reels show just what came out: three of the prize's picture.
+    final faces = List.filled(3, result.prize.index);
     final n = _symbols.length;
     if (_skip) {
       setState(() {
         for (var i = 0; i < 3; i++) {
-          _pos[i] = target.toDouble();
+          _pos[i] = faces[i].toDouble();
         }
       });
+      HapticFeedback.mediumImpact();
+      _jolt(2);
     } else {
-      // Roll downwards a few turns and land on the prize, left reel first.
+      // Roll downwards a few turns and land on the faces, left reel first.
+      // Each stop is a thunk; for an item the last reel turns a little longer.
       final stops = <Future<void>>[];
       for (var i = 0; i < 3; i++) {
         final start = _pos[i] % n;
-        var end = target.toDouble() - n * (3 + i);
+        var end = faces[i].toDouble() - n * (3 + i);
         while (end > start - n * (3 + i)) {
           end -= n;
         }
+        if (i == 2 && result.prize.graded && !_auto) end -= n * 2;
         _from[i] = start;
         _to[i] = end;
+        _lastTick[i] = start.floor();
         // AUTO rolls quicker.
         _reels[i].duration = Duration(milliseconds: _auto ? 380 + i * 170 : 900 + i * 450);
-        stops.add(_reels[i].forward(from: 0).then((_) => HapticFeedback.lightImpact()));
+        stops.add(
+          _reels[i].forward(from: 0).then((_) {
+            if (!mounted) return;
+            HapticFeedback.mediumImpact();
+            _jolt(_auto ? 0 : 2);
+          }),
+        );
       }
       await Future.wait(stops);
       if (!mounted) return;
       setState(() {
         for (var i = 0; i < 3; i++) {
-          _pos[i] = target.toDouble();
+          _pos[i] = faces[i].toDouble();
         }
       });
     }
-    if (result.prize == SlotPrize.rare) HapticFeedback.heavyImpact();
+    if (result.prize == SlotPrize.points && result.points >= 300) {
+      // A big coin win shakes and rumbles like a premier (1000) or normal (300).
+      final like = result.points >= 1000 ? SlotPrize.premier : SlotPrize.normal;
+      _jolt(_winShake(like));
+      unawaited(_winBuzz(like));
+    } else if (result.prize != SlotPrize.points) {
+      _jolt(_winShake(result.prize));
+      // The big ones jolt again as the rumble goes on.
+      if (result.prize == SlotPrize.rare || result.prize == SlotPrize.premier) {
+        Future<void>.delayed(const Duration(milliseconds: 380), () {
+          if (mounted) _jolt(_winShake(result.prize) - 2);
+        });
+      }
+      unawaited(_winBuzz(result.prize));
+    }
     setState(() {
       _result = result;
       _board = switch (result.prize) {
-        SlotPrize.rare => 'JACKPOT!',
+        SlotPrize.rare => 'JACKPOT!!',
+        SlotPrize.premier => 'BIG WIN!',
+        SlotPrize.normal => 'WIN!',
+        SlotPrize.points when result.points >= 1000 => '+1000!!',
+        SlotPrize.points when result.points >= 300 => 'BIG +${result.points}',
         SlotPrize.points => '+${result.points}',
         _ => 'LUCKY!',
       };
@@ -429,7 +524,10 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                     children: [
                       _Machine(
                         pos: _pos,
+                        reels: _reels,
                         lever: _lever,
+                        shake: _shake,
+                        shakeSize: _shakeSize,
                         board: _board,
                         attract: !_busy && _board == null,
                         idle: _idle,
@@ -526,6 +624,23 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                     ],
                                   ),
                                 ),
+                              // The coins, amount by amount.
+                              for (final c in StationSlot.pointOdds.entries)
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(84, 1, 0, 1),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: PixelText(
+                                          _coinLine.of(lang).replaceAll('{n}', '${c.key}'),
+                                          size: 12,
+                                          color: const Color(0xFFB8C2CF),
+                                        ),
+                                      ),
+                                      PixelText('${c.value}%', size: 12, color: const Color(0xFFB8C2CF)),
+                                    ],
+                                  ),
+                                ),
                               const SizedBox(height: 8),
                               PixelText(_rules.of(lang), size: 12, color: const Color(0xFF8FA6BF)),
                             ],
@@ -550,7 +665,10 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
 class _Machine extends StatelessWidget {
   const _Machine({
     required this.pos,
+    required this.reels,
     required this.lever,
+    required this.shake,
+    required this.shakeSize,
     required this.board,
     required this.attract,
     required this.idle,
@@ -562,7 +680,14 @@ class _Machine extends StatelessWidget {
     required this.onSkip,
   });
   final List<double> pos;
+
+  /// Each reel's spin; a reel rebuilds on its own while it turns.
+  final List<Animation<double>> reels;
   final Animation<double> lever;
+
+  /// The jolt: 0 → 1 over a third of a second, [shakeSize] art pixels at first.
+  final Animation<double> shake;
+  final double shakeSize;
   final String? board;
 
   /// Nobody is playing: the sign takes turns and the lights chase.
@@ -608,19 +733,13 @@ class _Machine extends StatelessWidget {
   static Widget _block(Rect r, Color color) => Positioned.fromRect(rect: r, child: ColoredBox(color: color));
 
   /// Sparkles around the machine, in art pixels: (x, y, phase offset).
-  static const _sparkles = [(14.0, 70.0, 0.0), (178.0, 30.0, 0.33), (200.0, 150.0, 0.66), (20.0, 205.0, 0.5)];
+  static const _sparkles = [(6.0, 150.0, 0.0), (288.0, 30.0, 0.33), (290.0, 160.0, 0.66), (6.0, 300.0, 0.5)];
 
-  /// The neon tubes down both sides of the cabinet.
-  static const _tubes = [Rect.fromLTWH(8, 40, 5, 143), Rect.fromLTWH(167, 51, 5, 132)];
-
-  /// Everything that moves on its own, all in whole pixels and steps (no
-  /// soft glows): the neon tubes brighten and dim, the SPIN button flashes,
-  /// the number tabs chase, the LED sign takes turns, sparkles pop.
+  /// What is drawn on top of the model's own lights: the LED sign takes
+  /// turns, the SPIN word blinks, sparkles pop. All in whole pixels.
   Widget _lights(Rect Function(Rect) at, double k) {
     final t = idle.value;
-    final wave = 0.5 - 0.5 * math.cos(t * 2 * math.pi); // 0 → 1 → 0
-    final level = (wave * 3.99).floor(); // four brightness steps
-    final tick = DateTime.now().millisecondsSinceEpoch ~/ 400; // chaser step
+    final tick = DateTime.now().millisecondsSinceEpoch ~/ 400; // blink step
     final turn = DateTime.now().millisecondsSinceEpoch ~/ 1800; // sign turn
     final sign =
         board ??
@@ -632,13 +751,7 @@ class _Machine extends StatelessWidget {
     final blink = attract && turn % 3 == 1 && tick.isOdd;
     return Stack(
       children: [
-        if (level > 0)
-          for (final r in _tubes) _block(at(r), Color.fromARGB(level * 0x22, 255, 255, 255)),
-        // The number tabs light one after another while waiting.
-        if (attract) _block(at(_tabs[tick % 3]), const Color(0x66FFFFFF)),
-        // SPIN calls you.
-        if (attract && level > 1) _block(at(_spinRect.deflate(3)), Color.fromARGB((level - 1) * 0x2A, 255, 255, 255)),
-        if (!blink) _label(sign, at(_boardRect), const Color(0xFFBFE4FF), k),
+        if (!blink) _label(sign, at(_boardRect), const Color(0xFFBFE4FF), k, px: 22),
         for (final (x, y, o) in _sparkles) ..._sparkle(x, y, (t + o) % 1, at),
       ],
     );
@@ -650,11 +763,36 @@ class _Machine extends StatelessWidget {
     if (phase > 0.45) return const [];
     final big = phase > 0.15 && phase < 0.3;
     return [
-      _block(at(Rect.fromLTWH(x, y, 1, 1)), c),
+      _block(at(Rect.fromLTWH(x, y, 2, 2)), c),
       if (big) ...[
-        _block(at(Rect.fromLTWH(x - 2, y, 5, 1)), c),
-        _block(at(Rect.fromLTWH(x, y - 2, 1, 5)), c),
+        _block(at(Rect.fromLTWH(x - 4, y, 10, 2)), c),
+        _block(at(Rect.fromLTWH(x, y - 4, 2, 10)), c),
       ],
+    ];
+  }
+
+  /// A switch button (AUTO, SKIP): the button itself lights up when on, and
+  /// under its name an LED chip says ON (green) or OFF (dark), so its state
+  /// reads at a glance.
+  static List<Widget> _switch(String name, String lit, Rect r, bool on, Rect Function(Rect) at, double k) {
+    final chip = Rect.fromLTWH(((r.center.dx - 24) / 2).roundToDouble() * 2, 238, 48, 24);
+    return [
+      if (on)
+        Positioned.fill(
+          child: IgnorePointer(
+            child: Image.asset(lit, filterQuality: FilterQuality.none, fit: BoxFit.fill, gaplessPlayback: true),
+          ),
+        ),
+      _label(name, at(Rect.fromLTWH(r.left, r.top + 2, r.width, 22)), on ? Colors.white : const Color(0xFF2A3A52), k, px: 22),
+      IgnorePointer(
+        child: Stack(
+          children: [
+            _block(at(chip), const Color(0xFF0B1220)),
+            _block(at(chip.deflate(2)), on ? const Color(0xFF1FA84A) : const Color(0xFF1A2434)),
+          ],
+        ),
+      ),
+      _label(on ? 'ON' : 'OFF', at(chip), on ? Colors.white : const Color(0xFF6F7F96), k, px: 22),
     ];
   }
 
@@ -665,9 +803,67 @@ class _Machine extends StatelessWidget {
       builder: (context, box) {
         // Whole screen pixels per art pixel, so every art pixel is the same
         // size; the scene sits in the middle of the window.
+        // The art is drawn in 2×2 blocks: each block is a whole number of
+        // screen pixels, and the machine takes about 85% of the width.
         final dpr = MediaQuery.devicePixelRatioOf(context);
-        final k = math.max(1, (box.maxWidth * dpr / _artW).floor()) / dpr;
+        final k = math.max(2, (box.maxWidth * 0.85 * dpr * 2 / _artW).floor()) / (2 * dpr);
         Rect at(Rect r) => Rect.fromLTWH(r.left * k, r.top * k, r.width * k, r.height * k);
+        Widget frame(String asset) => Positioned.fill(
+          child: Image.asset(asset, filterQuality: FilterQuality.none, fit: BoxFit.fill, gaplessPlayback: true),
+        );
+        final machine = Stack(
+          clipBehavior: Clip.none,
+          children: [
+            // The cabinet: its bulbs chase and the neon breathes, quicker
+            // while the reels turn.
+            Positioned.fill(
+              child: AnimatedBuilder(
+                animation: idle,
+                builder: (context, _) {
+                  final steps = attract ? _idleFrames : _idleFrames * 3;
+                  return Stack(children: [frame(_machineFrame((idle.value * steps).floor() % _idleFrames))]);
+                },
+              ),
+            ),
+            for (var i = 0; i < 3; i++)
+              Positioned.fromRect(
+                rect: at(_windows[i]),
+                child: AnimatedBuilder(animation: reels[i], builder: (context, _) => _Reel(pos: pos[i], k: k)),
+              ),
+            for (var i = 0; i < 3; i++) _label('${i + 1}', at(_tabs[i]), Colors.white, k),
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedBuilder(animation: idle, builder: (context, _) => _lights(at, k)),
+              ),
+            ),
+            _label('${coins}P', at(_pointsRect), const Color(0xFFBFF2FF), k, px: 22),
+            // AUTO: its own tap; lit with an ON chip while it runs.
+            Positioned.fromRect(
+              rect: at(_betRect).inflate(4 * k),
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onAuto),
+            ),
+            ..._switch('AUTO', _litButton('auto'), _betRect, auto, at, k),
+            _label('SPIN', at(_spinRect.shift(const Offset(0, -3))), const Color(0xFF3A1A00), k, px: 22),
+            // The lever: one rendered picture for each step of the pull.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: AnimatedBuilder(
+                  animation: lever,
+                  builder: (context, _) {
+                    final i = ((lever.value + 0.25) / 1.25 * (_leverFrames - 1)).round().clamp(0, _leverFrames - 1);
+                    return Stack(children: [frame(_leverFrame(i))]);
+                  },
+                ),
+              ),
+            ),
+            // SKIP: its own tap; lit with an ON chip when on.
+            Positioned.fromRect(
+              rect: at(_skipRect).inflate(4 * k),
+              child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onSkip),
+            ),
+            ..._switch('SKIP', _litButton('skip'), _skipRect, skip, at, k),
+          ],
+        );
         return Center(
           child: SizedBox(
             width: _artW * k,
@@ -675,69 +871,23 @@ class _Machine extends StatelessWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
+                frame(_scene),
+                // The whole cabinet dips as the lever reaches the bottom.
                 Positioned.fill(
-                  child: Image.asset(_scene, filterQuality: FilterQuality.none, fit: BoxFit.fill),
-                ),
-                for (var i = 0; i < 3; i++)
-                  Positioned.fromRect(
-                    rect: at(_windows[i]),
-                    child: _Reel(pos: pos[i], k: k),
-                  ),
-                for (var i = 0; i < 3; i++) _label('${i + 1}', at(_tabs[i]), Colors.white, k, px: 8),
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: AnimatedBuilder(animation: idle, builder: (context, _) => _lights(at, k)),
-                  ),
-                ),
-                _label('${coins}P', at(_pointsRect), const Color(0xFF7FE0FF), k),
-                // AUTO: its own tap; lit while it runs.
-                Positioned.fromRect(
-                  rect: at(_betRect).inflate(6 * k),
-                  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onAuto),
-                ),
-                IgnorePointer(
-                  child: Stack(
-                    children: [_block(at(_betRect.deflate(2)), auto ? const Color(0x55FFFFFF) : const Color(0x33000000))],
+                  child: AnimatedBuilder(
+                    animation: Listenable.merge([lever, shake]),
+                    child: machine,
+                    builder: (context, child) {
+                      final dip = ((lever.value - 0.55) / 0.45 * 2).clamp(0.0, 2.0).roundToDouble();
+                      // The jolt, in whole 2-pixel blocks: left, right, fading.
+                      final t = shake.value;
+                      final wobble = t >= 1 ? 0.0 : shakeSize * (1 - t) * math.sin(t * math.pi * 7);
+                      final dx = (wobble / 2).roundToDouble() * 2;
+                      final dy = t >= 1 ? 0.0 : ((wobble.abs() / 2) / 2).roundToDouble() * 2;
+                      return Transform.translate(offset: Offset(dx * k, (dip + dy) * k), child: child);
+                    },
                   ),
                 ),
-                _label('AUTO', at(_betRect), auto ? Colors.white : const Color(0xFFCFE0F2), k, px: 8),
-                _label('SPIN', at(_spinRect), const Color(0xFF3A2400), k),
-                // The lever, every frame: box, then rod, hub and knob.
-                Positioned.fromRect(
-                  rect: at(_leverBoxRect),
-                  child: Image.asset(_leverBox, filterQuality: FilterQuality.none, fit: BoxFit.fill),
-                ),
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: AnimatedBuilder(
-                      animation: lever,
-                      builder: (context, _) {
-                        final l = _LeverPose(lever.value);
-                        return Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Positioned.fill(child: CustomPaint(painter: _LeverPainter(l, k))),
-                            Positioned.fromRect(
-                              rect: at(l.knob),
-                              child: Image.asset(_leverKnob, filterQuality: FilterQuality.none, fit: BoxFit.fill),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                ),
-                // SKIP: its own tap; dark when off, lit when on.
-                Positioned.fromRect(
-                  rect: at(_skipRect).inflate(6 * k),
-                  child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onSkip),
-                ),
-                IgnorePointer(
-                  child: Stack(
-                    children: [_block(at(_skipRect.deflate(2)), skip ? const Color(0x44FFFFFF) : const Color(0x55000000))],
-                  ),
-                ),
-                _label('SKIP', at(_skipRect), skip ? Colors.white : const Color(0xFFB0C4DA), k, px: 8),
               ],
             ),
           ),
@@ -747,78 +897,24 @@ class _Machine extends StatelessWidget {
   );
 }
 
-/// Where the lever's rod and knob are for position [v] (0 up, 1 down), in
-/// whole art pixels. Seen from the front the rod turns towards you: it
-/// shortens, the knob comes closer (bigger), then it grows again downwards.
-class _LeverPose {
-  _LeverPose(double v) {
-    final a = v * _leverSwing;
-    final depth = _leverLength * math.sin(a); // towards you
-    near = 1 / (1 - depth * 0.0042); // perspective: closer is bigger
-    endY = (_leverPivot.dy - _leverLength * math.cos(a) * near).roundToDouble();
-    final size = (_knobSize * near).roundToDouble();
-    final left = (_leverPivot.dx + 0.5 - size / 2).roundToDouble();
-    knob = Rect.fromLTWH(left, (endY - size / 2).roundToDouble(), size, size);
-  }
-  late final double near;
-  late final double endY;
-  late final Rect knob;
-}
-
-/// The steel rod and the hub it turns on, as pixels: flat columns of colour,
-/// no gradients, so it is drawn like the rest of the machine.
-class _LeverPainter extends CustomPainter {
-  _LeverPainter(this.pose, this.k);
-  final _LeverPose pose;
-  final double k;
-
-  static const _thin = [0xFF28343F, 0xFF96AABA, 0xFFE2ECF2, 0xFF60728A, 0xFF28343F];
-  static const _thick = [0xFF28343F, 0xFF96AABA, 0xFFC4D2DC, 0xFFE2ECF2, 0xFF96AABA, 0xFF60728A, 0xFF28343F];
-
-  /// The hub: a 7×7 pixel disc, as the half-width of each row.
-  static const _disc = [1, 2, 3, 3, 3, 2, 1];
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final p = Paint()..isAntiAlias = false;
-    void px(double x, double y, double w, double h, int color) =>
-        canvas.drawRect(Rect.fromLTWH(x * k, y * k, w * k, h * k), p..color = Color(color));
-    final cols = pose.near > 1.13 ? _thick : _thin;
-    final cx = _leverPivot.dx, cy = _leverPivot.dy;
-    final top = math.min(cy, pose.endY), bottom = math.max(cy, pose.endY);
-    final left = cx - (cols.length - 1) / 2;
-    for (var i = 0; i < cols.length; i++) {
-      px(left + i, top, 1, math.max(bottom - top, 1), cols[i]);
-    }
-    for (var r = 0; r < _disc.length; r++) {
-      final h = _disc[r];
-      px(cx - h, cy - 3 + r, h * 2 + 1, 1, 0xFF3A1614);
-      if (r > 0 && r < _disc.length - 1) px(cx - h + 1, cy - 3 + r, h * 2 - 1, 1, 0xFF7A2F2A);
-    }
-    px(cx - 1, cy - 2, 2, 1, 0xFFA8524A); // a glint on the hub
-  }
-
-  @override
-  bool shouldRepaint(_LeverPainter old) => old.pose.endY != pose.endY || old.pose.near != pose.near || old.k != k;
-}
-
 /// One reel: the symbols on a white strip, moving in whole art pixels.
-/// Symbols are 24×26 art pixels, one to a 28-pixel cell.
+/// Symbols are 48×52 art pixels (drawn in 2×2 blocks), one to a 56-pixel
+/// cell; they move in 2-pixel steps so the blocks stay whole.
 class _Reel extends StatelessWidget {
   const _Reel({required this.pos, required this.k});
   final double pos;
   final double k;
 
-  static const _cell = 28.0, _symW = 24.0, _symH = 26.0;
+  static const _cell = 56.0, _symW = 48.0, _symH = 52.0;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final w = box.maxWidth / k, h = box.maxHeight / k; // in art pixels
-      final mid = ((h - _cell) / 2).roundToDouble();
+      final mid = (((h - _cell) / 2) / 2).roundToDouble() * 2;
       final base = pos.floor();
       final n = _symbols.length;
-      final x = ((w - _symW) / 2).floorToDouble();
+      final x = (((w - _symW) / 2) / 2).floorToDouble() * 2;
       return ClipRect(
         child: ColoredBox(
           color: const Color(0xFFF6F1E4),
@@ -827,7 +923,7 @@ class _Reel extends StatelessWidget {
               for (var i = base - 2; i <= base + 2; i++)
                 Positioned(
                   left: x * k,
-                  top: (mid + ((i - pos) * _cell).roundToDouble() + 1) * k,
+                  top: (mid + ((i - pos) * _cell / 2).roundToDouble() * 2 + 2) * k,
                   width: _symW * k,
                   height: _symH * k,
                   child: Image.asset(
@@ -839,10 +935,10 @@ class _Reel extends StatelessWidget {
                 ),
               // The drum's curve, as two flat bands of shade top and bottom.
               for (final (y, hh, c) in [
-                (0.0, 3.0, 0x66000000),
-                (3.0, 4.0, 0x2A000000),
-                (h - 7, 4.0, 0x2A000000),
-                (h - 3, 3.0, 0x66000000),
+                (0.0, 4.0, 0x66000000),
+                (4.0, 4.0, 0x2A000000),
+                (h - 8, 4.0, 0x2A000000),
+                (h - 4, 4.0, 0x66000000),
               ])
                 Positioned(left: 0, right: 0, top: y * k, height: hh * k, child: ColoredBox(color: Color(c))),
             ],
@@ -877,7 +973,9 @@ class _ResultCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Image.asset(_symbols[result.prize.index], width: 48, filterQuality: FilterQuality.none),
+            // What you won: its own picture when it has one.
+            (item == null ? null : _itemPicture(item, 52)) ??
+                Image.asset(_symbols[result.prize.index], width: 48, filterQuality: FilterQuality.none),
             const SizedBox(width: 10),
             Expanded(
               child: item == null
@@ -978,4 +1076,35 @@ class _SpringBack extends Curve {
 
   @override
   double transformInternal(double t) => 1 - math.exp(-6 * t) * math.cos(t * 3 * math.pi);
+}
+
+/// The item's own picture, [h] high: a train's face, or a station scene.
+/// Null for things without one (decor, melodies…).
+Widget? _itemPicture(MyItem item, double h) {
+  final art = item.art;
+  if (art != null) {
+    Widget img(String a) => Image.asset(a, height: h, filterQuality: FilterQuality.none);
+    return Stack(
+      children: [
+        img('$art/front_base_day.webp'),
+        if (item.color case final c?)
+          ColorFiltered(colorFilter: ColorFilter.mode(c, BlendMode.modulate), child: img('$art/front_stripe.webp'))
+        else
+          img('$art/front_stripe.webp'),
+      ],
+    );
+  }
+  if (item.images.isNotEmpty) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: Image.asset(
+        item.images.values.first,
+        height: h,
+        width: h * 1.3,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.none,
+      ),
+    );
+  }
+  return null;
 }

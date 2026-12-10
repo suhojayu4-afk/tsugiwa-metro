@@ -14,20 +14,22 @@ import 'my_catalog.dart';
 ///  - [pity] spins without a graded item make the next one a graded item.
 class StationSlot {
   static const cost = 100;
-  static const pity = 15;
+  static const pity = 30;
 
   /// Chances in percent (sum 100).
   static const odds = <SlotPrize, int>{
     SlotPrize.rare: 1,
-    SlotPrize.premier: 3,
-    SlotPrize.normal: 6,
-    SlotPrize.basic: 10,
-    SlotPrize.small: 30,
-    SlotPrize.points: 50,
+    SlotPrize.premier: 1,
+    SlotPrize.normal: 2,
+    SlotPrize.basic: 3,
+    SlotPrize.small: 8,
+    SlotPrize.points: 85,
   };
 
-  /// Points given back by a points prize (equal chances).
-  static const pointPrizes = [60, 100, 150];
+  /// The coins a points prize gives back, with each amount's chance in
+  /// percent of all spins (they add up to [odds] for points). On average a
+  /// spin gives about 48 back, so it costs about 52.
+  static const pointOdds = <int, int>{10: 30, 20: 22, 50: 15, 80: 8, 100: 5, 300: 4, 1000: 1};
 
   static const _tierOf = {
     SlotPrize.rare: ItemTier.rare,
@@ -76,7 +78,12 @@ class StationSlot {
       ];
       if (small.isNotEmpty) return SlotResult(prize: SlotPrize.small, item: small[r.nextInt(small.length)]);
     }
-    return SlotResult(prize: SlotPrize.points, points: pointPrizes[r.nextInt(pointPrizes.length)]);
+    var x = r.nextInt(odds[SlotPrize.points]!);
+    for (final e in pointOdds.entries) {
+      if (x < e.value) return SlotResult(prize: SlotPrize.points, points: e.key);
+      x -= e.value;
+    }
+    return SlotResult(prize: SlotPrize.points, points: pointOdds.keys.first);
   }
 
   static SlotPrize _roll(math.Random r, bool gradedOnly) {

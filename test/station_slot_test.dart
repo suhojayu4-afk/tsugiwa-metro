@@ -20,6 +20,7 @@ void main() {
 
   test('the chances add up to 100 and coins cannot be bought', () {
     expect(StationSlot.odds.values.fold(0, (a, b) => a + b), 100);
+    expect(StationSlot.pointOdds.values.fold(0, (a, b) => a + b), StationSlot.odds[SlotPrize.points]);
     expect(catalog.packs, isEmpty);
   });
 
@@ -49,6 +50,22 @@ void main() {
     }
   });
 
+  test('coins back: each amount about as often as listed, about 48 a spin', () {
+    final r = math.Random(4);
+    final seen = <int, int>{};
+    var back = 0;
+    const n = 40000;
+    for (var k = 0; k < n; k++) {
+      final res = StationSlot.draw(catalog: catalog, owns: (_) => false, jst: jst, sinceGraded: 0, random: r);
+      back += res.points;
+      if (res.prize == SlotPrize.points) seen[res.points] = (seen[res.points] ?? 0) + 1;
+    }
+    for (final e in StationSlot.pointOdds.entries) {
+      expect((seen[e.key] ?? 0) / n * 100, closeTo(e.value, 1), reason: '${e.key} coins');
+    }
+    expect(back / n, closeTo(48, 4));
+  });
+
   test('never something owned; nothing graded left gives small goods or points', () {
     final r = math.Random(2);
     final owned = {for (final i in catalog.items) if (i.tier != null) i.id};
@@ -65,13 +82,13 @@ void main() {
     }
   });
 
-  test('pity: the 15th spin without a graded item is a graded one', () async {
+  test('pity: the 30th spin without a graded item is a graded one', () async {
     final s = MyStore();
     await s.load(catalog: catalog);
-    await s.addCoins(StationSlot.cost * 40);
+    await s.addCoins(StationSlot.cost * 120);
     final r = math.Random(3);
     var since = 0;
-    for (var k = 0; k < 40; k++) {
+    for (var k = 0; k < 120; k++) {
       final before = s.coins;
       final res = (await s.spinSlot(random: r, now: jst))!;
       expect(s.coins, before - StationSlot.cost + res.points);
