@@ -775,7 +775,9 @@ class _Machine extends StatelessWidget {
   /// under its name an LED chip says ON (green) or OFF (dark), so its state
   /// reads at a glance.
   static List<Widget> _switch(String name, String lit, Rect r, bool on, Rect Function(Rect) at, double k) {
-    final chip = Rect.fromLTWH(((r.center.dx - 24) / 2).roundToDouble() * 2, 238, 48, 24);
+    // Like a ticket machine: the button says ON/OFF, a name plate under it
+    // says what it is (the word in the pixel font is wider than the button).
+    final plate = Rect.fromLTWH(((r.center.dx - 35) / 2).roundToDouble() * 2, 236, 70, 26);
     return [
       if (on)
         Positioned.fill(
@@ -783,16 +785,16 @@ class _Machine extends StatelessWidget {
             child: Image.asset(lit, filterQuality: FilterQuality.none, fit: BoxFit.fill, gaplessPlayback: true),
           ),
         ),
-      _label(name, at(Rect.fromLTWH(r.left, r.top + 2, r.width, 22)), on ? Colors.white : const Color(0xFF2A3A52), k, px: 22),
+      _label(on ? 'ON' : 'OFF', at(Rect.fromLTWH(r.left, r.top + 2, r.width, 22)), on ? Colors.white : const Color(0xFF2A3A52), k, px: 22),
       IgnorePointer(
         child: Stack(
           children: [
-            _block(at(chip), const Color(0xFF0B1220)),
-            _block(at(chip.deflate(2)), on ? const Color(0xFF1FA84A) : const Color(0xFF1A2434)),
+            _block(at(plate), const Color(0xFF0B1220)),
+            _block(at(plate.deflate(2)), on ? const Color(0xFF1FA84A) : const Color(0xFF1A2434)),
           ],
         ),
       ),
-      _label(on ? 'ON' : 'OFF', at(chip), on ? Colors.white : const Color(0xFF6F7F96), k, px: 22),
+      _label(name, at(plate), on ? Colors.white : const Color(0xFF8FA0B6), k, px: 22),
     ];
   }
 
