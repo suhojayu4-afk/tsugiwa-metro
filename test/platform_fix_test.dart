@@ -180,7 +180,7 @@ void main() {
       expect(find.text('原宿 → 新宿御苑前'), findsOneWidget);
     });
 
-    testWidgets('the next-train card shows the route\'s last departure (00:09)', (tester) async {
+    testWidgets('the next-train card shows the route\'s last departure (00:16)', (tester) async {
       final route = RouteFinder(city).find(harajuku, gyoemmae)!;
       await tester.pumpWidget(
         _app(
@@ -197,7 +197,7 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.textContaining('Last train around 00:09'), findsOneWidget);
+      expect(find.textContaining('Last train around 00:16'), findsOneWidget);
       expect(find.textContaining('01:00'), findsNothing);
     });
   });

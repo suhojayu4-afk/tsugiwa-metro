@@ -40,15 +40,15 @@ void main() {
   }
 
   group('one last train', () {
-    test('原宿 → 新宿御苑前: 00:09, not the 山手線\'s own 01:00', () {
+    test('原宿 → 新宿御苑前: 00:16, not the 山手線\'s own 01:00', () {
       final r = route('原宿', '新宿御苑前');
       expect([for (final l in r.legs) l.lineId], ['tokyo.yamanote', 'tokyo.marunouchi']);
       final dep = lastDepartureMin(city, r)!;
       expect(LineTimetable.clock(city.timetables['tokyo.yamanote']!.lastTrainMin), '01:00');
-      expect(LineTimetable.clock(dep), '00:09');
+      expect(LineTimetable.clock(dep), '00:16');
       expectLastDeparture(r);
       // What the alarm rings for.
-      expect(LineTimetable.clock(dep - LastTrainAlarm.leadMin), '23:39');
+      expect(LineTimetable.clock(dep - LastTrainAlarm.leadMin), '23:46');
     });
 
     test('渋谷 → 東陽町 and 上野 → 中野坂上 (with changes)', () {

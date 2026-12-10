@@ -110,11 +110,23 @@ int? gpsElapsed(TripPlan plan, CityData city, GpsFix fix, int elapsedSec, {doubl
       station = i;
     }
   }
-  if (station != null && stationDist <= nearStationM) {
+  // Stops close together (trams, monorails: 300–500 m apart) get a smaller
+  // circle, so a fix half way between two never counts as being at one.
+  if (station != null) {
     final stop = plan.stops[station];
-    if (elapsedSec < stop.arriveSec) return stop.arriveSec; // ahead of the timetable
-    if (elapsedSec > stop.departSec + 20) return stop.departSec; // still there: running late
-    return elapsedSec;
+    final near = math.min(nearStationM, stationRadius(plan, city, station));
+    // At the platform: as close as the fix can tell (a train is 100–200 m long).
+    final at = math.min(near, math.max(80.0, fix.accuracyM));
+    if (stationDist <= at) {
+      if (elapsedSec < stop.arriveSec) return stop.arriveSec; // ahead of the timetable
+      if (elapsedSec > stop.departSec + 20) return stop.departSec; // still there: running late
+      return elapsedSec;
+    }
+    // Close, but not there yet: the run below says how close. Only a trip
+    // that thinks the train has long gone is held back at the station.
+    if (stationDist <= near && elapsedSec > stop.departSec + 60 && station == _lastPassed(plan, elapsedSec)) {
+      return stop.departSec;
+    }
   }
 
   // Between two stations: the nearest run, as far along as the fix is.
@@ -139,6 +151,29 @@ int? gpsElapsed(TripPlan plan, CityData city, GpsFix fix, int elapsedSec, {doubl
   final run = b.arriveSec - a.departSec;
   if (run <= 2) return b.arriveSec;
   return (a.departSec + 1 + segAlong * (run - 2)).round();
+}
+
+/// The last stop the estimate has the train at or past.
+int _lastPassed(TripPlan plan, int elapsedSec) {
+  var i = 0;
+  for (var k = 0; k < plan.stops.length; k++) {
+    if (plan.stops[k].arriveSec <= elapsedSec) i = k;
+  }
+  return i;
+}
+
+/// How close (m) a fix must be to stop [index] to count as being there: 40 %
+/// of the way to the nearest neighbouring stop, at least 80 m.
+double stationRadius(TripPlan plan, CityData city, int index) {
+  final s = city.station(plan.stops[index].stationId);
+  var gap = double.infinity;
+  for (final j in [index - 1, index + 1]) {
+    if (j < 0 || j > plan.lastIndex) continue;
+    final o = city.station(plan.stops[j].stationId);
+    if (o.id == s.id) continue; // a change at the same station
+    gap = math.min(gap, distanceMeters(s.lat, s.lng, o.lat, o.lng));
+  }
+  return gap.isInfinite ? 250 : math.max(80, gap * 0.4);
 }
 
 /// Distance (m) from a point to the segment a→b, how far along it the point

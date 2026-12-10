@@ -93,7 +93,9 @@ class GeolocatorLocationSource implements LocationSource {
   static LocationSettings settingsFor(GpsPower power, TargetPlatform platform, {bool background = false}) {
     final (accuracy, metres, seconds) = switch (power) {
       GpsPower.precise => (LocationAccuracy.high, 30, 4),
-      GpsPower.cruise => (LocationAccuracy.medium, 120, 15),
+      // Real GPS (not Wi-Fi / cell towers, which are off by 500 m and more
+      // on a moving train), but only every 15 s / 80 m.
+      GpsPower.cruise => (LocationAccuracy.high, 80, 15),
       GpsPower.idle => (LocationAccuracy.low, 400, 60),
     };
     if (platform == TargetPlatform.iOS) {

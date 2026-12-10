@@ -127,8 +127,11 @@ class TripPlan {
         final int arrive;
         if (train != null && at != null && at > train.fromIndex) {
           // As printed: minutes after the train left the boarding station.
+          // Printed to the minute, two close stops can share one: the train
+          // still takes a little while between them (or both would pass at once).
           final s = train.run.stops[at];
-          arrive = math.max(t, leaveSec + (s.arriveMin - train.from.departMin) * 60);
+          final minRun = math.min(60, math.max(20, line.runSecBetween(leg.stationIds[i - 1], leg.stationIds[i]) ~/ 2));
+          arrive = math.max(t + minRun, leaveSec + (s.arriveMin - train.from.departMin) * 60);
           t = isLast ? arrive : math.max(arrive, leaveSec + (s.departMin - train.from.departMin) * 60);
         } else {
           // Passed through (or no timetable): the usual run time.

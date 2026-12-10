@@ -71,10 +71,30 @@ class TrainDeparture {
 class LineTrains {
   LineTrains({required this.weekday, required this.holiday});
 
-  factory LineTrains.fromJson(Map<String, dynamic> j) => LineTrains(
-    weekday: [for (final r in (j['weekday'] as List? ?? const [])) TrainRun.fromJson(r as Map<String, dynamic>)],
-    holiday: [for (final r in (j['holiday'] as List? ?? const [])) TrainRun.fromJson(r as Map<String, dynamic>)],
-  );
+  /// Two forms: Tottori's `{"stops": [[station, arr, dep], ...]}` runs, and
+  /// the compact Tokyo form (tools/build_odpt_trains.py): `"st"` = the line's
+  /// stations, each run `[no, kind, to, [i0, dep0, di, dt, dw, ...]]`.
+  factory LineTrains.fromJson(Map<String, dynamic> j) {
+    final st = (j['st'] as List?)?.cast<String>();
+    TrainRun read(Object r) => st == null ? TrainRun.fromJson(r as Map<String, dynamic>) : _compact(r as List, st);
+    return LineTrains(
+      weekday: [for (final r in (j['weekday'] as List? ?? const [])) read(r as Object)],
+      holiday: [for (final r in (j['holiday'] as List? ?? const [])) read(r as Object)],
+    );
+  }
+
+  static TrainRun _compact(List r, List<String> st) {
+    final s = (r[3] as List).cast<num>();
+    var i = s[0].toInt(), dep = s[1].toInt();
+    final stops = [TrainStop(st[i], dep, dep)];
+    for (var k = 2; k + 2 < s.length; k += 3) {
+      i += s[k].toInt();
+      final arr = dep + s[k + 1].toInt();
+      dep = arr + s[k + 2].toInt();
+      stops.add(TrainStop(st[i], arr, dep));
+    }
+    return TrainRun(no: r[0] as String, kind: r[1] as String, name: '', to: r[2] as String, stops: stops);
+  }
 
   final List<TrainRun> weekday;
   final List<TrainRun> holiday;

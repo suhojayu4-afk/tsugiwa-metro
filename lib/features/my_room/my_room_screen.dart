@@ -398,9 +398,18 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                   icon: Icon(Icons.widgets_rounded, size: 16, color: PixelColors.ink),
                   label: PixelText(t.widgetAdd, size: 12, color: PixelColors.ink),
                   onPressed: () async {
-                    // Home-screen widgets are Android only for now (iPhone needs WidgetKit).
+                    // iPhone: apps cannot add a widget themselves; say how.
                     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_widgetSoon.of(lang))));
+                      await showDialog<void>(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                          title: Text(t.widgetAdd),
+                          content: Text(_widgetHowToIos.of(lang)),
+                          actions: [
+                            TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
+                          ],
+                        ),
+                      );
                       return;
                     }
                     final kind = await _chooseWidget(t);
@@ -1007,9 +1016,9 @@ class _BigButton extends StatelessWidget {
 /// The coin sheet's title while coins cannot be bought.
 const _coinHowTo = LocalizedText({'ja': 'コインのあつめかた', 'ko': '코인 모으는 법', 'en': 'How to get coins'});
 
-/// iPhone: the home-screen widgets are not there yet.
-const _widgetSoon = LocalizedText({
-  'ja': 'iPhone のホーム画面ウィジェットは準備中です。もう少しお待ちください 🚃',
-  'ko': 'iPhone 홈 화면 위젯은 준비 중이에요. 조금만 기다려 주세요 🚃',
-  'en': 'Home screen widgets for iPhone are coming soon 🚃',
+/// iPhone: how to put one of the three widgets on the home screen.
+const _widgetHowToIos = LocalizedText({
+  'ja': '① ホーム画面の何もないところを長押し\n② 左上の「＋」（または「編集」→「ウィジェットを追加」）\n③「つぎは Metro」を選んで、MY駅・地下鉄案内・つぎの電車から好きなものを追加',
+  'ko': '① 홈 화면의 빈 곳을 길게 누르기\n② 왼쪽 위 「＋」(또는 「편집」→「위젯 추가」)\n③ 「つぎは Metro」를 골라 MY駅·地下鉄案内·つぎの電車 중 원하는 위젯 추가',
+  'en': '1. Touch and hold an empty spot on the Home Screen\n2. Tap “+” at the top left (or Edit → Add Widget)\n3. Choose “つぎは Metro” and add MY駅, 地下鉄案内 or つぎの電車',
 });

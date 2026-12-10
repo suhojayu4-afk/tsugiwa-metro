@@ -31,7 +31,10 @@ void main() {
   final route = RouteFinder(city).find('tottori.tottori', 'tottori.yonago', at: jst)!;
   final plan = TripPlan.build(city, route, jst);
 
-  GpsFix at(double lat, double lng, [double acc = 20]) => GpsFix(lat: lat, lng: lng, accuracyM: acc, time: jst);
+  // Fixes carry the phone's clock (the trips below run at 01:05 UTC = 10:05 JST).
+  var fixTime = DateTime(2026, 11, 24, 1, 5);
+  GpsFix at(double lat, double lng, [double acc = 20]) => GpsFix(lat: lat, lng: lng, accuracyM: acc, time: fixTime);
+  setUp(() => fixTime = DateTime(2026, 11, 24, 1, 5));
 
   test('between two stations, GPS puts the trip that far along the run', () {
     final a = plan.stops[2], b = plan.stops[3];
@@ -81,6 +84,7 @@ void main() {
     expect(c.snapshot.atStation, isTrue);
 
     // At the station: the walk is over.
+    fixTime = now;
     loc.fixes.add(at(origin.lat, origin.lng));
     await tester.pump();
     expect(c.approaching, isFalse);

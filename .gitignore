@@ -88,3 +88,4 @@ supabase/.temp/
 # QA screen recordings and GIF frame dumps (hundreds of MB; kept on the PC)
 docs/captures/qa_1122/
 docs/captures/tottori/gif/
+tools/data/odpt/

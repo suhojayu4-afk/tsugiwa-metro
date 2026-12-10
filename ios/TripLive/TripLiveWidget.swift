@@ -3,9 +3,10 @@ import SwiftUI
 import UIKit
 import WidgetKit
 
-/// The TripLive widget extension: only the trip's Live Activity (lock screen
-/// banner and Dynamic Island). Started and updated by the app (AppDelegate,
-/// TripLiveController); no push updates (free Apple ID builds have none).
+/// The TripLive widget extension: the trip's Live Activity (lock screen
+/// banner and Dynamic Island), started and updated by the app (AppDelegate,
+/// TripLiveController; no push updates, free Apple ID builds have none), and
+/// the three home-screen widgets (HomeWidgets.swift).
 ///
 /// The app's pixel mini train (mini_car_*.png, stripe in the line colour)
 /// rides a short window of the line: the stop just passed, the next few,
@@ -15,6 +16,9 @@ import WidgetKit
 struct TripLiveBundle: WidgetBundle {
   var body: some Widget {
     TripLiveWidget()
+    MyStationHomeWidget()
+    BoardHomeWidget()
+    NextHomeWidget()
   }
 }
 

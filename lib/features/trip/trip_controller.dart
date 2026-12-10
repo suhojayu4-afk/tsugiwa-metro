@@ -245,8 +245,29 @@ class TripController extends ChangeNotifier {
 
   DateTime? _lastFixAt;
 
+  /// A fix the phone kept from earlier (the last known place) or one that
+  /// jumps farther than a train can go since the last good one: not used.
+  bool _untrusted(GpsFix fix) {
+    if (_clock().difference(fix.time).inSeconds.abs() > 60) return true;
+    final last = lastFix;
+    if (last == null) return false;
+    final sec = fix.time.difference(last.time).inMilliseconds / 1000;
+    if (sec <= 0) return false;
+    final metres = distanceMeters(last.lat, last.lng, fix.lat, fix.lng) - fix.accuracyM - last.accuracyM;
+    return metres > maxSpeedMs * sec + 100;
+  }
+
+  /// Faster than any train the app knows (Tsukuba Express: 130 km/h).
+  static const maxSpeedMs = 45.0;
+
+  /// A GPS correction that moves the trip back by a minute or more is only
+  /// made when a second fix agrees (one stray fix near the stop before must
+  /// not turn the station on screen back).
+  DateTime? _backSeenAt;
+
   void _onFix(GpsFix fix) {
     if (fix.mocked) _mocked = true;
+    if (_untrusted(fix)) return;
     if (fix.accuracyM <= 150) {
       lastFix = fix;
       _lastFixAt = _clock();
@@ -266,7 +287,19 @@ class TripController extends ChangeNotifier {
       if (distanceMeters(fix.lat, fix.lng, end.lat, end.lng) <= 500) _nearEnd = true;
     }
     // Walking to the station: the streets there are not the route.
-    final delta = _approaching ? null : gpsCorrection(plan, city, fix, _elapsedSec);
+    var delta = _approaching ? null : gpsCorrection(plan, city, fix, _elapsedSec);
+    if (delta != null && delta <= -60) {
+      final seen = _backSeenAt;
+      final now = _clock();
+      if (seen == null || now.difference(seen).inSeconds > 120) {
+        _backSeenAt = now;
+        delta = null; // wait for a second fix
+      } else {
+        _backSeenAt = null;
+      }
+    } else if (delta != null) {
+      _backSeenAt = null;
+    }
     if (delta != null) {
       _lastGoodFix = _clock();
       _correctionSec += delta;

@@ -40,12 +40,14 @@ class NoHomeWidget implements HomeWidgetBridge {
   Future<bool> requestPin({String kind = 'my'}) async => false;
 }
 
-/// Android: "tsugiwa/widget" channel, handled in MainActivity / MyStationWidget.
+/// "tsugiwa/widget" channel: Android MainActivity / MyStationWidget, iPhone
+/// AppDelegate (TsugiwaWidgetStore → the TripLive extension's widgets).
 class MethodChannelHomeWidget implements HomeWidgetBridge {
   MethodChannelHomeWidget([this._channel = const MethodChannel('tsugiwa/widget')]);
   final MethodChannel _channel;
 
-  bool get _supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  bool get _supported =>
+      !kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS);
 
   @override
   Future<void> setPictures(Map<DayPart, Uint8List> pngs) async {

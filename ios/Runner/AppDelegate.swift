@@ -3,6 +3,7 @@ import AVFoundation
 import Flutter
 import UIKit
 import UserNotifications
+import WidgetKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -94,6 +95,11 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
         return
       }
       self.handleMonthly(call, result: result)
+    }
+
+    let widget = FlutterMethodChannel(name: "tsugiwa/widget", binaryMessenger: messenger)
+    widget.setMethodCallHandler { call, result in
+      TsugiwaWidgetStore.handle(call, result: result)
     }
   }
 
@@ -351,6 +357,76 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
       DispatchQueue.main.async { self.openMy() }
     }
     completionHandler()
+  }
+}
+
+// MARK: - tsugiwa/widget (home-screen widgets)
+
+/// Saves what the app drew for the home-screen widgets into the App Group
+/// folder the TripLive extension reads (ios/TripLive/HomeWidgets.swift), then
+/// asks WidgetKit to redraw. Same methods as Android's MainActivity:
+/// pictures (MY駅, per time of day), nextArt (board / band / next-train
+/// pictures), info (texts and service window), weather, pin (iPhone cannot
+/// add a widget for the user: false, the app explains how).
+enum TsugiwaWidgetStore {
+  static let group = "group.jp.tsugiwa.tsugiwaMetro"
+
+  static var folder: URL? {
+    guard
+      let base = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
+    else { return nil }
+    let dir = base.appendingPathComponent("widget", isDirectory: true)
+    try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    return dir
+  }
+
+  static func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    let args = call.arguments as? [String: Any] ?? [:]
+    switch call.method {
+    case "pictures", "nextArt":
+      let prefix = call.method == "pictures" ? "my_" : "next_"
+      var files: [String: Data] = [:]
+      for (k, v) in args {
+        if let d = v as? FlutterStandardTypedData { files[prefix + k] = d.data }
+      }
+      DispatchQueue.global(qos: .utility).async {
+        if prefix == "next_", let dir = folder,
+          let old = try? FileManager.default.contentsOfDirectory(atPath: dir.path)
+        {
+          for name in old where name.hasPrefix("next_") {
+            try? FileManager.default.removeItem(at: dir.appendingPathComponent(name))
+          }
+        }
+        for (name, data) in files { write(data, to: "\(name).png") }
+        reload()
+      }
+      result(nil)
+    case "info":
+      var clean: [String: Any] = [:]
+      for (k, v) in args where JSONSerialization.isValidJSONObject([k: v]) { clean[k] = v }
+      if let data = try? JSONSerialization.data(withJSONObject: clean) { write(data, to: "info.json") }
+      reload()
+      result(nil)
+    case "weather":
+      write(Data(((args["text"] as? String) ?? "").utf8), to: "weather.txt")
+      reload()
+      result(nil)
+    case "pin":
+      result(false)
+    default:
+      result(FlutterMethodNotImplemented)
+    }
+  }
+
+  private static func write(_ data: Data, to name: String) {
+    guard let url = folder?.appendingPathComponent(name) else { return }
+    try? data.write(to: url, options: .atomic)
+  }
+
+  private static func reload() {
+    if #available(iOS 14.0, *) {
+      DispatchQueue.main.async { WidgetCenter.shared.reloadAllTimelines() }
+    }
   }
 }
 

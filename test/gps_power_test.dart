@@ -9,7 +9,7 @@ void main() {
   test('the nearer the destination the closer the look; a tunnel asks least', () {
     LocationSettings at(GpsPower p) => GeolocatorLocationSource.settingsFor(p, TargetPlatform.android);
     expect(at(GpsPower.precise).accuracy, LocationAccuracy.high);
-    expect(at(GpsPower.cruise).accuracy, LocationAccuracy.medium);
+    expect(at(GpsPower.cruise).accuracy, LocationAccuracy.high); // real GPS, just less often
     expect(at(GpsPower.idle).accuracy, LocationAccuracy.low);
     expect(at(GpsPower.precise).distanceFilter, lessThan(at(GpsPower.cruise).distanceFilter));
     expect(at(GpsPower.cruise).distanceFilter, lessThan(at(GpsPower.idle).distanceFilter));

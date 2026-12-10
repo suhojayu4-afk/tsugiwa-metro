@@ -49,12 +49,31 @@ if runner_group && !lproj_langs.empty?
   end
 end
 
+# The app and the extension share one App Group folder: the app saves the
+# home-screen widget pictures there, the widgets read them.
+app.build_configurations.each do |c|
+  c.build_settings['CODE_SIGN_ENTITLEMENTS'] = 'Runner/Runner.entitlements'
+end
+
+# Home-screen widgets (MY駅 / 地下鉄案内 / つぎの電車) live in the same extension.
+def ensure_home_widgets(project, ext)
+  group = project.main_group.find_subpath(NAME, true)
+  unless ext.source_build_phase.files_references.any? { |r| r.path.to_s.end_with?('HomeWidgets.swift') }
+    ext.add_file_references([group.new_reference('HomeWidgets.swift')])
+    puts "#{NAME}: added HomeWidgets.swift"
+  end
+  ext.build_configurations.each do |c|
+    c.build_settings['CODE_SIGN_ENTITLEMENTS'] = "#{NAME}/#{NAME}.entitlements"
+  end
+end
+
 if project.targets.any? { |t| t.name == NAME }
   ext = project.targets.find { |t| t.name == NAME }
   ext.build_configurations.each do |c|
     c.build_settings['MARKETING_VERSION'] = pub_ver
     c.build_settings['CURRENT_PROJECT_VERSION'] = pub_build
   end
+  ensure_home_widgets(project, ext)
   project.save
   puts "#{NAME}: already in the project (synced version #{pub_ver}+#{pub_build})"
   exit 0
@@ -99,6 +118,7 @@ ext.build_configurations.each do |c|
   s['LD_RUNPATH_SEARCH_PATHS'] = ['$(inherited)', '@executable_path/Frameworks', '@executable_path/../../Frameworks']
   s['CODE_SIGN_STYLE'] = 'Automatic'
 end
+ensure_home_widgets(project, ext)
 
 # Built before the app and copied into Runner.app/PlugIns. The copy goes
 # before Flutter's "Thin Binary" script (after it, Xcode reports a cycle).

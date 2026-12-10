@@ -41,8 +41,8 @@ void main() {
       expect(ginza.inService(DateTime(2026, 11, 18, 2)), isFalse);
     });
     test('clock wraps after midnight', () {
-      expect(LineTimetable.clock(ginza.lastTrainMin), '00:15');
-      expect(LineTimetable.clock(ginza.firstTrainMin), '05:00');
+      expect(LineTimetable.clock(ginza.lastTrainMin), '00:28');
+      expect(LineTimetable.clock(ginza.firstTrainMin), '05:01');
     });
   });
 
