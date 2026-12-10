@@ -7,6 +7,9 @@
 #   APPLE_CERT_PASSWORD         - password for the .p12 certificate
 #   APPLE_PROFILE_APP_BASE64    - base64 of App Store provisioning profile for jp.tsugiwa.tsugiwaMetro
 #   APPLE_PROFILE_WIDGET_BASE64 - base64 of App Store provisioning profile for jp.tsugiwa.tsugiwaMetro.TripLive
+#   (Both App IDs need the "App Groups" capability with group.jp.tsugiwa.tsugiwaMetro --
+#    the home-screen widgets read the pictures the app saves there -- and their
+#    profiles must be made after that capability is turned on.)
 #   ASC_KEY_ID                  - App Store Connect API Key ID
 #   ASC_ISSUER_ID               - App Store Connect Issuer ID (UUID)
 #   ASC_KEY_P8_BASE64           - base64 of AuthKey_<ID>.p8
