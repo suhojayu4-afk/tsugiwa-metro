@@ -8,11 +8,13 @@ import '../../core/pixel/scene_events.dart' show rareTrainArt, tottoriSlArt, yel
 import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
 import '../../data/models/city.dart';
+import '../../data/my_store.dart';
 import '../../data/weather/weather_source.dart';
 import '../../l10n/app_localizations.dart';
 import '../../platform/home_widget_bridge.dart';
 import '../../platform/monthly_report.dart';
 import '../album/postcard_book.dart';
+import '../guide/guide_data.dart';
 import '../my_room/my_room_screen.dart';
 import '../my_room/station_plate.dart';
 import '../platform/platform_screen.dart';
@@ -51,6 +53,7 @@ class _MainShellState extends State<MainShell> {
 
   HomeWidgetSync? _widgetSync;
   StayWatcher? _stay;
+  List<GuideCourse> _courses = const [];
 
   /// Stayed 5 minutes at a station: gold stamp and a note at the bottom.
   Future<void> _onStay(String stationId) async {
@@ -62,9 +65,14 @@ class _MainShellState extends State<MainShell> {
     }
     if (coins == 0 || !mounted) return;
     final t = AppLocalizations.of(context);
+    final lines = <String>[t.stayStamped(widget.city.station(stationId).name.of(_lang), coins)];
+    for (final key in my.lastStayCompletedCourses) {
+      final course = _courses.where((c) => '${widget.city.id}.${c.id}' == key).firstOrNull;
+      if (course != null) lines.add(t.arrivedCourseDone(course.name.of(_lang), MyStore.courseCoins));
+    }
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(t.stayStamped(widget.city.station(stationId).name.of(_lang), coins)),
+        content: Text(lines.join('\n')),
         backgroundColor: const Color(0xFFB9861A),
         behavior: SnackBarBehavior.floating,
       ),
@@ -92,7 +100,16 @@ class _MainShellState extends State<MainShell> {
       _ => null,
     };
     my.cityScene = cityScene == null ? const {} : {for (final p in DayPart.values) p: '${cityScene}_${p.name}.webp'};
-    if (!my.loaded) my.load();
+    final loadMy = my.loaded ? Future<void>.value() : my.load();
+    GuideData.load(widget.city.id).then((g) async {
+      if (!mounted) return;
+      _courses = g.courses;
+      my.courses = {
+        for (final c in g.courses) '${widget.city.id}.${c.id}': {for (final s in c.stops) s.station}.toList(),
+      };
+      await loadMy;
+      if (mounted) await my.claimPendingCourses();
+    });
     // 月間乗車レポート on the 1st; tapping it opens MY.
     MonthlyReport.attach(my, openMy: () => mounted ? _openMy(null) : null);
     // The rare yellow train on のりば gives a badge.

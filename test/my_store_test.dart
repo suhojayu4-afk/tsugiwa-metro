@@ -79,25 +79,86 @@ void main() {
     expect(a.stamped('x'), isTrue);
     expect((await a.rewardTrip(['x', 'z'], now: day.add(const Duration(days: 1)), confirmed: true)).trip, rules.perTrip);
 
-    // Unconfirmed rides: three a day pay, and first-visit coins for ten stations.
+    // Unconfirmed rides (e.g. trying the app at home without GPS movement):
+    // no stamps, no new-station coins, no line/course completions; only up to
+    // three small base-ride payouts a day.
     SharedPreferences.setMockInitialValues({});
-    final b = MyStore(unlimited: false);
+    final b = MyStore(unlimited: false)
+      ..lines = {
+        'tokyo.ginza': ['n0', 'n1'],
+      }
+      ..courses = {
+        'tokyo.demo': ['n0', 'n1'],
+      };
     await b.load(catalog: catalog);
     final first = await b.rewardTrip([for (var i = 0; i < 14; i++) 'n$i'], now: day, confirmed: false);
-    expect(first.newStations, MyStore.unconfirmedNewStationsPerDay * rules.firstVisit);
-    expect(first.limited, isTrue);
-    expect(first.stamped, hasLength(14));
+    expect(first.confirmed, isFalse);
+    expect(first.newStations, 0);
+    expect(first.stamped, isEmpty);
+    expect(first.completedLines, isEmpty);
+    expect(first.completedCourses, isEmpty);
+    expect(first.trip, rules.perTrip);
+    expect(b.stamped('n0'), isFalse);
+    expect(b.trips, isEmpty);
     expect((await b.rewardTrip(['p', 'q'], now: day, confirmed: false)).newStations, 0);
     expect((await b.rewardTrip(['r', 's'], now: day, confirmed: false)).trip, rules.perTrip);
     expect((await b.rewardTrip(['t', 'u'], now: day, confirmed: false)).total, 0);
-    // A confirmed ride the same day still pays in full.
+    // A confirmed ride the same day still pays in full and stamps its stations.
     final real = await b.rewardTrip(['v', 'w'], now: day, confirmed: true);
+    expect(real.confirmed, isTrue);
     expect(real.trip, rules.perTrip);
     expect(real.newStations, 2 * rules.firstVisit);
+    expect(real.stamped, ['v', 'w']);
     // The count survives a restart.
     final again = MyStore(unlimited: false);
     await again.load(catalog: catalog);
     expect((await again.rewardTrip(['y1', 'y2'], now: day, confirmed: false)).total, 0);
+  });
+
+  test('mini stamp rally courses: +200 coins once per course via trip or stay, survives restart', () async {
+    final store = MyStore(unlimited: false)
+      ..courses = {
+        'tokyo.asakusa': ['tokyo.ueno', 'tokyo.asakusa', 'tokyo.tokyo_skytree'],
+        'tokyo.akiba': ['tokyo.akihabara', 'tokyo.suidobashi'],
+      };
+    await store.load(catalog: catalog);
+    final day = DateTime(2026, 11, 25, 10);
+
+    // Partial progress gives no course bonus yet.
+    final r1 = await store.rewardTrip(['tokyo.ueno', 'tokyo.asakusa'], now: day, confirmed: true);
+    expect(r1.completedCourses, isEmpty);
+    expect(r1.courseBonus, 0);
+    expect(store.courseProgress('tokyo.asakusa'), (done: 2, total: 3));
+
+    // Finishing the last station via a confirmed ride awards +200 coins.
+    final r2 = await store.rewardTrip(['tokyo.asakusa', 'tokyo.tokyo_skytree'], now: day, confirmed: true);
+    expect(r2.completedCourses, ['tokyo.asakusa']);
+    expect(r2.courseBonus, MyStore.courseCoins);
+    expect(store.courseComplete('tokyo.asakusa'), isTrue);
+    expect(store.courseClaimed('tokyo.asakusa'), isTrue);
+    expect(store.completedCourseCount, 1);
+
+    // Riding it again never double-claims.
+    final r3 = await store.rewardTrip(['tokyo.ueno', 'tokyo.asakusa', 'tokyo.tokyo_skytree'], now: day, confirmed: true);
+    expect(r3.completedCourses, isEmpty);
+    expect(r3.courseBonus, 0);
+
+    // Finishing the second course via a 5-min gold stay stamp also awards +200 coins.
+    await store.rewardTrip(['tokyo.akihabara'], now: day, confirmed: true);
+    final stayCoins = await store.stampStay('tokyo.suidobashi', now: day);
+    expect(stayCoins, MyStore.stayCoins + catalog.rules.firstVisit + MyStore.courseCoins);
+    expect(store.lastStayCompletedCourses, ['tokyo.akiba']);
+    expect(store.completedCourseCount, 2);
+
+    // Claimed courses survive a restart.
+    final again = MyStore(unlimited: false)
+      ..courses = {
+        'tokyo.asakusa': ['tokyo.ueno', 'tokyo.asakusa', 'tokyo.tokyo_skytree'],
+        'tokyo.akiba': ['tokyo.akihabara', 'tokyo.suidobashi'],
+      };
+    await again.load(catalog: catalog);
+    expect(again.completedCourseCount, 2);
+    expect(await again.claimPendingCourses(), isEmpty);
   });
 
   test('endless coins are a build switch that is off unless a test build asks for it', () {

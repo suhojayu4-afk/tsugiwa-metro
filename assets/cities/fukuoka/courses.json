@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fukuoka_hakata",
+    "name": {
+      "ja": "博多・櫛田神社・中洲 半日",
+      "ko": "하카타·구시다 신사·나카스 반나절",
+      "en": "Hakata, Kushida Shrine & Nakasu"
+    },
+    "time": "3h",
+    "about": {
+      "ja": "博多駅からお櫛田さんとキャナルシティを歩いて、夜は中洲の屋台へ。",
+      "ko": "하카타역에서 구시다 신사와 캐널시티를 걷고, 밤에는 나카스 포장마차로.",
+      "en": "From Hakata Station to Kushida Shrine and Canal City, ending at Nakasu's riverside stalls."
+    },
+    "stops": [
+      {
+        "station": "fukuoka.hakata",
+        "landmark": "hakata_station"
+      },
+      {
+        "station": "fukuoka.kushida-jinja-mae",
+        "landmark": "kushida"
+      },
+      {
+        "station": "fukuoka.nakasu-kawabata",
+        "landmark": "yatai"
+      }
+    ]
+  },
+  {
+    "id": "fukuoka_bay",
+    "name": {
+      "ja": "大濠公園・ドーム・福岡タワー",
+      "ko": "오호리 공원·돔·후쿠오카 타워",
+      "en": "Ohori Park, Dome & Fukuoka Tower"
+    },
+    "time": "4h",
+    "about": {
+      "ja": "水辺の大濠公園からドーム球場、夕日の福岡タワーで博多湾を一望。",
+      "ko": "물가의 오호리 공원에서 돔 구장, 노을 지는 후쿠오카 타워에서 하카타만 한눈에.",
+      "en": "Stroll Ohori Park, pass the Dome, and watch sunset over Hakata Bay from Fukuoka Tower."
+    },
+    "stops": [
+      {
+        "station": "fukuoka.ohorikoen",
+        "landmark": "ohori"
+      },
+      {
+        "station": "fukuoka.tojinmachi",
+        "landmark": "dome"
+      },
+      {
+        "station": "fukuoka.nishijin",
+        "landmark": "fukuoka_tower"
+      }
+    ]
+  },
+  {
+    "id": "fukuoka_dazaifu",
+    "name": {
+      "ja": "天神・太宰府天満宮 1日",
+      "ko": "텐진·다자이후 텐만구 하루",
+      "en": "Tenjin & Dazaifu Tenmangu"
+    },
+    "time": "1d",
+    "about": {
+      "ja": "西鉄天神から太宰府へ。参道で梅ヶ枝餅を食べて、学問の神さまにお参り。",
+      "ko": "니시테쓰 텐진에서 다자이후로. 참배길에서 우메가에모치를 먹고 신사 참배까지.",
+      "en": "Ride from Tenjin to Dazaifu for umegae-mochi along the approach and the famous shrine."
+    },
+    "stops": [
+      {
+        "station": "fukuoka.tenjin",
+        "landmark": "yatai"
+      },
+      {
+        "station": "fukuoka.dazaifu",
+        "landmark": "dazaifu"
+      }
+    ]
+  }
+]

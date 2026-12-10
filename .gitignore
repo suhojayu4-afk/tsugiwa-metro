@@ -77,3 +77,14 @@ tools/data/osm_sapporo_fine/
 
 # Image tool logs (they hold local paths and the PC user name)
 docs/art/gen/**/log_*.txt
+
+# JR West timetable pages saved while building Tottori's timetables (their
+# content, not ours; the timetables made from them are in assets/cities/tottori)
+docs/art/gen/tottori/timetables/
+
+# Supabase CLI cache
+supabase/.temp/
+
+# QA screen recordings and GIF frame dumps (hundreds of MB; kept on the PC)
+docs/captures/qa_1122/
+docs/captures/tottori/gif/

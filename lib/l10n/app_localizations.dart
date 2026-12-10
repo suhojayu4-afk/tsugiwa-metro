@@ -1917,6 +1917,54 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'最寄りの{station}駅まで {km}km'**
   String nearestFar(String station, String km);
+
+  /// No description provided for @stampUnconfirmedNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'位置情報で乗車を確認できなかったため、スタンプはつきませんでした（現地でGPSオンのまま乗るとたまります）'**
+  String get stampUnconfirmedNote;
+
+  /// No description provided for @stampLegendRide.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗車スタンプ（GPS確認）'**
+  String get stampLegendRide;
+
+  /// No description provided for @stampLegendGold.
+  ///
+  /// In ja, this message translates to:
+  /// **'ゴールド★（駅に5分滞在）'**
+  String get stampLegendGold;
+
+  /// No description provided for @stampMiniRallyTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'ミニスタンプラリー'**
+  String get stampMiniRallyTitle;
+
+  /// No description provided for @stampMiniRallyHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'観光コースの駅をすべて回ると、コースごとに +{coins} コイン！'**
+  String stampMiniRallyHint(int coins);
+
+  /// No description provided for @courseRewardCoins.
+  ///
+  /// In ja, this message translates to:
+  /// **'制覇で +{coins}コイン'**
+  String courseRewardCoins(int coins);
+
+  /// No description provided for @courseRewardGot.
+  ///
+  /// In ja, this message translates to:
+  /// **'制覇！+{coins}コイン'**
+  String courseRewardGot(int coins);
+
+  /// No description provided for @arrivedCourseDone.
+  ///
+  /// In ja, this message translates to:
+  /// **'ミニラリー「{course}」制覇！+{coins}コイン'**
+  String arrivedCourseDone(String course, int coins);
 }
 
 class _AppLocalizationsDelegate

@@ -1100,4 +1100,37 @@ class AppLocalizationsKo extends AppLocalizations {
   String nearestFar(String station, String km) {
     return '가장 가까운 $station역까지 ${km}km';
   }
+
+  @override
+  String get stampUnconfirmedNote =>
+      'GPS로 실제 이동이 확인되지 않아 스탬프는 찍히지 않았어요 (현지에서 GPS를 켜고 타면 스탬프가 모여요)';
+
+  @override
+  String get stampLegendRide => '탑승 스탬프 (GPS 인증)';
+
+  @override
+  String get stampLegendGold => '골드★ (현지 5분 체류)';
+
+  @override
+  String get stampMiniRallyTitle => '미니 스탬프 랠리';
+
+  @override
+  String stampMiniRallyHint(int coins) {
+    return '관광 코스의 역을 모두 모으면 코스마다 +$coins 코인!';
+  }
+
+  @override
+  String courseRewardCoins(int coins) {
+    return '완주 시 +$coins코인';
+  }
+
+  @override
+  String courseRewardGot(int coins) {
+    return '완주! +$coins코인';
+  }
+
+  @override
+  String arrivedCourseDone(String course, int coins) {
+    return '미니 랠리 「$course」 완주! +$coins코인';
+  }
 }

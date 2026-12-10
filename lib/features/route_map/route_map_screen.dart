@@ -14,6 +14,7 @@ import '../../core/services.dart';
 import '../../data/models/city.dart';
 import '../../data/models/rail_line.dart';
 import '../../data/models/route_map.dart';
+import '../../data/my_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../platform/nearest_station.dart';
 import '../trip/trip_estimator.dart' show GpsFix;
@@ -3131,7 +3132,25 @@ class _CourseSheet extends StatelessWidget {
                                     color: const Color(0xFFE8B33A),
                                     borderRadius: BorderRadius.circular(8),
                                   ),
-                                  child: PixelText(t.courseDone, size: 12, color: PixelColors.card),
+                                  child: PixelText(
+                                    t.courseRewardGot(MyStore.courseCoins),
+                                    size: 11,
+                                    color: PixelColors.card,
+                                  ),
+                                )
+                              else
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: PixelColors.card,
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(color: PixelColors.line),
+                                  ),
+                                  child: PixelText(
+                                    t.courseRewardCoins(MyStore.courseCoins),
+                                    size: 11,
+                                    color: const Color(0xFFB7791F),
+                                  ),
                                 ),
                             ],
                           ),

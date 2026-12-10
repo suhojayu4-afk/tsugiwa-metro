@@ -790,5 +790,17 @@
   "fareIcNo": "ICカード不可・きっぷが必要です",
   "fareIcPartly": "一部ICカードが使えない区間あり",
   "nearestFar": "最寄りの{station}駅まで {km}km",
-  "@nearestFar": {"placeholders": {"station": {"type": "String"}, "km": {"type": "String"}}}
+  "@nearestFar": {"placeholders": {"station": {"type": "String"}, "km": {"type": "String"}}},
+  "stampUnconfirmedNote": "位置情報で乗車を確認できなかったため、スタンプはつきませんでした（現地でGPSオンのまま乗るとたまります）",
+  "stampLegendRide": "乗車スタンプ（GPS確認）",
+  "stampLegendGold": "ゴールド★（駅に5分滞在）",
+  "stampMiniRallyTitle": "ミニスタンプラリー",
+  "stampMiniRallyHint": "観光コースの駅をすべて回ると、コースごとに +{coins} コイン！",
+  "@stampMiniRallyHint": {"placeholders": {"coins": {"type": "int"}}},
+  "courseRewardCoins": "制覇で +{coins}コイン",
+  "@courseRewardCoins": {"placeholders": {"coins": {"type": "int"}}},
+  "courseRewardGot": "制覇！+{coins}コイン",
+  "@courseRewardGot": {"placeholders": {"coins": {"type": "int"}}},
+  "arrivedCourseDone": "ミニラリー「{course}」制覇！+{coins}コイン",
+  "@arrivedCourseDone": {"placeholders": {"course": {"type": "String"}, "coins": {"type": "int"}}}
 }

@@ -84,7 +84,7 @@ void main() {
     expect(fit, findsOneWidget);
   });
 
-  testWidgets('のりば → MY: the coin chip opens the coin shop', (tester) async {
+  testWidgets('のりば → MY: the coin chip opens the coin sheet', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -99,12 +99,14 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
       await tester.pump(const Duration(milliseconds: 50));
     }
-    // Coins (0 for a new user) sit in the header; tapping opens the shop in MY.
+    // Coins (0 for a new user) sit in the header; tapping opens the coin sheet in MY.
     await tester.tap(find.byType(CoinIcon).first);
     for (var i = 0; i < 10; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('MY Station'), findsOneWidget);
-    expect(find.text('Get coins'), findsWidgets);
+    // No money purchases yet: the sheet tells how coins are earned, without prices.
+    expect(find.text('How to get coins'), findsWidgets);
+    expect(find.textContaining('¥'), findsNothing);
   });
 }

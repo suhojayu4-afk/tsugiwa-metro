@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsugiwa_metro/data/models/city.dart';
 import 'package:tsugiwa_metro/data/models/route_map.dart';
+import 'package:tsugiwa_metro/features/guide/guide_data.dart';
 import 'package:tsugiwa_metro/features/settings/app_city.dart';
 import 'package:tsugiwa_metro/features/trip/route_finder.dart';
 
@@ -89,6 +90,21 @@ void main() {
         expect(map.landmarks.length, greaterThanOrEqualTo(8));
         for (final lm in map.landmarks) {
           expect(File(lm.image).existsSync(), isTrue, reason: lm.image);
+        }
+      });
+
+      test('mini stamp rally courses point at real stations and landmarks', () {
+        final f = File('assets/cities/$id/courses.json');
+        expect(f.existsSync(), isTrue, reason: '$id/courses.json');
+        final guide = GuideData.fromJson(courses: jsonDecode(f.readAsStringSync()) as List<dynamic>);
+        final lmKeys = {for (final lm in map.landmarks) lm.image.split('/').last.split('.').first};
+        expect(guide.courses.length, greaterThanOrEqualTo(3));
+        for (final c in guide.courses) {
+          expect(c.stops.length, greaterThanOrEqualTo(2), reason: c.id);
+          for (final st in c.stops) {
+            expect(city.stations.containsKey(st.station), isTrue, reason: '${c.id}: ${st.station}');
+            expect(lmKeys.contains(st.landmark), isTrue, reason: '${c.id}: ${st.landmark}');
+          }
         }
       });
     });

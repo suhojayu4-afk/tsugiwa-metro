@@ -70,6 +70,11 @@ widget = group.new_reference('TripLiveWidget.swift')
 group.new_reference('Info.plist')
 
 ext.add_file_references([attributes, widget])
+# The app's pixel mini train (body + stripe mask), drawn by the widget.
+sprites = %w[mini_car_lead mini_car_lead_stripe mini_car_mid mini_car_mid_stripe].map do |n|
+  group.new_reference("#{n}.png")
+end
+ext.add_resources(sprites)
 # The app starts and updates the activity: it needs the attributes too.
 app.add_file_references([attributes])
 %w[WidgetKit SwiftUI ActivityKit].each { |fw| ext.add_system_framework(fw) }

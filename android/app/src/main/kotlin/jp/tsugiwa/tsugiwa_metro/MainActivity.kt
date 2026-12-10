@@ -45,6 +45,8 @@ class MainActivity : FlutterActivity() {
                             args["title"] as? String ?: "",
                             args["text"] as? String ?: "",
                             (args["color"] as? Number)?.toInt() ?: 0xFF80C241.toInt(),
+                            args["dest"] as? String ?: "",
+                            args["more"] as? String ?: "",
                         )
                         notificationManager().notify(LiveNotification.ALERT_ID, n)
                         result.success(null)

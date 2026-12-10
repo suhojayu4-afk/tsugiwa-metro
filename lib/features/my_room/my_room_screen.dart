@@ -122,8 +122,8 @@ class MyRoomScreenState extends State<MyRoomScreen> {
 
   PlateData _plate(String lang) {
     final scene = _store.sceneItem;
-    // Another city's own picture is shown (Osaka …): its name, not the equipped Tokyo scene's.
-    final own = _store.cityScene.isNotEmpty && !(scene?.station?.startsWith('${widget.city.id}.') ?? false);
+    // Another city's default picture is shown (Osaka …): its name, not an inactive Tokyo scene's.
+    final own = _store.cityScene.isNotEmpty && !_store.hasActiveEquippedScene;
     return PlateData.of(_store, fallbackName: own ? widget.city.name.of(lang) : scene?.name.of(lang) ?? '');
   }
 
@@ -524,12 +524,14 @@ class _CoinChip extends StatelessWidget {
           ],
           PixelText('$coins', size: 20, bold: true),
           const SizedBox(width: 8),
-          Container(
-            width: 24,
-            height: 24,
-            decoration: const BoxDecoration(color: _green, shape: BoxShape.circle),
-            child: Icon(Icons.add, size: 18, color: PixelColors.card),
-          ),
+          // The + promises a shop: only while coins can be bought.
+          if (Services.purchases.available)
+            Container(
+              width: 24,
+              height: 24,
+              decoration: const BoxDecoration(color: _green, shape: BoxShape.circle),
+              child: Icon(Icons.add, size: 18, color: PixelColors.card),
+            ),
         ],
       ),
     ),
@@ -884,7 +886,7 @@ class _BuySheet extends StatelessWidget {
                   onCoinShop();
                 },
                 child: Text(
-                  t.myCoinShop,
+                  Services.purchases.available ? t.myCoinShop : _coinHowTo.of(lang),
                   style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -904,6 +906,39 @@ class _CoinShop extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final store = Services.my;
     final packs = store.catalog?.packs ?? const [];
+    // No money purchases in this build: no packs and no prices, only how
+    // coins are earned (a price with a "not yet" under it is not shippable).
+    if (!Services.purchases.available) {
+      final lang = langOf(context);
+      final rules = store.catalog?.rules;
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PixelText(_coinHowTo.of(lang), size: 24),
+              const SizedBox(height: 12),
+              if (rules != null) ...[
+                PixelText(t.myEarnRules(rules.perTrip, rules.firstVisit, rules.firstTripOfDay), size: 15),
+                if (store.starterLeft > 0)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: PixelText(
+                      t.myStarterRule(store.starterLeft, rules.starterBonus),
+                      size: 15,
+                      color: const Color(0xFFB36B00),
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 6),
+              PixelText('${t.myInviteEnter} +${MyStore.inviteCoins}', size: 15),
+            ],
+          ),
+        ),
+      );
+    }
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
@@ -968,6 +1003,9 @@ class _BigButton extends StatelessWidget {
     ),
   );
 }
+
+/// The coin sheet's title while coins cannot be bought.
+const _coinHowTo = LocalizedText({'ja': 'コインのあつめかた', 'ko': '코인 모으는 법', 'en': 'How to get coins'});
 
 /// iPhone: the home-screen widgets are not there yet.
 const _widgetSoon = LocalizedText({

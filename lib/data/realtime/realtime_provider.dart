@@ -24,11 +24,8 @@ class TimetableOnlyProvider implements RealtimeProvider {
   const TimetableOnlyProvider();
 
   @override
-  Future<int?> nextTrainMinutes({
-    required String stationId,
-    required String lineId,
-    required bool forward,
-  }) async => null;
+  Future<int?> nextTrainMinutes({required String stationId, required String lineId, required bool forward}) async =>
+      null;
 
   @override
   Future<int?> delayMinutes(String lineId) async => null;

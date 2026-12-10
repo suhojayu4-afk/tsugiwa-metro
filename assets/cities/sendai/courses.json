@@ -1,0 +1,78 @@
+[
+  {
+    "id": "sendai_date",
+    "name": {
+      "ja": "伊達政宗ゆかりの歴史コース",
+      "ko": "다테 마사무네 역사 산책",
+      "en": "Date Masamune History Walk"
+    },
+    "time": "4h",
+    "about": {
+      "ja": "仙台駅から瑞鳳殿、青葉城跡へ。騎馬像の前から杜の都を見わたせます。",
+      "ko": "센다이역에서 즈이호덴, 아오바성터까지. 기마상 앞에서 센다이 시내가 한눈에 보여요.",
+      "en": "From Sendai Station to Zuihoden Mausoleum and Aoba Castle overlooking the City of Trees."
+    },
+    "stops": [
+      {
+        "station": "sendai.sendai",
+        "landmark": "tanabata"
+      },
+      {
+        "station": "sendai.atagobashi",
+        "landmark": "zuihoden"
+      },
+      {
+        "station": "sendai.international-center",
+        "landmark": "aoba_castle"
+      }
+    ]
+  },
+  {
+    "id": "sendai_green",
+    "name": {
+      "ja": "定禅寺通と大崎八幡宮 さんぽ",
+      "ko": "조젠지도리·오사키 하치만구 산책",
+      "en": "Jozenji Avenue & Osaki Hachimangu"
+    },
+    "time": "3h",
+    "about": {
+      "ja": "ケヤキ並木の定禅寺通を歩いて、国宝・大崎八幡宮まで足をのばす半日旅。",
+      "ko": "느티나무 가로수 조젠지도리를 걷고 국보 오사키 하치만구까지 둘러보는 반나절.",
+      "en": "Walk the zelkova-lined Jozenji Avenue and visit the National Treasure Osaki Hachimangu."
+    },
+    "stops": [
+      {
+        "station": "sendai.kotodai-koen",
+        "landmark": "jozenji"
+      },
+      {
+        "station": "sendai.kita-sendai",
+        "landmark": "osaki_hachimangu"
+      }
+    ]
+  },
+  {
+    "id": "sendai_matsushima",
+    "name": {
+      "ja": "日本三景・松島 1日",
+      "ko": "일본 3경 마쓰시마 하루",
+      "en": "Matsushima Bay, a day"
+    },
+    "time": "1d",
+    "about": {
+      "ja": "仙石線で仙台から松島海岸へ。松の島々がうかぶ湾をのんびりめぐります。",
+      "ko": "센세키선으로 센다이에서 마쓰시마 해안까지. 소나무 섬이 떠 있는 만을 느긋하게.",
+      "en": "Take the Senseki Line from Sendai to Matsushima-Kaigan for pine-clad islets on the bay."
+    },
+    "stops": [
+      {
+        "station": "sendai.sendai",
+        "landmark": "tanabata"
+      },
+      {
+        "station": "sendai.matsushima-kaigan",
+        "landmark": "matsushima"
+      }
+    ]
+  }
+]

@@ -152,11 +152,15 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
   Future<void> alert(LivePhase kind, LiveStatus status) async {
     final t = lookupAppLocalizations(Locale(status.lang));
     final arrived = kind == LivePhase.arrived;
+    final w = _words[status.lang] ?? _words['ja']!;
     await _call('alert', {
       'kind': arrived ? 'arrived' : 'approaching',
       'title': arrived ? t.alertArrivedTitle(status.destination) : t.alertApproachTitle(status.destination),
       'text': arrived ? t.alertArrivedBody : t.alertApproachBody,
       'color': status.lineColor.toARGB32(),
+      // The big arrival card: 「境港」 + 「に到着しました · 降りる準備を」.
+      'dest': status.destination,
+      'more': arrived ? '${w.arrivedLine} · ${w.getOff}' : '',
     });
   }
 
@@ -192,11 +196,75 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
     }
   }
 
+  /// Short words for the small native views (status-bar chip, Dynamic
+  /// Island); kept here so the native code stays free of copy.
+  static const _words = {
+    'ja': (
+      soon: 'まもなく',
+      arrived: '到着!',
+      badge: '到着',
+      remain: 'あと',
+      unit: '駅',
+      arrivedLine: 'に到着しました',
+      getOff: '降りる準備をしましょう',
+    ),
+    'ko': (
+      soon: '곧 도착!',
+      arrived: '도착!',
+      badge: '도착',
+      remain: '남은 정거장',
+      unit: '역',
+      arrivedLine: '에 도착했어요',
+      getOff: '내릴 준비 하세요',
+    ),
+    'en': (
+      soon: 'Arriving',
+      arrived: 'Arrived!',
+      badge: 'Arrived',
+      remain: 'Stops left',
+      unit: 'stops',
+      arrivedLine: '— you are here',
+      getOff: 'Get ready to get off',
+    ),
+  };
+
+  static String _stopsText(String lang, int n) => switch (lang) {
+    'ko' => '$n역',
+    'en' => n == 1 ? '1 stop' : '$n stops',
+    _ => '$n駅',
+  };
+
+  static String _minText(String lang, int n) => switch (lang) {
+    'ko' => '$n분',
+    'en' => '$n min',
+    _ => '$n分',
+  };
+
+  /// Where the train is between the last stop and the next (0..1), and how
+  /// many seconds until the next stop, from the trip's progress and ETA.
+  static (double, int) nextStop(LiveStatus s, DateTime now) {
+    final f = s.stopFractions;
+    final i = s.currentIndex;
+    if (s.phase == LivePhase.arrived || i + 1 >= f.length) return (0, 0);
+    final a = f[i], b = f[i + 1];
+    final frac = s.atStation || b <= a ? 0.0 : ((s.progress - a) / (b - a)).clamp(0.0, 1.0);
+    final rest = 1 - s.progress;
+    final left = s.eta.difference(now).inSeconds;
+    final sec = rest <= 0 ? left : (left * ((b - s.progress).clamp(0.0, rest) / rest)).round();
+    return (frac, sec < 0 ? 0 : sec);
+  }
+
   /// Localized texts + bar layout for the native side.
-  static Map<String, Object?> payload(LiveStatus s) {
+  static Map<String, Object?> payload(LiveStatus s, {DateTime? now}) {
     final t = lookupAppLocalizations(Locale(s.lang));
     final eta = DateFormat.Hm().format(s.eta.toUtc().add(const Duration(hours: 9))); // Japan time
     final next = s.nextStation ?? s.destination;
+    final w = _words[s.lang] ?? _words['ja']!;
+    final arrived = s.phase == LivePhase.arrived;
+    final (segFrac, nextSec) = nextStop(s, now ?? DateTime.now());
+    // "Arriving" for the last ~45 s before a stop, once well under way.
+    final soon = !arrived && !s.atStation && segFrac > 0.5 && nextSec <= 45;
+    final stopsText = _stopsText(s.lang, s.remainingStops);
     final (title, text) = switch (s.phase) {
       LivePhase.far => (t.liveFar(s.destination, s.remainingStops), t.liveFlow(s.currentStation, next)),
       LivePhase.near => (t.liveNear(s.remainingStops, s.destination), t.liveFlow(s.currentStation, next)),
@@ -220,6 +288,21 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
       'nextLabel': t.nextLabel,
       'dest': s.destination,
       'color': s.lineColor.toARGB32(),
+      // The pixel train between stops, "1分", "まもなく", the status-bar chip.
+      'cur': s.currentStation,
+      'segFrac': segFrac,
+      'stopsLeft': s.remainingStops,
+      'stopsText': stopsText,
+      'minText': _minText(s.lang, (nextSec / 60).ceil().clamp(1, 999)),
+      'soon': soon,
+      'chip': arrived ? w.arrived : (soon ? w.soon : stopsText),
+      'lSoon': w.soon,
+      'lArrived': w.arrived,
+      'lBadge': w.badge,
+      'lRemain': w.remain,
+      'lUnit': w.unit,
+      'lArrivedLine': w.arrivedLine,
+      'lGetOff': w.getOff,
       'channelNames': {'trip': t.channelTrip, 'approach': t.channelApproach, 'arrive': t.channelArrive},
     };
   }

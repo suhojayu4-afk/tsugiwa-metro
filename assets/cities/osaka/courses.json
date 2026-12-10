@@ -1,0 +1,110 @@
+[
+  {
+    "id": "osaka_classic",
+    "name": {
+      "ja": "梅田・大阪城・道頓堀 定番半日",
+      "ko": "우메다·오사카성·도톤보리 핵심 반나절",
+      "en": "Umeda, Osaka Castle & Dotonbori"
+    },
+    "time": "4h",
+    "about": {
+      "ja": "梅田スカイビルから大阪城、夜は道頓堀のグリコ前で食べ歩き。",
+      "ko": "우메다 스카이빌딩에서 오사카성, 저녁엔 도톤보리에서 먹거리 산책까지.",
+      "en": "From Umeda Sky Building to Osaka Castle, finishing with street food in Dotonbori."
+    },
+    "stops": [
+      {
+        "station": "osaka.umeda",
+        "landmark": "umeda_sky"
+      },
+      {
+        "station": "osaka.osakajokoen",
+        "landmark": "osaka_castle"
+      },
+      {
+        "station": "osaka.namba",
+        "landmark": "dotonbori"
+      }
+    ]
+  },
+  {
+    "id": "osaka_shinsekai",
+    "name": {
+      "ja": "黒門市場・通天閣・ハルカス さんぽ",
+      "ko": "구로몬 시장·츠텐카쿠·하루카스 산책",
+      "en": "Kuromon Market, Tsutenkaku & Harukas"
+    },
+    "time": "3h",
+    "about": {
+      "ja": "大阪の台所・黒門市場から新世界の通天閣、300mの展望台ハルカスへ。",
+      "ko": "오사카의 부엌 구로몬 시장에서 신세카이 츠텐카쿠, 300m 전망대 하루카스까지.",
+      "en": "Stroll Kuromon Market, see Tsutenkaku in Shinsekai, then take in the view from Harukas."
+    },
+    "stops": [
+      {
+        "station": "osaka.nippombashi",
+        "landmark": "kuromon"
+      },
+      {
+        "station": "osaka.ebisucho",
+        "landmark": "tsutenkaku"
+      },
+      {
+        "station": "osaka.tennoji",
+        "landmark": "abeno_harukas"
+      }
+    ]
+  },
+  {
+    "id": "osaka_bay",
+    "name": {
+      "ja": "大阪ベイエリア 1日",
+      "ko": "오사카 베이 에어리어 하루",
+      "en": "Osaka Bay Area, a day"
+    },
+    "time": "1d",
+    "about": {
+      "ja": "ジンベエザメの海遊館からユニバーサル・スタジオ・ジャパンへ。",
+      "ko": "고래상어가 있는 가이유칸에서 유니버설 스튜디오 재팬까지.",
+      "en": "Whale sharks at Kaiyukan Aquarium and movie worlds at Universal Studios Japan."
+    },
+    "stops": [
+      {
+        "station": "osaka.osakako",
+        "landmark": "kaiyukan"
+      },
+      {
+        "station": "osaka.universal-city",
+        "landmark": "usj"
+      }
+    ]
+  },
+  {
+    "id": "osaka_history",
+    "name": {
+      "ja": "中之島・四天王寺・住吉大社",
+      "ko": "나카노시마·시텐노지·스미요시 타이샤",
+      "en": "Nakanoshima, Shitennoji & Sumiyoshi"
+    },
+    "time": "4h",
+    "about": {
+      "ja": "赤レンガの中央公会堂から五重塔の四天王寺、太鼓橋の住吉大社をめぐる歴史旅。",
+      "ko": "붉은 벽돌 중앙공회당에서 오층탑 시텐노지, 다이코바시 스미요시 타이샤까지 역사 산책.",
+      "en": "Red-brick Nakanoshima, ancient Shitennoji Temple and the arched bridge of Sumiyoshi Shrine."
+    },
+    "stops": [
+      {
+        "station": "osaka.yodoyabashi",
+        "landmark": "nakanoshima"
+      },
+      {
+        "station": "osaka.shitennoji-mae-yuhigaoka",
+        "landmark": "shitennoji"
+      },
+      {
+        "station": "osaka.sumiyoshitaisha",
+        "landmark": "sumiyoshi"
+      }
+    ]
+  }
+]

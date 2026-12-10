@@ -45,6 +45,12 @@ void main() {
     expect(got, isNot(contains('weekend'))); // only 2 weekend rides
     await s.rewardTrip(y.stations, now: DateTime(2026, 11, 23, 9), ridden: [y.id], confirmed: true);
     expect(earnedBadges(city, s), containsAll(['line1', 'yamanote', 'long']));
+
+    s.courses = {
+      'tokyo.akiba': ['tokyo.akihabara', 'tokyo.suidobashi'],
+    };
+    await s.rewardTrip(['tokyo.akihabara', 'tokyo.suidobashi'], now: DateTime(2026, 11, 24, 9), ridden: [y.id], confirmed: true);
+    expect(earnedBadges(city, s), contains('course1'));
   });
 
   test('seeing the yellow train once gives its badge, kept after a restart', () async {

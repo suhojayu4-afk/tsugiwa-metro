@@ -111,4 +111,34 @@ void main() {
     c.cancel();
     c.dispose();
   });
+
+  testWidgets('moving far away from the route never confirms a ride, moving along it does', (tester) async {
+    final loc = FakeLocation();
+    final now = DateTime(2026, 11, 24, 1, 5);
+    final c = TripController(
+      city: city,
+      plan: plan,
+      lang: 'ko',
+      location: loc,
+      bridge: const NoopLiveStatusBridge(),
+      clock: () => now,
+    );
+    c.start();
+    await tester.pump();
+    // Walking 1.5 km in Seoul (~37.56, 126.97) while running a Tottori trip.
+    loc.fixes.add(at(37.5600, 126.9700));
+    loc.fixes.add(at(37.5740, 126.9700));
+    await tester.pump();
+    expect(c.rideConfirmed, isFalse);
+
+    // Actually riding between stations on the route confirms the ride.
+    final a = city.station(plan.stops[0].stationId);
+    final b = city.station(plan.stops[1].stationId);
+    loc.fixes.add(at(a.lat, a.lng));
+    loc.fixes.add(at(b.lat, b.lng));
+    await tester.pump();
+    expect(c.rideConfirmed, isTrue);
+    c.cancel();
+    c.dispose();
+  });
 }

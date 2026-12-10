@@ -19,6 +19,7 @@ import '../../data/models/timetable.dart';
 import '../../data/my_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/station_name.dart';
+import '../guide/guide_data.dart';
 import 'train_sheet.dart';
 import 'train_text.dart';
 import 'trip_controller.dart';
@@ -427,7 +428,13 @@ class _TripScreenState extends State<TripScreen> {
 }
 
 /// 350m, 1.2km.
-String distanceText(double m) => m < 1000 ? '${(m / 10).round() * 10}m' : '${(m / 1000).toStringAsFixed(1)}km';
+/// 850m, 5.2km, and far away just whole kilometres (8,124km).
+String distanceText(double m) {
+  if (m < 1000) return '${(m / 10).round() * 10}m';
+  if (m < 100000) return '${(m / 1000).toStringAsFixed(1)}km';
+  final km = (m / 1000).round().toString();
+  return '${km.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => ',')}km';
+}
 
 /// On the way to the first station, in three bands: how far (and the walk),
 /// when the train leaves (and whether there is time), where to board.
@@ -777,6 +784,25 @@ class _ArrivedCard extends StatelessWidget {
               PixelText(t.myStarterBonus(reward!.starter), size: 13, color: const Color(0xFFB7791F)),
             if (reward!.limited) PixelText(t.myCoinsLimited, size: 12, color: PixelColors.muted),
           ],
+          if (reward != null && !reward!.confirmed) ...[
+            const SizedBox(height: 8),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: PixelColors.card,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: PixelColors.line),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.gps_off_rounded, size: 16, color: PixelColors.muted),
+                  const SizedBox(width: 8),
+                  Expanded(child: PixelText(t.stampUnconfirmedNote, size: 12, color: PixelColors.muted, maxLines: 3)),
+                ],
+              ),
+            ),
+          ],
           if (reward != null && reward!.stamped.isNotEmpty) ...[
             PixelText(t.arrivedStamps(reward!.stamped.length), size: 17, color: const Color(0xFFB7791F)),
             const SizedBox(height: 10),
@@ -787,6 +813,31 @@ class _ArrivedCard extends StatelessWidget {
               ],
             ),
           ],
+          if (reward != null && reward!.completedCourses.isNotEmpty)
+            FutureBuilder<GuideData>(
+              future: GuideData.load(city.id),
+              builder: (context, snap) {
+                final courses = snap.data?.courses ?? const <GuideCourse>[];
+                final lang = langOf(context);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final key in reward!.completedCourses)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: PixelText(
+                          t.arrivedCourseDone(
+                            courses.where((c) => '${city.id}.${c.id}' == key).firstOrNull?.name.of(lang) ?? key,
+                            MyStore.courseCoins,
+                          ),
+                          size: 17,
+                          color: const Color(0xFFB7791F),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
           for (final id in reward?.completedLines ?? const <String>[])
             if (Services.my.rewardFor(id) case final item?)
               Padding(

@@ -125,6 +125,13 @@ const badges = [
     LocalizedText({'ja': '1路線の全駅を回る', 'ko': '한 노선의 모든 역 돌기', 'en': 'Stamp every station of a line'}),
   ),
   TripBadge(
+    'course1',
+    BadgeTier.bronze,
+    '${_s}cap.png',
+    LocalizedText({'ja': 'ミニラリー制覇', 'ko': '미니 랠리 완주', 'en': 'Mini Rally Finisher'}),
+    LocalizedText({'ja': 'おでかけコースを1つ制覇する', 'ko': '나들이 코스를 1개 완주하기', 'en': 'Complete a mini stamp rally course'}),
+  ),
+  TripBadge(
     'yamanote',
     BadgeTier.gold,
     '${_s}heart.png',
@@ -237,6 +244,7 @@ Set<String> earnedBadges(CityData city, MyStore store) {
   if (stamps >= 50) got.add('stamps50');
   if (stamps >= 100) got.add('stamps100');
   if (done.isNotEmpty) got.add('line1');
+  if (store.completedCourseCount >= 1) got.add('course1');
   if (done.contains('tokyo.yamanote')) got.add('yamanote');
   if (done.length >= 5) got.add('line5');
   if (RareSightings.yellow) got.add('yellow');

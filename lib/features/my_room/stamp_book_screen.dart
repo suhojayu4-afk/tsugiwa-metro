@@ -8,8 +8,10 @@ import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
 import '../../data/models/city.dart';
 import '../../data/models/rail_line.dart';
+import '../../data/my_store.dart';
 import '../../core/localized_text.dart';
 import '../../l10n/app_localizations.dart';
+import '../guide/guide_data.dart';
 import 'eki_in_book.dart';
 
 /// The 御朱印帳-style book of the same stamps (opened from the stamp book).
@@ -19,18 +21,35 @@ const _ekiInOpen = LocalizedText({
   'en': 'Open as a seal book, like a goshuin-cho',
 });
 
-/// 駅スタンプ帳: a stamp for every station reached, line by line. Finishing
-/// a line gives that line's reward item in MY駅.
-class StampBookScreen extends StatelessWidget {
+/// 駅スタンプ帳: a stamp for every station reached, line by line, plus short
+/// mini stamp rally courses that pay coin rewards on completion.
+class StampBookScreen extends StatefulWidget {
   const StampBookScreen({super.key, required this.city});
   final CityData city;
 
   @override
+  State<StampBookScreen> createState() => _StampBookScreenState();
+}
+
+class _StampBookScreenState extends State<StampBookScreen> {
+  List<GuideCourse> _courses = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    GuideData.load(widget.city.id).then((g) {
+      if (!mounted) return;
+      setState(() => _courses = g.courses);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final city = widget.city;
     final t = AppLocalizations.of(context);
+    final lang = langOf(context);
     final store = Services.my;
     final all = city.stations.keys.toSet();
-    final done = all.where(store.stamped).length;
     return Scaffold(
       backgroundColor: PixelColors.background,
       appBar: AppBar(
@@ -40,39 +59,211 @@ class StampBookScreen extends StatelessWidget {
       ),
       body: ListenableBuilder(
         listenable: store,
-        builder: (context, _) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-          children: [
-            PixelText(t.stampTotal(done, all.length), size: 16, color: PixelColors.muted),
-            const SizedBox(height: 4),
-            PixelText(t.stampHint, size: 12, color: PixelColors.muted),
-            const SizedBox(height: 12),
-            // The same stamps as a 駅印帳 (it used to be a button of its own in MY).
-            PixelButton(
-              expand: true,
-              color: PixelColors.card,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => EkiInBookScreen(city: city, stamps: store.stamps),
-                ),
-              ),
-              child: Row(
+        builder: (context, _) {
+          final done = all.where(store.stamped).length;
+          final goldCount = all.where(store.stayed).length;
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+            children: [
+              Row(
                 children: [
-                  Icon(Icons.menu_book_rounded, size: 20, color: PixelColors.ink),
-                  const SizedBox(width: 8),
-                  Expanded(child: PixelText(_ekiInOpen.of(langOf(context)), size: 14, maxLines: 1)),
-                  Icon(Icons.chevron_right_rounded, size: 20, color: PixelColors.muted),
+                  Expanded(child: PixelText(t.stampTotal(done, all.length), size: 16, color: PixelColors.muted)),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF4D6),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFE2A61E)),
+                    ),
+                    child: PixelText('★ $goldCount', size: 13, bold: true, color: const Color(0xFFB9861A)),
+                  ),
                 ],
               ),
-            ),
-            for (final line in city.lines) _LineSection(city: city, line: line),
-            if (kDebugMode)
-              for (final line in city.lines)
-                TextButton(
-                  onPressed: () => store.rewardTrip(line.stations, confirmed: true),
-                  child: Text('${t.myTestCoins}: ${line.name.of('ja')}'),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  _StampLegendDot(color: const Color(0xFF3E7B5A), label: t.stampLegendRide),
+                  _StampLegendDot(color: const Color(0xFFC9951E), label: t.stampLegendGold, gold: true),
+                ],
+              ),
+              const SizedBox(height: 6),
+              PixelText(t.stampHint, size: 12, color: PixelColors.muted),
+              const SizedBox(height: 12),
+              // The same stamps as a 駅印帳 (it used to be a button of its own in MY).
+              PixelButton(
+                expand: true,
+                color: PixelColors.card,
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => EkiInBookScreen(city: city, stamps: store.stamps),
+                  ),
                 ),
+                child: Row(
+                  children: [
+                    Icon(Icons.menu_book_rounded, size: 20, color: PixelColors.ink),
+                    const SizedBox(width: 8),
+                    Expanded(child: PixelText(_ekiInOpen.of(lang), size: 14, maxLines: 1)),
+                    Icon(Icons.chevron_right_rounded, size: 20, color: PixelColors.muted),
+                  ],
+                ),
+              ),
+              if (_courses.isNotEmpty) _MiniRallySection(city: city, courses: _courses),
+              for (final line in city.lines) _LineSection(city: city, line: line),
+              if (kDebugMode)
+                for (final line in city.lines)
+                  TextButton(
+                    onPressed: () => store.rewardTrip(line.stations, confirmed: true),
+                    child: Text('${t.myTestCoins}: ${line.name.of('ja')}'),
+                  ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _StampLegendDot extends StatelessWidget {
+  const _StampLegendDot({required this.color, required this.label, this.gold = false});
+  final Color color;
+  final String label;
+  final bool gold;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(gold ? Icons.star_rounded : Icons.approval_rounded, size: 14, color: color),
+      const SizedBox(width: 4),
+      PixelText(label, size: 11, color: PixelColors.muted),
+    ],
+  );
+}
+
+class _MiniRallySection extends StatelessWidget {
+  const _MiniRallySection({required this.city, required this.courses});
+  final CityData city;
+  final List<GuideCourse> courses;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final lang = langOf(context);
+    final store = Services.my;
+    final doneCourses = courses.where((c) => c.finished(store.stamped)).length;
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.tour_rounded, size: 20, color: Color(0xFFB9861A)),
+              const SizedBox(width: 6),
+              Expanded(child: PixelText(t.stampMiniRallyTitle, size: 19)),
+              PixelText('$doneCourses/${courses.length}', size: 16, bold: true, color: const Color(0xFFB9861A)),
+            ],
+          ),
+          const SizedBox(height: 4),
+          PixelText(t.stampMiniRallyHint(MyStore.courseCoins), size: 12, color: PixelColors.muted),
+          const SizedBox(height: 10),
+          for (final c in courses) _CourseRallyCard(city: city, course: c, lang: lang),
+        ],
+      ),
+    );
+  }
+}
+
+class _CourseRallyCard extends StatelessWidget {
+  const _CourseRallyCard({required this.city, required this.course, required this.lang});
+  final CityData city;
+  final GuideCourse course;
+  final String lang;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final store = Services.my;
+    final uniqueStations = {for (final s in course.stops) s.station}.toList();
+    final done = uniqueStations.where(store.stamped).length;
+    final total = uniqueStations.length;
+    final finished = total > 0 && done == total;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: finished ? const Color(0xFFFFF8E2) : PixelColors.card,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: finished ? const Color(0xFFE2A61E) : PixelColors.line),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(child: PixelText(course.name.of(lang), size: 15, maxLines: 1)),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: finished ? const Color(0xFFE8B33A) : PixelColors.background,
+                    borderRadius: BorderRadius.circular(8),
+                    border: finished ? null : Border.all(color: PixelColors.line),
+                  ),
+                  child: PixelText(
+                    finished ? t.courseRewardGot(MyStore.courseCoins) : t.courseRewardCoins(MyStore.courseCoins),
+                    size: 11,
+                    color: finished ? PixelColors.card : const Color(0xFFB7791F),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(4),
+              child: LinearProgressIndicator(
+                value: total == 0 ? 0 : done / total,
+                minHeight: 5,
+                color: const Color(0xFFE2A61E),
+                backgroundColor: PixelColors.line,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 10,
+              runSpacing: 4,
+              children: [
+                for (final id in uniqueStations)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        store.stayed(id)
+                            ? Icons.star_rounded
+                            : store.stamped(id)
+                            ? Icons.approval_rounded
+                            : Icons.radio_button_unchecked_rounded,
+                        size: 15,
+                        color: store.stayed(id)
+                            ? const Color(0xFFC9951E)
+                            : store.stamped(id)
+                            ? const Color(0xFF3E7B5A)
+                            : PixelColors.muted,
+                      ),
+                      const SizedBox(width: 3),
+                      PixelText(
+                        city.station(id).name.of(lang),
+                        size: 12,
+                        color: store.stamped(id) ? PixelColors.ink : PixelColors.muted,
+                      ),
+                    ],
+                  ),
+              ],
+            ),
           ],
         ),
       ),

@@ -15,14 +15,21 @@ class TripReward {
     required this.newStations,
     required this.firstOfDay,
     this.starter = 0,
+    this.courseBonus = 0,
     this.stamped = const [],
     this.completedLines = const [],
+    this.completedCourses = const [],
     this.unlocked = const [],
     this.limited = false,
+    this.confirmed = true,
   });
 
   /// Today's coin limit cut this trip's coins (see MyStore.coinTripsPerDay).
   final bool limited;
+
+  /// False when GPS did not confirm a real ride along the route (practice ride:
+  /// no stamps, no line/course completion).
+  final bool confirmed;
   final int trip;
   final int newStations;
   final int firstOfDay;
@@ -30,16 +37,22 @@ class TripReward {
   /// The newcomer's bonus (CoinRules.starterBonus), on the first few trips.
   final int starter;
 
+  /// Bonus coins earned from completing mini stamp rally courses on this trip.
+  final int courseBonus;
+
   /// Stations stamped for the first time on this trip.
   final List<String> stamped;
 
   /// Lines whose every station is now stamped.
   final List<String> completedLines;
 
+  /// Mini stamp rally course keys (e.g. 'tokyo.asakusa') newly completed.
+  final List<String> completedCourses;
+
   /// Reward items given for those lines.
   final List<String> unlocked;
 
-  int get total => trip + newStations + firstOfDay + starter;
+  int get total => trip + newStations + firstOfDay + starter + courseBonus;
 }
 
 enum BuyResult { ok, notEnoughCoins, alreadyOwned }
@@ -144,6 +157,12 @@ class MyStore extends ChangeNotifier {
 
   /// Stations where the user really stayed 5 minutes (gold stamps).
   final Set<String> _stayed = {};
+
+  /// Mini stamp rally course keys (e.g. 'tokyo.asakusa') already rewarded.
+  final Set<String> _claimedCourses = {};
+
+  /// Course keys completed by the most recent [stampStay] call.
+  List<String> lastStayCompletedCourses = const [];
   String? _lastTripDay;
   PlateText _plate = const PlateText();
   final List<TripLog> _trips = [];
@@ -157,12 +176,14 @@ class MyStore extends ChangeNotifier {
   /// without end: this many trips a day pay coins.
   static const coinTripsPerDay = 10;
 
-  /// A trip the phone's location could not confirm (deep underground, or
-  /// location off - or nobody riding at all) still counts and still stamps
-  /// its stations, but fewer of them pay: this many trips a day, and
-  /// first-visit coins for this many stations a day.
+  /// A trip the phone's location could not confirm (location off, or trying
+  /// the app away from the route) does not stamp stations or complete lines /
+  /// courses, and only pays the base ride coin up to this many times a day.
   static const unconfirmedCoinTripsPerDay = 3;
-  static const unconfirmedNewStationsPerDay = 10;
+  static const unconfirmedNewStationsPerDay = 0;
+
+  /// Bonus coins awarded once for completing a mini stamp rally course.
+  static const courseCoins = 200;
 
   // Today's count for the limits above (Japan date).
   String? _limitDay;
@@ -190,6 +211,10 @@ class MyStore extends ChangeNotifier {
 
   /// Station ids of each line in the city, for line-complete rewards.
   Map<String, List<String>> lines = const {};
+
+  /// Station ids of each mini stamp rally course in the city (keyed by
+  /// '$cityId.$courseId', e.g. 'tokyo.asakusa'), for course-complete rewards.
+  Map<String, List<String>> courses = const {};
 
   /// The city's own station picture per time of day (Tottori: the country
   /// station). The station scenes in the shop are Tokyo's, so outside Tokyo
@@ -269,18 +294,30 @@ class MyStore extends ChangeNotifier {
   static const stayCoins = 30;
 
   /// Stayed 5 minutes at [stationId]: a gold stamp the first time (and the
-  /// usual stamp too if it is new). Returns the coins earned, 0 if it already
-  /// had its gold stamp.
+  /// usual stamp too if it is new, plus any line or mini-course completion
+  /// triggered by it). Returns total coins earned, 0 if it already had its
+  /// gold stamp.
   Future<int> stampStay(String stationId, {DateTime? now}) async {
+    lastStayCompletedCourses = const [];
     if (_stayed.contains(stationId)) return 0;
     final rules = _catalog?.rules ?? const CoinRules();
     final jst = now ?? DateTime.now().toUtc().add(const Duration(hours: 9));
     var coins = stayCoins;
+    final doneLinesBefore = {for (final l in lines.keys) l: lineComplete(l)};
     if (!_visited.containsKey(stationId)) {
       _visited[stationId] = jst.toIso8601String().substring(0, 10);
       coins += rules.firstVisit;
     }
     _stayed.add(stationId);
+    for (final l in lines.keys) {
+      if (!doneLinesBefore[l]! && lineComplete(l)) {
+        final item = rewardFor(l);
+        if (item != null) _owned.add(item.id);
+      }
+    }
+    final completedCourses = _claimCompletedCourses();
+    lastStayCompletedCourses = completedCourses;
+    coins += completedCourses.length * courseCoins;
     _coins += coins;
     await _save();
     return coins;
@@ -296,6 +333,9 @@ class MyStore extends ChangeNotifier {
     _stayed
       ..clear()
       ..addAll(prefs.getStringList('$prefix.stayed') ?? const []);
+    _claimedCourses
+      ..clear()
+      ..addAll(prefs.getStringList('$prefix.claimedCourses') ?? const []);
     _visited.clear();
     for (final id in prefs.getStringList('$prefix.visited') ?? const <String>[]) {
       _visited[id] = '';
@@ -398,11 +438,50 @@ class MyStore extends ChangeNotifier {
   /// The item given for completing [lineId], if any.
   MyItem? rewardFor(String lineId) => _catalog?.items.where((i) => i.unlock == 'line:$lineId').firstOrNull;
 
+  /// How many unique stations of mini rally [courseKey] are stamped.
+  ({int done, int total}) courseProgress(String courseKey) {
+    final ids = (courses[courseKey] ?? const []).toSet();
+    return (done: ids.where(_visited.containsKey).length, total: ids.length);
+  }
+
+  bool courseComplete(String courseKey) {
+    final p = courseProgress(courseKey);
+    return p.total > 0 && p.done == p.total;
+  }
+
+  bool courseClaimed(String courseKey) => _claimedCourses.contains(courseKey);
+
+  /// Total number of mini stamp rally courses completed across all cities.
+  int get completedCourseCount => _claimedCourses.length;
+
+  /// Marks any newly finished courses in [courses] as claimed and returns them.
+  List<String> _claimCompletedCourses() {
+    final newly = <String>[];
+    for (final key in courses.keys) {
+      if (!_claimedCourses.contains(key) && courseComplete(key)) {
+        _claimedCourses.add(key);
+        newly.add(key);
+      }
+    }
+    return newly;
+  }
+
+  /// Retroactively awards coins for any mini courses whose stations were
+  /// already stamped (e.g. after updating or loading a city's courses).
+  Future<List<String>> claimPendingCourses() async {
+    final newly = _claimCompletedCourses();
+    if (newly.isEmpty) return const [];
+    _coins += newly.length * courseCoins;
+    await _save();
+    return newly;
+  }
+
   /// Coins for a finished trip: per trip, first visit to each station, and
   /// a small bonus for the first trip of the day (Japan time). New stations
-  /// are stamped; finishing a line gives its reward item. [confirmed]: the
-  /// phone's location showed the ride really happened; without it the day's
-  /// smaller limits apply (see [unconfirmedCoinTripsPerDay]).
+  /// are stamped and line / mini-course rewards are granted ONLY when
+  /// [confirmed] is true (GPS confirmed a real ride along the route).
+  /// Unconfirmed practice rides award no stamps and at most
+  /// [unconfirmedCoinTripsPerDay] small ride bonuses a day.
   Future<TripReward> rewardTrip(
     List<String> stationIds, {
     DateTime? now,
@@ -412,6 +491,36 @@ class MyStore extends ChangeNotifier {
     final rules = _catalog?.rules ?? const CoinRules();
     final jst = now ?? DateTime.now().toUtc().add(const Duration(hours: 9));
     final day = jst.toIso8601String().substring(0, 10);
+    final clockBack = _seenDay != null && day.compareTo(_seenDay!) < 0;
+    if (!clockBack) {
+      _seenDay = day;
+      if (_limitDay != day) {
+        _limitDay = day;
+        _paidTrips = _paidUnconfirmedTrips = _paidUnconfirmedStations = 0;
+      }
+    }
+    if (!confirmed) {
+      final pays =
+          !clockBack && _paidTrips < coinTripsPerDay && _paidUnconfirmedTrips < unconfirmedCoinTripsPerDay;
+      if (pays) {
+        _paidTrips++;
+        _paidUnconfirmedTrips++;
+      }
+      final starter = pays && _starterUsed < rules.starterTrips ? rules.starterBonus : 0;
+      if (starter > 0) _starterUsed++;
+      final reward = TripReward(
+        starter: starter,
+        trip: pays ? rules.perTrip : 0,
+        newStations: 0,
+        firstOfDay: _lastTripDay == day || !pays ? 0 : rules.firstTripOfDay,
+        limited: !pays,
+        confirmed: false,
+      );
+      if (pays) _lastTripDay = day;
+      _coins += reward.total;
+      await _save();
+      return reward;
+    }
     _trips.add(TripLog(day: day, minute: jst.hour * 60 + jst.minute, stations: stationIds, lines: ridden));
     if (_trips.length > _keepTrips) _trips.removeRange(0, _trips.length - _keepTrips);
     final fresh = [
@@ -428,28 +537,11 @@ class MyStore extends ChangeNotifier {
     ];
     final unlocked = [for (final l in completed) ?rewardFor(l)?.id];
     _owned.addAll(unlocked);
-    final clockBack = _seenDay != null && day.compareTo(_seenDay!) < 0;
-    if (!clockBack) {
-      _seenDay = day;
-      if (_limitDay != day) {
-        _limitDay = day;
-        _paidTrips = _paidUnconfirmedTrips = _paidUnconfirmedStations = 0;
-      }
-    }
-    final pays =
-        !clockBack && _paidTrips < coinTripsPerDay && (confirmed || _paidUnconfirmedTrips < unconfirmedCoinTripsPerDay);
-    final paidStations = !pays
-        ? 0
-        : confirmed
-        ? fresh.length
-        : math.min(fresh.length, unconfirmedNewStationsPerDay - _paidUnconfirmedStations);
-    if (pays) {
-      _paidTrips++;
-      if (!confirmed) {
-        _paidUnconfirmedTrips++;
-        _paidUnconfirmedStations += paidStations;
-      }
-    }
+    final completedCourses = _claimCompletedCourses();
+    final courseBonus = completedCourses.length * courseCoins;
+    final pays = !clockBack && _paidTrips < coinTripsPerDay;
+    final paidStations = pays ? fresh.length : 0;
+    if (pays) _paidTrips++;
     final starter = pays && _starterUsed < rules.starterTrips ? rules.starterBonus : 0;
     if (starter > 0) _starterUsed++;
     final reward = TripReward(
@@ -457,9 +549,12 @@ class MyStore extends ChangeNotifier {
       trip: pays ? rules.perTrip : 0,
       newStations: paidStations * rules.firstVisit,
       firstOfDay: _lastTripDay == day || !pays ? 0 : rules.firstTripOfDay,
-      limited: !pays || paidStations < fresh.length,
+      courseBonus: courseBonus,
+      limited: !pays,
+      confirmed: true,
       stamped: fresh,
       completedLines: completed,
+      completedCourses: completedCourses,
       unlocked: unlocked,
     );
     if (!clockBack) _lastTripDay = day;
@@ -470,6 +565,23 @@ class MyStore extends ChangeNotifier {
 
   /// The equipped departure melody (asset), or null when it is off.
   String? get melody => _catalog?.item(equipped(MySlot.melody)).sound;
+
+  /// Whether [scene] applies in the current city: seasonal scenes (Christmas,
+  /// Sakura, Fireworks…) apply everywhere; station scenes apply in their own
+  /// city (or in Tokyo, where [cityScene] is empty).
+  bool _sceneAppliesHere(MyItem scene) {
+    if (scene.images.isEmpty) return false;
+    if (scene.season != null) return true;
+    if (cityScene.isEmpty) return true;
+    return scene.station?.startsWith('$cityId.') ?? false;
+  }
+
+  /// True when the user explicitly equipped a custom scene that applies in the
+  /// current city (as opposed to the default `scene.standard` / `cityScene`).
+  bool get hasActiveEquippedScene {
+    final s = sceneItem;
+    return s != null && _sceneAppliesHere(s);
+  }
 
   /// The picture settings for the platform header and the MY preview.
   SceneLook get look {
@@ -482,7 +594,7 @@ class MyStore extends ChangeNotifier {
       cat.item(equipped(MySlot.effect)),
     ];
     return SceneLook(
-      images: cityScene.isNotEmpty && !(scene.station?.startsWith('$cityId.') ?? false) ? cityScene : scene.images,
+      images: _sceneAppliesHere(scene) ? scene.images : (cityScene.isNotEmpty ? cityScene : scene.images),
       overlays: [for (final d in deco) ?d.overlay],
       effects: {for (final d in deco) ?d.effect},
       trainColor: cat.item(equipped(MySlot.train)).color,
@@ -505,11 +617,12 @@ class MyStore extends ChangeNotifier {
     return _catalog!.items.where((i) => i.slot == MySlot.scene && i.station == stationId).firstOrNull;
   }
 
-  /// Look for のりば when leaving from [stationId]: that station's own scene
-  /// when the user owns it, otherwise the equipped one. Decorations, train
-  /// and LED colour stay as equipped.
+  /// Look for のりば when leaving from [stationId]: an explicitly equipped
+  /// scene (e.g. Christmas or a chosen station scene) always wins; otherwise
+  /// [stationId]'s own scene is shown when owned, falling back to [look].
   SceneLook lookFor(String? stationId) {
     final base = look;
+    if (hasActiveEquippedScene) return base;
     final scene = sceneForStation(stationId);
     if (scene == null || !owns(scene.id)) return base;
     return SceneLook(
@@ -535,6 +648,7 @@ class MyStore extends ChangeNotifier {
     await prefs.setStringList('$prefix.owned', _owned.toList());
     await prefs.setStringList('$prefix.visited', _visited.keys.toList());
     await prefs.setStringList('$prefix.stayed', _stayed.toList());
+    await prefs.setStringList('$prefix.claimedCourses', _claimedCourses.toList());
     await prefs.setString('$prefix.visitedAt', jsonEncode(_visited));
     if (_lastTripDay != null) await prefs.setString('$prefix.lastTripDay', _lastTripDay!);
     await prefs.setString('$prefix.equipped', jsonEncode({for (final e in _equipped.entries) e.key.name: e.value}));

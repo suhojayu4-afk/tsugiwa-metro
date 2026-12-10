@@ -1399,20 +1399,22 @@ class _Banner extends StatelessWidget {
     final my = Services.my;
     final stationScene = my.sceneForStation(fromId);
     final owned = stationScene != null && my.owns(stationScene.id);
-    final shownScene = owned ? stationScene : my.sceneItem;
+    final useStation = !my.hasActiveEquippedScene && owned;
+    final shownScene = useStation ? stationScene : my.sceneItem;
+    final keepsScene = my.hasActiveEquippedScene || useStation;
     final view = MyStationView(
       aspect: aspect,
       lineColor: trainColor,
       weather: weather?.kind,
       // The line you ride (else the station's first) runs underground here:
-      // the built-in scene becomes the subway platform.
+      // the built-in scene becomes the subway platform, unless the user has
+      // equipped a custom/seasonal scene or owns this station's own scene.
       look: my
           .lookFor(fromId)
           .withUnderground(
             fromId != null &&
                 city.station(fromId!).isUndergroundOn(route?.legs.first.lineId ?? city.station(fromId!).lines.first),
-            // The equipped scene is another station's view: underground it would show sky.
-            overScene: !owned,
+            overScene: !keepsScene,
           ),
       // A new route: the train pulls in. Rain: umbrellas.
       arrivalKey: route == null ? null : '${route!.fromId}>${route!.toId}',
@@ -1427,10 +1429,8 @@ class _Banner extends StatelessWidget {
       sky: sceneSky(weather, crowd: _crowd(), closed: _closed()),
       plate: PlateData.of(
         my,
-        // Another city's own picture is shown (Osaka …): its name, not the equipped Tokyo scene's.
-        fallbackName: my.cityScene.isNotEmpty && !(shownScene?.station?.startsWith('${city.id}.') ?? false)
-            ? city.name.of(lang)
-            : shownScene?.name.of(lang) ?? '',
+        // Another city's default picture is shown (Osaka …): its name, not an inactive Tokyo scene's.
+        fallbackName: my.cityScene.isNotEmpty && !keepsScene ? city.name.of(lang) : shownScene?.name.of(lang) ?? '',
       ),
       led: route == null ? null : destinationLed(city, route!.legs.first),
       onTap: () => onOpenMy?.call(null),

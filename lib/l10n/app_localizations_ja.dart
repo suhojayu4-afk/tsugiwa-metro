@@ -1099,4 +1099,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String nearestFar(String station, String km) {
     return '最寄りの$station駅まで ${km}km';
   }
+
+  @override
+  String get stampUnconfirmedNote =>
+      '位置情報で乗車を確認できなかったため、スタンプはつきませんでした（現地でGPSオンのまま乗るとたまります）';
+
+  @override
+  String get stampLegendRide => '乗車スタンプ（GPS確認）';
+
+  @override
+  String get stampLegendGold => 'ゴールド★（駅に5分滞在）';
+
+  @override
+  String get stampMiniRallyTitle => 'ミニスタンプラリー';
+
+  @override
+  String stampMiniRallyHint(int coins) {
+    return '観光コースの駅をすべて回ると、コースごとに +$coins コイン！';
+  }
+
+  @override
+  String courseRewardCoins(int coins) {
+    return '制覇で +$coinsコイン';
+  }
+
+  @override
+  String courseRewardGot(int coins) {
+    return '制覇！+$coinsコイン';
+  }
+
+  @override
+  String arrivedCourseDone(String course, int coins) {
+    return 'ミニラリー「$course」制覇！+$coinsコイン';
+  }
 }

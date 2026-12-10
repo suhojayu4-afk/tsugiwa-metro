@@ -1125,4 +1125,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String nearestFar(String station, String km) {
     return 'Nearest station $station: $km km';
   }
+
+  @override
+  String get stampUnconfirmedNote =>
+      'GPS couldn\'t confirm this ride, so no stamps were added (ride with GPS on in Japan to collect stamps)';
+
+  @override
+  String get stampLegendRide => 'Ride stamp (GPS)';
+
+  @override
+  String get stampLegendGold => 'Gold ★ (5 min stay)';
+
+  @override
+  String get stampMiniRallyTitle => 'Mini stamp rally';
+
+  @override
+  String stampMiniRallyHint(int coins) {
+    return 'Stamp every stop in a sightseeing course for +$coins coins each!';
+  }
+
+  @override
+  String courseRewardCoins(int coins) {
+    return '+$coins coins';
+  }
+
+  @override
+  String courseRewardGot(int coins) {
+    return 'Done! +$coins';
+  }
+
+  @override
+  String arrivedCourseDone(String course, int coins) {
+    return 'Mini rally \"$course\" complete! +$coins coins';
+  }
 }

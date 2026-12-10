@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sapporo_center",
+    "name": {
+      "ja": "赤れんが・大通・すすきの 定番半日",
+      "ko": "붉은 벽돌·오도리·스스키노 핵심 반나절",
+      "en": "Red Brick, Odori & Susukino"
+    },
+    "time": "3h",
+    "about": {
+      "ja": "赤れんが庁舎から時計台・テレビ塔を歩き、夜はすすきのでラーメンやジンギスカン。",
+      "ko": "옛 도청에서 시계탑·TV타워를 걷고, 밤엔 스스키노에서 라멘과 징기스칸을.",
+      "en": "From the Red Brick Office past the TV Tower to neon-lit Susukino for dinner."
+    },
+    "stops": [
+      {
+        "station": "sapporo.sapporo",
+        "landmark": "red_brick"
+      },
+      {
+        "station": "sapporo.odori",
+        "landmark": "tv_tower"
+      },
+      {
+        "station": "sapporo.susukino",
+        "landmark": "susukino"
+      }
+    ]
+  },
+  {
+    "id": "sapporo_view",
+    "name": {
+      "ja": "大倉山・藻岩山 絶景コース",
+      "ko": "오쿠라야마·모이와산 전망 코스",
+      "en": "Okurayama & Mt. Moiwa Views"
+    },
+    "time": "4h",
+    "about": {
+      "ja": "大倉山ジャンプ台から市電で藻岩山へ。札幌の街と夜景をたっぷり楽しめます。",
+      "ko": "오쿠라야마 점프대에서 노면전차로 모이와산까지. 삿포로 시내와 야경을 한껏 즐겨요.",
+      "en": "From the Okurayama Ski Jump to the Mt. Moiwa ropeway for panoramic views and night lights."
+    },
+    "stops": [
+      {
+        "station": "sapporo.maruyama-koen",
+        "landmark": "okurayama"
+      },
+      {
+        "station": "sapporo.ropeway-iriguchi",
+        "landmark": "moiwa"
+      }
+    ]
+  },
+  {
+    "id": "sapporo_dome",
+    "name": {
+      "ja": "時計台・大通公園・札幌ドーム",
+      "ko": "시계탑·오도리 공원·삿포로 돔",
+      "en": "Clock Tower, Odori & Sapporo Dome"
+    },
+    "time": "4h",
+    "about": {
+      "ja": "札幌のシンボル時計台と大通公園をめぐり、東豊線で札幌ドームへ。",
+      "ko": "삿포로의 상징 시계탑과 오도리 공원을 둘러보고 도호선을 타고 삿포로 돔으로.",
+      "en": "See the Clock Tower and Odori Park, then ride the Toho Line out to Sapporo Dome."
+    },
+    "stops": [
+      {
+        "station": "sapporo.sapporo",
+        "landmark": "clock_tower"
+      },
+      {
+        "station": "sapporo.odori",
+        "landmark": "odori_snow"
+      },
+      {
+        "station": "sapporo.fukuzumi",
+        "landmark": "sapporo_dome"
+      }
+    ]
+  }
+]

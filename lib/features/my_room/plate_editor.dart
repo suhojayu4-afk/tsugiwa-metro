@@ -30,10 +30,8 @@ class _PlateEditorState extends State<PlateEditor> {
     super.dispose();
   }
 
-  PlateText get _draft => PlateText(
-    name: PlateText.cut(_name.text, PlateText.maxName),
-    kana: PlateText.cut(_kana.text, PlateText.maxKana),
-  );
+  PlateText get _draft =>
+      PlateText(name: PlateText.cut(_name.text, PlateText.maxName), kana: PlateText.cut(_kana.text, PlateText.maxKana));
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +52,7 @@ class _PlateEditorState extends State<PlateEditor> {
               const SizedBox(height: 14),
               Container(
                 padding: const EdgeInsets.symmetric(vertical: 18),
-                decoration: BoxDecoration(
-                  color: PixelColors.background,
-                  borderRadius: BorderRadius.circular(14),
-                ),
+                decoration: BoxDecoration(color: PixelColors.background, borderRadius: BorderRadius.circular(14)),
                 child: Column(
                   children: [
                     LedSign(text: name, colors: colors, width: 250),
@@ -94,10 +89,7 @@ class _PlateEditorState extends State<PlateEditor> {
                 child: Container(
                   height: 52,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF2E9447),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  decoration: BoxDecoration(color: const Color(0xFF2E9447), borderRadius: BorderRadius.circular(16)),
                   child: PixelText(t.plateSave, size: 18, color: PixelColors.card),
                 ),
               ),
@@ -112,13 +104,7 @@ class _PlateEditorState extends State<PlateEditor> {
 }
 
 class _Field extends StatelessWidget {
-  const _Field({
-    required this.controller,
-    required this.label,
-    required this.max,
-    required this.onChanged,
-    this.hint,
-  });
+  const _Field({required this.controller, required this.label, required this.max, required this.onChanged, this.hint});
 
   final TextEditingController controller;
   final String label;

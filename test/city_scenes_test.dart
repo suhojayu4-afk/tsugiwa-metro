@@ -89,4 +89,35 @@ void main() {
       expect(store.look.images, pictures(e.key), reason: e.key);
     }
   });
+
+  test(
+    'seasonal scenes (Christmas) and explicitly equipped scenes are never overridden by city/station defaults',
+    () async {
+      // 1. Christmas applies in every city (including Osaka/Tottori where cityScene is set).
+      for (final (city, def, st) in [
+        ('osaka', 'osaka_umeda', 'osaka.osaka'),
+        ('fukuoka', 'fukuoka_nakasu', 'fukuoka.nakasu-kawabata'),
+        ('tokyo', null, 'tokyo.shibuya'),
+      ]) {
+        SharedPreferences.setMockInitialValues({});
+        final store = MyStore(unlimited: true);
+        await store.load(catalog: catalog);
+        store.cityId = city;
+        store.cityScene = def == null ? const {} : pictures(def);
+        await store.buyWithCoins('scene.xmas');
+        await store.equip('scene.xmas');
+        expect(store.hasActiveEquippedScene, isTrue, reason: city);
+        expect(store.look.images, catalog.item('scene.xmas').images, reason: city);
+        expect(store.lookFor(st).images, catalog.item('scene.xmas').images, reason: '$city at $st');
+      }
+
+      // 2. Equipping Tokyo Station while standing at Shibuya (free owned) shows Tokyo Station.
+      SharedPreferences.setMockInitialValues({});
+      final tokyo = MyStore(unlimited: true);
+      await tokyo.load(catalog: catalog);
+      await tokyo.buyWithCoins('scene.tokyo');
+      await tokyo.equip('scene.tokyo');
+      expect(tokyo.lookFor('tokyo.shibuya').images, catalog.item('scene.tokyo').images);
+    },
+  );
 }

@@ -31,7 +31,10 @@ object LiveNotification {
     const val ALERT_ID = 4202
     const val CH_TRIP = "trip_live"
     const val CH_APPROACH = "trip_approach"
-    const val CH_ARRIVE = "trip_arrive"
+    // v2: a new vibration pattern needs a new channel (Android keeps a
+    // channel's settings once created); the old one is deleted.
+    const val CH_ARRIVE = "trip_arrive_v2"
+    private const val CH_ARRIVE_OLD = "trip_arrive"
     const val ACTION_END = "jp.tsugiwa.tsugiwa_metro.END_TRIP"
 
     /** Snapshot sent from Dart (see lib/platform/live_status_bridge.dart). */
@@ -47,6 +50,8 @@ object LiveNotification {
         val segmentColors: List<Int>,
         val currentIndex: Int,
         val etaMillis: Long,
+        /** Status-bar chip: 「14駅」, 「まもなく」, 「到着!」. */
+        val chip: String,
     ) {
         companion object {
             @Suppress("UNCHECKED_CAST")
@@ -62,6 +67,7 @@ object LiveNotification {
                 segmentColors = (m["colors"] as? List<Number>)?.map { it.toInt() } ?: emptyList(),
                 currentIndex = (m["current"] as? Number)?.toInt() ?: 0,
                 etaMillis = (m["eta"] as? Number)?.toLong() ?: 0L,
+                chip = m["chip"] as? String ?: "",
             )
         }
     }
@@ -79,7 +85,8 @@ object LiveNotification {
         }
         val attrs = AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT).build()
-        // Vibration only, no sound: two buzzes one stop before, one on arrival.
+        // Vibration only, no sound: two buzzes one stop before; on arrival one
+        // long and two short, so it is told apart in a pocket (and on a watch).
         val approach = NotificationChannel(
             CH_APPROACH, names["approach"] ?: "Next stop", NotificationManager.IMPORTANCE_HIGH,
         ).apply {
@@ -93,9 +100,10 @@ object LiveNotification {
         ).apply {
             setSound(null, attrs)
             enableVibration(true)
-            vibrationPattern = longArrayOf(0, 500)
+            vibrationPattern = longArrayOf(0, 700, 180, 160, 120, 160)
             lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
+        nm.deleteNotificationChannel(CH_ARRIVE_OLD)
         nm.createNotificationChannels(listOf(trip, approach, arrive))
     }
 
@@ -177,7 +185,9 @@ object LiveNotification {
             // Ask for a Live Update (promoted ongoing). Set through extras so it
             // also compiles against SDKs that predate the builder method.
             b.extras.putBoolean("android.requestPromotedOngoing", true)
-            if (p.shortText.isNotEmpty()) b.setShortCriticalText(p.shortText)
+            // The chip is short (about 7 characters): 「14駅」, then 「まもなく」.
+            val chip = p.chip.ifEmpty { p.shortText }
+            if (chip.isNotEmpty()) b.setShortCriticalText(chip)
         } else {
             b.setLargeIcon(squareTrain(train))
             b.setProgress(1000, permille, false)
@@ -215,15 +225,20 @@ object LiveNotification {
         return style
     }
 
-    /** One-off alert: one stop before (2 buzzes) or arrived (1 buzz). */
-    fun alert(ctx: Context, kind: String, title: String, text: String, lineColor: Int): Notification {
-        val ch = if (kind == "arrived") CH_ARRIVE else CH_APPROACH
+    /**
+     * One-off alert: one stop before (2 buzzes) or arrived (long + 2 short).
+     * Arrived is a big card: the destination as the title, 「に到着しました ·
+     * 降りる準備を」 under it, in the line colour (colourised where allowed).
+     */
+    fun alert(ctx: Context, kind: String, title: String, text: String, lineColor: Int, dest: String = "", more: String = ""): Notification {
+        val arrived = kind == "arrived"
+        val ch = if (arrived) CH_ARRIVE else CH_APPROACH
         val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             Notification.Builder(ctx, ch)
         } else {
             @Suppress("DEPRECATION") Notification.Builder(ctx)
         }
-        return b.setSmallIcon(R.drawable.ic_stat_train)
+        b.setSmallIcon(R.drawable.ic_stat_train)
             .setContentTitle(title)
             .setContentText(text)
             .setLargeIcon(squareTrain(trainBitmap(ctx, lineColor)))
@@ -232,7 +247,15 @@ object LiveNotification {
             .setContentIntent(openApp(ctx))
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setCategory(Notification.CATEGORY_REMINDER)
-            .setTimeoutAfter(if (kind == "arrived") 5 * 60_000L else 3 * 60_000L)
-            .build()
+            .setTimeoutAfter(if (arrived) 5 * 60_000L else 3 * 60_000L)
+        if (arrived && dest.isNotEmpty()) {
+            b.setStyle(
+                Notification.BigTextStyle()
+                    .setBigContentTitle(dest)
+                    .bigText(if (more.isNotEmpty()) "$more\n$text" else text)
+            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) b.setColorized(true)
+        }
+        return b.build()
     }
 }

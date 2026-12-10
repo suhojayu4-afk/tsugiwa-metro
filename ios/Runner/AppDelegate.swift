@@ -139,6 +139,15 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
     case "alert":
       // "Next stop is yours" / "arrived": shown at once, also on the lock screen.
       let kind = args["kind"] as? String ?? "approaching"
+      // With the trip on the lock screen, the alert goes to it: the Dynamic
+      // Island opens by itself (others: the banner lights up), with a sound.
+      if #available(iOS 16.2, *),
+        TripLiveController.shared.alert(
+          kind: kind, title: args["title"] as? String ?? "", text: args["text"] as? String ?? "")
+      {
+        result(nil)
+        return
+      }
       let content = UNMutableNotificationContent()
       content.title = args["title"] as? String ?? ""
       content.body = args["text"] as? String ?? ""
@@ -355,9 +364,14 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
 final class TripLiveController {
   static let shared = TripLiveController()
   private var activity: Activity<TripLiveAttributes>?
+  /// The last state sent, for alerts (which change only a few fields).
+  private var last: [String: Any] = [:]
+  private var arrived = false
 
   func start(_ a: [String: Any]) {
     guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+    last = a
+    arrived = false
     // A trip left over (the app was stopped mid-way) goes first.
     for old in Activity<TripLiveAttributes>.activities {
       Task { await old.end(nil, dismissalPolicy: .immediate) }
@@ -372,16 +386,46 @@ final class TripLiveController {
       start(a)
       return
     }
+    last = a
     let content = ActivityContent(state: TripLiveAttributes.ContentState(a), staleDate: nil)
     Task { await activity.update(content) }
   }
 
-  /// Arrived ([a] = the last state): it stays a few minutes; stopped: gone at once.
+  /// "approaching" (one stop before the end, or a change) and "arrived" as an
+  /// alert update: the island expands with a sound. Arrived turns the views
+  /// into the big arrival card. False when no activity is showing.
+  func alert(kind: String, title: String, text: String) -> Bool {
+    guard let activity else { return false }
+    var a = last
+    if kind == "arrived" {
+      a["phase"] = "arrived"
+      a["soon"] = false
+      a["stopsLeft"] = 0
+      a["progress"] = 1.0
+      a["segFrac"] = 0.0
+      arrived = true
+      last = a
+    } else {
+      a["soon"] = true
+    }
+    let content = ActivityContent(state: TripLiveAttributes.ContentState(a), staleDate: nil)
+    let alert = AlertConfiguration(
+      title: LocalizedStringResource(stringLiteral: title),
+      body: LocalizedStringResource(stringLiteral: text),
+      sound: .default
+    )
+    Task { await activity.update(content, alertConfiguration: alert) }
+    return true
+  }
+
+  /// Arrived ([a] = the last state, or the arrival card an alert made): it
+  /// stays a few minutes; stopped: gone at once.
   func end(_ a: [String: Any]?) {
     guard let activity else { return }
     self.activity = nil
-    let content = a.map { ActivityContent(state: TripLiveAttributes.ContentState($0), staleDate: nil) }
-    let policy: ActivityUIDismissalPolicy = a == nil ? .immediate : .after(Date().addingTimeInterval(5 * 60))
+    let closing = a ?? (arrived ? last : nil)
+    let content = closing.map { ActivityContent(state: TripLiveAttributes.ContentState($0), staleDate: nil) }
+    let policy: ActivityUIDismissalPolicy = closing == nil ? .immediate : .after(Date().addingTimeInterval(5 * 60))
     Task { await activity.end(content, dismissalPolicy: policy) }
   }
 }

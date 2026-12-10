@@ -70,10 +70,11 @@ class TripController extends ChangeNotifier {
   /// When tracking started (the plan's second 0).
   DateTime? _startedAt;
 
-  // What the phone's location showed of this ride, for the coins: where it
-  // was first seen, how far from there it got, and whether it came near
-  // the last station.
-  GpsFix? _firstFix;
+  // What the phone's location showed of this ride, for stamps and coins:
+  // only fixes near the planned route count, so walking at home in another
+  // city never confirms a simulated ride.
+  bool _seenAnyFix = false;
+  GpsFix? _firstRouteFix;
   double _movedM = 0;
   bool _nearEnd = false;
 
@@ -81,9 +82,17 @@ class TripController extends ChangeNotifier {
   // follows it on screen, but it is never a confirmed ride.
   bool _mocked = false;
 
-  /// The location showed a real ride: the phone moved a good way, or was
-  /// seen at the station where the trip ends (not just where it began).
+  /// The location showed a real ride along this route: the phone moved a good
+  /// way near the route, or was seen at the destination after another stop.
   bool get rideConfirmed => !_mocked && (_movedM >= 600 || (_nearEnd && _movedM >= 200));
+
+  bool _isNearRoute(GpsFix fix) {
+    for (final stop in plan.stops) {
+      final s = city.station(stop.stationId);
+      if (distanceMeters(fix.lat, fix.lng, s.lat, s.lng) <= 600) return true;
+    }
+    return false;
+  }
 
   /// Coins earned by this trip, once arrived.
   TripReward? reward;
@@ -112,11 +121,15 @@ class TripController extends ChangeNotifier {
     return distanceMeters(f.lat, f.lng, s.lat, s.lng);
   }
 
+  /// Farther than this from the first station nobody walks there: only the
+  /// distance is shown then, without walking minutes.
+  static const walkableM = 3000.0;
+
   /// Walking minutes to the first station (streets wind: a little more than
-  /// the straight line, at 80 m a minute).
+  /// the straight line, at 80 m a minute). Null beyond [walkableM].
   int? get walkMin {
     final d = toStationM;
-    return d == null ? null : (d * 1.3 / 80).ceil();
+    return d == null || d > walkableM ? null : (d * 1.3 / 80).ceil();
   }
 
   /// When the first train leaves the first station (phone time).
@@ -160,7 +173,6 @@ class TripController extends ChangeNotifier {
   void start() {
     _lastTick = _startedAt = _clock();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
-    _bridge.start(_liveStatus());
     // 終了 on the lock-screen notification ends the trip in the app too.
     _endSub = _bridge.endRequests.listen((_) {
       cancel();
@@ -170,9 +182,14 @@ class TripController extends ChangeNotifier {
     _startGps();
   }
 
+  /// Location first, the lock-screen notification after its answer: a phone
+  /// shows one permission question at a time, and one asked meanwhile is
+  /// dropped (the first trip then ran without GPS).
   Future<void> _startGps() async {
     _gpsPermissionGiven = await _location.ensurePermission();
-    if (!_gpsPermissionGiven || _timer == null) return;
+    if (_timer == null) return;
+    _bridge.start(_liveStatus());
+    if (!_gpsPermissionGiven) return;
     notifyListeners();
     _watch(_powerNow);
   }
@@ -237,11 +254,14 @@ class TripController extends ChangeNotifier {
       final toOrigin = distanceMeters(fix.lat, fix.lng, origin.lat, origin.lng);
       final onRoute = gpsElapsed(plan, city, fix, _elapsedSec);
       final pastFirst = plan.stops.length > 1 && onRoute != null && onRoute >= plan.stops[1].arriveSec;
-      if (_firstFix == null && toOrigin > 300 && !pastFirst) _approaching = true;
+      if (!_seenAnyFix && toOrigin > 300 && !pastFirst) _approaching = true;
+      _seenAnyFix = true;
       if (_approaching && (toOrigin <= 250 || pastFirst)) _approaching = false;
-      final first = _firstFix ??= fix;
-      final moved = distanceMeters(first.lat, first.lng, fix.lat, fix.lng);
-      if (moved > _movedM) _movedM = moved;
+      if (onRoute != null || _isNearRoute(fix)) {
+        final first = _firstRouteFix ??= fix;
+        final moved = distanceMeters(first.lat, first.lng, fix.lat, fix.lng);
+        if (moved > _movedM) _movedM = moved;
+      }
       final end = city.station(plan.stops.last.stationId);
       if (distanceMeters(fix.lat, fix.lng, end.lat, end.lng) <= 500) _nearEnd = true;
     }
@@ -338,14 +358,17 @@ class TripController extends ChangeNotifier {
       ridden: {for (final s in plan.stops) s.lineId}.toList(),
       confirmed: rideConfirmed,
     );
-    // A picture postcard from where the user got off (旅のアルバム).
-    await PostcardBook.instance.add(
-      my: store,
-      station: plan.stops.last.stationId,
-      from: plan.stops.first.stationId,
-      line: plan.stops.last.lineId,
-      weather: Services.weatherNow.value?.kind,
-    );
+    // A picture postcard from where the user got off (旅のアルバム), only for
+    // GPS-confirmed rides so home previews do not fill the travel album.
+    if (rideConfirmed) {
+      await PostcardBook.instance.add(
+        my: store,
+        station: plan.stops.last.stationId,
+        from: plan.stops.first.stationId,
+        line: plan.stops.last.lineId,
+        weather: Services.weatherNow.value?.kind,
+      );
+    }
     notifyListeners();
   }
 

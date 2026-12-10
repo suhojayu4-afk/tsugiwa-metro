@@ -38,6 +38,39 @@ void main() {
     expect(p['short'], 'あと3駅');
   });
 
+  test('the train between stops: fraction, minutes, chip, まもなく, 到着!', () {
+    LiveStatus at(double progress, {int left = 2, String lang = 'ja'}) => LiveStatus(
+      currentStation: '秋葉原',
+      nextStation: '御徒町',
+      destination: '上野',
+      remainingStops: left,
+      eta: DateTime(2026, 11, 17, 17, 44),
+      progress: progress,
+      lineColor: const Color(0xFF80C241),
+      atStation: false,
+      lang: lang,
+      currentIndex: 1,
+      stopFractions: const [0, 0.3, 0.6, 1],
+    );
+    final now = DateTime(2026, 11, 17, 17, 33); // 11 min to the end
+    final mid = MethodChannelLiveStatusBridge.payload(at(0.45), now: now);
+    expect(mid['segFrac'], closeTo(0.5, 1e-9));
+    expect(mid['minText'], '3分'); // 0.15 of the 0.55 left = 180 s
+    expect(mid['soon'], false);
+    expect(mid['chip'], '2駅');
+    expect(mid['cur'], '秋葉原');
+
+    final soon = MethodChannelLiveStatusBridge.payload(at(0.59), now: now);
+    expect(soon['soon'], true);
+    expect(soon['chip'], 'まもなく');
+    expect(MethodChannelLiveStatusBridge.payload(at(0.59, lang: 'ko'), now: now)['chip'], '곧 도착!');
+
+    final done = MethodChannelLiveStatusBridge.payload(at(1, left: 0, lang: 'ko'), now: now);
+    expect(done['chip'], '도착!');
+    expect(done['soon'], false);
+    expect(done['lArrivedLine'], '에 도착했어요');
+  });
+
   test('Korean and English texts', () {
     expect(MethodChannelLiveStatusBridge.payload(status(2, lang: 'ko'))['title'], '2역 뒤 上野');
     expect(MethodChannelLiveStatusBridge.payload(status(1, lang: 'en'))['title'], 'Next: 上野');

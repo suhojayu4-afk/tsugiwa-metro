@@ -309,5 +309,13 @@
   "fareIcYes": "ICOCA OK",
   "fareIcNo": "No IC cards: buy a ticket",
   "fareIcPartly": "IC cards may not work all the way",
-  "nearestFar": "Nearest station {station}: {km} km"
+  "nearestFar": "Nearest station {station}: {km} km",
+  "stampUnconfirmedNote": "GPS couldn't confirm this ride, so no stamps were added (ride with GPS on in Japan to collect stamps)",
+  "stampLegendRide": "Ride stamp (GPS)",
+  "stampLegendGold": "Gold ★ (5 min stay)",
+  "stampMiniRallyTitle": "Mini stamp rally",
+  "stampMiniRallyHint": "Stamp every stop in a sightseeing course for +{coins} coins each!",
+  "courseRewardCoins": "+{coins} coins",
+  "courseRewardGot": "Done! +{coins}",
+  "arrivedCourseDone": "Mini rally \"{course}\" complete! +{coins} coins"
 }

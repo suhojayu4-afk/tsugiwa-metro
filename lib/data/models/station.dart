@@ -26,8 +26,7 @@ class Station {
       lines: List<String>.from(json['lines'] as List),
       undergroundLines: Set<String>.from(json['underground'] as List? ?? const []),
       transfers: [
-        for (final t in json['transfers'] as List? ?? const [])
-          StationTransfer.fromJson(t as Map<String, dynamic>),
+        for (final t in json['transfers'] as List? ?? const []) StationTransfer.fromJson(t as Map<String, dynamic>),
       ],
       mapX: (map?['x'] as num?)?.toDouble(),
       mapY: (map?['y'] as num?)?.toDouble(),

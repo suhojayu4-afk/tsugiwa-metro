@@ -7,12 +7,7 @@ import '../../data/models/station.dart';
 /// Station name: Japanese original, plus reading / translation underneath.
 /// ja → 渋谷 / しぶや, ko → 渋谷 / 시부야, en → 渋谷 / Shibuya.
 class StationName extends StatelessWidget {
-  const StationName({
-    super.key,
-    required this.station,
-    this.size = 24,
-    this.align = CrossAxisAlignment.start,
-  });
+  const StationName({super.key, required this.station, this.size = 24, this.align = CrossAxisAlignment.start});
 
   final Station station;
   final double size;

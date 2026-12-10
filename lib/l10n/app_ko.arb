@@ -309,5 +309,13 @@
   "fareIcYes": "ICOCA 사용 가능",
   "fareIcNo": "IC카드 불가 · 승차권을 구매해 주세요",
   "fareIcPartly": "일부 구간은 IC카드를 못 쓸 수 있어요",
-  "nearestFar": "가장 가까운 {station}역까지 {km}km"
+  "nearestFar": "가장 가까운 {station}역까지 {km}km",
+  "stampUnconfirmedNote": "GPS로 실제 이동이 확인되지 않아 스탬프는 찍히지 않았어요 (현지에서 GPS를 켜고 타면 스탬프가 모여요)",
+  "stampLegendRide": "탑승 스탬프 (GPS 인증)",
+  "stampLegendGold": "골드★ (현지 5분 체류)",
+  "stampMiniRallyTitle": "미니 스탬프 랠리",
+  "stampMiniRallyHint": "관광 코스의 역을 모두 모으면 코스마다 +{coins} 코인!",
+  "courseRewardCoins": "완주 시 +{coins}코인",
+  "courseRewardGot": "완주! +{coins}코인",
+  "arrivedCourseDone": "미니 랠리 「{course}」 완주! +{coins}코인"
 }

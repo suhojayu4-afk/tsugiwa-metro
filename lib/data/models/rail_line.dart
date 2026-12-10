@@ -32,9 +32,7 @@ class RailLine {
       group: json['group'] as String? ?? 'other',
     );
     if (line.runSec.length != line.segmentCount) {
-      throw FormatException(
-        '${line.id}: runSec has ${line.runSec.length} values, expected ${line.segmentCount}',
-      );
+      throw FormatException('${line.id}: runSec has ${line.runSec.length} values, expected ${line.segmentCount}');
     }
     return line;
   }
