@@ -6,6 +6,7 @@ import 'data/city_repository.dart';
 import 'data/models/city.dart';
 import 'core/services.dart';
 import 'data/route_store.dart';
+import 'features/launch/launch_scene.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/settings/app_city.dart';
 import 'features/settings/app_language.dart';
@@ -166,14 +167,20 @@ class _CityLoaderState extends State<_CityLoader> {
     return FutureBuilder<CityData>(
       future: _city,
       builder: (context, snap) {
+        final Widget shown;
         if (snap.hasError) {
-          return Scaffold(body: Center(child: PixelText('${snap.error}')));
+          shown = Scaffold(body: Center(child: PixelText('${snap.error}')));
+        } else if (!snap.hasData || snap.data!.id != _id) {
+          // The つぎは scene for as long as the city takes to read.
+          shown = Semantics(
+            label: AppLocalizations.of(context).loading,
+            child: const LaunchScene(key: ValueKey('launch')),
+          );
+        } else {
+          // A new city starts the tabs afresh.
+          shown = MainShell(key: ValueKey(_id), city: snap.data!);
         }
-        if (!snap.hasData || snap.data!.id != _id) {
-          return Scaffold(body: Center(child: PixelText(AppLocalizations.of(context).loading)));
-        }
-        // A new city starts the tabs afresh.
-        return MainShell(key: ValueKey(_id), city: snap.data!);
+        return AnimatedSwitcher(duration: const Duration(milliseconds: 380), child: shown);
       },
     );
   }

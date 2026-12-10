@@ -58,6 +58,8 @@ flutter:
     - assets/art/anim/
     - assets/art/weather/
     - assets/art/widget/
+    - assets/art/slot/
+    - assets/art/launch/
     - assets/art/crowd/
     - assets/art/people/
     - assets/art/stickers/

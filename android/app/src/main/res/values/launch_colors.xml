@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Top of the launch scene's dusk sky (assets/art/launch/launch_bg.png). -->
+    <color name="launch_sky">#664880</color>
+</resources>

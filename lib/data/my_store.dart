@@ -73,7 +73,7 @@ class TripReward {
   int get total => trip + newStations + firstOfDay + starter + courseBonus + seasonCoins + regularCoins;
 }
 
-enum BuyResult { ok, notEnoughCoins, alreadyOwned, notForCoins }
+enum BuyResult { ok, notEnoughCoins, alreadyOwned }
 
 /// One finished trip, for the monthly ride report on the share card.
 @immutable
@@ -491,8 +491,6 @@ class MyStore extends ChangeNotifier {
   Future<BuyResult> buyWithCoins(String id) async {
     final item = _catalog!.item(id);
     if (owns(id)) return BuyResult.alreadyOwned;
-    // Graded items: money or the 駅スロット, never coins.
-    if (item.tier != null) return BuyResult.notForCoins;
     if (item.unlock != null || coins < item.price) return BuyResult.notEnoughCoins;
     if (!unlimited) _coins -= item.price;
     _owned.add(id);

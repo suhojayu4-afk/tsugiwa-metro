@@ -690,13 +690,6 @@ class _ItemCard extends StatelessWidget {
                     Icon(Icons.lock_rounded, size: 14, color: PixelColors.muted),
                     const SizedBox(width: 2),
                     PixelText(t.myLocked, size: 12, color: PixelColors.muted),
-                  ] else if (item.tier != null) ...[
-                    // Graded: money or the 駅スロット, not coins.
-                    const Icon(Icons.casino_rounded, size: 15, color: Color(0xFFE2A61E)),
-                    if (item.priceYen != null && Services.purchases.available) ...[
-                      const SizedBox(width: 4),
-                      PixelText('¥${item.priceYen}', size: 14, bold: true),
-                    ],
                   ] else ...[
                     const CoinIcon(),
                     const SizedBox(width: 4),
@@ -894,8 +887,8 @@ class _BuySheet extends StatelessWidget {
                   ],
                 ),
               ),
-            // Graded items: money, or won in the 駅スロット with points.
-            if (item.tier != null && item.unlock == null) ...[
+            // Graded items can also be won in the 駅スロット.
+            if (item.tier != null && item.unlock == null && !store.owns(item.id)) ...[
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),
@@ -907,17 +900,16 @@ class _BuySheet extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
-              _BigButton(
-                color: _green,
-                onTap: () {
+              TextButton(
+                onPressed: () {
                   Navigator.pop(context);
                   openStationSlot(context);
                 },
-                child: PixelText(slotOpenLabel.of(lang), size: 18, color: PixelColors.card),
+                child: Text(slotOpenLabel.of(lang), style: const TextStyle(color: _green, fontWeight: FontWeight.w700)),
               ),
+              const SizedBox(height: 4),
             ],
-            if (item.price > 0 && item.unlock == null && item.tier == null)
+            if (item.price > 0 && item.unlock == null)
               _BigButton(
                 color: missing > 0 ? PixelColors.soft : _green,
                 onTap: missing > 0
@@ -947,7 +939,7 @@ class _BuySheet extends StatelessWidget {
                 child: PixelText(t.myBuyYen(item.priceYen!), size: 18, color: PixelColors.card),
               ),
             ],
-            if (missing > 0 && item.tier == null) ...[
+            if (missing > 0) ...[
               const SizedBox(height: 10),
               TextButton(
                 onPressed: () {

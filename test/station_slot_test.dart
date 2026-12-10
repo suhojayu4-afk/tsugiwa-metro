@@ -23,11 +23,13 @@ void main() {
     expect(catalog.packs, isEmpty);
   });
 
-  test('graded items: money or the slot, never coins', () async {
+  test('graded items: saved coins or money (the slot is the random way)', () async {
     final s = MyStore();
     await s.load(catalog: catalog);
     await s.addCoins(20000);
-    expect(await s.buyWithCoins('scene.tokyo'), BuyResult.notForCoins);
+    expect(StationSlot.cost, 100);
+    expect(await s.buyWithCoins('scene.tokyo'), BuyResult.ok);
+    expect(s.coins, 20000 - catalog.item('scene.tokyo').price);
     expect(await s.buyWithCoins('roof.lanterns'), BuyResult.ok);
     for (final i in catalog.items.where((i) => i.tier != null && i.unlock == null)) {
       expect(i.priceYen, isNotNull, reason: '${i.id} must be sold for money');

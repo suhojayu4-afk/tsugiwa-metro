@@ -178,8 +178,8 @@ void main() {
   test('buying, equipping and the look survive a restart', () async {
     final a = MyStore();
     await a.load(catalog: catalog);
-    // Graded scenes are bought with money (or won in the slot), not coins.
-    expect(await a.buyWithCoins('scene.tokyo'), BuyResult.notForCoins);
+    // Graded scenes cost thousands of coins (or money, or luck in the slot).
+    expect(await a.buyWithCoins('scene.tokyo'), BuyResult.notEnoughCoins);
     await a.grant('scene.tokyo');
     await a.equip('scene.tokyo');
     await a.addCoins(200);

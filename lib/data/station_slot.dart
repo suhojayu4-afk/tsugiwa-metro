@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'my_catalog.dart';
 
-/// 駅スロット: the free way to the graded items (ベーシック … レア).
+/// 駅スロット: pay coins, win something at random.
 ///
-/// Graded items are bought with money or won here; coins (points) are only
-/// earned by riding and cannot be bought, so the slot never takes money.
+/// Items are bought outright, with money or with saved coins; the slot is the
+/// random way: coins (earned by riding, never sold) go in, goods come out.
 /// Rules, all shown in the app:
 ///  - one spin costs [cost] points;
 ///  - the chances below, per spin;
@@ -13,7 +13,7 @@ import 'my_catalog.dart';
 ///    to a small item, then to points);
 ///  - [pity] spins without a graded item make the next one a graded item.
 class StationSlot {
-  static const cost = 200;
+  static const cost = 100;
   static const pity = 15;
 
   /// Chances in percent (sum 100).

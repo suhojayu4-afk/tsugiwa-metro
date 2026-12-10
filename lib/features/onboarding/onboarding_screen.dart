@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/localized_text.dart';
 import '../../core/pixel/pixel_ui.dart';
 import '../../l10n/app_localizations.dart';
+import '../launch/launch_scene.dart';
 import 'onboarding_art.dart';
 
 /// "Seen the first-run tour" flag, kept on the phone.
@@ -55,7 +56,7 @@ class _OnboardingGateState extends State<OnboardingGate> {
   @override
   Widget build(BuildContext context) {
     final Widget shown = switch (_seen) {
-      null => ColoredBox(key: ValueKey('wait'), color: PixelColors.background),
+      null => const LaunchScene(key: ValueKey('wait')),
       false => OnboardingScreen(key: const ValueKey('tour'), onDone: _done),
       true => KeyedSubtree(key: const ValueKey('app'), child: widget.child),
     };
