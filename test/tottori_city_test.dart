@@ -19,7 +19,6 @@ CityData loadTottori() => CityData.fromJson(
   timetables: _read('timetables.json') as Map<String, dynamic>,
   walks: _read('walks.json') as List<dynamic>,
   throughs: _read('through.json') as List<dynamic>,
-  trains: _read('trains.json') as Map<String, dynamic>,
 );
 
 void main() {
@@ -44,11 +43,12 @@ void main() {
     _read('tips.json') as Map<String, dynamic>,
   );
 
-  test('the city is listed and every line has a timetable', () {
+  test('the city is listed without bundled timetables', () {
     final index = jsonDecode(File('assets/cities/index.json').readAsStringSync()) as Map<String, dynamic>;
     expect((index['cities'] as List).any((c) => c['id'] == 'tottori' && c['status'] == 'available'), isTrue);
+    expect(File('assets/cities/tottori/trains.json').existsSync(), isFalse);
+    expect(city.timetables, isEmpty);
     for (final l in city.lines) {
-      expect(city.timetables[l.id], isNotNull, reason: l.id);
       expect(l.stations.length, greaterThan(1), reason: l.id);
     }
   });

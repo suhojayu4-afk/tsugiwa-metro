@@ -72,6 +72,7 @@ class CityData {
   }
 
   final String id;
+  bool get externalTimetable => id == 'tottori';
   final LocalizedText name;
   final WeatherArea? weather;
   final List<RailLine> lines;
@@ -112,6 +113,7 @@ class CityData {
 
   /// Average wait for the next train on [lineId] at [time], in seconds.
   int averageWaitSec(String lineId, DateTime time) {
+    if (externalTimetable) return 0; // Transfer walks only. No assumed frequency.
     final tt = timetables[lineId];
     final headway = tt?.headwayMinAt(time) ?? 5;
     return headway * 60 ~/ 2;

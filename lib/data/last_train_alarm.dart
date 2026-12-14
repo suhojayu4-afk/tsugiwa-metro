@@ -207,7 +207,9 @@ class LastTrainAlarm extends ChangeNotifier {
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     final v = prefs.getStringList(_key);
-    if (v != null && v.length == 2) {
+    if (v != null && v.firstOrNull?.startsWith('tottori.') == true) {
+      await turnOff();
+    } else if (v != null && v.length == 2) {
       _fromId = v[0];
       _toId = v[1];
     }
@@ -260,7 +262,9 @@ class LastTrainAlarm extends ChangeNotifier {
   Future<void> loadFirst() async {
     final prefs = await SharedPreferences.getInstance();
     final v = prefs.getStringList(_firstKey);
-    if (v != null && v.length == 3) {
+    if (v != null && v.firstOrNull?.startsWith('tottori.') == true) {
+      await turnOffFirst();
+    } else if (v != null && v.length == 3) {
       _firstFrom = v[0];
       _firstTo = v[1];
       _firstAt = int.tryParse(v[2]) ?? 0;

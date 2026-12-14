@@ -254,17 +254,6 @@
   "k": "fun",
   "h": [
    23,
-   1
-  ],
-  "ja": "そろそろ終電の時間です。行き先をもう一度確認",
-  "ko": "슬슬 막차 시간이에요. 행선지를 다시 한번 확인하세요",
-  "en": "Last trains are near. Double-check where yours is going"
- },
- {
-  "c": "greet",
-  "k": "fun",
-  "h": [
-   23,
    4
   ],
   "ja": "夜おそくまでおつかれさまです。気をつけて帰ってね",
@@ -281,28 +270,6 @@
   "ja": "終電近くは 途中の駅どまりの電車に注意",
   "ko": "막차 무렵에는 중간 역까지만 가는 열차에 주의하세요",
   "en": "Near last-train time, watch for trains that stop short"
- },
- {
-  "c": "greet",
-  "k": "fun",
-  "h": [
-   1,
-   4
-  ],
-  "ja": "電車が終わった時間です。始発までゆっくり休んで",
-  "ko": "열차 운행이 끝난 시간이에요. 첫차까지 푹 쉬세요",
-  "en": "Trains have stopped for the night. Rest up until the first one"
- },
- {
-  "c": "greet",
-  "k": "fun",
-  "h": [
-   1,
-   4
-  ],
-  "ja": "深夜ですね。始発は だいたい朝5時ごろからです",
-  "ko": "한밤중이네요. 첫차는 대체로 아침 5시쯤부터예요",
-  "en": "It's the middle of the night. First trains run from around 5 am"
  },
  {
   "c": "manners",
@@ -527,13 +494,6 @@
   "ja": "終電の時刻は 路線や行き先でちがいます。早めに確認",
   "ko": "막차 시각은 노선과 행선지에 따라 달라요. 미리 확인하세요",
   "en": "Last-train times differ by line and destination. Check early"
- },
- {
-  "c": "howto",
-  "k": "help",
-  "ja": "始発は だいたい朝5時ごろから動きます",
-  "ko": "첫차는 대체로 아침 5시쯤부터 다녀요",
-  "en": "First trains start running at around 5 in the morning"
  },
  {
   "c": "howto",
@@ -1189,22 +1149,6 @@
   "ja": "ステッカーで お気に入りの駅を路線図にマークできます",
   "ko": "스티커로 좋아하는 역을 노선도에 표시할 수 있어요",
   "en": "Mark your favourite stations on the map with stickers"
- },
- {
-  "c": "app",
-  "k": "fun",
-  "need": "route",
-  "ja": "ベルのボタンで「終電アラーム」をセットできます",
-  "ko": "종 버튼으로 「막차 알림」을 설정할 수 있어요",
-  "en": "Tap the bell to set a last-train alert"
- },
- {
-  "c": "app",
-  "k": "fun",
-  "need": "route",
-  "ja": "朝が早い日は「始発アラーム」が便利です",
-  "ko": "아침 일찍 나서는 날에는 「첫차 알림」이 편해요",
-  "en": "Early start? The first-train alert has you covered"
  },
  {
   "c": "app",

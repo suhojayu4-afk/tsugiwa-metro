@@ -30,6 +30,7 @@ import '../trip/trip_plan.dart';
 import '../trip/trip_screen.dart';
 import 'context_card.dart';
 import 'departure_board.dart';
+import 'jr_west_link.dart';
 import '../guide/guide_card.dart';
 import '../guide/guide_data.dart';
 import '../guide/guide_tips.dart';
@@ -307,7 +308,11 @@ class PlatformScreenState extends State<PlatformScreen> {
       'wet': w != null && (w.wetLater || w.kind == WeatherKind.rain || w.kind == WeatherKind.snow),
       'route': '',
     };
-    final ok = saved != null && city.stations.containsKey(saved.fromId) && city.stations.containsKey(saved.toId);
+    final ok =
+        !city.externalTimetable &&
+        saved != null &&
+        city.stations.containsKey(saved.fromId) &&
+        city.stations.containsKey(saved.toId);
     final route = ok ? RouteFinder(city).find(saved.fromId, saved.toId) : null;
     if (route != null) {
       final leg = route.legs.first;
@@ -736,7 +741,10 @@ class PlatformScreenState extends State<PlatformScreen> {
                 // 発車標: the next trains from the start station (shown in
                 // full when the panel is pulled down).
                 const SizedBox(height: 12),
-                DepartureBoard(city: widget.city, stationId: _fromId),
+                if (widget.city.externalTimetable)
+                  const JrWestLink()
+                else
+                  DepartureBoard(city: widget.city, stationId: _fromId),
               ],
             ),
             DraggableScrollableSheet(

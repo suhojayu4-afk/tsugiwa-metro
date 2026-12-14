@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../platform/jr_west_link.dart';
 import '../../core/japan_time.dart';
 import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
@@ -466,7 +467,9 @@ class _ToStationCard extends StatelessWidget {
     );
 
     final Widget when;
-    if (!timed) {
+    if (city.externalTimetable) {
+      when = const JrWestLink();
+    } else if (!timed) {
       when = PixelText(t.trainsEvery(city.timetables[line.id]?.headwayMinAt(japanNow()) ?? 5), size: 18);
     } else if (left < 0) {
       when = PixelText(t.toStationMissed, size: 15, color: PixelColors.danger);

@@ -37,6 +37,7 @@ class Departure {
 /// from the timetables exactly as the route map's running trains are (same
 /// spacing, run times, stops and first / last trains).
 List<Departure> nextDepartures(CityData city, String stationId, DateTime now, {int count = 4, int perWay = 2}) {
+  if (city.externalTimetable) return const [];
   final jst = now.toUtc().add(const Duration(hours: 9));
   final sec = (LineTimetable.serviceMinute(jst) - 240) * 60 + jst.second;
   final out = <Departure>[];

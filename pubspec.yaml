@@ -1,7 +1,7 @@
 name: tsugiwa_metro
 description: "Tsugiwa Metro - Japan train trip companion"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.14.0
@@ -23,6 +23,7 @@ dependencies:
   in_app_purchase: ^3.3.2
   pointycastle: ^4.0.0
   in_app_purchase_android: ^0.5.5
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

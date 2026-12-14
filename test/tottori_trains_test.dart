@@ -1,4 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tsugiwa_metro/data/models/city.dart';
+import 'package:tsugiwa_metro/data/models/train_run.dart';
 import 'package:tsugiwa_metro/data/last_train_alarm.dart';
 import 'package:tsugiwa_metro/data/realtime/jrwest_live.dart';
 import 'package:tsugiwa_metro/features/trip/train_sheet.dart';
@@ -9,14 +12,64 @@ import 'package:tsugiwa_metro/features/trip/trip_plan.dart';
 
 import 'tottori_city_test.dart' show loadTottori;
 
+// Generated intervals exercise timetable routing without shipping operator data.
+CityData _syntheticCity(CityData base) {
+  LineTrains service(List<String> ids) {
+    final runs = [
+      for (var start = 360; start < 1320; start += 30)
+        TrainRun(
+          no: 'test$start',
+          kind: 'test',
+          name: '',
+          to: ids.last == 'tottori.sakaiminato' ? '境港' : ids.last,
+          stops: [for (final (i, id) in ids.indexed) TrainStop(id, start + i * 3, start + i * 3 + 1)],
+        ),
+    ];
+    return LineTrains(weekday: runs, holiday: runs);
+  }
+
+  return CityData(
+    id: 'fixture',
+    name: base.name,
+    lines: base.lines,
+    stations: base.stations,
+    timetables: const {},
+    trains: {for (final l in base.lines) l.id: service(l.stations)},
+  );
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final city = loadTottori();
+  final base = loadTottori();
+  final city = _syntheticCity(base);
+  test('Tottori keeps routes but never fabricates departures or alarms', () {
+    final day = DateTime(2026, 11, 24, 10);
+    final route = RouteFinder(base).find('tottori.tottori', 'tottori.sakaiminato')!;
+    expect(TripPlan.build(base, route, day).timetabled, isFalse);
+    expect(nextDepartures(base, 'tottori.tottori', day), isEmpty);
+    expect(lastDepartureMin(base, route), isNull);
+    expect(base.averageWaitSec('tottori.sakai', day), 0);
+  });
+
+  test('upgrading clears old Tottori alarms and keeps Tokyo alarms', () async {
+    for (final prefix in ['tottori', 'tokyo']) {
+      SharedPreferences.setMockInitialValues({
+        'lastTrainAlarm': <String>['$prefix.a', '$prefix.b'],
+        'firstTrainAlarm': <String>['$prefix.a', '$prefix.b', '9999999999999'],
+      });
+      final alarm = LastTrainAlarm();
+      await alarm.load();
+      await alarm.loadFirst();
+      expect(alarm.isOnFor('$prefix.a', '$prefix.b'), prefix == 'tokyo');
+      expect(alarm.firstOnFor('$prefix.a', '$prefix.b'), prefix == 'tokyo');
+    }
+  });
+
   // Tuesday 2026-11-24 (平日) and Sunday 2026-11-29 (土休日), Japan time.
   final tue10 = DateTime(2026, 11, 24, 10);
   final sun10 = DateTime(2026, 11, 29, 10);
 
-  test('every Tottori line has real trains on weekdays and holidays', () {
+  test('every fixture line has trains on weekdays and holidays', () {
     for (final line in city.lines) {
       final t = city.trains[line.id];
       expect(t, isNotNull, reason: line.id);
@@ -89,7 +142,7 @@ void main() {
     expect(r.legs.first.stationIds.first, 'tottori.tottori');
     expect(r.legs.last.stationIds.last, 'tottori.sakaiminato');
     expect(r.legs.last.lineId, 'tottori.sakai');
-    // find() takes the same way on Tottori.
+    // find() takes the same way on a fully scheduled network.
     expect(finder.find('tottori.tottori', 'tottori.sakaiminato', at: tue10)!.key, r.key);
     final plan = TripPlan.build(city, r, tue10);
     expect(plan.timetabled, isTrue);

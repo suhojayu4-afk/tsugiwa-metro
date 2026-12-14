@@ -457,7 +457,9 @@ class _NextTrain extends StatelessWidget {
         final real = live != null
             ? const []
             : realDepartures(city, leg.lineId, leg.stationIds.first, leg.stationIds.last, jst);
-        if (live != null) {
+        if (city.externalTimetable) {
+          main = t.routeSummary(minutes, route.stopCount, route.transferCount);
+        } else if (live != null) {
           main = t.nextTrainIn(live);
         } else if (real.isNotEmpty && missed.isEmpty && (tt == null || tt.inService(jst))) {
           final d = real.first;
@@ -475,7 +477,7 @@ class _NextTrain extends StatelessWidget {
           main = t.trainsEvery(tt?.headwayMinAt(jst) ?? 5);
           if (lastDep != null) extra.add(t.lastTrainAbout(LineTimetable.clock(lastDep)));
         }
-        extra.add(t.routeSummary(minutes, route.stopCount, route.transferCount));
+        if (!city.externalTimetable) extra.add(t.routeSummary(minutes, route.stopCount, route.transferCount));
 
         return Container(
           decoration: _cardDecoration(),
@@ -521,7 +523,16 @@ class _NextTrain extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 4),
-                        PixelText(main, size: ended ? 18 : 24, bold: live != null, maxLines: 1),
+                        PixelText(
+                          main,
+                          size: city.externalTimetable
+                              ? 15
+                              : ended
+                              ? 18
+                              : 24,
+                          bold: live != null,
+                          maxLines: city.externalTimetable ? 2 : 1,
+                        ),
                         // Last train within the hour: in red, it matters.
                         if (toLast != null && toLast <= 60)
                           Padding(
@@ -535,7 +546,8 @@ class _NextTrain extends StatelessWidget {
                             ),
                           ),
                         const SizedBox(height: 2),
-                        PixelText(extra.join('  ·  '), size: 12, color: PixelColors.muted, maxLines: 1),
+                        if (extra.isNotEmpty)
+                          PixelText(extra.join('  ·  '), size: 12, color: PixelColors.muted, maxLines: 1),
                         if (missed.isNotEmpty)
                           ..._missed(t, lang, tt, jst, nowMin)
                         else if (tt == null || tt.inService(jst)) ...[

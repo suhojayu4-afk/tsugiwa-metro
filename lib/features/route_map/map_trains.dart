@@ -359,6 +359,7 @@ class TrainSim {
 
   /// Trains on lines that cross [view] (map units) at [now].
   List<TrainAt> trainsIn(Rect view, DateTime now) {
+    if (city.externalTimetable) return const [];
     final jst = now.toUtc().add(const Duration(hours: 9));
     // Seconds since 04:00 (the service day), with the milliseconds for smooth motion.
     final sec = ((LineTimetable.serviceMinute(jst) - 240) * 60 + jst.second) + jst.millisecond / 1000;

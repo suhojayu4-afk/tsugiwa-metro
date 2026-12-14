@@ -26,5 +26,5 @@
   "forecastArea": "310010",
   "amedas": "69122"
  },
- "dataNote": "Stations and lines: OpenStreetMap contributors (ODbL). Run times and headways are approximate estimates (rural lines run about once an hour). Replace with licensed timetable data later."
+ "dataNote": "Stations and lines: OpenStreetMap contributors (ODbL). Run times are estimates. No departure times are included."
 }

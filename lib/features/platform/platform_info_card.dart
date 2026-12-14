@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import 'jr_west_link.dart';
 import '../../core/japan_time.dart';
 import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
@@ -23,6 +24,7 @@ class PlatformInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (city.externalTimetable) return const JrWestLink();
     final t = AppLocalizations.of(context);
     final lang = langOf(context);
     final leg = route.legs.first;

@@ -30,13 +30,13 @@ class TripSnapshot {
   bool get arrived => remainingStops == 0;
 }
 
-TripSnapshot estimateTrip(TripPlan plan, int elapsedSec, DateTime now) {
+TripSnapshot estimateTrip(TripPlan plan, int elapsedSec, DateTime now, {bool walkingToOrigin = false}) {
   final elapsed = math.max(0, elapsedSec);
   var current = 0;
   for (var i = 0; i < plan.stops.length; i++) {
     if (plan.stops[i].arriveSec <= elapsed) current = i;
   }
-  final atStation = current == plan.lastIndex || elapsed < plan.stops[current].departSec;
+  final atStation = (walkingToOrigin && current == 0) || current == plan.lastIndex || elapsed < plan.stops[current].departSec;
   final remainingSec = math.max(0, plan.totalSec - elapsed);
   return TripSnapshot(
     currentIndex: current,

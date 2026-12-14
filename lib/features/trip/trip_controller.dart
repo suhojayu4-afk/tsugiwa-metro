@@ -313,7 +313,7 @@ class TripController extends ChangeNotifier {
   }
 
   void _refresh() {
-    snapshot = estimateTrip(plan, _elapsedSec, _clock());
+    snapshot = estimateTrip(plan, _elapsedSec, _clock(), walkingToOrigin: _approaching);
     if (_gpsSub != null && !_arrivedSent) _watch(_powerNow);
     _checkEvents();
     if (!_arrivedSent) _bridge.update(_liveStatus());
