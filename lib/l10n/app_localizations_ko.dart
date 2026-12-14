@@ -544,7 +544,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myEarnRules(int trip, int visit, int day) {
-    return '탈 때마다 +$trip · 처음 가는 역 +$visit · 오늘 첫 승차 +$day';
+    return '탈 때마다 +$trip · 처음 내린 역 +$visit · 오늘 첫 승차 +$day';
   }
 
   @override

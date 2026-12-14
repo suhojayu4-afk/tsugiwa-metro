@@ -544,7 +544,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myEarnRules(int trip, int visit, int day) {
-    return '乗るたびに +$trip・はじめての駅 +$visit・今日のはじめて +$day';
+    return '乗るたびに +$trip・はじめて降りた駅 +$visit・今日のはじめて +$day';
   }
 
   @override

@@ -1021,7 +1021,7 @@ abstract class AppLocalizations {
   /// No description provided for @myEarnRules.
   ///
   /// In ja, this message translates to:
-  /// **'乗るたびに +{trip}・はじめての駅 +{visit}・今日のはじめて +{day}'**
+  /// **'乗るたびに +{trip}・はじめて降りた駅 +{visit}・今日のはじめて +{day}'**
   String myEarnRules(int trip, int visit, int day);
 
   /// No description provided for @myCoinsEarned.

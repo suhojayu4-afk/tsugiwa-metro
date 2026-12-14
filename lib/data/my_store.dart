@@ -198,7 +198,7 @@ class MyStore extends ChangeNotifier {
   bool _inviteUsed = false;
 
   /// Coins for entering a friend's invite code (once).
-  static const inviteCoins = 300;
+  static const inviteCoins = 100;
 
   /// Coins from riding have a daily limit, so they cannot be collected
   /// without end: this many trips a day pay coins.
@@ -211,7 +211,7 @@ class MyStore extends ChangeNotifier {
   static const unconfirmedNewStationsPerDay = 0;
 
   /// Bonus coins awarded once for completing a mini stamp rally course.
-  static const courseCoins = 200;
+  static const courseCoins = 100;
 
   // Today's count for the limits above (Japan date).
   String? _limitDay;
@@ -510,13 +510,7 @@ class MyStore extends ChangeNotifier {
   Future<SlotResult?> spinSlot({math.Random? random, DateTime? now}) async {
     if (_catalog == null || coins < StationSlot.cost) return null;
     final jst = now ?? DateTime.now().toUtc().add(const Duration(hours: 9));
-    final result = StationSlot.draw(
-      catalog: _catalog!,
-      owns: owns,
-      jst: jst,
-      sinceGraded: _slotSince,
-      random: random,
-    );
+    final result = StationSlot.draw(catalog: _catalog!, owns: owns, jst: jst, sinceGraded: _slotSince, random: random);
     if (!unlimited) _coins -= StationSlot.cost;
     _coins += result.points;
     if (result.item != null) _owned.add(result.item!.id);
@@ -631,8 +625,7 @@ class MyStore extends ChangeNotifier {
       }
     }
     if (!confirmed) {
-      final pays =
-          !clockBack && _paidTrips < coinTripsPerDay && _paidUnconfirmedTrips < unconfirmedCoinTripsPerDay;
+      final pays = !clockBack && _paidTrips < coinTripsPerDay && _paidUnconfirmedTrips < unconfirmedCoinTripsPerDay;
       if (pays) {
         _paidTrips++;
         _paidUnconfirmedTrips++;
@@ -688,14 +681,15 @@ class MyStore extends ChangeNotifier {
     final completedCourses = _claimCompletedCourses();
     final courseBonus = completedCourses.length * courseCoins;
     final pays = !clockBack && _paidTrips < coinTripsPerDay;
-    final paidStations = pays ? fresh.length : 0;
+    final alight = stationIds.isEmpty ? null : stationIds.last;
+    final newCoins = !pays ? 0 : fresh.fold(0, (sum, id) => sum + (id == alight ? rules.firstVisit : rules.passVisit));
     if (pays) _paidTrips++;
     final starter = pays && _starterUsed < rules.starterTrips ? rules.starterBonus : 0;
     if (starter > 0) _starterUsed++;
     final reward = TripReward(
       starter: starter,
       trip: pays ? rules.perTrip : 0,
-      newStations: paidStations * rules.firstVisit,
+      newStations: newCoins,
       firstOfDay: _lastTripDay == day || !pays ? 0 : rules.firstTripOfDay,
       courseBonus: courseBonus,
       limited: !pays,
@@ -706,7 +700,8 @@ class MyStore extends ChangeNotifier {
       unlocked: unlocked,
       season: season,
       seasonStamped: seasonStamped,
-      seasonCoins: pays ? seasonStamped.length * seasonCoins : 0,
+      // Only the station the user got off at pays (passing stations still get the stamp).
+      seasonCoins: pays && seasonStamped.contains(alight) ? seasonCoins : 0,
       regularUps: regularUps,
     );
     if (!clockBack) _lastTripDay = day;
@@ -808,7 +803,9 @@ class MyStore extends ChangeNotifier {
     );
     await prefs.setString(
       '$prefix.regular',
-      jsonEncode({for (final e in _regular.entries) e.key: [e.value, _regularDay[e.key] ?? '']}),
+      jsonEncode({
+        for (final e in _regular.entries) e.key: [e.value, _regularDay[e.key] ?? ''],
+      }),
     );
     if (_lastTripDay != null) await prefs.setString('$prefix.lastTripDay', _lastTripDay!);
     await prefs.setString('$prefix.equipped', jsonEncode({for (final e in _equipped.entries) e.key.name: e.value}));

@@ -160,7 +160,7 @@
   "myIapNotReady": "결제는 지금 준비 중이에요",
   "myTestCoins": "테스트용: 무료로 추가",
   "myGot": "「{name}」 획득!",
-  "myEarnRules": "탈 때마다 +{trip} · 처음 가는 역 +{visit} · 오늘 첫 승차 +{day}",
+  "myEarnRules": "탈 때마다 +{trip} · 처음 내린 역 +{visit} · 오늘 첫 승차 +{day}",
   "myCoinsEarned": "+{coins} 코인",
   "myCoinsLimited": "오늘 받을 수 있는 코인을 다 받았어요",
   "myStarterBonus": "첫 승차 보너스 +{coins}",

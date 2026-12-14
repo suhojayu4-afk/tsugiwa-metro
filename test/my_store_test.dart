@@ -39,10 +39,11 @@ void main() {
     final day = DateTime(2026, 11, 18, 9);
     final r1 = await store.rewardTrip(['a', 'b', 'c'], now: day, confirmed: true);
     // A newcomer's first trips also bring the starter bonus.
-    expect(r1.starter, 150);
-    expect(r1.total, 10 + 3 * 20 + 5 + 150);
+    expect(r1.starter, 50);
+    // a, b passed (3 each), c got off at (20).
+    expect(r1.total, 10 + 2 * 3 + 20 + 5 + 50);
     final r2 = await store.rewardTrip(['b', 'c', 'd'], now: day, confirmed: true);
-    expect(r2.total, 10 + 20 + 150); // only d is new, not the first trip today
+    expect(r2.total, 10 + 20 + 50); // only d is new (got off), not the first trip today
     expect(store.coins, r1.total + r2.total);
   });
 
@@ -52,7 +53,7 @@ void main() {
     final day = DateTime(2026, 11, 18, 9);
     expect(store.starterLeft, 3);
     for (var i = 0; i < 3; i++) {
-      expect((await store.rewardTrip(['s$i'], now: day, confirmed: true)).starter, 150, reason: 'trip $i');
+      expect((await store.rewardTrip(['s$i'], now: day, confirmed: true)).starter, 50, reason: 'trip $i');
     }
     expect(store.starterLeft, 0);
     expect((await store.rewardTrip(['s9'], now: day, confirmed: true)).starter, 0);
@@ -77,7 +78,10 @@ void main() {
     expect(over.limited, isTrue);
     // ... but its stations are stamped all the same.
     expect(a.stamped('x'), isTrue);
-    expect((await a.rewardTrip(['x', 'z'], now: day.add(const Duration(days: 1)), confirmed: true)).trip, rules.perTrip);
+    expect(
+      (await a.rewardTrip(['x', 'z'], now: day.add(const Duration(days: 1)), confirmed: true)).trip,
+      rules.perTrip,
+    );
 
     // Unconfirmed rides (e.g. trying the app at home without GPS movement):
     // no stamps, no new-station coins, no line/course completions; only up to
@@ -107,7 +111,8 @@ void main() {
     final real = await b.rewardTrip(['v', 'w'], now: day, confirmed: true);
     expect(real.confirmed, isTrue);
     expect(real.trip, rules.perTrip);
-    expect(real.newStations, 2 * rules.firstVisit);
+    // Passed-through 'v' pays a little, 'w' (got off) pays the full new-station coins.
+    expect(real.newStations, rules.passVisit + rules.firstVisit);
     expect(real.stamped, ['v', 'w']);
     // The count survives a restart.
     final again = MyStore(unlimited: false);
@@ -139,7 +144,11 @@ void main() {
     expect(store.completedCourseCount, 1);
 
     // Riding it again never double-claims.
-    final r3 = await store.rewardTrip(['tokyo.ueno', 'tokyo.asakusa', 'tokyo.tokyo_skytree'], now: day, confirmed: true);
+    final r3 = await store.rewardTrip(
+      ['tokyo.ueno', 'tokyo.asakusa', 'tokyo.tokyo_skytree'],
+      now: day,
+      confirmed: true,
+    );
     expect(r3.completedCourses, isEmpty);
     expect(r3.courseBonus, 0);
 
@@ -271,6 +280,9 @@ void main() {
     final again = MyStore();
     await again.load(catalog: catalog);
     expect((await again.rewardTrip(['q'], now: yesterday, confirmed: true)).total, 0);
-    expect((await again.rewardTrip(['r'], now: today.add(const Duration(days: 1)), confirmed: true)).trip, greaterThan(0));
+    expect(
+      (await again.rewardTrip(['r'], now: today.add(const Duration(days: 1)), confirmed: true)).trip,
+      greaterThan(0),
+    );
   });
 }

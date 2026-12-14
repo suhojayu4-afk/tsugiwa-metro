@@ -160,7 +160,7 @@
   "myIapNotReady": "Payments are coming soon (before release)",
   "myTestCoins": "Test: add for free",
   "myGot": "You got {name}!",
-  "myEarnRules": "Every trip +{trip} · new station +{visit} · first trip of the day +{day}",
+  "myEarnRules": "Every trip +{trip} · new station you get off at +{visit} · first trip of the day +{day}",
   "myCoinsEarned": "+{coins} coins",
   "myCoinsLimited": "You've reached today's coin limit",
   "myStarterBonus": "First-ride bonus +{coins}",

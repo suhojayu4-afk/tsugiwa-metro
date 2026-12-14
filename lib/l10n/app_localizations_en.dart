@@ -559,7 +559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myEarnRules(int trip, int visit, int day) {
-    return 'Every trip +$trip · new station +$visit · first trip of the day +$day';
+    return 'Every trip +$trip · new station you get off at +$visit · first trip of the day +$day';
   }
 
   @override

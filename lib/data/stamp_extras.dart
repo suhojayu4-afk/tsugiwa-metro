@@ -39,7 +39,10 @@ enum StampSeason {
       if (codes?.contains(s.code) ?? false) s,
   };
 
-  static String encode(Set<StampSeason> seasons) => [for (final s in values) if (seasons.contains(s)) s.code].join();
+  static String encode(Set<StampSeason> seasons) => [
+    for (final s in values)
+      if (seasons.contains(s)) s.code,
+  ].join();
 
   Color get color => switch (this) {
     spring => const Color(0xFFF28FB0),
@@ -66,7 +69,7 @@ enum StampSeason {
 /// 常連 levels: days needed and the coins each level gives.
 class Regulars {
   static const days = [10, 30, 100, 300];
-  static const coins = [100, 300, 1000, 3000];
+  static const coins = [50, 150, 500, 1500];
 
   /// 0 (not yet) to 4 for [count] days.
   static int level(int count) => days.where((d) => count >= d).length;

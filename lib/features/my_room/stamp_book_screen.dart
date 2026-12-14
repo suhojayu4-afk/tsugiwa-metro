@@ -131,9 +131,9 @@ class _StampBookScreenState extends State<StampBookScreen> {
 
 const _seasonTitle = LocalizedText({'ja': '{s}のスタンプ', 'ko': '{s} 스탬프', 'en': '{s} stamps'});
 const _seasonHint = LocalizedText({
-  'ja': '季節ごとに同じ駅でもう一度押せます（+${MyStore.seasonCoins}コイン）',
-  'ko': '계절마다 같은 역에서 한 번 더 찍을 수 있어요 (+${MyStore.seasonCoins}코인)',
-  'en': 'Each season every station can be stamped again (+${MyStore.seasonCoins} coins)',
+  'ja': '季節ごとに同じ駅でもう一度押せます（降りた駅は +${MyStore.seasonCoins}コイン）',
+  'ko': '계절마다 같은 역에서 한 번 더 찍을 수 있어요 (내린 역은 +${MyStore.seasonCoins}코인)',
+  'en': 'Each season every station can be stamped again (+${MyStore.seasonCoins} coins where you get off)',
 });
 const _regularTitle = LocalizedText({'ja': '常連の駅', 'ko': '단골 역', 'en': 'Regular stations'});
 const _regularHint = LocalizedText({

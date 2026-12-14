@@ -367,7 +367,7 @@
   "myIapNotReady": "お支払いはただいま準備中です",
   "myTestCoins": "テスト用：無料で追加",
   "myGot": "「{name}」をゲットしました！",
-  "myEarnRules": "乗るたびに +{trip}・はじめての駅 +{visit}・今日のはじめて +{day}",
+  "myEarnRules": "乗るたびに +{trip}・はじめて降りた駅 +{visit}・今日のはじめて +{day}",
   "myCoinsEarned": "+{coins} コイン",
   "myCoinsLimited": "今日のコインは上限に達しました",
   "myStarterBonus": "はじめて乗車ボーナス +{coins}",

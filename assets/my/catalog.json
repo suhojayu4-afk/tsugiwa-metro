@@ -2,9 +2,10 @@
   "coinRules": {
     "perTrip": 10,
     "firstVisit": 20,
+    "passVisit": 3,
     "firstTripOfDay": 5,
     "starterTrips": 3,
-    "starterBonus": 150
+    "starterBonus": 50
   },
   "coinPacks": [],
   "slots": [

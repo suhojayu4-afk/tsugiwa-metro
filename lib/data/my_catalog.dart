@@ -170,12 +170,18 @@ class CoinRules {
   const CoinRules({
     this.perTrip = 10,
     this.firstVisit = 20,
+    this.passVisit = 3,
     this.firstTripOfDay = 5,
     this.starterTrips = 3,
-    this.starterBonus = 150,
+    this.starterBonus = 50,
   });
   final int perTrip;
+
+  /// A new station the user gets off at.
   final int firstVisit;
+
+  /// A new station only passed through on the way.
+  final int passVisit;
   final int firstTripOfDay;
 
   /// A newcomer's first [starterTrips] paid trips each give [starterBonus]
@@ -213,9 +219,10 @@ class MyCatalog {
       rules: CoinRules(
         perTrip: r['perTrip'] as int? ?? 10,
         firstVisit: r['firstVisit'] as int? ?? 20,
+        passVisit: r['passVisit'] as int? ?? 3,
         firstTripOfDay: r['firstTripOfDay'] as int? ?? 5,
         starterTrips: r['starterTrips'] as int? ?? 3,
-        starterBonus: r['starterBonus'] as int? ?? 150,
+        starterBonus: r['starterBonus'] as int? ?? 50,
       ),
     );
   }

@@ -44,7 +44,7 @@ void main() {
     final summer = await s.rewardTrip(ride, now: DateTime(2026, 7, 1, 8), confirmed: true);
     expect(summer.season, StampSeason.summer);
     expect(summer.seasonStamped.length, 3);
-    expect(summer.seasonCoins, 3 * MyStore.seasonCoins);
+    expect(summer.seasonCoins, MyStore.seasonCoins, reason: 'only the station got off at pays');
     expect(s.seasonsAt('tokyo.c'), {StampSeason.spring, StampSeason.summer});
   });
 
