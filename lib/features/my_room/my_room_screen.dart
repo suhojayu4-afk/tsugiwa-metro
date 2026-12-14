@@ -129,6 +129,9 @@ class MyRoomScreenState extends State<MyRoomScreen> {
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
+      // As tall as it needs (not capped at 9/16 of the screen), and it
+      // scrolls: on a small phone the buy button was pushed off the bottom.
+      isScrollControlled: true,
       backgroundColor: PixelColors.card,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (_) => _BuySheet(item: item, city: widget.city, onCoinShop: _openCoinShop),
@@ -142,9 +145,10 @@ class MyRoomScreenState extends State<MyRoomScreen> {
     return PlateData.of(_store, fallbackName: own ? widget.city.name.of(lang) : scene?.name.of(lang) ?? '');
   }
 
-  Future<void> _sheet(Widget child) => showModalBottomSheet<void>(
+  Future<void> _sheet(Widget child, {bool drag = true}) => showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
+    enableDrag: drag,
     isScrollControlled: true,
     backgroundColor: PixelColors.card,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
@@ -385,7 +389,11 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                       icon: Icons.ios_share_rounded,
                       label: t.shareOpen,
                       onTap: () =>
-                          _sheet(ShareCardSheet(city: widget.city, plate: _plate(lang), lineColor: myDefaultLine)),
+                          // Stickers are dragged on the card: the sheet itself must not follow the finger.
+                          _sheet(
+                            ShareCardSheet(city: widget.city, plate: _plate(lang), lineColor: myDefaultLine),
+                            drag: false,
+                          ),
                     ),
                   ),
                 ],
@@ -595,6 +603,7 @@ class _ActionChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
     onTap: onTap,
     child: Container(
       height: 58,
@@ -608,11 +617,17 @@ class _ActionChip extends StatelessWidget {
         children: [
           Icon(icon, size: 20, color: _green),
           const SizedBox(height: 3),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 12, color: PixelColors.ink, fontWeight: FontWeight.w600),
+          // A long name (旅のアルバム, large text) shrinks to fit; it is not cut.
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: TextStyle(fontSize: 12, color: PixelColors.ink, fontWeight: FontWeight.w600),
+              ),
+            ),
           ),
         ],
       ),
@@ -859,7 +874,7 @@ class _BuySheet extends StatelessWidget {
     }
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,

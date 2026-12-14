@@ -181,16 +181,23 @@ class _GuideCardState extends State<GuideCard> {
                       ),
                     ),
                     Positioned(
-                      right: 2,
-                      top: 2,
+                      right: 0,
+                      top: 0,
                       child: Semantics(
                         button: true,
                         label: MaterialLocalizations.of(context).closeButtonLabel,
                         child: GestureDetector(
+                          // The whole corner takes the tap: a near miss must
+                          // not open the tip instead of closing it.
+                          behavior: HitTestBehavior.opaque,
                           onTap: () => setState(() => _hidden = true),
-                          child: Padding(
-                            padding: EdgeInsets.all(6),
-                            child: Icon(Icons.close_rounded, size: 16, color: PixelColors.muted),
+                          child: SizedBox(
+                            width: 40,
+                            height: 40,
+                            child: Align(
+                              alignment: const Alignment(0.3, -0.3),
+                              child: Icon(Icons.close_rounded, size: 16, color: PixelColors.muted),
+                            ),
                           ),
                         ),
                       ),

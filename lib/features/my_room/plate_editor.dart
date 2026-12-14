@@ -30,6 +30,8 @@ class _PlateEditorState extends State<PlateEditor> {
     super.dispose();
   }
 
+  bool _saving = false;
+
   PlateText get _draft =>
       PlateText(name: PlateText.cut(_name.text, PlateText.maxName), kana: PlateText.cut(_kana.text, PlateText.maxKana));
 
@@ -83,6 +85,9 @@ class _PlateEditorState extends State<PlateEditor> {
               const SizedBox(height: 8),
               GestureDetector(
                 onTap: () async {
+                  // One save: a second tap while it writes would close the screen behind too.
+                  if (_saving) return;
+                  _saving = true;
                   await _store.setPlate(_draft);
                   if (context.mounted) Navigator.pop(context);
                 },

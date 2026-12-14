@@ -661,9 +661,12 @@ class PlatformScreenState extends State<PlatformScreen> {
                         key: const ValueKey('platform.city'),
                         behavior: HitTestBehavior.opaque,
                         onTap: () => openCities(context),
-                        child: PixelBox(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                          child: PixelText(widget.city.name.of(langOf(context)), size: 16),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: PixelBox(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                            child: PixelText(widget.city.name.of(langOf(context)), size: 16),
+                          ),
                         ),
                       ),
                     ),
@@ -826,22 +829,31 @@ class PlatformScreenState extends State<PlatformScreen> {
                         child: AnimatedOpacity(
                           opacity: _folded ? 1 : 0,
                           duration: const Duration(milliseconds: 160),
-                          child: Container(
-                            color: PixelColors.card,
-                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const _Handle(),
-                                _FoldedBar(
-                                  city: widget.city,
-                                  fromId: _fromId,
-                                  toId: _toId,
-                                  hint: t.routeFoldedPick,
-                                  onOpen: _unfold,
-                                  onStart: route == null ? null : () => _start(route),
-                                ),
-                              ],
+                          // The bar covers the list below, so it takes the
+                          // pull itself: a tap or a drag up opens the panel.
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: _unfold,
+                            onVerticalDragEnd: (d) {
+                              if ((d.primaryVelocity ?? 0) <= 0) _unfold();
+                            },
+                            child: Container(
+                              color: PixelColors.card,
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const _Handle(),
+                                  _FoldedBar(
+                                    city: widget.city,
+                                    fromId: _fromId,
+                                    toId: _toId,
+                                    hint: t.routeFoldedPick,
+                                    onOpen: _unfold,
+                                    onStart: route == null ? null : () => _start(route),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -1168,17 +1180,25 @@ class _RoundButton extends StatelessWidget {
     label: label,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: busy ? null : onTap,
-      child: Container(
-        width: 38,
-        height: 38,
-        decoration: BoxDecoration(color: PixelColors.background, shape: BoxShape.circle),
-        child: busy
-            ? Padding(
-                padding: EdgeInsets.all(11),
-                child: CircularProgressIndicator(strokeWidth: 2, color: PixelColors.muted),
-              )
-            : Icon(icon, size: 20, color: PixelColors.ink),
+      // While busy the tap is still taken here, or it would fall through to
+      // the station row behind and open the station list.
+      onTap: busy ? () {} : onTap,
+      child: SizedBox(
+        width: 48,
+        height: 54,
+        child: Center(
+          child: Container(
+            width: 38,
+            height: 38,
+            decoration: BoxDecoration(color: PixelColors.background, shape: BoxShape.circle),
+            child: busy
+                ? Padding(
+                    padding: EdgeInsets.all(11),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: PixelColors.muted),
+                  )
+                : Icon(icon, size: 20, color: PixelColors.ink),
+          ),
+        ),
       ),
     ),
   );
@@ -1445,11 +1465,15 @@ class _Banner extends StatelessWidget {
       children: [
         view,
         Positioned(
-          left: 8,
-          bottom: 8,
+          left: 0,
+          bottom: 0,
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () => onOpenMy?.call(stationScene.id),
-            child: Container(
+            child: Padding(
+              // The corner around the chip takes the tap too.
+              padding: const EdgeInsets.fromLTRB(8, 12, 12, 8),
+              child: Container(
               padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
               decoration: BoxDecoration(color: const Color(0xE61E2230), borderRadius: BorderRadius.circular(14)),
               child: Row(
@@ -1463,6 +1487,7 @@ class _Banner extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
             ),
           ),
         ),
@@ -1479,12 +1504,17 @@ class _CoinChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
     onTap: onTap,
-    child: PixelBox(
-      padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [const CoinIcon(size: 16), const SizedBox(width: 5), PixelText('$coins', size: 16, bold: true)],
+    // Room above and below for the finger; the chip looks the same.
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: PixelBox(
+        padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [const CoinIcon(size: 16), const SizedBox(width: 5), PixelText('$coins', size: 16, bold: true)],
+        ),
       ),
     ),
   );

@@ -196,6 +196,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     if (_last) {
       widget.onDone();
     } else {
+      // Still sliding: a fast second tap must not skip the last page.
+      if (_controller.position.isScrollingNotifier.value) return;
       _controller.nextPage(duration: const Duration(milliseconds: 380), curve: Curves.easeOutCubic);
     }
   }

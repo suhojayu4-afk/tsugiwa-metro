@@ -89,6 +89,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   MapPlace? _me;
   double _meAccuracy = 0;
   double? _meHeading;
+  bool _locatingMe = false;
   StreamSubscription<GpsFix>? _meFixes;
   StreamSubscription<double>? _meHeadings;
 
@@ -117,10 +118,21 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
 
   /// 「現在地」: the nearest station, shown on the map.
   Future<void> _goToMe() async {
+    // One search at a time: the fix can take 10 s, and each extra tap used to
+    // start another and stack its message.
+    if (_locatingMe) return;
+    _locatingMe = true;
     final t = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final fix = await Services.location.currentFix();
+    GpsFix? found;
+    try {
+      found = await Services.location.currentFix();
+    } finally {
+      // Also after an error: the button must never stay dead.
+      _locatingMe = false;
+    }
     if (!mounted) return;
+    final fix = found;
     if (fix == null) {
       messenger.showSnackBar(SnackBar(content: Text(t.locationOff)));
       return;

@@ -147,7 +147,7 @@ class _TripScreenState extends State<TripScreen> {
                     children: [
                       PixelButton(
                         color: PixelColors.card,
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         onPressed: () => Navigator.pop(context),
                         child: PixelText('×', size: 22),
                       ),

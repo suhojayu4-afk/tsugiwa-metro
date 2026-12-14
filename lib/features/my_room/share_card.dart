@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,6 +46,32 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
   ShareStyle _style = ShareStyle.ticket;
   final List<_Placed> _stickers = [];
   int? _moving;
+
+  /// For telling a tap on a sticker from a drag, and two taps from one.
+  double _moved = 0;
+  DateTime _downAt = DateTime(0);
+  DateTime _tapAt = DateTime(0);
+  int? _tapOn;
+
+  void _stickerUp(int i) {
+    if (_moving != null && _moving! < _stickers.length) {
+      _stickers[_moving!].base = _stickers[_moving!].size;
+    }
+    _moving = null;
+    final now = DateTime.now();
+    final tap = _moved < 8 && now.difference(_downAt).inMilliseconds < 300;
+    if (!tap) {
+      _tapOn = null;
+      return;
+    }
+    if (_tapOn == i && now.difference(_tapAt).inMilliseconds < 400 && i < _stickers.length) {
+      _tapOn = null;
+      setState(() => _stickers.removeAt(i));
+    } else {
+      _tapOn = i;
+      _tapAt = now;
+    }
+  }
 
   void _addSticker(String name) => setState(() {
     // A little to the side each time, so new ones don't hide each other.
@@ -131,6 +158,7 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                 Expanded(child: PixelText(t.shareTitle, size: 24)),
                 // Every badge, earned or still to get.
                 GestureDetector(
+                  behavior: HitTestBehavior.opaque,
                   onTap: () => showModalBottomSheet<void>(
                     context: context,
                     showDragHandle: true,
@@ -138,13 +166,16 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                     backgroundColor: PixelColors.card,
                     builder: (_) => BadgesSheet(city: widget.city),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      BadgeMedal(badge: badges.first, earned: true, size: 24),
-                      const SizedBox(width: 4),
-                      PixelText(BadgesSheet.title.of(t.localeName), size: 14),
-                    ],
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 10, 0, 10),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        BadgeMedal(badge: badges.first, earned: true, size: 24),
+                        const SizedBox(width: 4),
+                        PixelText(BadgesSheet.title.of(t.localeName), size: 14),
+                      ],
+                    ),
                   ),
                 ),
               ],
@@ -190,26 +221,35 @@ class _ShareCardSheetState extends State<ShareCardSheet> {
                                     top: _stickers[i].at.dy - _stickers[i].size / 2,
                                     width: _stickers[i].size,
                                     height: _stickers[i].size,
-                                    child: GestureDetector(
+                                    child: RawGestureDetector(
                                       // Drag to move, pinch to resize, double-tap to take off.
-                                      onScaleStart: (_) => _moving = i,
-                                      onScaleUpdate: (e) => setState(() {
-                                        final p = _stickers[i];
-                                        p.at = Offset(
-                                          (p.at.dx + e.focalPointDelta.dx).clamp(0, ShareCard.width),
-                                          (p.at.dy + e.focalPointDelta.dy).clamp(0, ShareCard.height),
-                                        );
-                                        if (e.pointerCount > 1) {
-                                          p.size = (p.base * e.scale).clamp(28, 140);
-                                        }
-                                      }),
-                                      onScaleEnd: (_) {
-                                        if (_moving != null && _moving! < _stickers.length) {
-                                          _stickers[_moving!].base = _stickers[_moving!].size;
-                                        }
-                                        _moving = null;
+                                      // The sticker takes the touch at once: the page behind
+                                      // scrolls up and down, and used to win every vertical drag.
+                                      gestures: {
+                                        _StickerTouch: GestureRecognizerFactoryWithHandlers<_StickerTouch>(
+                                          _StickerTouch.new,
+                                          (r) {
+                                            r.onStart = (_) {
+                                              _moving = i;
+                                              _moved = 0;
+                                              _downAt = DateTime.now();
+                                            };
+                                            r.onUpdate = (e) => setState(() {
+                                              if (i >= _stickers.length) return;
+                                              final p = _stickers[i];
+                                              _moved += e.focalPointDelta.distance;
+                                              p.at = Offset(
+                                                (p.at.dx + e.focalPointDelta.dx).clamp(0, ShareCard.width),
+                                                (p.at.dy + e.focalPointDelta.dy).clamp(0, ShareCard.height),
+                                              );
+                                              if (e.pointerCount > 1) {
+                                                p.size = (p.base * e.scale).clamp(28, 140);
+                                              }
+                                            });
+                                            r.onEnd = (_) => _stickerUp(i);
+                                          },
+                                        ),
                                       },
-                                      onDoubleTap: () => setState(() => _stickers.removeAt(i)),
                                       child: Image.asset(
                                         'assets/art/stickers/${_stickers[i].name}.png',
                                         filterQuality: FilterQuality.none,
@@ -325,6 +365,15 @@ class _Placed {
 
   /// Size when the current pinch began.
   double base;
+}
+
+/// A sticker's own drag and pinch: it claims the touch as it lands.
+class _StickerTouch extends ScaleGestureRecognizer {
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    super.addAllowedPointer(event);
+    resolve(GestureDisposition.accepted);
+  }
 }
 
 class _Chip extends StatelessWidget {

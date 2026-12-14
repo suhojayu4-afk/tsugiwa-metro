@@ -1,11 +1,13 @@
 import 'package:flutter/scheduler.dart' show Ticker;
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/japan_time.dart';
 import '../../core/localized_text.dart';
 import '../settings/app_city.dart';
 
 /// What the app shows while it starts: the つぎは icon opened out to the whole
-/// screen. A dusk city, a train on the viaduct, the logo, and an LED line.
+/// screen. A city (morning, day or dusk by the hour), a train on the viaduct,
+/// the logo, and an LED line.
 ///
 /// The phone's own launch picture (ios LaunchImage, android launch_image) is
 /// this scene's first frame, so the hand-over is not seen: the train then
@@ -13,7 +15,10 @@ import '../settings/app_city.dart';
 /// clock is shared, so the scene carries on unbroken when one loading step
 /// hands over to the next.
 class LaunchScene extends StatefulWidget {
-  const LaunchScene({super.key});
+  const LaunchScene({super.key, this.time});
+
+  /// Which sky to show; by the hour in Japan when not given.
+  final LaunchTime? time;
 
   /// Art size of the scene (assets/art/launch/launch_bg.png).
   static const artW = 192.0, artH = 352.0;
@@ -31,8 +36,30 @@ class LaunchScene extends StatefulWidget {
 
 final _clock = Stopwatch()..start();
 
-const _bg = 'assets/art/launch/launch_bg.png';
-const _train = 'assets/art/launch/launch_train.png';
+/// The scene by the hour in Japan: the same town in the morning, by day and
+/// at dusk (the pictures are the dusk one in other colours, so the rail and
+/// the train are where they were).
+enum LaunchTime {
+  morning('_morning', Color(0xFF608CCE)),
+  day('_day', Color(0xFF3A80CE)),
+  evening('', LaunchScene.sky);
+
+  const LaunchTime(this._file, this.sky);
+  final String _file;
+
+  /// The top of this sky, for the edges the picture does not reach.
+  final Color sky;
+
+  String get bg => 'assets/art/launch/launch_bg$_file.png';
+  String get train => 'assets/art/launch/launch_train$_file.png';
+
+  /// 5–10 morning, 10–16 day, from 16 until morning the dusk town.
+  static LaunchTime at(DateTime t) => switch (t.hour) {
+    >= 5 && < 10 => morning,
+    >= 10 && < 16 => day,
+    _ => evening,
+  };
+}
 const _logo = 'assets/art/launch/launch_logo.png';
 
 const _next = LocalizedText({'ja': 'つぎは', 'ko': '다음은', 'en': 'Next'});
@@ -43,6 +70,9 @@ const _stars = [(18.0, 22.0, 0.0), (160.0, 14.0, 0.4), (122.0, 30.0, 0.7), (34.0
 
 class _LaunchSceneState extends State<LaunchScene> with SingleTickerProviderStateMixin {
   late final Ticker _ticker = createTicker((_) => setState(() {}));
+
+  /// Fixed when the scene comes up: it does not change sky while loading.
+  late final LaunchTime _time = widget.time ?? LaunchTime.at(japanNow());
 
   @override
   void didChangeDependencies() {
@@ -95,7 +125,7 @@ class _LaunchSceneState extends State<LaunchScene> with SingleTickerProviderStat
     final led = '${_next.of(lang)}　$city　　${_soon.of(lang)}　　';
 
     return ColoredBox(
-      color: LaunchScene.sky,
+      color: _time.sky,
       child: SizedBox.expand(
         child: FittedBox(
           fit: BoxFit.cover,
@@ -106,15 +136,16 @@ class _LaunchSceneState extends State<LaunchScene> with SingleTickerProviderStat
             child: Stack(
               clipBehavior: Clip.hardEdge,
               children: [
-                const Positioned.fill(child: Image(image: AssetImage(_bg), filterQuality: FilterQuality.none)),
+                Positioned.fill(child: Image(image: AssetImage(_time.bg), filterQuality: FilterQuality.none)),
                 // Stars as pixels: a dot, a little cross, a dot, gone.
-                for (final (sx, sy, o) in _stars) ..._star(sx, sy, (sec / 2.2 + o) % 1),
+                if (_time == LaunchTime.evening)
+                  for (final (sx, sy, o) in _stars) ..._star(sx, sy, (sec / 2.2 + o) % 1),
                 Positioned(
                   left: x,
                   top: LaunchScene.trainY - bob,
                   width: LaunchScene.trainW,
                   height: LaunchScene.trainH,
-                  child: const Image(image: AssetImage(_train), filterQuality: FilterQuality.none),
+                  child: Image(image: AssetImage(_time.train), filterQuality: FilterQuality.none),
                 ),
                 const Positioned(
                   left: LaunchScene.logoX,
@@ -157,6 +188,9 @@ class _Marquee extends StatelessWidget {
     fontSize: 8,
     height: 1.1,
     color: Color(0xFFFFB43A),
+    // No Material above this scene: without this the words get the yellow
+    // double underline of unstyled text.
+    decoration: TextDecoration.none,
   );
 
   @override
@@ -170,7 +204,8 @@ class _Marquee extends StatelessWidget {
       alignment: Alignment.centerLeft,
       maxWidth: double.infinity,
       child: Transform.translate(
-        offset: Offset(4 - shift, 0),
+        // One art pixel down: the words sat against the top edge of the board.
+        offset: Offset(4 - shift, 1),
         child: Text(text + text, style: _style, maxLines: 1, softWrap: false),
       ),
     );

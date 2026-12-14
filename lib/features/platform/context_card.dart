@@ -201,9 +201,12 @@ class _QuickRoutes extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(right: 6),
                             child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
                               onTap: () => onPick(r),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                                // Tall enough for a finger (was 22 dp).
+                                margin: const EdgeInsets.symmetric(vertical: 4),
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                                 decoration: BoxDecoration(
                                   color: PixelColors.background,
                                   borderRadius: BorderRadius.circular(20),
@@ -379,7 +382,7 @@ class _NextTrain extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   onTap: onFirstBell,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                     child: Icon(
                       firstAlarmOn ? Icons.notifications_active_rounded : Icons.notifications_none_rounded,
                       size: 22,
