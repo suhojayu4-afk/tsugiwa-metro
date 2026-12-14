@@ -30,5 +30,5 @@ keyPassword=<the same password>
 ## 3. Build
 
 ```powershell
-C:/dev/flutter/bin/flutter.bat build appbundle --release --dart-define-from-file=secrets.json
+C:/dev/flutter/bin/flutter.bat build appbundle --release --obfuscate --split-debug-info=build/symbols --dart-define-from-file=secrets.json
 ```

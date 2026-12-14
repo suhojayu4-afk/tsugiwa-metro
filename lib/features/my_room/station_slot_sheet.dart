@@ -18,9 +18,9 @@ import 'my_room_screen.dart' show CoinIcon;
 /// come out. The chances and the pity are on the screen, as the rules say.
 
 const slotOnlyHint = LocalizedText({
-  'ja': 'ためたコインかお金で買えます。「駅スロット」（1回100コイン）で当たることも',
-  'ko': '모은 코인이나 현금으로 살 수 있어요. 「역 슬롯」(1회 100코인)에서 나올 수도 있어요',
-  'en': 'Buy it with saved coins or money. It can also come out of the Station Slot (100 coins a go)',
+  'ja': 'ためたコインかお金で買えます。「駅スロット」（1回200コイン）で当たることも',
+  'ko': '모은 코인이나 현금으로 살 수 있어요. 「역 슬롯」(1회 200코인)에서 나올 수도 있어요',
+  'en': 'Buy it with saved coins or money. It can also come out of the Station Slot (200 coins a go)',
 });
 const slotOpenLabel = LocalizedText({'ja': '駅スロットへ', 'ko': '역 슬롯 가기', 'en': 'Go to the Station Slot'});
 const _title = LocalizedText({'ja': '駅スロット', 'ko': '역 슬롯', 'en': 'Station Slot'});
@@ -31,8 +31,8 @@ const _bannerSub = LocalizedText({
 });
 const _tapHint = LocalizedText({
   'ja': 'スロットをタッチで回す・1回 {n}コイン',
-  'ko': '슬롯을 터치하면 레버가 내려가며 돌아가요 · 1회 {n}코인',
-  'en': 'Tap the machine to pull the lever · {n} coins a go',
+  'ko': '터치로 돌리기 · {n}코인',
+  'en': 'Tap to spin · {n} coins',
 });
 const _short = LocalizedText({'ja': 'あと{n}コイン', 'ko': '{n}코인 부족', 'en': '{n} more coins'});
 const _autoHint = LocalizedText({
@@ -60,7 +60,7 @@ const _rules = LocalizedText({
 const _gotItem = LocalizedText({'ja': '当たり！', 'ko': '당첨!', 'en': 'You won!'});
 const _gotPoints = LocalizedText({'ja': '{n}コイン もどってきた', 'ko': '{n}코인 돌려받았어요', 'en': '{n} coins back'});
 const _coinLine = LocalizedText({'ja': '└ {n}コイン', 'ko': '└ {n}코인', 'en': '└ {n} coins'});
-const _oddsTitle = LocalizedText({'ja': '3つそろうと', 'ko': '3개 맞으면', 'en': 'Three in a row'});
+const _oddsTitle = LocalizedText({'ja': '景品と確率', 'ko': '상품과 당첨 확률', 'en': 'Prizes and odds'});
 
 const prizeNames = {
   SlotPrize.rare: LocalizedText({'ja': 'レア', 'ko': '레어', 'en': 'Rare'}),
@@ -68,7 +68,7 @@ const prizeNames = {
   SlotPrize.normal: LocalizedText({'ja': 'ノーマル', 'ko': '노말', 'en': 'Normal'}),
   SlotPrize.basic: LocalizedText({'ja': 'ベーシック', 'ko': '베이직', 'en': 'Basic'}),
   SlotPrize.small: LocalizedText({'ja': '小物（装飾・メロディ）', 'ko': '소품 (장식·멜로디)', 'en': 'Small goods'}),
-  SlotPrize.points: LocalizedText({'ja': 'コイン 10〜1000', 'ko': '코인 10~1000', 'en': '10–1000 coins'}),
+  SlotPrize.points: LocalizedText({'ja': 'コイン 20〜1000', 'ko': '코인 20~1000', 'en': '20–1000 coins'}),
 };
 const prizeColors = {
   SlotPrize.rare: Color(0xFFD9A21B),
@@ -99,11 +99,7 @@ const _icon = 'assets/art/slot/machine_icon.png';
 
 /// The scene is 304×336; where things sit in it (from the model's camera).
 const _artW = 304.0, _artH = 336.0;
-const _windows = [
-  Rect.fromLTWH(50, 99, 53, 82),
-  Rect.fromLTWH(107, 99, 53, 82),
-  Rect.fromLTWH(165, 99, 53, 82),
-];
+const _windows = [Rect.fromLTWH(50, 99, 53, 82), Rect.fromLTWH(107, 99, 53, 82), Rect.fromLTWH(165, 99, 53, 82)];
 const _tabs = [Rect.fromLTWH(64, 77, 24, 12), Rect.fromLTWH(122, 77, 24, 12), Rect.fromLTWH(179, 77, 24, 12)];
 const _boardRect = Rect.fromLTWH(81, 27, 143, 34);
 const _betRect = Rect.fromLTWH(32, 199, 56, 28);
@@ -167,7 +163,7 @@ class StationSlotBanner extends StatelessWidget {
               children: [
                 PixelText(_title.of(lang), size: 18, bold: true, color: const Color(0xFFBFE4FF)),
                 const SizedBox(height: 2),
-                PixelText(_bannerSub.of(lang), size: 12, color: const Color(0xFF8FA6BF), maxLines: 1),
+                PixelText(_bannerSub.of(lang), size: 12, color: const Color(0xFFB8CDE4), maxLines: 3),
               ],
             ),
           ),
@@ -194,15 +190,14 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
   late final List<AnimationController> _reels;
 
   /// Runs all the time: the machine's attract lights while nobody plays.
-  late final AnimationController _idle = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2400),
-  )..repeat();
+  late final AnimationController _idle = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))
+    ..repeat();
 
   /// Where each reel is, in symbols (fractional while rolling).
   final List<double> _pos = [];
   final List<double> _from = [];
   final List<double> _to = [];
+
   /// 0 = up, 1 = pulled all the way down; a little below 0 when it springs back.
   late final AnimationController _lever = AnimationController(vsync: this, lowerBound: -0.25, value: 0);
 
@@ -267,8 +262,10 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     }
     _reels = [
       for (var i = 0; i < 3; i++)
-        AnimationController(vsync: this, duration: Duration(milliseconds: 900 + i * 450))
-          ..addListener(() => _roll(i)),
+        AnimationController(
+          vsync: this,
+          duration: Duration(milliseconds: 900 + i * 450),
+        )..addListener(() => _roll(i)),
     ];
   }
 
@@ -326,6 +323,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
   static const _autoMax = 100;
   bool _auto = false;
   int _autoDone = 0;
+  int _autoSession = 0;
 
   /// What the AUTO run has won so far: how many of each prize, the items,
   /// and the coins that came back.
@@ -345,6 +343,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
       HapticFeedback.heavyImpact();
       return;
     }
+    final session = ++_autoSession;
     setState(() {
       _auto = true;
       _autoDone = 0;
@@ -364,6 +363,8 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
         _autoCoinsBack += r.points;
       });
       await Future<void>.delayed(Duration(milliseconds: _skip ? 90 : 260));
+      // A stop and restart during the pause gives the new run its own tally.
+      if (session != _autoSession) return;
     }
     if (mounted) setState(() => _auto = false);
   }
@@ -495,9 +496,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
             color: _navy,
             borderRadius: BorderRadius.circular(22),
             border: Border.all(color: _neon, width: 3),
-            boxShadow: const [
-              BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 10)),
-            ],
+            boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 10))],
           ),
           clipBehavior: Clip.antiAlias,
           child: Column(
@@ -507,11 +506,23 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                 padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
                 child: Row(
                   children: [
-                    PixelText(_title.of(lang), size: 18, bold: true, color: const Color(0xFFBFE4FF)),
-                    const Spacer(),
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: PixelText(_title.of(lang), size: 18, bold: true, color: const Color(0xFFBFE4FF)),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     const CoinIcon(size: 18),
                     const SizedBox(width: 5),
-                    PixelText('${store.coins}', size: 15, bold: true, color: Colors.white),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 84),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: PixelText('${store.coins}', size: 15, bold: true, color: Colors.white),
+                      ),
+                    ),
                     IconButton(
                       tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                       onPressed: () => Navigator.of(context).maybePop(),
@@ -559,13 +570,13 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                             PixelText(
                               _skipHint.of(lang),
                               size: 12,
-                              color: const Color(0xFF8FA6BF),
+                              color: const Color(0xFFAFC6DF),
                               align: TextAlign.center,
                             ),
                             PixelText(
                               _autoHint.of(lang).replaceAll('{n}', '$_autoMax'),
                               size: 12,
-                              color: const Color(0xFF8FA6BF),
+                              color: const Color(0xFFAFC6DF),
                               align: TextAlign.center,
                             ),
                             if (_tally.isNotEmpty)
@@ -601,9 +612,9 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                 onPressed: () => setState(() => _showOdds = !_showOdds),
                                 icon: Icon(
                                   _showOdds ? Icons.expand_less_rounded : Icons.expand_more_rounded,
-                                  color: const Color(0xFF8FA6BF),
+                                  color: const Color(0xFFAFC6DF),
                                 ),
-                                label: PixelText(_oddsTitle.of(lang), size: 13, color: const Color(0xFF8FA6BF)),
+                                label: PixelText(_oddsTitle.of(lang), size: 14, bold: true, color: _neon),
                               ),
                             ),
                             if (_showOdds) ...[
@@ -613,7 +624,11 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                   child: Row(
                                     children: [
                                       for (var k = 0; k < 3; k++)
-                                        Image.asset(_symbols[e.key.index], width: 24, filterQuality: FilterQuality.none),
+                                        Image.asset(
+                                          _symbols[e.key.index],
+                                          width: 24,
+                                          filterQuality: FilterQuality.none,
+                                        ),
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: PixelText(
@@ -623,7 +638,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                           bold: true,
                                         ),
                                       ),
-                                      PixelText('${e.value}%', size: 13, bold: true, color: Colors.white),
+                                      PixelText(StationSlot.formatPercent(e.value), size: 13, bold: true, color: Colors.white),
                                     ],
                                   ),
                                 ),
@@ -640,12 +655,12 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                           color: const Color(0xFFB8C2CF),
                                         ),
                                       ),
-                                      PixelText('${c.value}%', size: 12, color: const Color(0xFFB8C2CF)),
+                                      PixelText(StationSlot.formatPercent(c.value), size: 12, color: const Color(0xFFB8C2CF)),
                                     ],
                                   ),
                                 ),
                               const SizedBox(height: 8),
-                              PixelText(_rules.of(lang), size: 12, color: const Color(0xFF8FA6BF)),
+                              PixelText(_rules.of(lang), size: 12, color: const Color(0xFFAFC6DF)),
                             ],
                           ],
                         ),
@@ -733,7 +748,10 @@ class _Machine extends StatelessWidget {
   );
 
   /// A flat block of colour, in art pixels: how this machine lights up.
-  static Widget _block(Rect r, Color color) => Positioned.fromRect(rect: r, child: ColoredBox(color: color));
+  static Widget _block(Rect r, Color color) => Positioned.fromRect(
+    rect: r,
+    child: ColoredBox(color: color),
+  );
 
   /// Sparkles around the machine, in art pixels: (x, y, phase offset).
   static const _sparkles = [(6.0, 150.0, 0.0), (288.0, 30.0, 0.33), (290.0, 160.0, 0.66), (6.0, 300.0, 0.5)];
@@ -749,7 +767,7 @@ class _Machine extends StatelessWidget {
         switch (turn % 3) {
           0 => 'METRO SLOT',
           1 => 'PUSH SPIN!',
-          _ => '100P/1PLAY',
+          _ => '${StationSlot.cost}P/1PLAY',
         };
     final blink = attract && turn % 3 == 1 && tick.isOdd;
     return Stack(
@@ -767,10 +785,7 @@ class _Machine extends StatelessWidget {
     final big = phase > 0.15 && phase < 0.3;
     return [
       _block(at(Rect.fromLTWH(x, y, 2, 2)), c),
-      if (big) ...[
-        _block(at(Rect.fromLTWH(x - 4, y, 10, 2)), c),
-        _block(at(Rect.fromLTWH(x, y - 4, 2, 10)), c),
-      ],
+      if (big) ...[_block(at(Rect.fromLTWH(x - 4, y, 10, 2)), c), _block(at(Rect.fromLTWH(x, y - 4, 2, 10)), c)],
     ];
   }
 
@@ -810,7 +825,13 @@ class _Machine extends StatelessWidget {
             child: Image.asset(lit, filterQuality: FilterQuality.none, fit: BoxFit.fill, gaplessPlayback: true),
           ),
         ),
-      _label(on ? 'ON' : 'OFF', at(Rect.fromLTWH(r.left, r.top + 2, r.width, 22)), on ? Colors.white : const Color(0xFF2A3A52), k, px: 22),
+      _label(
+        on ? 'ON' : 'OFF',
+        at(Rect.fromLTWH(r.left, r.top + 2, r.width, 22)),
+        on ? Colors.white : const Color(0xFF2A3A52),
+        k,
+        px: 22,
+      ),
       IgnorePointer(
         child: Stack(
           children: [
@@ -828,98 +849,101 @@ class _Machine extends StatelessWidget {
     button: true,
     label: 'SPIN',
     child: GestureDetector(
-    onTap: onSpin,
-    // The whole machine is the spin button (the lever, SPIN, the reels).
-    child: LayoutBuilder(
-      builder: (context, box) {
-        // Whole screen pixels per art pixel, so every art pixel is the same
-        // size; the scene sits in the middle of the window.
-        // The art is drawn in 2×2 blocks: each block is a whole number of
-        // screen pixels, and the machine takes about 85% of the width.
-        final dpr = MediaQuery.devicePixelRatioOf(context);
-        final k = math.max(2, (box.maxWidth * 0.85 * dpr * 2 / _artW).floor()) / (2 * dpr);
-        Rect at(Rect r) => Rect.fromLTWH(r.left * k, r.top * k, r.width * k, r.height * k);
-        Widget frame(String asset) => Positioned.fill(
-          child: Image.asset(asset, filterQuality: FilterQuality.none, fit: BoxFit.fill, gaplessPlayback: true),
-        );
-        final machine = Stack(
-          clipBehavior: Clip.none,
-          children: [
-            // The cabinet: its bulbs chase and the neon breathes, quicker
-            // while the reels turn.
-            Positioned.fill(
-              child: AnimatedBuilder(
-                animation: idle,
-                builder: (context, _) {
-                  final steps = attract ? _idleFrames : _idleFrames * 3;
-                  return Stack(children: [frame(_machineFrame((idle.value * steps).floor() % _idleFrames))]);
-                },
-              ),
-            ),
-            for (var i = 0; i < 3; i++)
-              Positioned.fromRect(
-                rect: at(_windows[i]),
-                child: AnimatedBuilder(animation: reels[i], builder: (context, _) => _Reel(pos: pos[i], k: k)),
-              ),
-            for (var i = 0; i < 3; i++) _label('${i + 1}', at(_tabs[i]), Colors.white, k),
-            Positioned.fill(
-              child: IgnorePointer(
-                child: AnimatedBuilder(animation: idle, builder: (context, _) => _lights(at, k)),
-              ),
-            ),
-            _label('${coins}P', at(_pointsRect), const Color(0xFFBFF2FF), k, px: 22),
-            // AUTO: its own tap; lit with an ON chip while it runs.
-            _switchTap('AUTO', _betRect, auto, onAuto, at, k),
-            ..._switch('AUTO', _litButton('auto'), _betRect, auto, at, k),
-            _label('SPIN', at(_spinRect.shift(const Offset(0, -3))), const Color(0xFF3A1A00), k, px: 22),
-            // The lever: one rendered picture for each step of the pull.
-            Positioned.fill(
-              child: IgnorePointer(
+      onTap: onSpin,
+      // The whole machine is the spin button (the lever, SPIN, the reels).
+      child: LayoutBuilder(
+        builder: (context, box) {
+          // Whole screen pixels per art pixel, so every art pixel is the same
+          // size; the scene sits in the middle of the window.
+          // The art is drawn in 2×2 blocks: each block is a whole number of
+          // screen pixels, and the machine takes about 85% of the width.
+          final dpr = MediaQuery.devicePixelRatioOf(context);
+          final k = math.max(2, (box.maxWidth * 0.85 * dpr * 2 / _artW).floor()) / (2 * dpr);
+          Rect at(Rect r) => Rect.fromLTWH(r.left * k, r.top * k, r.width * k, r.height * k);
+          Widget frame(String asset) => Positioned.fill(
+            child: Image.asset(asset, filterQuality: FilterQuality.none, fit: BoxFit.fill, gaplessPlayback: true),
+          );
+          final machine = Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // The cabinet: its bulbs chase and the neon breathes, quicker
+              // while the reels turn.
+              Positioned.fill(
                 child: AnimatedBuilder(
-                  animation: lever,
+                  animation: idle,
                   builder: (context, _) {
-                    final i = ((lever.value + 0.25) / 1.25 * (_leverFrames - 1)).round().clamp(0, _leverFrames - 1);
-                    return Stack(children: [frame(_leverFrame(i))]);
+                    final steps = attract ? _idleFrames : _idleFrames * 3;
+                    return Stack(children: [frame(_machineFrame((idle.value * steps).floor() % _idleFrames))]);
                   },
                 ),
               ),
-            ),
-            // SKIP: its own tap; lit with an ON chip when on.
-            _switchTap('SKIP', _skipRect, skip, onSkip, at, k),
-            ..._switch('SKIP', _litButton('skip'), _skipRect, skip, at, k),
-          ],
-        );
-        return Center(
-          child: SizedBox(
-            width: _artW * k,
-            height: _artH * k,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                frame(_scene),
-                // The whole cabinet dips as the lever reaches the bottom.
-                Positioned.fill(
+              for (var i = 0; i < 3; i++)
+                Positioned.fromRect(
+                  rect: at(_windows[i]),
                   child: AnimatedBuilder(
-                    animation: Listenable.merge([lever, shake]),
-                    child: machine,
-                    builder: (context, child) {
-                      final dip = ((lever.value - 0.55) / 0.45 * 2).clamp(0.0, 2.0).roundToDouble();
-                      // The jolt, in whole 2-pixel blocks: left, right, fading.
-                      final t = shake.value;
-                      final wobble = t >= 1 ? 0.0 : shakeSize * (1 - t) * math.sin(t * math.pi * 7);
-                      final dx = (wobble / 2).roundToDouble() * 2;
-                      final dy = t >= 1 ? 0.0 : ((wobble.abs() / 2) / 2).roundToDouble() * 2;
-                      return Transform.translate(offset: Offset(dx * k, (dip + dy) * k), child: child);
+                    animation: reels[i],
+                    builder: (context, _) => _Reel(pos: pos[i], k: k),
+                  ),
+                ),
+              for (var i = 0; i < 3; i++) _label('${i + 1}', at(_tabs[i]), Colors.white, k),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: AnimatedBuilder(animation: idle, builder: (context, _) => _lights(at, k)),
+                ),
+              ),
+              _label('${coins}P', at(_pointsRect), const Color(0xFFBFF2FF), k, px: 22),
+              // AUTO: its own tap; lit with an ON chip while it runs.
+              _switchTap('AUTO', _betRect, auto, onAuto, at, k),
+              ..._switch('AUTO', _litButton('auto'), _betRect, auto, at, k),
+              _label('SPIN', at(_spinRect.shift(const Offset(0, -3))), const Color(0xFF3A1A00), k, px: 22),
+              // The lever: one rendered picture for each step of the pull.
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: AnimatedBuilder(
+                    animation: lever,
+                    builder: (context, _) {
+                      final i = ((lever.value + 0.25) / 1.25 * (_leverFrames - 1)).round().clamp(0, _leverFrames - 1);
+                      return Stack(children: [frame(_leverFrame(i))]);
                     },
                   ),
                 ),
-              ],
+              ),
+              // SKIP: its own tap; lit with an ON chip when on.
+              _switchTap('SKIP', _skipRect, skip, onSkip, at, k),
+              ..._switch('SKIP', _litButton('skip'), _skipRect, skip, at, k),
+            ],
+          );
+          return Center(
+            child: SizedBox(
+              width: _artW * k,
+              height: _artH * k,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  frame(_scene),
+                  // The whole cabinet dips as the lever reaches the bottom.
+                  Positioned.fill(
+                    child: AnimatedBuilder(
+                      animation: Listenable.merge([lever, shake]),
+                      child: machine,
+                      builder: (context, child) {
+                        final dip = ((lever.value - 0.55) / 0.45 * 2).clamp(0.0, 2.0).roundToDouble();
+                        // The jolt, in whole 2-pixel blocks: left, right, fading.
+                        final t = shake.value;
+                        final wobble = t >= 1 ? 0.0 : shakeSize * (1 - t) * math.sin(t * math.pi * 7);
+                        final dx = (wobble / 2).roundToDouble() * 2;
+                        final dy = t >= 1 ? 0.0 : ((wobble.abs() / 2) / 2).roundToDouble() * 2;
+                        return Transform.translate(offset: Offset(dx * k, (dip + dy) * k), child: child);
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     ),
-  ),
   );
 }
 
@@ -966,7 +990,13 @@ class _Reel extends StatelessWidget {
                 (h - 8, 4.0, 0x2A000000),
                 (h - 4, 4.0, 0x66000000),
               ])
-                Positioned(left: 0, right: 0, top: y * k, height: hh * k, child: ColoredBox(color: Color(c))),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: y * k,
+                  height: hh * k,
+                  child: ColoredBox(color: Color(c)),
+                ),
             ],
           ),
         ),
@@ -1021,7 +1051,13 @@ class _ResultCard extends StatelessWidget {
                           color: color,
                         ),
                         const SizedBox(height: 2),
-                        PixelText(item.name.of(lang), size: 18, bold: true, maxLines: 2, color: const Color(0xFF1C1E24)),
+                        PixelText(
+                          item.name.of(lang),
+                          size: 18,
+                          bold: true,
+                          maxLines: 2,
+                          color: const Color(0xFF1C1E24),
+                        ),
                       ],
                     ),
             ),
@@ -1088,8 +1124,7 @@ class _AutoCard extends StatelessWidget {
                 maxLines: 1,
               ),
             ),
-          if (items.length > 8)
-            PixelText('… +${items.length - 8}', size: 12, color: ink),
+          if (items.length > 8) PixelText('… +${items.length - 8}', size: 12, color: ink),
         ],
       ),
     );

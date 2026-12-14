@@ -57,7 +57,7 @@ class FirstVisitWelcome extends StatefulWidget {
 class _FirstVisitWelcomeState extends State<FirstVisitWelcome> with TickerProviderStateMixin {
   late final _swing = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
   late final _fall = AnimationController(vsync: this, duration: const Duration(seconds: 4));
-  ({String name, String image, LocalizedText about})? _sight;
+  ({String name, String image, int frames, LocalizedText about})? _sight;
 
   @override
   void initState() {
@@ -76,7 +76,11 @@ class _FirstVisitWelcomeState extends State<FirstVisitWelcome> with TickerProvid
         final key = landmarkKey(lm);
         final i = info[key];
         if (i != null && i.stations.contains(widget.stationId)) {
-          if (mounted) setState(() => _sight = (name: lm.name.of(langOf(context)), image: lm.image, about: i.about));
+          if (mounted) {
+            setState(
+              () => _sight = (name: lm.name.of(langOf(context)), image: lm.image, frames: lm.frames, about: i.about),
+            );
+          }
           return;
         }
       }
@@ -182,7 +186,15 @@ class _FirstVisitWelcomeState extends State<FirstVisitWelcome> with TickerProvid
                             SizedBox(
                               width: 64,
                               height: 64,
-                              child: Image.asset(s.image, filterQuality: FilterQuality.none, fit: BoxFit.contain),
+                              child: FittedBox(
+                                child: ClipRect(
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    widthFactor: 1 / s.frames,
+                                    child: Image.asset(s.image, filterQuality: FilterQuality.none),
+                                  ),
+                                ),
+                              ),
                             ),
                             const SizedBox(width: 10),
                             Expanded(

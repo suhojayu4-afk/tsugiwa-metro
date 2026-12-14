@@ -1135,7 +1135,11 @@ class _StationRow extends StatelessWidget {
                   PixelText(label, size: 11, color: PixelColors.muted),
                   const SizedBox(height: 1),
                   if (s == null)
-                    PixelText(placeholder, size: 18, color: const Color(0xFFB4B7BD), maxLines: 1)
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: PixelText(placeholder, size: 18, color: PixelColors.muted, maxLines: 1),
+                    )
                   else
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -1474,20 +1478,20 @@ class _Banner extends StatelessWidget {
               // The corner around the chip takes the tap too.
               padding: const EdgeInsets.fromLTRB(8, 12, 12, 8),
               child: Container(
-              padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
-              decoration: BoxDecoration(color: const Color(0xE61E2230), borderRadius: BorderRadius.circular(14)),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.photo_rounded, size: 15, color: Color(0xFFFFD25E)),
-                  const SizedBox(width: 5),
-                  Text(
-                    t.sceneGet(stationScene.name.of(lang)),
-                    style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
-                  ),
-                ],
+                padding: const EdgeInsets.fromLTRB(8, 5, 10, 5),
+                decoration: BoxDecoration(color: const Color(0xE61E2230), borderRadius: BorderRadius.circular(14)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.photo_rounded, size: 15, color: Color(0xFFFFD25E)),
+                    const SizedBox(width: 5),
+                    Text(
+                      t.sceneGet(stationScene.name.of(lang)),
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
               ),
-            ),
             ),
           ),
         ),

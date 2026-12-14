@@ -91,6 +91,11 @@ jobs:
           echo "APP_PROFILE_NAME=$APP_NAME" >> "$GITHUB_ENV"
           echo "WIDGET_PROFILE_NAME=$WIDGET_NAME" >> "$GITHUB_ENV"
 
+      - name: App Store signing in the Xcode project
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: ruby ios/scripts/set_release_signing.rb
+
       - name: Build signed App Store IPA (no unlimited coins)
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -117,7 +122,9 @@ jobs:
           </dict>
           </plist>
           EOF
+          # --obfuscate: class and function names are scrambled in the binary.
           flutter build ipa --release \
+            --obfuscate --split-debug-info=build/symbols \
             --export-options-plist="$RUNNER_TEMP/ExportOptions.plist" \
             --dart-define=ODPT_KEY="${ODPT_KEY:-}"
 

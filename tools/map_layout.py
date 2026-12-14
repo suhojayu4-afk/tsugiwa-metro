@@ -14,10 +14,33 @@ where they share a stretch.
 import heapq
 import math
 from functools import cmp_to_key
+from pathlib import Path
 
 GRID = 1
 MIN_GAP = 22        # map units between two stations (two markers side by side)
 SPACING = 6         # map units between lines running side by side
+
+
+def stop_on_path(point, path, closed):
+    """A short spur may disappear when simplifying parallel tracks.
+    Anchor the stop to the closest point on the resulting polyline.
+    """
+    best, distance = point, math.inf
+    for i in range(len(path) if closed else len(path) - 1):
+        x, y = path[i]
+        u, v = path[(i + 1) % len(path)]
+        dx, dy = u - x, v - y
+        length2 = dx * dx + dy * dy
+        if not length2:
+            continue
+        t = max(0, min(1, ((point[0] - x) * dx + (point[1] - y) * dy) / length2))
+        at = (x + t * dx, y + t * dy)
+        d = math.dist(point, at)
+        if d < 0.02:
+            return point
+        if d < distance:
+            best, distance = at, d
+    return best
 
 
 def snap(p):
@@ -498,6 +521,49 @@ def layout(lines, pos, rank, rides, shape):
         for sid in l['stations']:
             if sid not in stops:
                 stops[sid] = pos[sid]
+        stops = {sid: stop_on_path(pt, simple, closed[lid]) for sid, pt in stops.items()}
         out.append({'id': lid, 'closed': closed[lid], 'path': [[round(x, 2), round(y, 2)] for x, y in simple],
                     'stops': {sid: (round(p[0], 2), round(p[1], 2)) for sid, p in stops.items()}})
     return out
+
+
+# Keep hand-painted footprints independent from the rail and station layout.
+def apply_landmark_art(landmarks):
+    strips = {
+        'assets/art/landmarks/station.png': 'station',
+        'assets/art/osaka/landmarks/osaka_castle.png': 'osaka_castle',
+        'assets/art/sapporo/landmarks/clock_tower.png': 'clock_tower',
+        'assets/art/sendai/landmarks/zuihoden.png': 'zuihoden',
+        'assets/art/fukuoka/landmarks/kushida.png': 'kushida',
+        'assets/art/tottori/landmarks/jinpukaku.png': 'jinpukaku',
+    }
+    # Art anchors only. Leave station positions and rail geometry alone.
+    anchors = {
+        'assets/art/landmarks/kaminarimon.webp': (7896, 6656),
+        'assets/art/landmarks/minatomirai.webp': (6678, 8560),
+        'assets/art/landmarks/themepark.webp': (8420, 7473),
+        'assets/art/anim/clock_tower.webp': (4830, 2680),
+        'assets/art/sendai/landmarks/tanabata.webp': (1492, 2742),
+        'assets/art/anim/kushida.webp': (2242, 1228),
+        'assets/art/fukuoka/landmarks/uminonakamichi.webp': (1512, 150),
+    }
+    for lm in landmarks:
+        key = strips.get(lm['image'])
+        if key:
+            lm.update(image=f'assets/art/anim/{key}.webp', frames=32)
+        # Tokyo's old eight-frame animations were stored with the decor.
+        # City-specific paths keep landmarks with the same name distinct.
+        path = Path(lm['image'])
+        if path.parent.name == 'anim' and path.suffix == '.png':
+            path = path.parent.parent / 'landmarks' / path.name
+        if path.parent.name == 'landmarks':
+            art = path.with_suffix('.webp')
+            if (Path(__file__).resolve().parents[1] / art).is_file():
+                lm['image'] = art.as_posix()
+                if path.stem not in {'fuji_big', 'daisen_big', 'rainbow_bridge'}:
+                    lm['frames'] = 16
+        if lm['image'] in anchors:
+            lm['x'], lm['y'] = anchors[lm['image']]
+        if lm['image'] == 'assets/art/anim/station.webp':
+            # Marunouchi forecourt, west of the station marker.
+            lm.update(x=7631, y=6972, unit=0.39)

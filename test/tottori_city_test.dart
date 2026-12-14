@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tsugiwa_metro/data/models/city.dart';
 import 'package:tsugiwa_metro/data/models/route_map.dart';
 import 'package:tsugiwa_metro/features/guide/guide_data.dart';
+import 'package:tsugiwa_metro/features/route_map/landmark_sheet.dart' show landmarkKey;
 import 'package:tsugiwa_metro/features/settings/app_city.dart';
 import 'package:tsugiwa_metro/features/trip/route_finder.dart';
 
@@ -95,7 +96,7 @@ void main() {
       exits: _read('exits.json') as Map<String, dynamic>,
       courses: _read('courses.json') as List<dynamic>,
     );
-    final keys = {for (final lm in map.landmarks) lm.image.split('/').last.replaceAll('.png', '')};
+    final keys = {for (final lm in map.landmarks) landmarkKey(lm)};
     expect(g.courses, isNotEmpty);
     for (final c in g.courses) {
       for (final s in c.stops) {
@@ -139,7 +140,7 @@ void main() {
 
   test('seasonal spots stand on the Tottori map', () {
     final s = _read('seasons.json') as Map<String, dynamic>;
-    final keys = {for (final lm in map.landmarks) lm.image.split('/').last.replaceAll('.png', '')};
+    final keys = {for (final lm in map.landmarks) landmarkKey(lm)};
     for (final spot in (s['spots'] as List).cast<Map<String, dynamic>>()) {
       final lm = spot['landmark'] as String?;
       if (lm != null) expect(keys, contains(lm));

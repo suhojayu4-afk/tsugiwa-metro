@@ -98,7 +98,7 @@ def to_core(lat, lng):
 
 
 # Stations, express trains along the local tracks, lines side by side (map_layout.py).
-from map_layout import layout, place, relax, ride_paths, schematize  # noqa: E402
+from map_layout import apply_landmark_art, layout, place, relax, ride_paths, schematize  # noqa: E402
 
 _geo = {sid: (s_['geo']['lat'], s_['geo']['lng']) for sid, s_ in stations.items()}
 rides = ride_paths(lines, _geo, {l['id']: l.get('group', 'other') for l in lines})
@@ -1370,6 +1370,7 @@ for lm_ in data['landmarks']:
     n_ = lm_['image'].rsplit('/', 1)[1][:-4]
     if n_ in ANIM_LANDMARKS:
         lm_['image'], lm_['frames'] = f'assets/art/anim/{n_}.png', 8
+apply_landmark_art(data['landmarks'])
 json.dump(data, open(os.path.join(CITY, 'map.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 sz = sum(os.path.getsize(os.path.join(TILE_DIR, f_)) for f_ in os.listdir(TILE_DIR))
 print(f'overview {ov.size}, {len(kanto_tiles)} Kanto tiles + {len(core_tiles)} Tokyo tiles = {sz / 1e6:.1f} MB')

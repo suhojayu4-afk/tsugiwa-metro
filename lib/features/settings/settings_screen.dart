@@ -11,6 +11,7 @@ import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
 import '../guide/first_ride_data.dart' show firstRideTitle;
 import '../guide/first_ride_screen.dart';
+import '../my_room/my_room_screen.dart' show restoreMessage, restorePurchasesLabel;
 import 'app_look.dart';
 import 'app_city.dart';
 import 'app_language.dart';
@@ -64,6 +65,11 @@ const _permissionsSub = LocalizedText({
   'ja': 'スマホの設定をひらきます',
   'ko': '휴대폰 설정 화면을 열어요',
   'en': "Opens the phone's settings",
+});
+const _restoreSub = LocalizedText({
+  'ja': '別の端末や再インストール後に、購入済みの駅・列車を戻します',
+  'ko': '기기를 바꾸거나 재설치한 뒤 구매한 역·열차를 되찾아요',
+  'en': 'Bring back purchased station scenes and trains on this phone',
 });
 const _erase = LocalizedText({'ja': 'データをすべて消す', 'ko': '모든 데이터 지우기', 'en': 'Delete all data'});
 const _eraseAsk = LocalizedText({
@@ -208,34 +214,51 @@ class SettingsScreen extends StatelessWidget {
             ),
             const SizedBox(height: 18),
             _GroupLabel(_groupData.of(lang)),
-            _Group(
-              rows: [
-                _Row(
-                  key: const ValueKey('settings.permissions'),
-                  icon: Icons.my_location_rounded,
-                  label: _permissions.of(lang),
-                  sub: _permissionsSub.of(lang),
-                  onTap: () => Geolocator.openAppSettings(),
-                ),
-                if (supportContact.isNotEmpty)
+            ValueListenableBuilder<int>(
+              valueListenable: Services.purchases.updates,
+              builder: (context, _, _) => _Group(
+                rows: [
                   _Row(
-                    key: const ValueKey('settings.contact'),
-                    icon: Icons.mail_rounded,
-                    label: _contact.of(lang),
-                    sub: supportContact,
-                    onTap: () async {
-                      await Clipboard.setData(const ClipboardData(text: supportContact));
-                      if (!context.mounted) return;
-                      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(supportContact)));
-                    },
+                    key: const ValueKey('settings.permissions'),
+                    icon: Icons.my_location_rounded,
+                    label: _permissions.of(lang),
+                    sub: _permissionsSub.of(lang),
+                    onTap: () => Geolocator.openAppSettings(),
                   ),
-                _Row(
-                  key: const ValueKey('settings.erase'),
-                  icon: Icons.delete_forever_rounded,
-                  label: _erase.of(lang),
-                  onTap: () => _eraseAll(context),
-                ),
-              ],
+                  if (Services.purchases.available)
+                    _Row(
+                      key: const ValueKey('settings.restore'),
+                      icon: Icons.restore_rounded,
+                      label: restorePurchasesLabel.of(lang),
+                      sub: _restoreSub.of(lang),
+                      onTap: () async {
+                        final result = await Services.purchases.restore();
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(restoreMessage(lang, result))),
+                        );
+                      },
+                    ),
+                  if (supportContact.isNotEmpty)
+                    _Row(
+                      key: const ValueKey('settings.contact'),
+                      icon: Icons.mail_rounded,
+                      label: _contact.of(lang),
+                      sub: supportContact,
+                      onTap: () async {
+                        await Clipboard.setData(const ClipboardData(text: supportContact));
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(supportContact)));
+                      },
+                    ),
+                  _Row(
+                    key: const ValueKey('settings.erase'),
+                    icon: Icons.delete_forever_rounded,
+                    label: _erase.of(lang),
+                    onTap: () => _eraseAll(context),
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 18),
             _GroupLabel(_groupAbout.of(lang)),

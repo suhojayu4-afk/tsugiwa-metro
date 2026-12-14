@@ -542,7 +542,9 @@ class TrainPainter extends CustomPainter {
     // Fade in from [from].
     final fade = sparse ? 1.0 : ((s - from) / 0.15).clamp(0.0, 1.0);
     final lineW = (5.5 * s).clamp(sparse ? 4.0 : 2.0, sparse ? 8.0 : 7.0);
-    final w = (lineW * 1.15 + 1.6).clamp(sparse ? 8.0 : 3.6, sparse ? 11.0 : 9.5);
+    // Keep route colours visible when many trains share the overview.
+    final compact = sparse && trains.length > 18 && s < 0.45;
+    final w = (lineW * 1.15 + 1.6).clamp(sparse && !compact ? 8.0 : 3.6, sparse ? 11.0 : 9.5);
     final cars = s >= 0.95 ? 3 : (s >= 0.55 ? 2 : 1);
     final carL = cars == 1 ? w * 2.8 : w * 2.25;
     const gap = 1.2;

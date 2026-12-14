@@ -13,7 +13,7 @@ import '../../data/models/route_map.dart';
 import '../../l10n/app_localizations.dart';
 
 /// A landmark's note and the stations to go from (`assets/cities/<city>/landmarks.json`),
-/// keyed by the picture's name (e.g. 'tower' for assets/art/landmarks/tower.png).
+/// keyed by the picture's name (e.g. 'tower' for assets/art/landmarks/tower.webp).
 typedef LandmarkInfo = ({LocalizedText about, List<String> stations});
 
 Future<Map<String, LandmarkInfo>> loadLandmarkInfo(String cityId) async {
@@ -290,15 +290,14 @@ class _LandmarkPictureState extends State<_LandmarkPicture> with SingleTickerPro
   int _frame = 0;
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.frames > 1) _ticker.start();
-  }
-
-  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations && _ticker.isActive) _ticker.stop();
+    if (widget.frames <= 1 || MediaQuery.disableAnimationsOf(context)) {
+      if (_ticker.isActive) _ticker.stop();
+      _frame = 0;
+    } else if (!_ticker.isActive) {
+      _ticker.start();
+    }
   }
 
   @override

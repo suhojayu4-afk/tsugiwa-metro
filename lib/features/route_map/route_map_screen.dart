@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +22,7 @@ import '../platform/station_picker.dart';
 import '../trip/route_finder.dart';
 import '../../core/japan_time.dart';
 import '../guide/guide_data.dart';
+import '../guide/station_tips.dart';
 import 'landmark_sheet.dart';
 import 'map_seasons.dart';
 import 'my_location.dart';
@@ -48,11 +49,13 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   late final AnimationController _twinkle = AnimationController(vsync: this, duration: const Duration(seconds: 6))
     ..repeat();
 
-  /// Moving pictures (Ferris wheels, whales, steam): 8 frames, 140 ms each.
-  late final AnimationController _scenery = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 8 * 140),
-  )..repeat();
+  static const _cycleFrames = 32;
+
+  // Repaint the scenery only when its sprite frame actually changes.
+  final _scenery = ValueNotifier<double>(0);
+  late final Ticker _sceneryTicker = createTicker((elapsed) {
+    _scenery.value = (elapsed.inMilliseconds ~/ 140) % _cycleFrames / _cycleFrames;
+  });
 
   final _controller = TransformationController();
   late final AnimationController _anim = AnimationController(vsync: this, duration: const Duration(milliseconds: 380));
@@ -230,6 +233,17 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     _load();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      if (_sceneryTicker.isActive) _sceneryTicker.stop();
+      _scenery.value = 0;
+    } else if (!_sceneryTicker.isActive) {
+      _sceneryTicker.start();
+    }
+  }
+
   /// The small picture of all Kanto: shown at once, while the map itself loads.
   static const _overviewAsset = 'assets/art/map_overview.png';
   ui.Image? _preview;
@@ -242,14 +256,24 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   /// the trains and the seasonal spots follow without holding it back.
   Future<void> _load() async {
     final preview = _image(_overviewAsset).then<ui.Image?>((img) {
-      if (mounted && _map == null) setState(() => _preview = img);
+      if (!mounted) {
+        img.dispose();
+        return null;
+      }
+      if (_map == null) setState(() => _preview = img);
       return img;
     }, onError: (_) => null);
     final map = await RouteMapData.load(widget.city.id);
     final first = await preview;
-    final terrain = first != null && map.terrainImage == _overviewAsset ? first : await _image(map.terrainImage);
+    final useFirst = first != null && map.terrainImage == _overviewAsset;
+    if (!useFirst) first?.dispose();
+    final terrain = useFirst ? first : await _image(map.terrainImage);
     final outer = map.outer == null ? null : await _image(map.outer!.image);
-    if (!mounted) return;
+    if (!mounted) {
+      terrain.dispose();
+      outer?.dispose();
+      return;
+    }
     setState(() {
       _map = map;
       _terrain = terrain;
@@ -272,7 +296,14 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
         Future.wait([
           for (final p in pictures)
             _image(p).then<void>(
-              (img) => _landmarkImages[p] = img,
+              (img) {
+                if (!mounted) {
+                  img.dispose();
+                  return;
+                }
+                _landmarkImages[p]?.dispose();
+                _landmarkImages[p] = img;
+              },
               onError: (_) {
                 // A picture missing from the app: drawn without it.
               },
@@ -342,7 +373,11 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   static Future<ui.Image> _image(String asset) async {
     final data = await rootBundle.load(asset);
     final codec = await ui.instantiateImageCodec(data.buffer.asUint8List());
-    return (await codec.getNextFrame()).image;
+    try {
+      return (await codec.getNextFrame()).image;
+    } finally {
+      codec.dispose();
+    }
   }
 
   /// Loads the pictures of the stickers stuck on stations, then redraws.
@@ -419,7 +454,12 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     for (final name in Services.stickers.marks.values.toSet()) {
       if (_stickerImages.containsKey(name)) continue;
       try {
-        _stickerImages[name] = await _image('assets/art/stickers/$name.png');
+        final img = await _image('assets/art/stickers/$name.png');
+        if (!mounted) {
+          img.dispose();
+          return;
+        }
+        _stickerImages[name] = img;
       } catch (_) {
         // A sticker that is gone from the app: skip it.
       }
@@ -431,6 +471,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   void dispose() {
     _anim.dispose();
     _twinkle.dispose();
+    _sceneryTicker.dispose();
     _scenery.dispose();
     Services.chosenRoute.removeListener(_onRoute);
     Services.stickers.removeListener(_onStickers);
@@ -440,6 +481,19 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     _meHeadings?.cancel();
     _minute?.cancel();
     _trainTick.dispose();
+    for (final img in <ui.Image>{
+      ?_preview,
+      ?_terrain,
+      ?_outer,
+      ..._tiles.values,
+      ..._landmarkImages.values,
+      ..._stickerImages.values,
+    }) {
+      img.dispose();
+    }
+    _tiles.clear();
+    _landmarkImages.clear();
+    _stickerImages.clear();
     _controller.dispose();
     super.dispose();
   }
@@ -638,6 +692,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   final _tileLoading = <String>{};
   final _tileUsed = <String, int>{};
   int _tileClock = 0;
+  int _tileRevision = 0;
   static const _keepTiles = 24;
 
   void _loadTiles() {
@@ -651,8 +706,12 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       _image(asset).then((img) {
         _tileLoading.remove(asset);
         if (!mounted) return img.dispose();
-        setState(() => _tiles[asset] = img);
-        _forgetOldTiles();
+        setState(() {
+          _tiles[asset] = img;
+          _forgetOldTiles();
+          // Eviction can keep the count unchanged while the picture changes.
+          _tileRevision++;
+        });
       });
     }
   }
@@ -791,7 +850,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   ({MapLandmark lm, LandmarkInfo? info})? _landmarkAt(Offset screen) {
     final map = _map;
     if (map == null) return null;
-    final px = (_scale * 0.68).clamp(0.42, 0.96);
+    final px = _landmarkPx(_scale);
     ({MapLandmark lm, LandmarkInfo? info})? hit;
     var hitY = -double.infinity;
     for (final lm in map.landmarks) {
@@ -800,11 +859,12 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       if (img == null) continue;
       final p = MatrixUtils.transformPoint(_controller.value, lm.position);
       final k = _MapOverlayPainter.sizeOf(lm, _scale, px);
-      final w = img.width / lm.frames * k, h = img.height * k;
-      // At least about a finger wide, even for small pictures far out.
-      final box = Rect.fromLTWH(p.dx - w / 2, p.dy - h + 4 * k, w, h);
-      final grow = math.max(0.0, (44 - math.min(w, h)) / 2);
-      final r = grow > 0 ? box.inflate(grow) : box.deflate(w * 0.1);
+      final box = _landmarkBounds(img, lm, p, k);
+      final r = Rect.fromCenter(
+        center: box.center,
+        width: math.max(44, box.width * .9),
+        height: math.max(44, box.height * .9),
+      );
       if (r.contains(screen) && p.dy > hitY) {
         hit = (lm: lm, info: null);
         hitY = p.dy;
@@ -906,12 +966,13 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       barrierColor: const Color(0x22000000),
       showDragHandle: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
-      builder: (_) => _StationSheet(
+      builder: (_) => StationSheet(
         city: widget.city,
         map: _map!,
         stationId: id,
         exits: _guide.exits[id] ?? const [],
         fact: _guide.facts[id],
+        landmarks: _lmInfo,
       ),
     );
     if (!mounted) return;
@@ -922,15 +983,8 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   // ---------------- build ----------------
 
   /// Wraps [child] in the night colours when [night].
-  Widget _maybeNight(bool night, Widget child, {bool soft = false}) => night
-      ? ColorFiltered(
-          colorFilter: soft
-              // Landmarks and scenery: dimmed, still readable.
-              ? const ColorFilter.matrix([0.55, 0, 0, 0, 6, 0, 0.55, 0, 0, 8, 0.1, 0, 0.62, 0, 22, 0, 0, 0, 1, 0])
-              : _nightGround,
-          child: child,
-        )
-      : child;
+  Widget _maybeNight(bool night, Widget child) =>
+      night ? ColorFiltered(colorFilter: _nightGround, child: child) : child;
 
   @override
   Widget build(BuildContext context) {
@@ -1043,7 +1097,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
                                             terrain,
                                             map.size,
                                             tiles: _tiles,
-                                            tileCount: _tiles.length,
+                                            tileRevision: _tileRevision,
                                             sets: map.tileSets,
                                             outer: _outer,
                                             outerAt: map.outer,
@@ -1067,27 +1121,6 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
                         ),
                 ),
               ),
-              // The moving pictures, on their own layer (only it repaints with the clock).
-              if (map != null)
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: _maybeNight(
-                      night,
-                      RepaintBoundary(
-                        child: CustomPaint(
-                          painter: _MovingPainter(
-                            map: map,
-                            images: _landmarkImages,
-                            matrix: _controller,
-                            clock: _scenery,
-                            still: MediaQuery.of(context).disableAnimations,
-                          ),
-                        ),
-                      ),
-                      soft: true,
-                    ),
-                  ),
-                ),
               // Seasonal decorations on the ground (under the lines and landmarks).
               if (map != null && seasonal.isNotEmpty)
                 Positioned.fill(
@@ -1100,6 +1133,27 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
                           matrix: _controller,
                           clock: _twinkle,
                           night: night,
+                          still: still,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              // The moving pictures, on their own layer (only it repaints with the clock).
+              if (map != null)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: RepaintBoundary(
+                      child: CustomPaint(
+                        painter: _MovingPainter(
+                          map: map,
+                          images: _landmarkImages,
+                          matrix: _controller,
+                          clock: _scenery,
+                          swap: swap,
+                          cityId: widget.city.id,
+                          night: night,
+                          art: _art,
                           still: still,
                         ),
                       ),
@@ -1350,7 +1404,7 @@ class _TerrainPainter extends CustomPainter {
     this.origin = Offset.zero,
     this.scale = 2,
     this.tiles = const {},
-    this.tileCount = 0,
+    this.tileRevision = 0,
     this.sets = const [],
   });
   final ui.Image image;
@@ -1358,7 +1412,7 @@ class _TerrainPainter extends CustomPainter {
 
   /// Tiles loaded so far (asset -> picture), of these [sets].
   final Map<String, ui.Image> tiles;
-  final int tileCount;
+  final int tileRevision;
   final List<MapTileSet> sets;
 
   /// Top-left of the overview picture (map units) and map units per pixel.
@@ -1436,11 +1490,35 @@ class _TerrainPainter extends CustomPainter {
       old.image != image ||
       old.outer != outer ||
       old.northSea != northSea ||
-      old.tileCount != tileCount ||
+      old.tileRevision != tileRevision ||
       !identical(old.tiles, tiles);
 }
 
 enum _Anchor { left, right, top, bottom }
+
+double _landmarkOpacity(String cityId, double zoom) =>
+    ((zoom - landmarksFrom(cityId)) / (cityId == 'tokyo' ? 0.2 : 0.04)).clamp(0.0, 1.0);
+
+double _landmarkPx(double zoom) => (zoom * 0.68).clamp(0.30, 0.96);
+
+Rect _landmarkBounds(ui.Image image, MapLandmark lm, Offset foot, double scale) {
+  final w = image.width / lm.frames * scale, h = image.height * scale;
+  return Rect.fromLTWH(foot.dx - w / 2, foot.dy - h + 4 * scale, w, h);
+}
+
+// Keep the shadow attached to the footprint. A long projected silhouette
+// used to spill onto the neighbouring street, especially for tall towers.
+void _contactShadow(Canvas canvas, ui.Image img, Rect src, Rect dst, double opacity) {
+  final offset = (dst.shortestSide * 0.04).clamp(1.0, 3.0);
+  canvas.drawImageRect(
+    img,
+    src,
+    dst.translate(offset, offset),
+    Paint()
+      ..filterQuality = FilterQuality.none
+      ..colorFilter = ColorFilter.mode(Color.fromARGB((37 * opacity).round(), 56, 58, 62), BlendMode.srcIn),
+  );
+}
 
 /// Decorations and landmarks that move (frames side by side in one picture),
 /// drawn like the still ones in _MapOverlayPainter but on their own layer,
@@ -1452,12 +1530,20 @@ class _MovingPainter extends CustomPainter {
     required this.matrix,
     required this.clock,
     required this.still,
-  }) : super(repaint: Listenable.merge([matrix, clock]));
+    required this.swap,
+    required this.cityId,
+    this.night = false,
+    this.art = 0,
+  }) : super(repaint: still ? matrix : Listenable.merge([matrix, clock]));
 
+  final String cityId;
+  final bool night;
+  final int art;
   final RouteMapData map;
   final Map<String, ui.Image> images;
   final TransformationController matrix;
-  final Animation<double> clock;
+  final ValueListenable<double> clock;
+  final Map<String, String> swap;
 
   /// Reduce-motion setting: stay on the first frame.
   final bool still;
@@ -1472,7 +1558,7 @@ class _MovingPainter extends CustomPainter {
       MatrixUtils.transformPoint(inv, Offset.zero),
       MatrixUtils.transformPoint(inv, Offset(size.width, size.height)),
     ).inflate(140 / s);
-    int frameOf(int frames) => still ? 0 : (clock.value * frames).floor() % frames;
+    int frameOf(int frames) => still ? 0 : (clock.value * _RouteMapScreenState._cycleFrames).floor() % frames;
     Rect src(ui.Image img, int frames) {
       final fw = img.width / frames;
       return Rect.fromLTWH(frameOf(frames) * fw, 0, fw, img.height.toDouble());
@@ -1483,6 +1569,7 @@ class _MovingPainter extends CustomPainter {
       final paint = Paint()
         ..filterQuality = FilterQuality.none
         ..color = Color.fromRGBO(0, 0, 0, decorAlpha * 0.92);
+      if (night) paint.colorFilter = _MapOverlayPainter._nightTone;
       for (final d in map.decor) {
         if (d.frames <= 1 || !view.contains(d.position)) continue;
         final img = images[d.image];
@@ -1494,44 +1581,38 @@ class _MovingPainter extends CustomPainter {
         canvas.drawImageRect(img, src(img, d.frames), Rect.fromLTWH(p.dx - w / 2, p.dy - h * 0.75, w, h), paint);
       }
     }
-    final lmAlpha = ((s - 0.42) / 0.2).clamp(0.0, 1.0);
+    final lmAlpha = _landmarkOpacity(cityId, s);
     if (lmAlpha <= 0) return;
-    final px = (s * 0.68).clamp(0.42, 0.96);
+    final px = _landmarkPx(s);
     for (final lm in map.landmarks) {
       if (lm.frames <= 1 || !view.contains(lm.position)) continue;
-      final img = images[lm.image];
+      final img = images[swap[lm.image]] ?? images[lm.image];
       if (img == null) continue;
       final p = sp(lm.position);
-      final fw = img.width / lm.frames;
-      final w = fw * px, h = img.height * px;
+      final k = _MapOverlayPainter.sizeOf(lm, s, px);
+      final dst = _landmarkBounds(img, lm, p, k);
       final from = src(img, lm.frames);
-      final dst = Rect.fromLTWH(p.dx - w / 2, p.dy - h + 4 * px, w, h);
-      // Shadow leaned to the lower right, as for the still landmarks.
-      canvas.save();
-      canvas.translate(p.dx, p.dy);
-      canvas.transform(Float64List.fromList([1, 0, 0, 0, -0.45, -0.20, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
-      canvas.drawImageRect(
-        img,
-        from,
-        dst.shift(-p),
-        Paint()
-          ..filterQuality = FilterQuality.none
-          ..colorFilter = ColorFilter.mode(Color.fromARGB((26 * lmAlpha).round(), 40, 36, 60), BlendMode.srcIn),
-      );
-      canvas.restore();
+      _contactShadow(canvas, img, from, dst, lmAlpha);
       canvas.drawImageRect(
         img,
         from,
         dst,
         Paint()
           ..filterQuality = FilterQuality.none
-          ..colorFilter = _MapOverlayPainter._tone(lmAlpha),
+          ..colorFilter = night ? _MapOverlayPainter._nightLandmark(lmAlpha) : _MapOverlayPainter._tone(lmAlpha),
       );
     }
   }
 
   @override
-  bool shouldRepaint(_MovingPainter old) => old.map != map || old.still != still || old.images.length != images.length;
+  bool shouldRepaint(_MovingPainter old) =>
+      old.night != night ||
+      old.swap != swap ||
+      old.map != map ||
+      old.still != still ||
+      old.art != art ||
+      old.cityId != cityId ||
+      old.images != images;
 }
 
 /// Names already drawn this frame, in 64-px buckets so a new one is checked
@@ -1539,13 +1620,15 @@ class _MovingPainter extends CustomPainter {
 class _Placed {
   final _cells = <int, List<Rect>>{};
 
-  bool tryAdd(Rect r) {
+  bool tryAdd(Rect r, {bool reserve = false}) {
     final x0 = (r.left / 64).floor(), x1 = (r.right / 64).floor();
     final y0 = (r.top / 64).floor(), y1 = (r.bottom / 64).floor();
-    for (var x = x0; x <= x1; x++) {
-      for (var y = y0; y <= y1; y++) {
-        for (final q in _cells[x * 100003 + y] ?? const <Rect>[]) {
-          if (q.overlaps(r)) return false;
+    if (!reserve) {
+      for (var x = x0; x <= x1; x++) {
+        for (var y = y0; y <= y1; y++) {
+          for (final q in _cells[x * 100003 + y] ?? const <Rect>[]) {
+            if (q.overlaps(r)) return false;
+          }
         }
       }
     }
@@ -1695,8 +1778,14 @@ class _MapOverlayPainter extends CustomPainter {
   /// smaller than about 120 px across, so it is seen at a glance from afar.
   static double sizeOf(MapLandmark lm, double s, double px) {
     if (!lm.ground) return px;
+    // Fit illustrated station buildings into their own block at close zoom.
+    if (lm.frames > 1) return (lm.unit * s).clamp(0.32, 1.25);
     final k = lm.unit * s;
-    return lm.giant ? math.max(k, 1.0) : k;
+    if (!lm.giant) return k;
+    // Mt. Daisen sits close to the Sea of Japan coast, so taper its minimum
+    // screen size in the full-prefecture overview to keep its peaks inland.
+    final floor = lm.image.contains('fuji') ? 1.0 : (s * 16.5).clamp(0.45, 1.0);
+    return math.max(k, floor);
   }
 
   /// Landmarks a little softer than the raw art so they belong to the map.
@@ -1783,9 +1872,9 @@ class _MapOverlayPainter extends CustomPainter {
     // you zoom, standing on the ground with a shadow cast to the lower
     // right, like the light in the pictures (from the top left).
     final from = landmarksFrom(city.id);
-    final lmAlphaAll = ((s - from) / (city.id == 'tokyo' ? 0.2 : 0.05)).clamp(0.0, 1.0);
+    final lmAlphaAll = _landmarkOpacity(city.id, s);
     // Names a little after the pictures (Tokyo: from 0.75).
-    final namesFrom = from + (city.id == 'tokyo' ? 0.33 : 0.12);
+    final namesFrom = city.id == 'tokyo' ? from + 0.33 : 0.17;
     final lmNames = <(String, Offset)>[];
     if (labels && s > 1.35) {
       for (final d in map.decor) {
@@ -1797,7 +1886,7 @@ class _MapOverlayPainter extends CustomPainter {
       }
     }
     {
-      final px = (s * 0.68).clamp(0.42, 0.96);
+      final px = _landmarkPx(s);
       for (final lm in map.landmarks) {
         // Mt. Fuji is shown at every zoom; the others fade in when zooming.
         final lmAlpha = lm.giant ? 1.0 : lmAlphaAll;
@@ -1805,7 +1894,10 @@ class _MapOverlayPainter extends CustomPainter {
         if (!view.inflate(lm.giant ? 700 : 0).contains(lm.position)) continue;
         if (lm.frames > 1) {
           // Drawn by _MovingPainter; only its name here.
-          if (s > namesFrom) lmNames.add((lm.name.of(lang), sp(lm.position).translate(0, 6)));
+          // The station marker already labels Tokyo Station.
+          if (s > namesFrom && lm.image != 'assets/art/anim/station.webp') {
+            lmNames.add((lm.name.of(lang), sp(lm.position).translate(0, 6)));
+          }
           continue;
         }
         final img = landmarks[swap[lm.image] ?? lm.image] ?? landmarks[lm.image];
@@ -1816,25 +1908,9 @@ class _MapOverlayPainter extends CustomPainter {
           continue;
         }
         final k = _MapOverlayPainter.sizeOf(lm, s, px);
-        final w = img.width * k, h = img.height * k;
         final src = Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble());
-        final dst = Rect.fromLTWH(p.dx - w / 2, p.dy - h + 4 * k, w, h);
-        // Shadow: the picture flattened onto the ground and leaned right
-        // (not for Mt. Fuji, which is part of the ground itself).
-        if (!lm.giant) {
-          canvas.save();
-          canvas.translate(p.dx, p.dy);
-          canvas.transform(Float64List.fromList([1, 0, 0, 0, -0.45, -0.20, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
-          canvas.drawImageRect(
-            img,
-            src,
-            dst.shift(-p),
-            Paint()
-              ..filterQuality = FilterQuality.none
-              ..colorFilter = ColorFilter.mode(Color.fromARGB((26 * lmAlpha).round(), 40, 36, 60), BlendMode.srcIn),
-          );
-          canvas.restore();
-        }
+        final dst = _landmarkBounds(img, lm, p, k);
+        if (!lm.giant) _contactShadow(canvas, img, src, dst, lmAlpha);
         canvas.drawImageRect(
           img,
           src,
@@ -1966,6 +2042,7 @@ class _MapOverlayPainter extends CustomPainter {
     final route = this.route;
     final onRoute = route == null ? const <String>{} : _onRoute;
     // ---- stations ----
+    final placed = _Placed();
     final sparse = mapIsSparse(map);
     final r = mapStationRadius(s, sparse: sparse);
     final fill = Paint()..color = PixelColors.card;
@@ -1997,9 +2074,11 @@ class _MapOverlayPainter extends CustomPainter {
           box = box.expandToInclude(Rect.fromPoints(p, p));
         }
         final rr = RRect.fromRectAndRadius(box.inflate(r + 2), Radius.circular(r + 2));
+        placed.tryAdd(rr.outerRect.inflate(1), reserve: true);
         canvas.drawRRect(rr, fill);
         canvas.drawRRect(rr, outline..strokeWidth = r < 3 ? 1.2 : (r < 5 ? 2 : 3));
       } else {
+        placed.tryAdd(Rect.fromCircle(center: pts.first, radius: r + 1), reserve: true);
         canvas.drawCircle(pts.first, r, fill);
         canvas.drawCircle(pts.first, r, outline..strokeWidth = r < 3 ? 1.0 : (r < 5 ? 1.6 : 2.4));
       }
@@ -2069,7 +2148,6 @@ class _MapOverlayPainter extends CustomPainter {
     }
 
     // ---- my route: start, changes, destination ----
-    final placed = _Placed();
     final ends = <String>{};
     if (route != null) {
       for (final stop in route.stops) {
@@ -2102,7 +2180,7 @@ class _MapOverlayPainter extends CustomPainter {
         canvas.drawCircle(head, 11, Paint()..color = color);
         final tp = _tp(start ? _startMark : _endMark, 12, PixelColors.card);
         tp.paint(canvas, head - Offset(tp.width / 2, tp.height / 2));
-        placed.tryAdd(Rect.fromCircle(center: head, radius: 14));
+        placed.tryAdd(Rect.fromCircle(center: head, radius: 14), reserve: true);
       }
     }
 
@@ -2134,14 +2212,13 @@ class _MapOverlayPainter extends CustomPainter {
       final at = all.length > 1
           ? all.firstWhere((x) => x.label == LabelSide.right, orElse: () => all.first)
           : all.first;
-      final p = sp(at.position);
-      final gap = r + (all.length > 1 ? 10 : 6);
-      final (anchor, origin) = switch (at.label) {
-        LabelSide.right => (_Anchor.left, p.translate(gap, 0)),
-        LabelSide.left => (_Anchor.right, p.translate(-gap, 0)),
-        LabelSide.top => (_Anchor.bottom, p.translate(0, -gap)),
-        LabelSide.bottom => (_Anchor.top, p.translate(0, gap)),
-      };
+      // Use the outer edge of the whole transfer marker, not one track.
+      var marker = Rect.fromPoints(sp(at.position), sp(at.position));
+      for (final stop in all) {
+        final point = sp(stop.position);
+        marker = marker.expandToInclude(Rect.fromPoints(point, point));
+      }
+      marker = marker.inflate(r + (all.length > 1 ? 8 : 6));
       // Japanese first (as on the signs) or the app's language first; the
       // other one small underneath when zoomed in.
       // (Without the 「（千代田区）」 / "(Chiyoda)" that only tells two stations of one name apart.)
@@ -2150,10 +2227,26 @@ class _MapOverlayPainter extends CustomPainter {
           ? (s > 1.3 ? (lang == 'ja' ? station.kana : mapStationName(station.name.of(lang))) : null)
           : (s > 0.9 ? mapStationName(station.name.ja) : null);
       final fs = ((font * (major ? 1.15 : 1)) * 2).roundToDouble() / 2;
-      final rect = _bounds(main, sub, origin, anchor, fs);
-      if (rect.right < 0 || rect.left > size.width || rect.bottom < 0 || rect.top > size.height) continue;
-      if (!placed.tryAdd(rect) && !ends.contains(id)) continue;
-      _label(canvas, main, origin, size: fs, color: PixelColors.ink, anchor: anchor, sub: sub);
+      // Prefer the designed side. Try the other sides before dropping
+      // the secondary name, then the station label itself.
+      bool drawName(String? secondary, {bool force = false}) {
+        for (final side in [at.label, ...LabelSide.values.where((side) => side != at.label)]) {
+          final (anchor, origin) = switch (side) {
+            LabelSide.right => (_Anchor.left, marker.centerRight),
+            LabelSide.left => (_Anchor.right, marker.centerLeft),
+            LabelSide.top => (_Anchor.bottom, marker.topCenter),
+            LabelSide.bottom => (_Anchor.top, marker.bottomCenter),
+          };
+          final rect = _bounds(main, secondary, origin, anchor, fs);
+          if (!rect.overlaps(Offset.zero & size)) continue;
+          if (!placed.tryAdd(rect, reserve: force)) continue;
+          _label(canvas, main, origin, size: fs, color: PixelColors.ink, anchor: anchor, sub: secondary);
+          return true;
+        }
+        return false;
+      }
+
+      if (!drawName(sub) && (sub == null || !drawName(null)) && ends.contains(id)) drawName(null, force: true);
     }
 
     // ---- landmark names: on top of the lines, where no station name is ----
@@ -2211,10 +2304,20 @@ class _MapOverlayPainter extends CustomPainter {
 
   Rect _bounds(String text, String? sub, Offset o, _Anchor a, double size) {
     final tp = _tp(text, size, PixelColors.ink);
-    final subH = sub == null ? 0.0 : size * 0.8;
-    final tl = _topLeft(tp, tp.height + subH, o, a);
-    return Rect.fromLTWH(tl.dx, tl.dy, tp.width, tp.height + subH).inflate(2);
+    final second = sub == null ? null : _tp(sub, _subSize(size), _subColor);
+    final height = tp.height + (second?.height ?? 0);
+    final width = math.max(tp.width, second?.width ?? 0.0);
+    final tl = _topLeft(tp, height, o, a);
+    final left = switch (a) {
+      _Anchor.left => o.dx,
+      _Anchor.right => o.dx - width,
+      _ => o.dx - width / 2,
+    };
+    return Rect.fromLTWH(left, tl.dy, width, height).inflate(2);
   }
+
+  double _subSize(double size) => math.max(11, size * 0.65);
+  Color get _subColor => night ? const Color(0xFFD7DFEF) : const Color(0xFF4C5563);
 
   /// The pale rims round the names (made once, not for every name on every frame).
   static final _halos = <(bool, double), Paint>{};
@@ -2234,8 +2337,8 @@ class _MapOverlayPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = night ? const Color(0xE6141A2E) : const Color(0xF2FAFAF6));
     final front = _tp(text, size, night ? _nightText(color) : color);
-    final subColor = night ? const Color(0xFFB4BCD4) : PixelColors.muted;
-    final subFront = sub == null ? null : _tp(sub, size * 0.6, subColor);
+    final subColor = _subColor;
+    final subFront = sub == null ? null : _tp(sub, _subSize(size), subColor);
     final tl = _topLeft(front, front.height + (subFront?.height ?? 0), o, anchor);
     _tp(text, size, night ? _nightText(color) : color, stroke: halo(4)).paint(canvas, tl);
     front.paint(canvas, tl);
@@ -2245,7 +2348,7 @@ class _MapOverlayPainter extends CustomPainter {
         _Anchor.right => Offset(tl.dx + front.width - subFront.width, tl.dy + front.height),
         _ => Offset(o.dx - subFront.width / 2, tl.dy + front.height),
       };
-      _tp(sub!, size * 0.6, subColor, stroke: halo(3)).paint(canvas, st);
+      _tp(sub!, _subSize(size), subColor, stroke: halo(3)).paint(canvas, st);
       subFront.paint(canvas, st);
     }
   }
@@ -2279,7 +2382,7 @@ class _MapOverlayPainter extends CustomPainter {
 /// with the landmarks without towering over streets or station names.
 double decorScale(double unit, double s) => unit >= 1 ? (unit * s).clamp(0.0, 1.05) : (unit * s).clamp(0.55, 0.92);
 
-double landmarksFrom(String cityId) => cityId == 'tokyo' ? 0.42 : 0.03;
+double landmarksFrom(String cityId) => cityId == 'tokyo' ? 0.42 : 0.085;
 
 /// Railway companies for the chips, in the order shown.
 /// How far (map units) the outer picture's sea is carried on above it where a
@@ -2642,8 +2745,10 @@ class _FactChip extends StatelessWidget {
   );
 }
 
-class _StationSheet extends StatelessWidget {
-  const _StationSheet({
+class StationSheet extends StatelessWidget {
+  const StationSheet({
+    super.key,
+    this.landmarks = const {},
     required this.city,
     required this.map,
     required this.stationId,
@@ -2656,6 +2761,7 @@ class _StationSheet extends StatelessWidget {
 
   /// When it opened and the nearest toilet, where known.
   final StationFact? fact;
+  final Map<String, LandmarkInfo> landmarks;
 
   /// The station's exits and what is near them (出口ガイド).
   final List<StationExit> exits;
@@ -2665,215 +2771,248 @@ class _StationSheet extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final lang = langOf(context);
     final station = city.station(stationId);
-    final tips = map.tips[stationId] ?? const [];
+    final tips = map.tips[stationId] ?? const <LocalizedText>[];
+    // A place can be reached from several stations. Only use the explicit
+    // associations from the city guide, and prefer the station's own advice.
+    final sight = tips.isEmpty
+        ? map.landmarks.where((lm) => landmarks[landmarkKey(lm)]?.stations.contains(stationId) == true).firstOrNull
+        : null;
     final sub = [station.kana, station.name.of(lang == 'ja' ? 'en' : lang)].join(' · ');
     final area = map.areaOf(stationId, lang);
     final walk = station.lines.length > 1 ? station.transferWalkMin(station.lines.first, station.lines.last) : null;
     return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                PixelText(station.name.ja, size: 36),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: PixelText(sub, size: 14, color: PixelColors.muted, maxLines: 1),
-                  ),
-                ),
-              ],
-            ),
-            if (area != null) ...[
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  Icon(Icons.place_outlined, size: 14, color: PixelColors.muted),
-                  const SizedBox(width: 4),
-                  Expanded(child: PixelText(area, size: 13, color: PixelColors.muted, maxLines: 1)),
-                ],
-              ),
-            ],
-            // Toilet nearby and the station's age.
-            if (fact case final f? when f.toiletM != null || f.opened != null) ...[
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                children: [
-                  if (f.toiletM case final m?)
-                    _FactChip(
-                      icon: Icons.wc_rounded,
-                      text: [
-                        t.factToilet(m),
-                        if (f.toiletWheelchair) t.factWheelchair,
-                        if (f.toiletFee) t.factPaid,
-                      ].join(' · '),
-                    ),
-                  if (f.opened case final d?)
-                    _FactChip(
-                      icon: Icons.history_edu_rounded,
-                      text: t.factOpened(d.year, d.month, japanNow().year - d.year),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 4),
-              PixelText(t.factSource, size: 11, color: PixelColors.muted),
-            ],
-            if (exits.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              PixelText(t.exitGuide, size: 13, color: PixelColors.muted),
-              const SizedBox(height: 6),
-              for (final e in exits)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Row(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .78),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFD43B),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: PixelText(e.name.of(lang), size: 13),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(child: PixelText(e.near.of(lang), size: 14)),
-                    ],
-                  ),
-                ),
-            ],
-            const SizedBox(height: 14),
-            PixelText(t.mapTransfers, size: 13, color: PixelColors.muted),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                for (final id in station.lines)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(color: PixelColors.background, borderRadius: BorderRadius.circular(16)),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 14,
-                          height: 14,
-                          decoration: BoxDecoration(color: city.line(id).color, borderRadius: BorderRadius.circular(4)),
-                        ),
-                        const SizedBox(width: 6),
-                        PixelText(city.line(id).name.of(lang), size: 16),
-                      ],
-                    ),
-                  ),
-                if (walk != null)
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.directions_walk_rounded, size: 16, color: PixelColors.muted),
-                      PixelText(t.transferWalk(walk), size: 13, color: PixelColors.muted),
-                    ],
-                  ),
-              ],
-            ),
-            // Nearby stations with another name, reached on foot.
-            if (city.walksFrom(stationId).isNotEmpty) ...[
-              const SizedBox(height: 12),
-              PixelText(t.mapWalkTransfers, size: 13, color: PixelColors.muted),
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 8,
-                runSpacing: 6,
-                children: [
-                  for (final w in city.walksFrom(stationId))
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: PixelColors.background,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: PixelColors.line),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.end,
+                        spacing: 10,
                         children: [
-                          Icon(Icons.directions_walk_rounded, size: 16, color: PixelColors.muted),
-                          const SizedBox(width: 4),
-                          PixelText(city.station(w.stationId).name.ja, size: 16),
-                          const SizedBox(width: 6),
-                          for (final id in city.station(w.stationId).lines)
-                            Container(
-                              width: 10,
-                              height: 10,
-                              margin: const EdgeInsets.only(right: 3),
-                              decoration: BoxDecoration(
-                                color: city.line(id).color,
-                                borderRadius: BorderRadius.circular(3),
-                              ),
-                            ),
-                          const SizedBox(width: 3),
-                          PixelText(t.walkMinutes(w.minutes), size: 13, color: PixelColors.muted),
+                          PixelText(station.name.ja, size: 36),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: PixelText(sub, size: 14, color: PixelColors.muted),
+                          ),
                         ],
                       ),
-                    ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 16),
-            PixelText(t.mapTips, size: 13, color: PixelColors.muted),
-            const SizedBox(height: 6),
-            if (tips.isEmpty)
-              PixelText(t.mapNoTips, size: 14, color: PixelColors.muted)
-            else ...[
-              for (final tip in tips)
-                Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(bottom: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                  decoration: BoxDecoration(color: PixelColors.background, borderRadius: BorderRadius.circular(12)),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                      if (area != null) ...[
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Icon(Icons.place_outlined, size: 14, color: PixelColors.muted),
+                            const SizedBox(width: 4),
+                            Expanded(child: PixelText(area, size: 16, color: PixelColors.muted, maxLines: 1)),
+                          ],
+                        ),
+                      ],
+                      const SizedBox(height: 12),
                       Container(
-                        margin: const EdgeInsets.only(top: 5, right: 10),
-                        width: 8,
-                        height: 8,
-                        decoration: const BoxDecoration(color: Color(0xFF2E9447), shape: BoxShape.circle),
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Color.alphaBlend(const Color(0x142E9447), PixelColors.card),
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: const Color(0x552E9447)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                const Icon(Icons.lightbulb_rounded, color: Color(0xFFDA9720), size: 20),
+                                const SizedBox(width: 6),
+                                Expanded(child: PixelText(t.mapTips, size: 16, bold: true)),
+                              ],
+                            ),
+                            if (sight != null) ...[
+                              const SizedBox(height: 10),
+                              PixelText(sight.name.of(lang), size: 16, bold: true),
+                              const SizedBox(height: 4),
+                              PixelText(landmarks[landmarkKey(sight)]!.about.of(lang), size: 15),
+                            ],
+                            for (final tip in tips)
+                              Padding(padding: const EdgeInsets.only(top: 8), child: PixelText(tip.of(lang), size: 15)),
+                            if (sight != null || tips.isNotEmpty)
+                              Divider(height: 20, color: PixelColors.line)
+                            else
+                              const SizedBox(height: 8),
+                            PixelText(travelTip(city, stationId).of(lang), size: 15),
+                            const SizedBox(height: 8),
+                            PixelText(t.mapTipsNote, size: 11, color: PixelColors.muted),
+                          ],
+                        ),
                       ),
-                      Expanded(child: PixelText(tip.of(lang), size: 14)),
+                      // Toilet nearby and the station's age.
+                      if (fact case final f? when f.toiletM != null || f.opened != null) ...[
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            if (f.toiletM case final m?)
+                              _FactChip(
+                                icon: Icons.wc_rounded,
+                                text: [
+                                  t.factToilet(m),
+                                  if (f.toiletWheelchair) t.factWheelchair,
+                                  if (f.toiletFee) t.factPaid,
+                                ].join(' · '),
+                              ),
+                            if (f.opened case final d?)
+                              _FactChip(
+                                icon: Icons.history_edu_rounded,
+                                text: t.factOpened(d.year, d.month, japanNow().year - d.year),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        PixelText(t.factSource, size: 11, color: PixelColors.muted),
+                      ],
+                      if (exits.isNotEmpty) ...[
+                        const SizedBox(height: 14),
+                        PixelText(t.exitGuide, size: 13, color: PixelColors.muted),
+                        const SizedBox(height: 6),
+                        for (final e in exits)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 6),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Flexible(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFFFD43B),
+                                      borderRadius: BorderRadius.circular(6),
+                                    ),
+                                    child: PixelText(e.name.of(lang), size: 13),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(child: PixelText(e.near.of(lang), size: 14)),
+                              ],
+                            ),
+                          ),
+                      ],
+                      const SizedBox(height: 14),
+                      PixelText(t.mapTransfers, size: 13, color: PixelColors.muted),
+                      const SizedBox(height: 6),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          for (final id in station.lines)
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: PixelColors.background,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 14,
+                                    height: 14,
+                                    decoration: BoxDecoration(
+                                      color: city.line(id).color,
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Flexible(child: PixelText(city.line(id).name.of(lang), size: 16)),
+                                ],
+                              ),
+                            ),
+                          if (walk != null)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.directions_walk_rounded, size: 16, color: PixelColors.muted),
+                                PixelText(t.transferWalk(walk), size: 13, color: PixelColors.muted),
+                              ],
+                            ),
+                        ],
+                      ),
+                      // Nearby stations with another name, reached on foot.
+                      if (city.walksFrom(stationId).isNotEmpty) ...[
+                        const SizedBox(height: 12),
+                        PixelText(t.mapWalkTransfers, size: 13, color: PixelColors.muted),
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: [
+                            for (final w in city.walksFrom(stationId))
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: PixelColors.background,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: PixelColors.line),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.directions_walk_rounded, size: 16, color: PixelColors.muted),
+                                    const SizedBox(width: 4),
+                                    Flexible(child: PixelText(city.station(w.stationId).name.ja, size: 16)),
+                                    const SizedBox(width: 6),
+                                    for (final id in city.station(w.stationId).lines)
+                                      Container(
+                                        width: 10,
+                                        height: 10,
+                                        margin: const EdgeInsets.only(right: 3),
+                                        decoration: BoxDecoration(
+                                          color: city.line(id).color,
+                                          borderRadius: BorderRadius.circular(3),
+                                        ),
+                                      ),
+                                    const SizedBox(width: 3),
+                                    PixelText(t.walkMinutes(w.minutes), size: 13, color: PixelColors.muted),
+                                  ],
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),
-              PixelText(t.mapTipsNote, size: 11, color: PixelColors.muted),
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: _SheetButton(
+                      label: t.mapSetFrom,
+                      color: const Color(0xFF2E9447),
+                      onTap: () => Navigator.pop(context, true),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _SheetButton(
+                      label: t.mapSetTo,
+                      color: const Color(0xFFE0513F),
+                      onTap: () => Navigator.pop(context, false),
+                    ),
+                  ),
+                ],
+              ),
             ],
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _SheetButton(
-                    label: t.mapSetFrom,
-                    color: const Color(0xFF2E9447),
-                    onTap: () => Navigator.pop(context, true),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _SheetButton(
-                    label: t.mapSetTo,
-                    color: const Color(0xFFE0513F),
-                    onTap: () => Navigator.pop(context, false),
-                  ),
-                ),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -2895,7 +3034,11 @@ class _SheetButton extends StatelessWidget {
         height: 52,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
-        child: PixelText(label, size: 19, color: PixelColors.card),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: PixelText(label, size: 19, color: Colors.white),
+        ),
       ),
     ),
   );
@@ -3346,7 +3489,6 @@ List<MapLayer> debugMapLayers({
   double? meHeading,
   double meAccuracy = 0,
 }) {
-  const soft = ColorFilter.matrix([0.55, 0, 0, 0, 6, 0, 0.55, 0, 0, 8, 0.1, 0, 0.62, 0, 22, 0, 0, 0, 1, 0]);
   _MapOverlayPainter overlay(bool labels) => _MapOverlayPainter(
     map: map,
     city: city,
@@ -3372,7 +3514,7 @@ List<MapLayer> debugMapLayers({
         outerAt: map.outer,
         northSea: hasNorthSea(city.id),
         tiles: tiles,
-        tileCount: tiles.length,
+        tileRevision: tiles.length,
         sets: map.tileSets,
         origin: map.terrainOrigin,
         scale: map.terrainScale,
@@ -3381,12 +3523,6 @@ List<MapLayer> debugMapLayers({
       filter: night ? _RouteMapScreenState._nightGround : null,
     ),
     (name: 'glints', painter: _GlintPainter(map.glints, clock), world: true, filter: null),
-    (
-      name: 'moving',
-      painter: _MovingPainter(map: map, images: images, matrix: matrix, clock: clock, still: still),
-      world: false,
-      filter: night ? soft : null,
-    ),
     if (seasonal.isNotEmpty)
       (
         name: 'season',
@@ -3401,6 +3537,21 @@ List<MapLayer> debugMapLayers({
         world: false,
         filter: null,
       ),
+    (
+      name: 'moving',
+      painter: _MovingPainter(
+        map: map,
+        swap: now == null ? const {} : MapSeasons.landmarkArtAt(now),
+        cityId: city.id,
+        night: night,
+        images: images,
+        matrix: matrix,
+        clock: clock,
+        still: still,
+      ),
+      world: false,
+      filter: null,
+    ),
     (name: 'lines', painter: overlay(false), world: false, filter: null),
     if (sim != null)
       (

@@ -423,9 +423,13 @@ for spec in LINES:
         return min(c, key=lambda s: km((s['geo']['lat'], s['geo']['lng']), near))
 
     for n in reversed(spec['pre']):
-        recs.insert(0, named(n, (recs[0]['geo']['lat'], recs[0]['geo']['lng'])))
+        start = named(n, (recs[0]['geo']['lat'], recs[0]['geo']['lng']))
+        if start['id'] != recs[0]['id']:
+            recs.insert(0, start)
     for n in spec['post']:
-        recs.append(named(n, (recs[-1]['geo']['lat'], recs[-1]['geo']['lng'])))
+        end = named(n, (recs[-1]['geo']['lat'], recs[-1]['geo']['lng']))
+        if end['id'] != recs[-1]['id']:
+            recs.append(end)
     if spec['loop'] and recs[0] is recs[-1]:
         recs = recs[:-1]
     kind = spec['kind']

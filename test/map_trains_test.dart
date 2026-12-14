@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsugiwa_metro/data/models/route_map.dart';
 import 'package:tsugiwa_metro/features/platform/departure_board.dart';
+import 'package:tsugiwa_metro/features/route_map/landmark_sheet.dart' show landmarkKey;
 import 'package:tsugiwa_metro/features/route_map/map_trains.dart';
 import 'package:tsugiwa_metro/features/trip/route_finder.dart';
 
@@ -68,7 +69,7 @@ void main() {
   test('every landmark has a note and stations that exist', () {
     final info = read('assets/cities/tokyo/landmarks.json');
     for (final lm in map.landmarks) {
-      final key = lm.image.split('/').last.replaceAll('.png', '');
+      final key = landmarkKey(lm);
       expect(info[key], isNotNull, reason: key);
       for (final s in (info[key] as Map<String, dynamic>)['stations'] as List) {
         expect(city.stations.containsKey(s), isTrue, reason: '$key: $s');

@@ -7650,7 +7650,6 @@
   },
   "stations": [
    "tokyo.chiba",
-   "tokyo.chiba",
    "tokyo.higashi_chiba",
    "tokyo.tsuga",
    "tokyo.yotsukaido",
@@ -7674,7 +7673,6 @@
    "tokyo.choshi"
   ],
   "runSec": [
-   60,
    100,
    265,
    270,

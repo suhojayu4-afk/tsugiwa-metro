@@ -35,7 +35,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(1, TOOLS)
 import conf  # noqa: E402
 import landmarks as LM  # noqa: E402
-from map_layout import layout, place, relax, ride_paths, schematize  # noqa: E402
+from map_layout import apply_landmark_art, layout, place, relax, ride_paths, schematize  # noqa: E402
 from terrain_paint import CBD as T_CBD, FOREST as T_FOREST, GARDEN as T_GARDEN, PARK as T_PARK  # noqa: E402
 from terrain_paint import PORT as T_PORT, RES as T_RES, RURAL as T_RURAL, SHOP as T_SHOP, SUB as T_SUB  # noqa: E402
 from terrain_paint import paint as t_paint, _h  # noqa: E402
@@ -672,6 +672,7 @@ def main():
         'areas': areas(),
         'glints': glints,
     }
+    apply_landmark_art(data['landmarks'])
     json.dump(data, open(os.path.join(CITY, 'map.json'), 'w', encoding='utf8'), ensure_ascii=False,
               separators=(',', ':'))
     json.dump(landmark_notes(), open(os.path.join(CITY, 'landmarks.json'), 'w', encoding='utf8'), ensure_ascii=False,

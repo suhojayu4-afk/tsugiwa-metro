@@ -7,6 +7,7 @@ import '../../data/models/city.dart';
 import '../../data/weather/weather_source.dart';
 import '../trip/route_finder.dart';
 import 'guide_data.dart';
+import 'station_tips.dart';
 
 export 'guide_data.dart' show GuideTip, TipKind;
 
@@ -302,6 +303,7 @@ List<GuideTip> _stationTips(CityData city, GuideData data, List<String> ids, int
           'Opened in ${opened.year}: ${jst.year - opened.year} years this year',
         ),
       ...?data.stationTips[id],
+      if (data.stationTips[id]?.isNotEmpty != true) travelTip(city, id),
     ];
     if (lines.isEmpty) continue;
     lists.add([

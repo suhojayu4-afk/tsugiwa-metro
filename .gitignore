@@ -77,6 +77,7 @@ tools/data/osm_sapporo_fine/
 
 # Image tool logs (they hold local paths and the PC user name)
 docs/art/gen/**/log_*.txt
+docs/art/gen/**/log.txt
 
 # JR West timetable pages saved while building Tottori's timetables (their
 # content, not ours; the timetables made from them are in assets/cities/tottori)

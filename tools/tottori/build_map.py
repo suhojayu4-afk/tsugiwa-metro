@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
 ROOT = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
-from map_layout import layout, place, relax, ride_paths, schematize  # noqa: E402
+from map_layout import apply_landmark_art, layout, place, relax, ride_paths, schematize  # noqa: E402
 from terrain_paint import FOREST as T_FOREST, GARDEN as T_GARDEN, PARK as T_PARK  # noqa: E402
 from terrain_paint import RES as T_RES, RURAL as T_RURAL, SHOP as T_SHOP, SUB as T_SUB  # noqa: E402
 from terrain_paint import paint as t_paint, _h  # noqa: E402
@@ -744,6 +744,7 @@ def main():
         'areas': areas(),
         'glints': [p for i, p in enumerate(glints) if i % 1 == 0],
     }
+    apply_landmark_art(data['landmarks'])
     json.dump(data, open(os.path.join(CITY, 'map.json'), 'w', encoding='utf8'), ensure_ascii=False,
               separators=(',', ':'))
     sz = sum(os.path.getsize(os.path.join(tdir, f)) for f in os.listdir(tdir))

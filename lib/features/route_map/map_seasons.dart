@@ -218,6 +218,15 @@ const mapMajorStations = {
   'tottori.kurayoshi',
   'tottori.sakaiminato',
   'tottori.chizu',
+  'osaka.osaka',
+  'osaka.namba',
+  'osaka.tennoji',
+  'osaka.kyobashi',
+  'fukuoka.hakata',
+  'fukuoka.nakasu-kawabata',
+  'sendai.sendai',
+  'sapporo.sapporo',
+  'sapporo.odori',
 };
 
 class _ObStation {
@@ -796,14 +805,14 @@ class MapSeasons {
 
   /// Landmark pictures with cherry trees in them, for the rest of the year:
   /// the same picture with the trees in summer green and in autumn colours
-  /// (tools/make_landmark_seasons.py).
+  /// in strips matching the spring animation timing and dimensions.
   static const _greenArt = {
-    'assets/art/landmarks/ueno.png': 'assets/art/map_seasons/ueno_green.webp',
-    'assets/art/landmarks/chureito.png': 'assets/art/map_seasons/chureito_green.webp',
+    'assets/art/landmarks/ueno.webp': 'assets/art/map_seasons/ueno_green_strip.webp',
+    'assets/art/landmarks/chureito.webp': 'assets/art/map_seasons/chureito_green_strip.webp',
   };
   static const _koyoArt = {
-    'assets/art/landmarks/ueno.png': 'assets/art/map_seasons/ueno_koyo.webp',
-    'assets/art/landmarks/chureito.png': 'assets/art/map_seasons/chureito_koyo.webp',
+    'assets/art/landmarks/ueno.webp': 'assets/art/map_seasons/ueno_koyo_strip.webp',
+    'assets/art/landmarks/chureito.webp': 'assets/art/map_seasons/chureito_koyo_strip.webp',
   };
 
   /// Every such picture (loaded with the map).

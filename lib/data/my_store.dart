@@ -531,6 +531,14 @@ class MyStore extends ChangeNotifier {
     await _save();
   }
 
+  /// The store took a money purchase of [id] back (refund): the item leaves
+  /// the room, and whatever it was set on goes back to the default.
+  Future<void> revoke(String id) async {
+    if (!_owned.remove(id)) return;
+    _equipped.removeWhere((_, v) => v == id);
+    await _save();
+  }
+
   Future<void> addCoins(int amount) async {
     _coins += amount;
     await _save();

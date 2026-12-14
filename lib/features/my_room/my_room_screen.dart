@@ -430,9 +430,7 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                         builder: (_) => AlertDialog(
                           title: Text(t.widgetAdd),
                           content: Text(_widgetHowToIos.of(lang)),
-                          actions: [
-                            TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK')),
-                          ],
+                          actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('OK'))],
                         ),
                       );
                       return;
@@ -463,9 +461,8 @@ class MyRoomScreenState extends State<MyRoomScreen> {
           ),
         ),
         // The tabs stay at the top while the items scroll under them.
-        SliverPersistentHeader(
-          pinned: true,
-          delegate: _PinnedBar(height: _tab == MySlot.scene ? 100 : 58, child: bar),
+        PinnedHeaderSliver(
+          child: Container(color: PixelColors.background, padding: const EdgeInsets.symmetric(vertical: 8), child: bar),
         ),
         if (elsewhere)
           SliverPadding(
@@ -480,12 +477,15 @@ class MyRoomScreenState extends State<MyRoomScreen> {
           ),
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
-          sliver: SliverGrid.count(
-            crossAxisCount: 2,
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 1.25,
-            children: [
+          sliver: SliverGrid(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              mainAxisExtent:
+                  (MediaQuery.sizeOf(context).width - 50) / 4 + 28 + 3.75 * MediaQuery.textScalerOf(context).scale(15),
+            ),
+            delegate: SliverChildListDelegate([
               for (final item in items)
                 _ItemCard(
                   item: item,
@@ -493,36 +493,12 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                   equipped: _store.isEquipped(item.id),
                   onTap: () => _tapItem(item),
                 ),
-            ],
+            ]),
           ),
         ),
       ],
     );
   }
-}
-
-/// The shop's tab rows, kept at the top of the page: a fixed height on the
-/// page's own ground, so the items pass under it.
-class _PinnedBar extends SliverPersistentHeaderDelegate {
-  const _PinnedBar({required this.height, required this.child});
-  final double height;
-  final Widget child;
-
-  @override
-  double get minExtent => height;
-  @override
-  double get maxExtent => height;
-
-  @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => Container(
-    color: PixelColors.background,
-    alignment: Alignment.centerLeft,
-    padding: const EdgeInsets.symmetric(vertical: 8),
-    child: child,
-  );
-
-  @override
-  bool shouldRebuild(_PinnedBar old) => old.height != height || old.child != child;
 }
 
 class _CoinChip extends StatelessWidget {
@@ -663,19 +639,6 @@ class _ItemCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   _Thumb(item: item),
-                  if (item.tier case final tier?)
-                    Positioned(
-                      right: 6,
-                      top: 6,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: _tierColor[tier],
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: PixelText(_tierLabel[tier]!.of(lang), size: 11, bold: true, color: PixelColors.card),
-                      ),
-                    ),
                   if (item.season != null)
                     Positioned(
                       left: 6,
@@ -694,22 +657,56 @@ class _ItemCard extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: PixelText(item.name.of(lang), size: 15, maxLines: 1)),
-                  if (equipped)
-                    PixelText(t.myEquipped, size: 12, color: _green)
-                  else if (owned)
-                    PixelText(item.free ? t.myFree : t.myOwned, size: 12, color: PixelColors.muted)
-                  else if (item.unlock != null) ...[
-                    Icon(Icons.lock_rounded, size: 14, color: PixelColors.muted),
-                    const SizedBox(width: 2),
-                    PixelText(t.myLocked, size: 12, color: PixelColors.muted),
-                  ] else ...[
-                    const CoinIcon(),
-                    const SizedBox(width: 4),
-                    PixelText('${item.price}', size: 15, bold: true),
-                  ],
+                  SizedBox(
+                    height: MediaQuery.textScalerOf(context).scale(15) * 2.5 + 2,
+                    child: PixelText(item.name.of(lang), size: 15, maxLines: 2),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      if (item.tier case final tier?)
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Padding(
+                              padding: const EdgeInsets.only(right: 4),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: _tierColor[tier],
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: PixelText(
+                                    _tierLabel[tier]!.of(lang),
+                                    size: 11,
+                                    bold: true,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      if (equipped)
+                        PixelText(t.myEquipped, size: 12, color: _green)
+                      else if (owned)
+                        PixelText(item.free ? t.myFree : t.myOwned, size: 12, color: PixelColors.muted)
+                      else if (item.unlock != null) ...[
+                        Icon(Icons.lock_rounded, size: 14, color: PixelColors.muted),
+                        const SizedBox(width: 2),
+                        PixelText(t.myLocked, size: 12, color: PixelColors.muted),
+                      ] else ...[
+                        const CoinIcon(),
+                        const SizedBox(width: 4),
+                        PixelText('${item.price}', size: 15, bold: true),
+                      ],
+                    ],
+                  ),
                 ],
               ),
             ),
@@ -853,217 +850,342 @@ class SideTrain extends StatelessWidget {
   }
 }
 
-class _BuySheet extends StatelessWidget {
+class _BuySheet extends StatefulWidget {
   const _BuySheet({required this.item, required this.city, required this.onCoinShop});
   final MyItem item;
   final CityData city;
   final VoidCallback onCoinShop;
 
   @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    final lang = langOf(context);
-    final store = Services.my;
-    final missing = item.unlock != null ? 0 : item.price - store.coins;
-    Future<void> done() async {
-      await store.equip(item.id);
-      if (!context.mounted) return;
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(t.myGot(item.name.of(lang))), duration: const Duration(seconds: 2)));
-    }
-
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            PixelText(item.name.of(lang), size: 26),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 140,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(14),
-                child: _Thumb(item: item),
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (item.unlock != null)
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),
-                child: Row(
-                  children: [
-                    const Icon(Icons.approval_rounded, color: Color(0xFFE2A61E)),
-                    const SizedBox(width: 10),
-                    Expanded(child: PixelText(t.myUnlockHint(unlockLineName(city, item.unlock, lang)), size: 15)),
-                  ],
-                ),
-              ),
-            // Graded items can also be won in the 駅スロット.
-            if (item.tier != null && item.unlock == null && !store.owns(item.id)) ...[
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),
-                child: Row(
-                  children: [
-                    const Icon(Icons.casino_rounded, color: Color(0xFFE2A61E)),
-                    const SizedBox(width: 10),
-                    Expanded(child: PixelText(slotOnlyHint.of(lang), size: 14, maxLines: 3)),
-                  ],
-                ),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  openStationSlot(context);
-                },
-                child: Text(slotOpenLabel.of(lang), style: const TextStyle(color: _green, fontWeight: FontWeight.w700)),
-              ),
-              const SizedBox(height: 4),
-            ],
-            if (item.price > 0 && item.unlock == null)
-              _BigButton(
-                color: missing > 0 ? PixelColors.soft : _green,
-                onTap: missing > 0
-                    ? null
-                    : () async {
-                        if (await store.buyWithCoins(item.id) == BuyResult.ok) await done();
-                      },
-                child: PixelText(
-                  missing > 0 ? t.myNotEnough(missing) : t.myBuyCoins(item.price),
-                  size: 18,
-                  color: missing > 0 ? PixelColors.muted : PixelColors.card,
-                ),
-              ),
-            if (item.priceYen != null && Services.purchases.available) ...[
-              const SizedBox(height: 10),
-              _BigButton(
-                color: PixelColors.ink,
-                onTap: () async {
-                  final r = await Services.purchases.buy(item.id);
-                  if (r == PurchaseOutcome.purchased) {
-                    await store.grant(item.id);
-                    await done();
-                  } else if (r == PurchaseOutcome.notAvailable && context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.myIapNotReady)));
-                  }
-                },
-                child: PixelText(t.myBuyYen(item.priceYen!), size: 18, color: PixelColors.card),
-              ),
-            ],
-            if (missing > 0) ...[
-              const SizedBox(height: 10),
-              TextButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  onCoinShop();
-                },
-                child: Text(
-                  Services.purchases.available ? t.myCoinShop : _coinHowTo.of(lang),
-                  style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
+  State<_BuySheet> createState() => _BuySheetState();
 }
 
-class _CoinShop extends StatelessWidget {
-  const _CoinShop();
+class _BuySheetState extends State<_BuySheet> {
+  bool _busy = false;
+
+  Future<void> _done(String lang, AppLocalizations t) async {
+    await Services.my.equip(widget.item.id);
+    if (!mounted) return;
+    Navigator.pop(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(t.myGot(widget.item.name.of(lang))), duration: const Duration(seconds: 2)),
+    );
+  }
+
+  Future<void> _buyWithMoney(String lang, AppLocalizations t) async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    try {
+      final r = await Services.purchases.buy(widget.item.id);
+      if (!mounted) return;
+      switch (r) {
+        case PurchaseOutcome.purchased:
+          await Services.my.grant(widget.item.id);
+          await _done(lang, t);
+        case PurchaseOutcome.pending:
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_iapPending.of(lang))));
+        case PurchaseOutcome.cancelled:
+          break;
+        case PurchaseOutcome.error:
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_iapError.of(lang))));
+        case PurchaseOutcome.notAvailable:
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.myIapNotReady)));
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final lang = langOf(context);
     final store = Services.my;
-    final packs = store.catalog?.packs ?? const [];
-    // No money purchases in this build: no packs and no prices, only how
-    // coins are earned (a price with a "not yet" under it is not shippable).
-    if (!Services.purchases.available || packs.isEmpty) {
-      final lang = langOf(context);
-      final rules = store.catalog?.rules;
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              PixelText(_coinHowTo.of(lang), size: 24),
-              const SizedBox(height: 12),
-              if (rules != null) ...[
-                PixelText(t.myEarnRules(rules.perTrip, rules.firstVisit, rules.firstTripOfDay), size: 15),
-                if (store.starterLeft > 0)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: PixelText(
-                      t.myStarterRule(store.starterLeft, rules.starterBonus),
-                      size: 15,
-                      color: const Color(0xFFB36B00),
-                    ),
-                  ),
-              ],
-              const SizedBox(height: 6),
-              PixelText('${t.myInviteEnter} +${MyStore.inviteCoins}', size: 15),
-            ],
-          ),
-        ),
-      );
-    }
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            PixelText(t.myCoinShop, size: 24),
-            const SizedBox(height: 12),
-            for (final p in packs)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: _BigButton(
-                  color: PixelColors.background,
-                  onTap: () async {
-                    final r = await Services.purchases.buy(p.id);
-                    if (r == PurchaseOutcome.purchased) {
-                      await store.addCoins(p.coins);
-                    } else if (r == PurchaseOutcome.notAvailable && context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.myIapNotReady)));
-                    }
-                  },
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 14),
-                      const CoinIcon(size: 22),
-                      const SizedBox(width: 10),
-                      PixelText('${p.coins}', size: 20, bold: true),
-                      const Spacer(),
-                      PixelText('¥${p.priceYen}', size: 18),
-                      const SizedBox(width: 14),
-                    ],
+    final item = widget.item;
+    final missing = item.unlock != null ? 0 : item.price - store.coins;
+
+    return ValueListenableBuilder<int>(
+      valueListenable: Services.purchases.updates,
+      builder: (context, _, _) {
+        final storePrice = item.priceYen == null ? null : Services.purchases.priceOf(item.id);
+        final canBuyMoney = Services.purchases.available && storePrice != null;
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PixelText(item.name.of(lang), size: 26),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 140,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: _Thumb(item: item),
                   ),
                 ),
+                const SizedBox(height: 16),
+                if (item.unlock != null)
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.approval_rounded, color: Color(0xFFE2A61E)),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: PixelText(t.myUnlockHint(unlockLineName(widget.city, item.unlock, lang)), size: 15),
+                        ),
+                      ],
+                    ),
+                  ),
+                // Graded items can also be won in the 駅スロット.
+                if (item.tier != null && item.unlock == null && !store.owns(item.id)) ...[
+                  Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.casino_rounded, color: Color(0xFFE2A61E)),
+                        const SizedBox(width: 10),
+                        Expanded(child: PixelText(slotOnlyHint.of(lang), size: 14, maxLines: 3)),
+                      ],
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () {
+                            Navigator.pop(context);
+                            openStationSlot(context);
+                          },
+                    child: Text(
+                      slotOpenLabel.of(lang),
+                      style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                ],
+                if (item.price > 0 && item.unlock == null)
+                  _BigButton(
+                    color: missing > 0 ? PixelColors.soft : _green,
+                    onTap: missing > 0 || _busy
+                        ? null
+                        : () async {
+                            if (await store.buyWithCoins(item.id) == BuyResult.ok) await _done(lang, t);
+                          },
+                    child: PixelText(
+                      missing > 0 ? t.myNotEnough(missing) : t.myBuyCoins(item.price),
+                      size: 18,
+                      color: missing > 0 ? PixelColors.muted : PixelColors.card,
+                    ),
+                  ),
+                if (canBuyMoney) ...[
+                  const SizedBox(height: 10),
+                  _BigButton(
+                    key: ValueKey('buy.money.${item.id}'),
+                    color: PixelColors.ink,
+                    onTap: _busy ? null : () => _buyWithMoney(lang, t),
+                    child: _busy
+                        ? SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2.5, color: PixelColors.card),
+                          )
+                        : PixelText(_buyPriceLabel(lang, storePrice), size: 18, color: PixelColors.card),
+                  ),
+                ],
+                if (missing > 0) ...[
+                  const SizedBox(height: 10),
+                  TextButton(
+                    onPressed: _busy
+                        ? null
+                        : () {
+                            Navigator.pop(context);
+                            widget.onCoinShop();
+                          },
+                    child: Text(
+                      Services.purchases.available && (store.catalog?.packs.isNotEmpty ?? false)
+                          ? t.myCoinShop
+                          : _coinHowTo.of(lang),
+                      style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CoinShop extends StatefulWidget {
+  const _CoinShop();
+
+  @override
+  State<_CoinShop> createState() => _CoinShopState();
+}
+
+class _CoinShopState extends State<_CoinShop> {
+  String? _buyingId;
+  bool _restoring = false;
+
+  Future<void> _buyPack(CoinPack pack, String lang, AppLocalizations t) async {
+    if (_buyingId != null || _restoring) return;
+    setState(() => _buyingId = pack.id);
+    try {
+      final r = await Services.purchases.buy(pack.id);
+      if (!mounted) return;
+      switch (r) {
+        case PurchaseOutcome.purchased:
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(t.myCoinsEarned(pack.coins)), duration: const Duration(seconds: 2)),
+          );
+        case PurchaseOutcome.pending:
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_iapPending.of(lang))));
+        case PurchaseOutcome.cancelled:
+          break;
+        case PurchaseOutcome.error:
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_iapError.of(lang))));
+        case PurchaseOutcome.notAvailable:
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.myIapNotReady)));
+      }
+    } finally {
+      if (mounted) setState(() => _buyingId = null);
+    }
+  }
+
+  Future<void> _restore(String lang) async {
+    if (_buyingId != null || _restoring) return;
+    setState(() => _restoring = true);
+    try {
+      final result = await Services.purchases.restore();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(restoreMessage(lang, result))));
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final lang = langOf(context);
+    final store = Services.my;
+    return ValueListenableBuilder<int>(
+      valueListenable: Services.purchases.updates,
+      builder: (context, _, _) {
+        final packs = [
+          for (final p in store.catalog?.packs ?? const <CoinPack>[])
+            if (Services.purchases.canBuy(p.id)) p,
+        ];
+        // No money purchases active in this build/store: explain how coins are earned.
+        if (!Services.purchases.available || packs.isEmpty) {
+          final rules = store.catalog?.rules;
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PixelText(_coinHowTo.of(lang), size: 24),
+                  const SizedBox(height: 12),
+                  if (rules != null) ...[
+                    PixelText(t.myEarnRules(rules.perTrip, rules.firstVisit, rules.firstTripOfDay), size: 15),
+                    if (store.starterLeft > 0)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: PixelText(
+                          t.myStarterRule(store.starterLeft, rules.starterBonus),
+                          size: 15,
+                          color: const Color(0xFFB36B00),
+                        ),
+                      ),
+                  ],
+                  const SizedBox(height: 6),
+                  PixelText('${t.myInviteEnter} +${MyStore.inviteCoins}', size: 15),
+                  if (Services.purchases.available) ...[
+                    const SizedBox(height: 12),
+                    TextButton(
+                      key: const ValueKey('coin.restore'),
+                      onPressed: _restoring ? null : () => _restore(lang),
+                      child: Text(
+                        _restoring ? _iapRestoring.of(lang) : restorePurchasesLabel.of(lang),
+                        style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ],
               ),
-            PixelText(t.myIapNotReady, size: 12, color: PixelColors.muted),
-            if (kDebugMode) ...[
-              const SizedBox(height: 10),
-              TextButton(onPressed: () => store.addCoins(500), child: Text('${t.myTestCoins} (+500)')),
-            ],
-          ],
-        ),
-      ),
+            ),
+          );
+        }
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PixelText(t.myCoinShop, size: 24),
+                const SizedBox(height: 12),
+                for (final p in packs)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: _BigButton(
+                      key: ValueKey('coin.pack.${p.id}'),
+                      color: PixelColors.background,
+                      onTap: _buyingId != null || _restoring ? null : () => _buyPack(p, lang, t),
+                      child: Row(
+                        children: [
+                          const SizedBox(width: 14),
+                          const CoinIcon(size: 22),
+                          const SizedBox(width: 10),
+                          PixelText('${p.coins}', size: 20, bold: true),
+                          const Spacer(),
+                          if (_buyingId == p.id)
+                            SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2, color: PixelColors.ink),
+                            )
+                          else
+                            PixelText(Services.purchases.priceOf(p.id)!, size: 18),
+                          const SizedBox(width: 14),
+                        ],
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 4),
+                PixelText(_iapCoinNote.of(lang), size: 12, color: PixelColors.muted),
+                const SizedBox(height: 4),
+                TextButton(
+                  key: const ValueKey('coin.restore'),
+                  onPressed: _buyingId != null || _restoring ? null : () => _restore(lang),
+                  child: Text(
+                    _restoring ? _iapRestoring.of(lang) : restorePurchasesLabel.of(lang),
+                    style: const TextStyle(color: _green, fontWeight: FontWeight.w700),
+                  ),
+                ),
+                if (kDebugMode) ...[
+                  const SizedBox(height: 4),
+                  TextButton(onPressed: () => store.addCoins(500), child: Text('${t.myTestCoins} (+500)')),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
 
 class _BigButton extends StatelessWidget {
-  const _BigButton({required this.color, required this.child, this.onTap});
+  const _BigButton({super.key, required this.color, required this.child, this.onTap});
   final Color color;
   final Widget child;
   final VoidCallback? onTap;
@@ -1079,6 +1201,52 @@ class _BigButton extends StatelessWidget {
     ),
   );
 }
+
+String _buyPriceLabel(String lang, String price) => switch (lang) {
+  'ko' => '$price로 사기',
+  'en' => 'Buy for $price',
+  _ => '$priceで買う',
+};
+
+const restorePurchasesLabel = LocalizedText({'ja': '購入を復元する', 'ko': '구매 복원', 'en': 'Restore purchases'});
+
+const _iapRestoring = LocalizedText({'ja': '購入を復元しています…', 'ko': '구매 내역을 복원하는 중…', 'en': 'Restoring purchases…'});
+
+const _iapPending = LocalizedText({
+  'ja': 'お支払いの承認待ちです。完了すると自動で反映されます。',
+  'ko': '결제 승인 대기 중이에요. 완료되면 자동으로 지급돼요.',
+  'en': 'Payment is pending approval. Your item will unlock once confirmed.',
+});
+
+const _iapError = LocalizedText({
+  'ja': 'お支払いを完了できませんでした。しばらくしてからお試しください。',
+  'ko': '결제를 완료하지 못했어요. 잠시 후 다시 시도해 주세요.',
+  'en': 'Could not complete the purchase. Please try again later.',
+});
+
+const _iapCoinNote = LocalizedText({
+  'ja': 'お支払いはお使いのストアアカウントに請求されます。購入済みの駅・列車は「購入を復元する」から引き継げます。',
+  'ko': '결제는 스토어 계정으로 청구돼요. 직접 구매한 역·열차는 「구매 복원」으로 되찾을 수 있어요.',
+  'en': 'Charged to your store account. Purchased station scenes and trains can be restored anytime.',
+});
+
+String restoreMessage(String lang, RestoreOutcome outcome) => switch (outcome.status) {
+  RestoreStatus.ok => switch (lang) {
+    'ko' => '구매 내역 ${outcome.count}건을 복원했어요',
+    'en' => 'Restored ${outcome.count} purchase(s)',
+    _ => '${outcome.count}件の購入を復元しました',
+  },
+  RestoreStatus.none => switch (lang) {
+    'ko' => '복원할 구매 내역이 없어요',
+    'en' => 'No purchases to restore',
+    _ => '復元できる購入はありません',
+  },
+  RestoreStatus.notAvailable || RestoreStatus.error => switch (lang) {
+    'ko' => '복원하지 못했어요. 잠시 후 다시 시도해 주세요',
+    'en' => 'Could not restore purchases. Please try again later',
+    _ => '復元できませんでした。しばらくしてからお試しください',
+  },
+};
 
 /// The coin sheet's title while coins cannot be bought.
 const _coinHowTo = LocalizedText({'ja': 'コインのあつめかた', 'ko': '코인 모으는 법', 'en': 'How to get coins'});

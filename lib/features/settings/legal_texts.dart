@@ -12,7 +12,7 @@ import '../../core/localized_text.dart';
 const appVersion = '1.0.0';
 
 /// The day the texts below took effect.
-const legalEffectiveDate = '2026-12-08';
+const legalEffectiveDate = '2026-12-15';
 
 // The address users write to about privacy and the app. It is shown in the
 // privacy policy, the terms, the ODPT credit and 設定. If it is ever empty,
@@ -121,7 +121,9 @@ const privacyDoc = LegalDoc(
             '位置情報・乗車記録・あなたを特定する情報は送りません。\n\n'
             'インターネット通信なので、通信先にはIPアドレスなどふつうの接続情報が伝わります。\n\n'
             'JR西日本の運行情報・列車走行位置（trafficinfo.westjr.co.jp、www.train-guide.westjr.co.jp）を読む機能は、'
-            '標準ではオフになっており、通信しません。',
+            '標準ではオフになっており、通信しません。\n\n'
+            'アプリ内課金（駅・列車の購入および購入の復元）を使うときは、Apple App Store または Google Play と通信します。'
+            'お支払い情報は各ストアが処理し、開発者には伝わりません。',
         'ko':
             '이 앱이 통신하는 곳은 다음 두 곳뿐이에요.\n'
             '・공공교통 오픈데이터센터(api.odpt.org) — 운행 정보\n'
@@ -131,7 +133,9 @@ const privacyDoc = LegalDoc(
             '위치 정보·승차 기록·나를 알아볼 수 있는 정보는 보내지 않아요.\n\n'
             '인터넷 통신이므로 통신 상대에게는 IP 주소 같은 일반적인 접속 정보가 전달돼요.\n\n'
             'JR서일본의 운행 정보·열차 주행 위치(trafficinfo.westjr.co.jp, www.train-guide.westjr.co.jp)를 읽는 기능은 '
-            '기본으로 꺼져 있으며, 통신하지 않아요.',
+            '기본으로 꺼져 있으며, 통신하지 않아요.\n\n'
+            '인앱 결제(역·열차 구매 및 구매 복원)를 이용할 때는 Apple App Store 또는 Google Play와 통신해요. '
+            '결제 정보는 각 스토어가 처리하며 개발자에게는 전달되지 않아요.',
         'en':
             'The app connects to these two services only.\n'
             '・Public Transportation Open Data Center (api.odpt.org) — train service status\n'
@@ -141,7 +145,9 @@ const privacyDoc = LegalDoc(
             'and anything that identifies you are not sent.\n\n'
             'As with any internet connection, those services see ordinary connection details such as your IP address.\n\n'
             'The feature that reads JR West\'s service status and train positions (trafficinfo.westjr.co.jp, '
-            'www.train-guide.westjr.co.jp) is off by default and makes no connection.',
+            'www.train-guide.westjr.co.jp) is off by default and makes no connection.\n\n'
+            'When you purchase or restore a station scene or train, the app connects to the Apple App Store or Google Play. '
+            'Payment details are handled by the store and are never shared with the developer.',
       }),
     ),
     LegalSection(
@@ -294,21 +300,30 @@ const termsDoc = LegalDoc(
       }),
     ),
     LegalSection(
-      LocalizedText({'ja': 'コインとアイテム', 'ko': '코인과 아이템', 'en': 'Coins and items'}),
+      LocalizedText({'ja': 'コインとアイテム・アプリ内課金', 'ko': '코인과 아이템·인앱 결제', 'en': 'Coins, items and purchases'}),
       LocalizedText({
         'ja':
             'コイン、アイテム、ステッカー、スタンプは、このアプリの中だけで楽しむものです。'
             'お金やほかのものに換えることはできず、金銭的な価値はありません。\n\n'
-            'データはスマホの中だけにあるため、アプリを消したり機種を変えたりすると、元にもどせないことがあります。',
+            '一部の駅・列車は、Apple App Store または Google Play のアプリ内課金（買い切り）で購入できます。'
+            'コインはお金では購入できません。お支払いはお使いのストアアカウントに請求され、返金は各ストアの規約にしたがいます。返金された商品は、アプリから取り消されることがあります。\n\n'
+            '購入した駅・列車は、同じストアアカウントであれば「購入を復元する」から別の端末や再インストール後も取り戻せます。'
+            'コインやスタンプなどのデータはスマホの中だけにあるため、アプリを消したり機種を変えたりすると元にもどせません。',
         'ko':
             '코인, 아이템, 스티커, 스탬프는 이 앱 안에서만 즐기는 것이에요. '
             '돈이나 다른 것으로 바꿀 수 없고, 금전적 가치가 없어요.\n\n'
-            '데이터는 휴대폰 안에만 있어서, 앱을 지우거나 기기를 바꾸면 되돌리지 못할 수 있어요.',
+            '일부 역·열차는 Apple App Store 또는 Google Play 인앱 결제(영구 소장)로 구매할 수 있어요. '
+            '코인은 돈으로 살 수 없어요. 결제는 스토어 계정으로 청구되며, 환불은 각 스토어의 정책을 따라요. 환불된 상품은 앱에서 회수될 수 있어요.\n\n'
+            '구매한 역·열차는 같은 스토어 계정이라면 「구매 복원」으로 기기 변경이나 재설치 뒤에도 되찾을 수 있어요. '
+            '코인이나 스탬프 같은 데이터는 휴대폰 안에만 저장되므로 앱을 삭제하거나 기기를 바꾸면 되돌릴 수 없어요.',
         'en':
             'Coins, items, stickers and stamps are for fun inside this app only. They cannot be exchanged for money '
             'or anything else and have no cash value.\n\n'
-            'Because the data lives only on your phone, it may not be recoverable after you delete the app or change '
-            'phones.',
+            'Selected station scenes and trains can be purchased once through the Apple App Store or Google Play; '
+            'coins cannot be bought with money. Payments are billed to your store account, and refunds follow the store\'s terms. A refunded item may be removed from the app.\n\n'
+            'Station scenes and trains bought directly can be restored on the same store account via "Restore purchases" '
+            'after reinstalling or changing phones. Coins and stamps live only on your phone and cannot be recovered '
+            'after you delete the app or change phones.',
       }),
     ),
     LegalSection(

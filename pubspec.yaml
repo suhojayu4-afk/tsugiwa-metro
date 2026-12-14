@@ -20,6 +20,9 @@ dependencies:
   share_plus: ^13.3.1
   image: ^4.13.1
   flutter_compass: ^0.8.1
+  in_app_purchase: ^3.3.2
+  pointycastle: ^4.0.0
+  in_app_purchase_android: ^0.5.5
 
 dev_dependencies:
   flutter_test:

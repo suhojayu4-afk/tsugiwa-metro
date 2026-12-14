@@ -319,13 +319,13 @@ void main() {
     for (final p in MapSeasons.landmarkArt) {
       expect(File(p).existsSync(), isTrue, reason: p);
     }
-    const ueno = 'assets/art/landmarks/ueno.png', pagoda = 'assets/art/landmarks/chureito.png';
+    const ueno = 'assets/art/landmarks/ueno.webp', pagoda = 'assets/art/landmarks/chureito.webp';
     expect(map.landmarks.map((l) => l.image), containsAll([ueno, pagoda]));
     expect(MapSeasons.landmarkArtAt(jst(2027, 4, 1)), isEmpty);
-    expect(MapSeasons.landmarkArtAt(jst(2026, 11, 22))[ueno], 'assets/art/map_seasons/ueno_koyo.webp');
-    expect(MapSeasons.landmarkArtAt(jst(2026, 11, 22))[pagoda], 'assets/art/map_seasons/chureito_koyo.webp');
-    expect(MapSeasons.landmarkArtAt(jst(2026, 7, 1))[ueno], 'assets/art/map_seasons/ueno_green.webp');
-    expect(MapSeasons.landmarkArtAt(jst(2027, 1, 2))[pagoda], 'assets/art/map_seasons/chureito_green.webp');
+    expect(MapSeasons.landmarkArtAt(jst(2026, 11, 22))[ueno], 'assets/art/map_seasons/ueno_koyo_strip.webp');
+    expect(MapSeasons.landmarkArtAt(jst(2026, 11, 22))[pagoda], 'assets/art/map_seasons/chureito_koyo_strip.webp');
+    expect(MapSeasons.landmarkArtAt(jst(2026, 7, 1))[ueno], 'assets/art/map_seasons/ueno_green_strip.webp');
+    expect(MapSeasons.landmarkArtAt(jst(2027, 1, 2))[pagoda], 'assets/art/map_seasons/chureito_green_strip.webp');
     // The same days as the map's own trees change.
     for (final day in [jst(2027, 3, 19), jst(2027, 3, 20), jst(2027, 4, 15), jst(2027, 4, 16), jst(2026, 11, 9)]) {
       expect(MapSeasons.landmarkArtAt(day).isEmpty, RouteMapData.seasonOf(day) == 'spring');

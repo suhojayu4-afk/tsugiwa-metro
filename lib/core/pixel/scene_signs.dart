@@ -13,7 +13,13 @@ void paintLed(Canvas canvas, Rect r, String text, Color color) {
   final tp = TextPainter(
     text: TextSpan(
       text: text,
-      style: TextStyle(fontFamily: 'DotGothic16', fontSize: r.height * 0.92, color: color, height: 1),
+      style: TextStyle(
+        fontFamily: 'DotGothic16',
+        fontFamilyFallback: const ['Galmuri11'],
+        fontSize: r.height * 0.92,
+        color: color,
+        height: 1,
+      ),
     ),
     textDirection: TextDirection.ltr,
     maxLines: 1,
@@ -72,7 +78,13 @@ void paintStationSign(Canvas canvas, Rect r, StationSign s) {
     final tp = TextPainter(
       text: TextSpan(
         text: t,
-        style: TextStyle(fontFamily: 'DotGothic16', fontSize: size, color: color, height: 1),
+        style: TextStyle(
+          fontFamily: 'DotGothic16',
+          fontFamilyFallback: const ['Galmuri11'],
+          fontSize: size,
+          color: color,
+          height: 1,
+        ),
       ),
       textDirection: TextDirection.ltr,
       maxLines: 1,

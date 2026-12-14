@@ -6,12 +6,37 @@ import 'package:tsugiwa_metro/data/models/route_map.dart';
 
 void main() {
   Map<String, dynamic> read(String path) => jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
-  final map = RouteMapData.fromJson(
-    read('assets/cities/tokyo/map.json'),
-    read('assets/cities/tokyo/tips.json'),
-  );
+  final map = RouteMapData.fromJson(read('assets/cities/tokyo/map.json'), read('assets/cities/tokyo/tips.json'));
   final lines = (jsonDecode(File('assets/cities/tokyo/lines.json').readAsStringSync()) as List)
       .cast<Map<String, dynamic>>();
+
+  for (final city in ['tokyo', 'osaka', 'tottori', 'fukuoka', 'sendai', 'sapporo']) {
+    test('$city map stops match the service order and sit on the track', () {
+      final base = 'assets/cities/$city';
+      final data = RouteMapData.fromJson(read('$base/map.json'), const {});
+      final routes = (jsonDecode(File('$base/lines.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
+      final stations = (jsonDecode(File('$base/stations.json').readAsStringSync()) as List)
+          .cast<Map<String, dynamic>>();
+      expect(data.stations.keys, unorderedEquals(stations.map((s) => s['id'])));
+      expect(data.lines, hasLength(routes.length));
+      for (final route in routes) {
+        final line = data.lines.singleWhere((l) => l.lineId == route['id']);
+        expect(line.stops.keys, orderedEquals(route['stations'] as List), reason: line.lineId);
+        expect(line.closed, route['loop']);
+        final path = [...line.path, if (line.closed) line.path.first];
+        for (final stop in line.stops.values) {
+          final onLine = Iterable.generate(path.length - 1).any((i) {
+            final d = path[i + 1] - path[i];
+            if (d.distanceSquared == 0) return false;
+            final p = stop.position - path[i];
+            final t = ((p.dx * d.dx + p.dy * d.dy) / d.distanceSquared).clamp(0.0, 1.0);
+            return (p - d * t).distance <= 0.02;
+          });
+          expect(onLine, isTrue, reason: '${line.lineId} at ${stop.position}');
+        }
+      }
+    });
+  }
 
   test('every station of every line has a place on the map', () {
     for (final line in lines) {
