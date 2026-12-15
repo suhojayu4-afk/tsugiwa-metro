@@ -498,11 +498,11 @@ class MyStore extends ChangeNotifier {
     return BuyResult.ok;
   }
 
-  /// Spins since the last graded item from the 駅スロット (for its pity).
+  /// Spins since the last item from the 駅スロット (for its pity).
   int _slotSince = 0;
-  int get slotSinceGraded => _slotSince;
+  int get slotSinceItem => _slotSince;
 
-  /// Spins left until a graded item is certain.
+  /// Spins left until an item is certain.
   int get slotToPity => math.max(1, StationSlot.pity - _slotSince);
 
   /// One 駅スロット spin: [StationSlot.cost] coins; the item won is owned at
@@ -510,11 +510,11 @@ class MyStore extends ChangeNotifier {
   Future<SlotResult?> spinSlot({math.Random? random, DateTime? now}) async {
     if (_catalog == null || coins < StationSlot.cost) return null;
     final jst = now ?? DateTime.now().toUtc().add(const Duration(hours: 9));
-    final result = StationSlot.draw(catalog: _catalog!, owns: owns, jst: jst, sinceGraded: _slotSince, random: random);
+    final result = StationSlot.draw(catalog: _catalog!, owns: owns, jst: jst, sinceItem: _slotSince, random: random);
     if (!unlimited) _coins -= StationSlot.cost;
     _coins += result.points;
     if (result.item != null) _owned.add(result.item!.id);
-    _slotSince = result.prize.graded ? 0 : _slotSince + 1;
+    _slotSince = result.item != null ? 0 : _slotSince + 1;
     await _save();
     return result;
   }

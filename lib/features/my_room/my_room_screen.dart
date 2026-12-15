@@ -940,8 +940,9 @@ class _BuySheetState extends State<_BuySheet> {
                       ],
                     ),
                   ),
-                // Graded items can also be won in the 駅スロット.
-                if (item.tier != null && item.unlock == null && !store.owns(item.id)) ...[
+                // Small coin-only goods can also be won in the 駅スロット
+                // (items sold for money never come out of it).
+                if (item.tier == null && item.priceYen == null && item.price > 0 && item.unlock == null && !store.owns(item.id)) ...[
                   Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(color: const Color(0xFFFFF4D6), borderRadius: BorderRadius.circular(14)),

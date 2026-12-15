@@ -14,20 +14,20 @@ import 'my_room_screen.dart' show CoinIcon;
 
 /// 駅スロット: a slot machine standing on a station wall, three reels of train goods.
 /// Tap the machine, the lever on its side goes down and the reels roll.
-/// Coins (earned by riding; they cannot be bought) go in, train goods
-/// come out. The chances and the pity are on the screen, as the rules say.
+/// Coins (earned by riding; they cannot be bought) go in, small goods that
+/// money cannot buy come out. The chances and the pity are on the screen, as the rules say.
 
 const slotOnlyHint = LocalizedText({
-  'ja': 'ためたコインかお金で買えます。「駅スロット」（1回200コイン）で当たることも',
-  'ko': '모은 코인이나 현금으로 살 수 있어요. 「역 슬롯」(1회 200코인)에서 나올 수도 있어요',
-  'en': 'Buy it with saved coins or money. It can also come out of the Station Slot (200 coins a go)',
+  'ja': 'ためたコインで買えます。「駅スロット」（1回100コイン）で当たることも',
+  'ko': '모은 코인으로 살 수 있어요. 「역 슬롯」(1회 100코인)에서 나올 수도 있어요',
+  'en': 'Buy it with saved coins. It can also come out of the Station Slot (100 coins a go)',
 });
 const slotOpenLabel = LocalizedText({'ja': '駅スロットへ', 'ko': '역 슬롯 가기', 'en': 'Go to the Station Slot'});
 const _title = LocalizedText({'ja': '駅スロット', 'ko': '역 슬롯', 'en': 'Station Slot'});
 const _bannerSub = LocalizedText({
-  'ja': '乗ってためたコインで鉄道グッズが当たる',
-  'ko': '타서 모은 코인으로 철도 굿즈 뽑기',
-  'en': 'Win train goods with the coins you earned',
+  'ja': '乗ってためたコインで駅の小物が当たる',
+  'ko': '타서 모은 코인으로 역 소품 뽑기',
+  'en': 'Win small station goods with the coins you earned',
 });
 const _tapHint = LocalizedText({
   'ja': 'スロットをタッチで回す・1回 {n}コイン',
@@ -48,14 +48,14 @@ const _skipHint = LocalizedText({
   'en': 'Light up SKIP to see the result at once',
 });
 const _pity = LocalizedText({
-  'ja': 'あと{n}回でベーシック以上が確定',
-  'ko': '{n}번 더 돌리면 베이직 이상 확정',
-  'en': 'Basic or better guaranteed in {n} spins',
+  'ja': 'あと{n}回で小物が確定',
+  'ko': '{n}번 더 돌리면 소품 확정',
+  'en': 'A small item guaranteed in {n} spins',
 });
 const _rules = LocalizedText({
-  'ja': '・持っているものは出ません\n・コインは乗車でのみたまり、お金では買えません',
-  'ko': '・이미 가진 아이템은 나오지 않아요\n・코인은 타야만 모이고, 돈으로는 살 수 없어요',
-  'en': '・Never something you already own\n・Coins come only from riding; they cannot be bought',
+  'ja': '・持っているものは出ません\n・景品はお金では買えない小物だけです\n・コインは乗車でのみたまり、お金では買えません',
+  'ko': '・이미 가진 아이템은 나오지 않아요\n・상품은 돈으로 살 수 없는 소품뿐이에요\n・코인은 타야만 모이고, 돈으로는 살 수 없어요',
+  'en': '・Never something you already own\n・Prizes are only small goods that money cannot buy\n・Coins come only from riding; they cannot be bought',
 });
 const _gotItem = LocalizedText({'ja': '当たり！', 'ko': '당첨!', 'en': 'You won!'});
 const _gotPoints = LocalizedText({'ja': '{n}コイン もどってきた', 'ko': '{n}코인 돌려받았어요', 'en': '{n} coins back'});
@@ -68,7 +68,7 @@ const prizeNames = {
   SlotPrize.normal: LocalizedText({'ja': 'ノーマル', 'ko': '노말', 'en': 'Normal'}),
   SlotPrize.basic: LocalizedText({'ja': 'ベーシック', 'ko': '베이직', 'en': 'Basic'}),
   SlotPrize.small: LocalizedText({'ja': '小物（装飾・メロディ）', 'ko': '소품 (장식·멜로디)', 'en': 'Small goods'}),
-  SlotPrize.points: LocalizedText({'ja': 'コイン 20〜1000', 'ko': '코인 20~1000', 'en': '20–1000 coins'}),
+  SlotPrize.points: LocalizedText({'ja': 'コイン 10〜500', 'ko': '코인 10~500', 'en': '10–500 coins'}),
 };
 const prizeColors = {
   SlotPrize.rare: Color(0xFFD9A21B),
@@ -451,8 +451,8 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
       });
     }
     if (result.prize == SlotPrize.points && result.points >= 300) {
-      // A big coin win shakes and rumbles like a premier (1000) or normal (300).
-      final like = result.points >= 1000 ? SlotPrize.premier : SlotPrize.normal;
+      // A big coin win shakes and rumbles like a premier (500) or normal (300).
+      final like = result.points >= 500 ? SlotPrize.premier : SlotPrize.normal;
       _jolt(_winShake(like));
       unawaited(_winBuzz(like));
     } else if (result.prize != SlotPrize.points) {
@@ -471,7 +471,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
         SlotPrize.rare => 'JACKPOT!!',
         SlotPrize.premier => 'BIG WIN!',
         SlotPrize.normal => 'WIN!',
-        SlotPrize.points when result.points >= 1000 => '+1000!!',
+        SlotPrize.points when result.points >= 500 => '+${result.points}!!',
         SlotPrize.points when result.points >= 300 => 'BIG +${result.points}',
         SlotPrize.points => '+${result.points}',
         _ => 'LUCKY!',
