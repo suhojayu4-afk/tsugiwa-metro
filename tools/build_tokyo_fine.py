@@ -118,7 +118,7 @@ def main():
             bf.save_rgba(part, os.path.join(OUT, f'ft_{tx}_{ty}.png'))
             have.append(f'{tx}_{ty}')
     sets = [{'dir': 'assets/art/map_fine_tokyo', 'prefix': 'ft_', 'origin': [ox, oy], 'scale': FS, 'size': T,
-             'from': 0.8, 'have': have}]
+             'from': 0.8, 'pixels': list(img.size), 'have': have}]
     json.dump(sets, open(os.path.join(ROOT, 'tools', 'data', 'tokyo_fine_sets.json'), 'w', encoding='utf8'), indent=1)
     path = os.path.join(CITY, 'map.json')
     data = json.load(open(path, encoding='utf8'))

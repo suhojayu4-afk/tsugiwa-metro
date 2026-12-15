@@ -63,6 +63,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
 
   RouteMapData? _map;
   ui.Image? _terrain;
+  ui.FragmentProgram? _detail;
   ui.Image? _outer;
   final _landmarkImages = <String, ui.Image>{};
 
@@ -231,6 +232,11 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       if (mounted && _nightOverride == null) setState(() {});
     });
     _load();
+    ui.FragmentProgram.fromAsset('shaders/map_ground.frag').then((program) {
+      if (mounted) setState(() => _detail = program);
+    }, onError: (Object error) {
+      debugPrint('Using plain terrain tiles: $error');
+    });
   }
 
   @override
@@ -693,14 +699,25 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   final _tileUsed = <String, int>{};
   int _tileClock = 0;
   int _tileRevision = 0;
+  int _activeLayers = 0;
   static const _keepTiles = 24;
 
   void _loadTiles() {
     final map = _map, vp = _viewport;
     if (map == null || vp == null) return;
     final a = _toWorld(Offset.zero), b = _toWorld(Offset(vp.width, vp.height));
+    // A zoom-out can change the layers without loading a single new tile.
+    final count = map.layersAt(_scale).length + (_scale >= _detailZoom ? 1 : 0);
+    if (_activeLayers != count) {
+      _activeLayers = count;
+      _tileRevision++;
+      // The initial fit runs inside LayoutBuilder, before the painter is built.
+      if (SchedulerBinding.instance.schedulerPhase != SchedulerPhase.persistentCallbacks) {
+        setState(() {});
+      }
+    }
     _tileClock++;
-    for (final asset in mapTilesFor(map, Rect.fromPoints(a, b), _scale)) {
+    for (final asset in mapTilesFor(map, Rect.fromPoints(a, b).inflate(64 / _scale), _scale)) {
       _tileUsed[asset] = _tileClock;
       if (_tiles.containsKey(asset) || !_tileLoading.add(asset)) continue;
       _image(asset).then((img) {
@@ -735,7 +752,7 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
   double _maxScaleAt(Offset world) {
     final map = _map;
     if (map == null) return _maxScale;
-    return map.detailArea.contains(world) ? _maxScale : _outerMaxScale;
+    return map.hasDetailAt(world) ? _maxScale : _outerMaxScale;
   }
 
   bool _clamping = false;
@@ -1096,9 +1113,10 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
                                           painter: _TerrainPainter(
                                             terrain,
                                             map.size,
+                                            detail: _scale >= _detailZoom ? _detail : null,
                                             tiles: _tiles,
                                             tileRevision: _tileRevision,
-                                            sets: map.tileSets,
+                                            sets: map.layersAt(_scale),
                                             outer: _outer,
                                             outerAt: map.outer,
                                             northSea: hasNorthSea(widget.city.id),
@@ -1394,6 +1412,8 @@ class _GlintPainter extends CustomPainter {
   bool shouldRepaint(_GlintPainter old) => old.glints != glints;
 }
 
+const _detailZoom = 0.4;
+
 class _TerrainPainter extends CustomPainter {
   _TerrainPainter(
     this.image,
@@ -1405,6 +1425,7 @@ class _TerrainPainter extends CustomPainter {
     this.scale = 2,
     this.tiles = const {},
     this.tileRevision = 0,
+    this.detail,
     this.sets = const [],
   });
   final ui.Image image;
@@ -1413,6 +1434,7 @@ class _TerrainPainter extends CustomPainter {
   /// Tiles loaded so far (asset -> picture), of these [sets].
   final Map<String, ui.Image> tiles;
   final int tileRevision;
+  final ui.FragmentProgram? detail;
   final List<MapTileSet> sets;
 
   /// Top-left of the overview picture (map units) and map units per pixel.
@@ -1422,18 +1444,37 @@ class _TerrainPainter extends CustomPainter {
   final ({String image, Offset origin, double scale})? outerAt;
   final bool northSea;
 
+  void _ground(Canvas canvas, ui.Image image, Rect dst, double units) {
+    final program = detail;
+    if (program == null || units <= 1) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        dst,
+        Paint()..filterQuality = FilterQuality.none,
+      );
+      return;
+    }
+    final shader = program.fragmentShader()
+      ..setFloat(0, dst.left)
+      ..setFloat(1, dst.top)
+      ..setFloat(2, dst.width)
+      ..setFloat(3, dst.height)
+      ..setImageSampler(0, image, filterQuality: ui.FilterQuality.low);
+    final paint = Paint()
+      ..isAntiAlias = false
+      ..shader = shader;
+    canvas.drawRect(dst, paint);
+    shader.dispose();
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     if (outer != null && outerAt != null) {
       final o = outer!, at = outerAt!;
       final outerPaint = Paint()..filterQuality = FilterQuality.none;
       final w = o.width * at.scale;
-      canvas.drawImageRect(
-        o,
-        Rect.fromLTWH(0, 0, o.width.toDouble(), o.height.toDouble()),
-        at.origin & Size(w, o.height * at.scale),
-        outerPaint,
-      );
+      _ground(canvas, o, at.origin & Size(w, o.height * at.scale), at.scale);
       if (northSea) {
         // Carry the sea northwards using the outer picture's own top sea band
         // (flipped on alternate strips so row 0 meets row 0 with no seam).
@@ -1470,17 +1511,13 @@ class _TerrainPainter extends CustomPainter {
         if (!asset.startsWith(head)) continue;
         final xy = asset.substring(head.length, asset.length - 4).split('_');
         final x = int.parse(xy[0]), y = int.parse(xy[1]);
-        canvas.drawImageRect(
-          img,
-          Rect.fromLTWH(0, 0, img.width.toDouble(), img.height.toDouble()),
-          Rect.fromLTWH(
-            set.origin.dx + x * set.span,
-            set.origin.dy + y * set.span,
-            img.width * set.scale,
-            img.height * set.scale,
-          ),
-          paint,
+        final dst = Rect.fromLTWH(
+          set.origin.dx + x * set.span,
+          set.origin.dy + y * set.span,
+          img.width * set.scale,
+          img.height * set.scale,
         );
+        _ground(canvas, img, dst, set.scale);
       }
     }
   }
@@ -1490,6 +1527,7 @@ class _TerrainPainter extends CustomPainter {
       old.image != image ||
       old.outer != outer ||
       old.northSea != northSea ||
+      old.detail != detail ||
       old.tileRevision != tileRevision ||
       !identical(old.tiles, tiles);
 }
@@ -3430,28 +3468,16 @@ double stationNameEms(CityData city, String id) {
   return ems;
 }
 
-/// The ground tiles wanted with [view] (map units) on screen at zoom [scale]:
-/// each set from its zoom on, and no coarse tile that lies wholly under the
-/// finer Tokyo tiles.
+/// Always keep the backing layer under transparent edges and partial tiles.
 List<String> mapTilesFor(RouteMapData map, Rect view, double scale) {
   final out = <String>[];
-  final fine = map.tileSets.isEmpty ? null : map.tileSets.last;
-  for (final set in map.tileSets) {
-    if (scale < set.from) continue;
+  for (final set in map.layersAt(scale)) {
     final span = set.span;
     final y1 = ((view.bottom - set.origin.dy) / span).floor(), x1 = ((view.right - set.origin.dx) / span).floor();
     for (var ty = ((view.top - set.origin.dy) / span).floor(); ty <= y1; ty++) {
       for (var tx = ((view.left - set.origin.dx) / span).floor(); tx <= x1; tx++) {
         final asset = set.asset(tx, ty);
         if (asset == null) continue;
-        final r = Rect.fromLTWH(set.origin.dx + tx * span, set.origin.dy + ty * span, span, span);
-        if (fine != null &&
-            set != fine &&
-            scale >= fine.from &&
-            fine.area.contains(r.topLeft) &&
-            fine.area.contains(r.bottomRight)) {
-          continue;
-        }
         out.add(asset);
       }
     }
@@ -3472,6 +3498,7 @@ List<MapLayer> debugMapLayers({
   required RouteMapData map,
   required CityData city,
   required ui.Image overview,
+  ui.FragmentProgram? detail,
   required Map<String, ui.Image> tiles,
   required Map<String, ui.Image> images,
   required TransformationController matrix,
@@ -3514,8 +3541,9 @@ List<MapLayer> debugMapLayers({
         outerAt: map.outer,
         northSea: hasNorthSea(city.id),
         tiles: tiles,
+        detail: matrix.value.storage[0] >= _detailZoom ? detail : null,
         tileRevision: tiles.length,
-        sets: map.tileSets,
+        sets: map.layersAt(matrix.value.storage[0]),
         origin: map.terrainOrigin,
         scale: map.terrainScale,
       ),

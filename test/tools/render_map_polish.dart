@@ -76,6 +76,7 @@ Future<ui.Image> renderMap({
     map: map,
     city: city,
     overview: (await _img(map.terrainImage))!,
+    detail: await ui.FragmentProgram.fromAsset('shaders/map_ground.frag'),
     tiles: tiles,
     images: _images,
     matrix: TransformationController(m),

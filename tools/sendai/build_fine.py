@@ -124,7 +124,7 @@ def main():
             bf.save_rgba(part, os.path.join(OUT, f'fs_{tx}_{ty}.png'))
             have.append(f'{tx}_{ty}')
     sets = [{'dir': 'assets/art/sendai/map_fine', 'prefix': 'fs_', 'origin': [ox, oy], 'scale': FS, 'size': T,
-             'from': 0.55, 'have': have}]
+             'from': 0.55, 'pixels': list(img.size), 'have': have}]
     os.makedirs(os.path.join(HERE, 'osm'), exist_ok=True)
     json.dump(sets, open(os.path.join(HERE, 'osm', 'fine_sets.json'), 'w', encoding='utf8'), separators=(',', ':'))
     mp = os.path.join(CITY, 'map.json')

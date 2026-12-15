@@ -61,7 +61,8 @@ class MapTileSet {
     required this.size,
     required this.from,
     required this.have,
-  }) : area = _areaOf(origin, size * scale, have);
+    Size? pixels,
+  }) : area = pixels == null ? _areaOf(origin, size * scale, have) : origin & (pixels * scale);
 
   final String dir;
   final String prefix;
@@ -144,10 +145,14 @@ class RouteMapData {
   /// [terrainImage] is only a small overview for the far zooms.
   final List<MapTileSet> tileSets;
 
-  /// The detailed Tokyo area (the finest tiles), or the overview's area.
-  Rect get detailArea => tileSets.isEmpty
-      ? terrainOrigin & Size(size.width, size.height)
-      : tileSets.reduce((a, b) => a.scale <= b.scale ? a : b).area;
+  /// Several disjoint areas can share the finest resolution (e.g. Tottori).
+  bool hasDetailAt(Offset point) {
+    if (tileSets.isEmpty) return (terrainOrigin & size).contains(point);
+    final finest = tileSets.reduce((a, b) => a.scale <= b.scale ? a : b).scale;
+    return tileSets.any((set) => set.scale == finest && set.area.contains(point));
+  }
+
+  List<MapTileSet> layersAt(double zoom) => tileSets.where((set) => zoom >= set.from).toList();
 
   /// Pale, coarse land and sea around the map: image, where its top-left
   /// sits in map units, and map units per pixel.
@@ -270,6 +275,10 @@ class RouteMapData {
             origin: _pt(t['origin']),
             scale: (t['scale'] as num).toDouble(),
             size: t['size'] as int,
+            pixels: switch (t['pixels']) {
+              [num w, num h] => Size(w.toDouble(), h.toDouble()),
+              _ => null,
+            },
             from: (t['from'] as num? ?? 0).toDouble(),
             have: {for (final h in t['have'] as List) h as String},
           ),

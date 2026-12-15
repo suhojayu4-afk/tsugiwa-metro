@@ -38,7 +38,7 @@ AREAS = {
     'tottori': (35.44, 134.13, 35.56, 134.30),
     'kurayoshi': (35.39, 133.77, 35.50, 133.90),
 }
-FEATHER = 128      # pixels at the edge that fade into the coarse tiles (organic dither)
+FEATHER = 12      # pixels at the edge that fade into the coarse tiles (organic dither)
 
 # PixelLab textures (create_tiles_pro, 64 px, seamless: docs/art/gen/map_tex/big_<n>.png).
 PADDY, PADDY_WET, PADDY_GOLD, FARM, WOOD, PINE, PARK, BEACH = 0, 1, 2, 3, 4, 5, 6, 7
@@ -448,11 +448,11 @@ def feather(img, band=FEATHER):
     fine tiles dissolve into the coarse ones without a straight seam."""
     w, h = img.size
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    # Gentle multi-frequency edge wobble (~+-24 px) breaks up straight lines.
+    # Gentle multi-frequency edge wobble (scaled to the transition width) breaks up straight lines.
     wobble_x = 14.0 * np.sin(yy / 47.0) + 9.0 * np.sin(yy / 19.0 + 1.3)
     wobble_y = 14.0 * np.sin(xx / 43.0 + 0.7) + 9.0 * np.sin(xx / 17.0 + 2.1)
-    dx = np.minimum(xx, w - 1 - xx) + wobble_x
-    dy = np.minimum(yy, h - 1 - yy) + wobble_y
+    dx = np.minimum(xx, w - 1 - xx) + wobble_x * (band / 64)
+    dy = np.minimum(yy, h - 1 - yy) + wobble_y * (band / 64)
     edge = np.clip(np.minimum(dx, dy) / band, 0.0, 1.0)
     # Smoothstep makes the outer edge taper more softly.
     edge = edge * edge * (3.0 - 2.0 * edge)
@@ -496,7 +496,7 @@ def main():
                 save_rgba(part, os.path.join(OUT, f'{prefix}{tx}_{ty}.png'))
                 have.append(f'{tx}_{ty}')
         sets.append({'dir': 'assets/art/tottori/map_fine', 'prefix': prefix, 'origin': [ox, oy], 'scale': FS,
-                     'size': TILE, 'from': 0.5, 'have': have})
+                     'size': TILE, 'from': 0.5, 'pixels': list(img.size), 'have': have})
     json.dump(sets, open(os.path.join(OSM, 'fine_sets.json'), 'w', encoding='utf8'), indent=1)
     path = os.path.join(bm.CITY, 'map.json')
     data = json.load(open(path, encoding='utf8'))

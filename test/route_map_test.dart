@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsugiwa_metro/data/models/route_map.dart';
@@ -11,6 +12,27 @@ void main() {
       .cast<Map<String, dynamic>>();
 
   for (final city in ['tokyo', 'osaka', 'tottori', 'fukuoka', 'sendai', 'sapporo']) {
+    test('$city detail zoom ends at the last actual pixel, including partial tiles', () {
+      final data = RouteMapData.fromJson(read('assets/cities/$city/map.json'), const {});
+      for (final set in data.tileSets.where((s) => s.scale < 1)) {
+        expect(data.layersAt(set.from), contains(set));
+        expect(data.layersAt(set.from - 0.001), isNot(contains(set)));
+        expect(data.hasDetailAt(set.area.center), isTrue);
+        expect(data.hasDetailAt(set.area.bottomRight), isFalse);
+        final width = (set.area.width / set.scale).round();
+        final height = (set.area.height / set.scale).round();
+        for (var y = 0; y * set.size < height; y++) {
+          for (var x = 0; x * set.size < width; x++) {
+            final file = File(set.asset(x, y)!);
+            // PNG IHDR dimensions are big-endian, immediately after the chunk type.
+            final header = ByteData.sublistView(file.readAsBytesSync());
+            expect(header.getUint32(16), (width - x * set.size).clamp(1, set.size), reason: file.path);
+            expect(header.getUint32(20), (height - y * set.size).clamp(1, set.size), reason: file.path);
+          }
+        }
+      }
+    });
+
     test('$city map stops match the service order and sit on the track', () {
       final base = 'assets/cities/$city';
       final data = RouteMapData.fromJson(read('$base/map.json'), const {});
