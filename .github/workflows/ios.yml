@@ -23,12 +23,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ios-build
+  group: ios-build-14-alt
   cancel-in-progress: true
 
 jobs:
   ios:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
