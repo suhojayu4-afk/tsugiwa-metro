@@ -46,11 +46,21 @@ abstract class LocationSource {
 class GeolocatorLocationSource implements LocationSource {
   const GeolocatorLocationSource();
 
+  /// Tells the user what location is used for, right before the phone asks.
+  /// Set by the app while its screens are up (lib/app.dart).
+  static Future<void> Function()? explain;
+
+  /// The question being asked now: a second caller waits for its answer.
+  static Future<bool>? _asking;
+
   @override
-  Future<bool> ensurePermission() async {
+  Future<bool> ensurePermission() => _asking ??= _ensure().whenComplete(() => _asking = null);
+
+  Future<bool> _ensure() async {
     if (!await Geolocator.isLocationServiceEnabled()) return false;
     var permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
+      await explain?.call();
       permission = await Geolocator.requestPermission();
     }
     return permission == LocationPermission.whileInUse || permission == LocationPermission.always;

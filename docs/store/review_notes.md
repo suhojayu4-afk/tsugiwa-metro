@@ -26,7 +26,7 @@ App Store Connect에 넣을 값과 답변을 한곳에 모았습니다. 영어 �
 | 웹 접속 제한 없음 / 사용자 생성 콘텐츠 / 채팅 | 아니요 |
 | 나머지 (폭력, 성적 내용, 약물 등) | 없음 |
 
-## 4. 인앱 구입 (25개, 모두 비소모성)
+## 4. 인앱 구입 (전체 25개 중 첫 심사 22개, 모두 비소모성)
 
 - 첫 버전과 **함께 제출**해야 합니다. 버전 페이지의 "인앱 구입 및 구독" 칸에서 선택합니다.
 - 항목마다 다음이 필요합니다.
@@ -45,33 +45,35 @@ App Store Connect에 넣을 값과 답변을 한곳에 모았습니다. 영어 �
 Thank you for reviewing Tsugiwa Metro.
 
 WHAT IT DOES
-A train-ride companion for Japan (Tokyo, Osaka, Fukuoka, Sapporo, Sendai, Tottori).
-The user picks the station to get off at; during the ride the app follows the
-phone's GPS along the route and alerts the user before the transfer or
-destination stop, so they do not miss it.
+A train-ride companion for Japan (Tokyo, Osaka, Fukuoka, Sapporo, Sendai,
+Tottori). The user picks a train and the station to get off at; the app follows
+the ride and alerts the user before the transfer or destination stop.
 
-HOW TO REVIEW OUTSIDE JAPAN
-The alight alert needs the phone to actually move along a Japanese railway line,
-so it cannot be triggered from outside Japan. A screen recording of a real ride
-is here: [VIDEO_URL]
-Everything else works anywhere, no login required:
-- Route maps of six cities and live train service status (ODPT open data)
-- Plan a trip: choose a line, a start station and a destination station
-- Last-train / first-train alarms
-- MY Station (room decoration), stamp book, share card
+HOW TO SEE THE GET-OFF ALERT (about 1 minute, anywhere, at any hour)
+1. Open the MY tab, tap the gear icon, then "Demo ride".
+2. Allow notifications and keep the app open.
+3. A sped-up ride from Tokyo to Hamamatsucho starts. The Live Activity shows
+   the stops left. The alert comes before the last stop, then on arrival.
+The demo ride runs the same trip screen and alerts as a real ride, without GPS.
+
+REAL TRIPS
+Trains in Japan run about 05:00-24:00 Japan time (12:00-07:00 Pacific time).
+Outside these hours a real trip cannot start, so please use the demo ride.
+Far from Japan, a real trip follows the timetable instead of GPS.
+No login is required anywhere.
 
 LOCATION
-"While Using" permission only (we never ask for "Always"). Background location
-runs only during a trip the user started, with the blue indicator shown, and
-stops when the trip ends. Location is processed on the device and never sent
-anywhere.
+"While Using" permission only (we never ask for "Always"). A screen explains the
+use before the system prompt. Background location runs only during a trip the
+user started, with the system indicator shown, and stops when the trip ends.
+Location is processed on the device and never sent anywhere.
 
 IN-APP PURCHASES
-25 non-consumable items (station backgrounds and special trains) in
-MY Station > Shop. "Restore Purchases" is on the same screen.
+22 non-consumable items (station backgrounds and special trains) in
+MY Station > Shop. "Restore Purchases" is on the same screen and in Settings.
 
 STATION SLOT
-A free mini-game. It uses coins that are earned only by riding and cannot be
+A free mini-game. It uses coins that are earned only in the app and cannot be
 bought. Prizes are only small decorations that cannot be bought with money.
 No real money is involved; odds are shown on the slot screen.
 
@@ -81,9 +83,20 @@ Train data: Public Transportation Open Data Center (ODPT), credited in
 Settings > Data & Credits.
 ```
 
-`[VIDEO_URL]`에는 실제 승차 중 하차 알림이 뜨는 화면 녹화 링크를 넣어 주세요. 비공개 YouTube나 Google Drive 공유 링크면 됩니다. 이 영상이 통과 가능성을 가장 크게 올립니다.
+시연 영상은 이제 필수가 아닙니다. 심사자가 **체험 승차**(MY 탭 → 톱니바퀴 → 체험 승차)로 하차 알림을 직접 볼 수 있습니다. 백그라운드 위치 때문에 영상을 요청받으면 아래 순서로 찍어서 메모 맨 위에 링크를 넣으면 됩니다.
+
+### 영상 찍는 순서 (실제 승차, 1~2분으로 편집)
+
+1. 제어 센터에서 화면 기록을 켭니다. 알림에 개인 메시지가 뜨지 않게 집중 모드를 켭니다. 단, つぎは Metro 알림은 허용합니다.
+2. 앱을 처음 설치한 상태로 열고, 두세 정거장 거리의 역을 고릅니다.
+3. 위치 안내 화면 → 위치 권한 "앱을 사용하는 동안 허용" → 알림 허용을 차례로 보여 줍니다.
+4. 출발한 뒤 지도의 위치가 움직이는 모습을 10초쯤 보여 줍니다.
+5. 홈 화면으로 나가서 다이내믹 아일랜드와 위치 사용 표시를 보여 줍니다.
+6. 화면을 잠그고, 내릴 역 직전에 알림이 오는 순간을 담습니다. 화면 기록에 잠금 화면이 안 담기면 다른 휴대폰으로 찍습니다.
+7. 승차를 끝내고 위치 사용 표시가 사라지는 것을 보여 줍니다.
 
 ## 6. 빌드
 
-- TestFlight 빌드 1, 2는 한국어 홈 화면 이름 변경(30884ce)과 슬롯 변경(7b84805) 전 빌드입니다. **새 빌드를 올려서 연결**해야 합니다.
+- **빌드 4**를 연결합니다. 빌드 3까지는 위치 안내 화면, 체험 승차, 해외에서 안내가 멈추는 문제의 수정이 들어 있지 않습니다.
+- 빌드 4부터 iPhone 전용입니다. iPad용 스크린샷이 필요하지 않습니다.
 - 암호화 질문은 Info.plist에 `ITSAppUsesNonExemptEncryption = false`가 들어 있어서 자동으로 처리됩니다.

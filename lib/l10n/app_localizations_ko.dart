@@ -1212,7 +1212,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get waitingAutoDetectHint => '열차가 출발하면 GPS로 자동 시작돼요';
 
   @override
-  String get waitingManualHint => '열차가 움직이면 자동 시작 · 안 되면 버튼을 눌러요';
+  String get waitingManualHint => '열차에 타면 아래 버튼을 눌러 시작해요';
 
   @override
   String get boardNowButton => '탔어요 · 출발하기';
@@ -1230,9 +1230,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get autoStartTimetable => '출발 시각이 되어 자동으로 시작했어요';
 
   @override
-  String get autoStartMotion => '열차가 움직여서 자동으로 시작했어요';
-
-  @override
   String get autoStartGps => 'GPS로 출발을 감지해 시작했어요';
 
   @override
@@ -1240,9 +1237,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notBoardedButton => '아직 안 탔어요';
-
-  @override
-  String get waitingTimetableHint => '출발 시각이나 열차 움직임으로 자동 시작돼요';
 
   @override
   String get departTimePassed => '출발 시각 지남 · 다음 열차 확인 중';

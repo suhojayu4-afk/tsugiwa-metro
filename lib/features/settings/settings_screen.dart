@@ -12,6 +12,7 @@ import '../../core/localized_text.dart';
 import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
 import '../guide/first_ride_data.dart' show firstRideTitle;
+import '../trip/demo_ride.dart';
 import '../guide/first_ride_screen.dart';
 import '../my_room/my_room_screen.dart' show restoreMessage, restorePurchasesLabel;
 import 'app_look.dart';
@@ -165,6 +166,13 @@ class SettingsScreen extends StatelessWidget {
                   icon: Icons.school_rounded,
                   label: firstRideTitle.of(lang),
                   onTap: () => _push(context, FirstRideGuideScreen(cityId: AppCity.current.value)),
+                ),
+                _Row(
+                  key: const ValueKey('settings.demoRide'),
+                  icon: Icons.play_circle_outline_rounded,
+                  label: demoRideTitle.of(lang),
+                  sub: demoRideSub.of(lang),
+                  onTap: () => openDemoRide(context),
                 ),
                 ValueListenableBuilder<String>(
                   valueListenable: AppCity.current,

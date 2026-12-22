@@ -1211,7 +1211,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get waitingAutoDetectHint => '発車するとGPSで自動スタート';
 
   @override
-  String get waitingManualHint => '電車が動くと自動スタート · だめならボタンで';
+  String get waitingManualHint => '電車に乗ったら、下のボタンでスタート';
 
   @override
   String get boardNowButton => '乗りました · 発車';
@@ -1229,9 +1229,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get autoStartTimetable => '発車時刻になったので自動でスタートしました';
 
   @override
-  String get autoStartMotion => '電車が動き出したので自動でスタートしました';
-
-  @override
   String get autoStartGps => 'GPSで発車を検知してスタートしました';
 
   @override
@@ -1239,9 +1236,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notBoardedButton => 'まだ乗ってない';
-
-  @override
-  String get waitingTimetableHint => '発車時刻か電車の動きで自動スタート';
 
   @override
   String get departTimePassed => '発車時刻を過ぎました · 次の電車を確認中';

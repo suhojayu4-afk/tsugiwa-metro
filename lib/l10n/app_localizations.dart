@@ -2107,7 +2107,7 @@ abstract class AppLocalizations {
   /// No description provided for @waitingManualHint.
   ///
   /// In ja, this message translates to:
-  /// **'電車が動くと自動スタート · だめならボタンで'**
+  /// **'電車に乗ったら、下のボタンでスタート'**
   String get waitingManualHint;
 
   /// No description provided for @boardNowButton.
@@ -2140,12 +2140,6 @@ abstract class AppLocalizations {
   /// **'発車時刻になったので自動でスタートしました'**
   String get autoStartTimetable;
 
-  /// No description provided for @autoStartMotion.
-  ///
-  /// In ja, this message translates to:
-  /// **'電車が動き出したので自動でスタートしました'**
-  String get autoStartMotion;
-
   /// No description provided for @autoStartGps.
   ///
   /// In ja, this message translates to:
@@ -2163,12 +2157,6 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'まだ乗ってない'**
   String get notBoardedButton;
-
-  /// No description provided for @waitingTimetableHint.
-  ///
-  /// In ja, this message translates to:
-  /// **'発車時刻か電車の動きで自動スタート'**
-  String get waitingTimetableHint;
 
   /// No description provided for @departTimePassed.
   ///

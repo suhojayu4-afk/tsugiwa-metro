@@ -27,6 +27,7 @@ import 'train_sheet.dart';
 import 'train_text.dart';
 import 'trip_controller.dart';
 import 'widgets/trip_scene_view.dart';
+import 'demo_ride.dart';
 import 'widgets/fare_line.dart';
 import 'widgets/progress_track.dart';
 import 'widgets/trip_props.dart';
@@ -222,12 +223,7 @@ class _TripScreenState extends State<TripScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               PixelText(line.name.of(lang), size: 17, color: onRoute, maxLines: 1),
-                              PixelText(
-                                line.directionName(forward).of(lang),
-                                size: 13,
-                                color: onRoute,
-                                maxLines: 1,
-                              ),
+                              PixelText(line.directionName(forward).of(lang), size: 13, color: onRoute, maxLines: 1),
                             ],
                           ),
                         ),
@@ -239,7 +235,7 @@ class _TripScreenState extends State<TripScreen> {
                   // The GPS state sits on the picture.
                   TripSceneView(
                     city: city,
-                    status: _GpsChip(state: c.gpsState),
+                    status: _GpsChip(state: c.gpsState, demo: c.demo),
                     destination: city.station(plan.stops.last.stationId).name.ja,
                     stationId: plan.stops[s.currentIndex].stationId,
                     lineId: line.id,
@@ -251,6 +247,10 @@ class _TripScreenState extends State<TripScreen> {
                     lineColor: line.color,
                   ),
                   const SizedBox(height: 12),
+                  if (c.demo) ...[
+                    PixelText(demoRideNote.of(lang), size: 13, color: PixelColors.caption),
+                    const SizedBox(height: 12),
+                  ],
                   if (s.arrived)
                     _ArrivedCard(
                       stationName: cur.name.of(langOf(context)),
@@ -258,6 +258,7 @@ class _TripScreenState extends State<TripScreen> {
                       city: city,
                       fromId: c.plan.stops.first.stationId,
                       toId: c.plan.stops.last.stationId,
+                      demo: c.demo,
                     )
                   else if (c.waitingToBoard)
                     _WaitingPlatformCard(
@@ -675,13 +676,15 @@ class _Pill extends StatelessWidget {
 }
 
 class _GpsChip extends StatelessWidget {
-  const _GpsChip({required this.state});
+  const _GpsChip({required this.state, this.demo = false});
   final GpsState state;
+  final bool demo;
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final (icon, text) = switch (state) {
+      _ when demo => (Icons.play_circle_outline_rounded, demoRideTitle.of(langOf(context))),
       GpsState.corrected => (Icons.gps_fixed, t.gpsCorrected),
       GpsState.underground => (Icons.subway_outlined, t.gpsUnderground),
       GpsState.waiting => (Icons.schedule, t.gpsWaiting),
@@ -761,7 +764,7 @@ class _WaitingPlatformCard extends StatelessWidget {
     // An early boarding tap cannot move a chosen departure forward.
     final start = c.trainChosen ? c.expectedDeparture : c.now;
     final arrival = hm.format(_japanClock(start.add(Duration(seconds: plan.rideSec))));
-    final autoDetect = c.gpsState == GpsState.corrected || c.gpsState == GpsState.waiting;
+    final autoDetect = !c.farAway && (c.gpsState == GpsState.corrected || c.gpsState == GpsState.waiting);
     final headway = c.currentTrain == null && !city.externalTimetable
         ? city.timetables[line.id]?.headwayMinAt(c.japanTime)
         : null;
@@ -1257,7 +1260,11 @@ class _ArrivedCard extends StatelessWidget {
     required this.fromId,
     required this.toId,
     this.reward,
+    this.demo = false,
   });
+
+  /// 体験乗車: nothing to keep, so no sticker to stick.
+  final bool demo;
   final String stationName;
   final String fromId;
   final String toId;
@@ -1371,33 +1378,35 @@ class _ArrivedCard extends StatelessWidget {
                   color: const Color(0xFFB7791F),
                 ),
               ),
-          const SizedBox(height: 12),
-          // Stick a sticker on where you got on and off: it shows on the route map.
-          GestureDetector(
-            onTap: () => showModalBottomSheet<void>(
-              context: context,
-              showDragHandle: true,
-              backgroundColor: PixelColors.card,
-              builder: (_) => StickerMarkSheet(city: city, stationIds: [fromId, toId]),
-            ),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-              decoration: BoxDecoration(color: PixelColors.card, borderRadius: BorderRadius.circular(12)),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    'assets/art/stickers/sakura.png',
-                    width: 22,
-                    height: 22,
-                    filterQuality: FilterQuality.none,
-                  ),
-                  const SizedBox(width: 8),
-                  PixelText(_stickerLabel.of(langOf(context)), size: 15),
-                ],
+          if (!demo) ...[
+            const SizedBox(height: 12),
+            // Stick a sticker on where you got on and off: it shows on the route map.
+            GestureDetector(
+              onTap: () => showModalBottomSheet<void>(
+                context: context,
+                showDragHandle: true,
+                backgroundColor: PixelColors.card,
+                builder: (_) => StickerMarkSheet(city: city, stationIds: [fromId, toId]),
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                decoration: BoxDecoration(color: PixelColors.card, borderRadius: BorderRadius.circular(12)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(
+                      'assets/art/stickers/sakura.png',
+                      width: 22,
+                      height: 22,
+                      filterQuality: FilterQuality.none,
+                    ),
+                    const SizedBox(width: 8),
+                    PixelText(_stickerLabel.of(langOf(context)), size: 15),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );

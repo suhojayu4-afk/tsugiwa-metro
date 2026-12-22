@@ -12,6 +12,8 @@ import 'features/settings/app_city.dart';
 import 'features/settings/app_language.dart';
 import 'features/settings/app_look.dart';
 import 'features/shell/main_shell.dart';
+import 'features/trip/location_notice.dart';
+import 'features/trip/location_source.dart';
 import 'l10n/app_localizations.dart';
 
 const supportedLangs = ['ja', 'ko', 'en'];
@@ -146,11 +148,18 @@ class _CityLoaderState extends State<_CityLoader> {
   void initState() {
     super.initState();
     AppCity.current.addListener(_onCity);
+    GeolocatorLocationSource.explain = _explainLocation;
+  }
+
+  Future<void> _explainLocation() async {
+    if (mounted) await showLocationNotice(context);
   }
 
   @override
   void dispose() {
     AppCity.current.removeListener(_onCity);
+    // A rebuilt app (new look) has already put its own in place.
+    if (GeolocatorLocationSource.explain == _explainLocation) GeolocatorLocationSource.explain = null;
     super.dispose();
   }
 

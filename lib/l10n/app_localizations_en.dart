@@ -1237,7 +1237,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get waitingAutoDetectHint => 'Starts by GPS when the train leaves';
 
   @override
-  String get waitingManualHint => 'Starts when the train moves, or tap below';
+  String get waitingManualHint => 'Tap below once you are on the train';
 
   @override
   String get boardNowButton => 'I\'m on board · Go';
@@ -1256,9 +1256,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoStartTimetable => 'Started at the departure time';
 
   @override
-  String get autoStartMotion => 'The train moved, so tracking started';
-
-  @override
   String get autoStartGps => 'GPS saw the train leave';
 
   @override
@@ -1266,10 +1263,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notBoardedButton => 'Not on yet';
-
-  @override
-  String get waitingTimetableHint =>
-      'Starts at departure or when the train moves';
 
   @override
   String get departTimePassed => 'Departure time passed · checking next';

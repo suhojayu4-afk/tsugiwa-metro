@@ -46,6 +46,8 @@ class TripController extends ChangeNotifier {
     DateTime Function()? clock,
     bool trainLocked = false,
     bool waitingToBoard = false,
+    this.demo = false,
+    this.speed = 1,
   }) : _plan = plan,
        _location = location ?? Services.location,
        _bridge = bridge ?? Services.live,
@@ -64,6 +66,9 @@ class TripController extends ChangeNotifier {
       walkingToOrigin: _waitingToBoard,
     );
   }
+
+  /// 体験乗車: a short sped-up ride without GPS, coins or stamps.
+  final bool demo;
 
   final CityData city;
   TripPlan _plan;
@@ -116,6 +121,7 @@ class TripController extends ChangeNotifier {
 
   /// Whether the first leg has real timetable trains that the user can switch between.
   bool get canSwitchTrain =>
+      !demo &&
       !snapshot.arrived &&
       _plan.legIndexAt(snapshot.currentIndex) == 0 &&
       city.trains[_plan.route.legs.first.lineId] != null;
@@ -160,6 +166,14 @@ class TripController extends ChangeNotifier {
   /// leaves without the user) until the phone is seen at it or on board.
   bool _approaching = false;
 
+  /// Nobody is on the way to the first station from farther than this: the
+  /// phone is in another region or country (trying the app before a journey).
+  static const outOfReachM = 300000.0;
+
+  /// The phone is [outOfReachM] or more from the line: its place says nothing
+  /// about this ride, which then follows the timetable alone.
+  bool farAway = false;
+
   /// The phone's last good fix, for the distance to the station or the next stop.
   GpsFix? lastFix;
 
@@ -193,8 +207,8 @@ class TripController extends ChangeNotifier {
   /// Coins earned by this trip, once arrived.
   TripReward? reward;
 
-  /// Test speed (debug builds only): 1 = real time.
-  double speed = 1;
+  /// 1 = real time. Faster in 体験乗車 and with the debug builds' test speed.
+  double speed;
 
   late TripSnapshot snapshot;
   late List<double> _stopFractions;
@@ -629,11 +643,18 @@ class TripController extends ChangeNotifier {
     if (!_canStillBoard()) return;
     if (fix.mocked) _mocked = true;
     if (_untrusted(fix)) return;
+    final origin = city.station(plan.stops.first.stationId);
+    final toOrigin = distanceMeters(fix.lat, fix.lng, origin.lat, origin.lng);
+    // Before any fix near the line only: a ride under way is never this far.
+    if (!_seenAnyFix && toOrigin > outOfReachM) {
+      farAway = true;
+      _refresh();
+      return;
+    }
+    farAway = false;
     if (fix.accuracyM <= 150) {
       lastFix = fix;
       _lastFixAt = _clock();
-      final origin = city.station(plan.stops.first.stationId);
-      final toOrigin = distanceMeters(fix.lat, fix.lng, origin.lat, origin.lng);
       final onRoute = gpsElapsed(plan, city, fix, _elapsedSec);
       final pastFirst = plan.stops.length > 1 && onRoute != null && onRoute >= plan.stops[1].arriveSec;
       final departedOrigin =
@@ -742,6 +763,7 @@ class TripController extends ChangeNotifier {
   }
 
   Future<void> _giveCoins() async {
+    if (demo) return;
     final store = Services.my;
     if (!store.loaded) await store.load();
     reward = await store.rewardTrip(

@@ -1,3 +1,2 @@
 "CFBundleDisplayName" = "つぎは Metro";
-"NSLocationWhenInUseUsageDescription" = "乗っている電車の位置を表示し、降りる駅を知らせるためにGPSを使います。追跡中は、アプリを閉じていても続けます。";
-"NSMotionUsageDescription" = "ホームで待っている間、電車が動き出したことを感じ取って案内を自動で始めるために使います。";
+"NSLocationWhenInUseUsageDescription" = "近くの駅をさがし、乗っている電車の位置を表示し、降りる駅を知らせるためにGPSを使います。乗車の案内中は、画面を消していても続けます。";

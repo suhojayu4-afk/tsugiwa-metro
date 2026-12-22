@@ -12,7 +12,7 @@ import '../../core/localized_text.dart';
 const appVersion = '1.0.0';
 
 /// The day the texts below took effect.
-const legalEffectiveDate = '2026-12-15';
+const legalEffectiveDate = '2026-12-22';
 
 // The address users write to about privacy and the app. It is shown in the
 // privacy policy, the terms, the ODPT credit and 設定. If it is ever empty,
@@ -70,8 +70,9 @@ const privacyDoc = LegalDoc(
       LocalizedText({'ja': '位置情報', 'ko': '위치 정보', 'en': 'Location'}),
       LocalizedText({
         'ja':
-            '位置情報は、次の3つのためだけに使います。\n'
+            '位置情報は、次の4つのためだけに使います。\n'
             '・いちばん近い駅をさがす\n'
+            '・路線図に現在地を出す\n'
             '・乗車中に、いまどの駅のあたりかを追って、到着を知らせる\n'
             '・駅にしばらくいたときに「滞在スタンプ」を押す\n\n'
             '滞在スタンプのために、位置情報が許可されていれば、アプリを開いているあいだ約1分ごとに位置を確かめます。'
@@ -82,8 +83,9 @@ const privacyDoc = LegalDoc(
             '「常に許可」は求めません。\n\n'
             '位置情報を許可しなくても、駅を自分で選べばアプリを使えます。許可はスマホの設定からいつでも取り消せます。',
         'ko':
-            '위치 정보는 다음 세 가지에만 써요.\n'
+            '위치 정보는 다음 네 가지에만 써요.\n'
             '・가장 가까운 역 찾기\n'
+            '・노선도에 현재 위치 표시\n'
             '・승차 중에 지금 어느 역 근처인지 따라가며 도착을 알리기\n'
             '・역에 한동안 머물렀을 때 「체류 스탬프」 찍기\n\n'
             '체류 스탬프를 위해, 위치 정보가 허용되어 있으면 앱을 열어 둔 동안 약 1분마다 위치를 확인해요. '
@@ -94,8 +96,9 @@ const privacyDoc = LegalDoc(
             '「항상 허용」은 요청하지 않아요.\n\n'
             '위치 정보를 허용하지 않아도 역을 직접 고르면 앱을 쓸 수 있어요. 허용은 휴대폰 설정에서 언제든 취소할 수 있어요.',
         'en':
-            'Location is used for three things only.\n'
+            'Location is used for four things only.\n'
             '・Finding the station nearest to you\n'
+            '・Showing where you are on the route map\n'
             '・Following your ride, to tell you where you are and when you arrive\n'
             '・Giving you a "stay stamp" when you spend a while at a station\n\n'
             'For the stay stamp, if location is allowed, the app checks your position about once a minute while it is '

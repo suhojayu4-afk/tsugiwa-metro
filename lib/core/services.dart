@@ -14,7 +14,6 @@ import '../platform/purchases.dart';
 import '../platform/live_status_bridge.dart';
 import '../data/weather/weather_source.dart';
 import '../features/trip/location_source.dart';
-import '../features/trip/motion_source.dart';
 import '../features/trip/route_finder.dart';
 
 /// Swappable outside services. Tests replace these with fakes; later steps
@@ -22,8 +21,6 @@ import '../features/trip/route_finder.dart';
 class Services {
   static LocationSource location = const GeolocatorLocationSource();
 
-  /// The motion sensor: senses a train pulling away while waiting on the platform.
-  static MotionSource motion = const SensorsMotionSource();
   static WeatherSource weather = JmaWeatherSource();
   static RealtimeProvider realtime = const TimetableOnlyProvider();
 
