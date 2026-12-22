@@ -184,7 +184,7 @@ class MyRoomScreenState extends State<MyRoomScreen> {
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     leading: Icon(icon, color: _green),
                     title: PixelText(title, size: 17),
-                    subtitle: PixelText(desc, size: 12, color: PixelColors.muted),
+                    subtitle: PixelText(desc, size: 12, color: PixelColors.caption),
                     onTap: () => Navigator.pop(context, kind),
                   ),
                 ),
@@ -402,7 +402,7 @@ class MyRoomScreenState extends State<MyRoomScreen> {
               PixelText(
                 t.myEarnRules(rules.perTrip, rules.firstVisit, rules.firstTripOfDay),
                 size: 12,
-                color: PixelColors.muted,
+                color: PixelColors.caption,
               ),
               if (_store.starterLeft > 0)
                 PixelText(
@@ -471,7 +471,7 @@ class MyRoomScreenState extends State<MyRoomScreen> {
               child: PixelText(
                 t.mySceneElsewhere(AppCity.names[sceneCity]?.of(lang) ?? sceneCity),
                 size: 12,
-                color: PixelColors.muted,
+                color: PixelColors.caption,
               ),
             ),
           ),
@@ -695,11 +695,11 @@ class _ItemCard extends StatelessWidget {
                       if (equipped)
                         PixelText(t.myEquipped, size: 12, color: _green)
                       else if (owned)
-                        PixelText(item.free ? t.myFree : t.myOwned, size: 12, color: PixelColors.muted)
+                        PixelText(item.free ? t.myFree : t.myOwned, size: 12, color: PixelColors.caption)
                       else if (item.unlock != null) ...[
                         Icon(Icons.lock_rounded, size: 14, color: PixelColors.muted),
                         const SizedBox(width: 2),
-                        PixelText(t.myLocked, size: 12, color: PixelColors.muted),
+                        PixelText(t.myLocked, size: 12, color: PixelColors.caption),
                       ] else ...[
                         const CoinIcon(),
                         const SizedBox(width: 4),
@@ -1162,7 +1162,7 @@ class _CoinShopState extends State<_CoinShop> {
                     ),
                   ),
                 const SizedBox(height: 4),
-                PixelText(_iapCoinNote.of(lang), size: 12, color: PixelColors.muted),
+                PixelText(_iapCoinNote.of(lang), size: 12, color: PixelColors.caption),
                 const SizedBox(height: 4),
                 TextButton(
                   key: const ValueKey('coin.restore'),

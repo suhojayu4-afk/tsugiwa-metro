@@ -24,6 +24,7 @@ dependencies:
   pointycastle: ^4.0.0
   in_app_purchase_android: ^0.5.5
   url_launcher: ^6.3.3
+  sensors_plus: ^7.1.1
 
 dev_dependencies:
   flutter_test:
@@ -47,6 +48,7 @@ flutter:
     - assets/art/landmarks/
     - assets/art/scenes/
     - assets/art/train3d/
+    - assets/art/window/
     - assets/art/scenes_season/
     - assets/art/decor/
     - assets/art/marks/

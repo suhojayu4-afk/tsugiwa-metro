@@ -125,7 +125,20 @@ class TrainStatusSource extends ChangeNotifier {
   /// 運行情報 from another source (JR西日本 for Tottori), shown alongside ODPT's.
   Map<String, LineStatus> _extra = const {};
 
+  DateTime? _odptAt, _extraAt;
+
+  bool suspended(String id) {
+    final line = of(id);
+    final at = _status.containsKey(id) ? _odptAt : _extraAt;
+    if (at == null || DateTime.now().difference(at) > every * 2 || line == null || line.normal) return false;
+    final code = line.status?.ja.trim();
+    if (code == '全線運転見合わせ' || code == '全線運休') return true;
+    if (code != '運転見合わせ' && code != '運休' && code != '運転休止') return false;
+    return !RegExp('一部|区間|駅間|可能性|見込み|予定').hasMatch(line.text.ja);
+  }
+
   void putExtra(Map<String, LineStatus> status) {
+    _extraAt = DateTime.now();
     _extra = status;
     if (status.isNotEmpty) _updated = DateTime.now();
     notifyListeners();
@@ -159,6 +172,7 @@ class TrainStatusSource extends ChangeNotifier {
       }
     }
     if (next.isEmpty) return;
+    _odptAt = DateTime.now();
     _status = next;
     _updated = DateTime.now();
     notifyListeners();

@@ -11,7 +11,7 @@ import 'render_map_polish.dart' show renderMap;
 void main() {
   testWidgets('review the edges of all detailed regions', (tester) async {
     await tester.runAsync(() async {
-      final out = Directory('docs/captures/map_edges')
+      final out = Directory(Platform.environment['MAP_EDGE_OUT'] ?? 'docs/captures/map_edges')
         ..createSync(recursive: true);
       for (final id in [
         'osaka',

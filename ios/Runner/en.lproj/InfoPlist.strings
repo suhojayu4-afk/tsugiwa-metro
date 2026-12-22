@@ -1,2 +1,3 @@
 "CFBundleDisplayName" = "Tsugiwa Metro";
 "NSLocationWhenInUseUsageDescription" = "Uses GPS to show your train's position on the route map and alert you before your transfer or destination stop, even while the screen is locked during an active trip.";
+"NSMotionUsageDescription" = "While you wait on the platform, senses the train starting to move so the trip guide starts by itself.";

@@ -22,7 +22,7 @@ class StationName extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         PixelText(station.name.ja, size: size),
-        PixelText(sub, size: size / 2 < 14 ? 14 : size / 2, color: PixelColors.muted),
+        PixelText(sub, size: size / 2 < 14 ? 14 : size / 2, color: PixelColors.caption),
       ],
     );
   }

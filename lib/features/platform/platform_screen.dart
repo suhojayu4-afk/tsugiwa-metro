@@ -4,6 +4,7 @@ import 'car_guide_card.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
@@ -17,6 +18,7 @@ import '../../data/last_train_alarm.dart';
 import '../../platform/next_widget_art.dart';
 import '../../data/models/city.dart';
 import '../../data/models/timetable.dart';
+import '../../data/models/train_run.dart';
 import '../../data/weather/weather_source.dart';
 import '../../l10n/app_localizations.dart';
 import '../my_room/my_room_screen.dart' show CoinIcon;
@@ -25,9 +27,13 @@ import '../settings/settings_screen.dart' show openCities;
 import 'led_destination.dart';
 import '../../data/models/station.dart';
 import '../trip/route_finder.dart';
+import '../trip/train_text.dart';
 import '../trip/trip_controller.dart';
 import '../trip/trip_plan.dart';
+import '../trip/trip_service.dart';
+import '../../core/localized_text.dart' show LocalizedText;
 import '../trip/trip_screen.dart';
+import '../trip/widgets/train_picker_sheet.dart';
 import 'context_card.dart';
 import 'departure_board.dart';
 import 'jr_west_link.dart';
@@ -109,6 +115,9 @@ class PlatformScreenState extends State<PlatformScreen> {
   void initState() {
     super.initState();
     _sheet.addListener(_onSheet);
+    Services.status.addListener(_refreshService);
+    _scheduleServiceCheck();
+    _resume = AppLifecycleListener(onResume: _refreshService);
     GuideData.load(widget.city.id).then((g) {
       if (mounted) setState(() => _guide = g);
     });
@@ -262,6 +271,9 @@ class PlatformScreenState extends State<PlatformScreen> {
 
   @override
   void dispose() {
+    _serviceTimer?.cancel();
+    _resume.dispose();
+    Services.status.removeListener(_refreshService);
     _store.removeListener(_onStore);
     Services.my.removeListener(_onStore);
     _alarm.removeListener(_onStore);
@@ -567,11 +579,200 @@ class PlatformScreenState extends State<PlatformScreen> {
     });
   }
 
-  void _start(RouteResult route) {
+  TrainDeparture? _pickedTrain;
+  String? _pickedRouteKey;
+
+  DateTime? _pickedAt;
+  Timer? _serviceTimer;
+  late final AppLifecycleListener _resume;
+
+  void _refreshService() {
+    if (mounted && _fromId != null && _toId != null) setState(() {});
+  }
+
+  void _scheduleServiceCheck() {
+    final now = japanNow();
+    _serviceTimer = Timer(Duration(seconds: 60 - now.second, milliseconds: -now.millisecond), () {
+      _refreshService();
+      _scheduleServiceCheck();
+    });
+  }
+
+  TrainDeparture? _selectedTrainFor(RouteResult? route) {
+    final picked = _pickedTrain, at = _pickedAt;
+    if (route == null || route.key != _pickedRouteKey || picked == null || at == null) return null;
+    final now = japanNow();
+    if (!DateUtils.isSameDay(now.subtract(const Duration(hours: 4)), at.subtract(const Duration(hours: 4)))) {
+      return null;
+    }
+    if ((picked.arriveMinAt(route.legs.first.stationIds.last) ?? 0) <= LineTimetable.serviceMinute(now)) return null;
+    return picked;
+  }
+
+  StartCheck _check(RouteResult route, {bool boarded = false, TrainDeparture? chosen}) => checkTripStart(
+    widget.city,
+    route,
+    japanNow(),
+    chosen: chosen ?? _selectedTrainFor(route),
+    boarded: boarded,
+    status: Services.status,
+  );
+
+  String? _serviceNote(StartCheck? check, AppLocalizations t) => switch (check?.block) {
+    ServiceBlock.beforeFirst => t.outOfService(LineTimetable.clock(check!.first!)),
+    ServiceBlock.ended => t.routeMissed,
+    ServiceBlock.suspended => const LocalizedText({
+      'ko': '이 구간은 운행이 중단되어 추적할 수 없어요.',
+      'ja': 'この区間は運転見合わせ中のため、追跡できません。',
+      'en': 'Service is suspended on this section, so tracking isn’t available.',
+    }).of(langOf(context)),
+    ServiceBlock.unverified => const LocalizedText({
+      'ko': '운행 시간을 확인할 수 없어요. 탑승 후 시작해 주세요.',
+      'ja': '運行時刻を確認できません。乗車後に開始してください。',
+      'en': 'Schedule unavailable. Board first, then tap “On board”.',
+    }).of(langOf(context)),
+    null => null,
+  };
+
+  Future<void> _pickTrain(RouteResult route, TrainDeparture? current) async {
+    final leg = route.legs.first;
+    final real = widget.city.trains[leg.lineId];
+    if (real == null) return;
+    final now = japanNow();
+    final cands = real.candidates(
+      leg.stationIds.first,
+      leg.stationIds.last,
+      now,
+      allowedStations: leg.stationIds.toSet(),
+    );
+    cands.removeWhere(
+      (d) =>
+          d.dayOffsetMin != 0 ||
+          checkTripStart(widget.city, route, now, chosen: d, status: Services.status).plan == null,
+    );
+    if (cands.isEmpty) return;
+    final picked = await showTrainPickerSheet(
+      context,
+      city: widget.city,
+      leg: leg,
+      jst: now,
+      candidates: cands,
+      selected: current,
+    );
+    if (picked != null && mounted) {
+      setState(() {
+        _pickedRouteKey = route.key;
+        _pickedAt = now;
+        _pickedTrain = picked;
+      });
+    }
+  }
+
+  /// Before tracking starts on a line with real timetables: which train
+  /// (what time) the user takes, or is already on. The trip then follows
+  /// that train's own times. `go` false = the sheet was closed: no trip.
+  Future<({bool go, TrainDeparture? train, bool missed})> _askWhichTrain(
+    RouteResult route, {
+    required bool boarded,
+  }) async {
+    const none = (go: true, train: null, missed: false);
+    final leg = route.legs.first;
+    final real = widget.city.trains[leg.lineId];
+    if (real == null) return none;
+    final now = japanNow();
+    final cands = real.candidates(
+      leg.stationIds.first,
+      leg.stationIds.last,
+      now,
+      // On board: the trains running now; about to board: the next ones.
+      recentMin: boarded ? 40 : 20,
+      maxRecent: boarded ? 4 : 2,
+      upcoming: boarded ? 2 : 5,
+      allowedStations: leg.stationIds.toSet(),
+    );
+    cands.removeWhere(
+      (d) =>
+          d.dayOffsetMin != 0 ||
+          checkTripStart(widget.city, route, now, chosen: d, boarded: boarded, status: Services.status).plan == null,
+    );
+    if (cands.isEmpty) return none;
+    final t = AppLocalizations.of(context);
+    // The first train the user can still reach on foot.
+    final visibleDepartures = {
+      for (final d in cands) d.key: d.departMin + Services.liveTrains.delayOf(leg.lineId, d.run.no),
+    };
+    final ready = LineTimetable.serviceMinute(now) + route.headWalkMin(widget.city);
+    TrainDeparture? suggested;
+    if (!boarded) {
+      for (final d in cands) {
+        final minute = visibleDepartures[d.key]!;
+        if (minute >= ready && (suggested == null || minute < visibleDepartures[suggested.key]!)) {
+          suggested = d;
+        }
+      }
+    }
+    final picked = await showTrainPickerSheet(
+      context,
+      city: widget.city,
+      leg: leg,
+      jst: now,
+      candidates: cands,
+      suggested: suggested,
+      title: boarded ? t.pickTrainBoardedTitle : t.pickTrainStartTitle,
+      hint: t.pickTrainStartHint,
+    );
+    if (picked == null) return (go: false, train: null, missed: false);
+    // Chosen to catch, but it left while the sheet was open.
+    final openMin = LineTimetable.serviceMinute(now);
+    final departure = picked.departMin + Services.liveTrains.delayOf(leg.lineId, picked.run.no);
+    final missed =
+        !boarded && visibleDepartures[picked.key]! >= openMin && departure < LineTimetable.serviceMinute(japanNow());
+    return (go: true, train: picked, missed: missed);
+  }
+
+  bool _starting = false;
+
+  Future<void> _start(RouteResult route, {bool alreadyBoarded = false}) async {
+    if (_starting) return;
+    _starting = true;
+    try {
+      await _startTrip(route, alreadyBoarded: alreadyBoarded);
+    } finally {
+      _starting = false;
+    }
+  }
+
+  Future<void> _startTrip(RouteResult route, {required bool alreadyBoarded}) async {
+    var chosen = _selectedTrainFor(route);
+    if (chosen == null) {
+      final ask = await _askWhichTrain(route, boarded: alreadyBoarded);
+      if (!mounted || !ask.go) return;
+      if (ask.missed) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).pickedTrainMissed)));
+        return;
+      }
+      chosen = ask.train;
+    }
+    final check = _check(route, boarded: alreadyBoarded, chosen: chosen);
+    final plan = check.plan;
+    if (plan == null) {
+      _refreshService();
+      final t = AppLocalizations.of(context);
+      // A chosen train that can no longer be made is not a missed last train.
+      final note = chosen != null && check.block == ServiceBlock.ended ? t.pickedTrainMissed : _serviceNote(check, t)!;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(note)));
+      return;
+    }
     final from = _fromId, to = _toId;
     if (from != null && to != null) _store.addRecent(from, to);
-    final plan = TripPlan.build(widget.city, route, japanNow());
-    final controller = TripController(city: widget.city, plan: plan, lang: langOf(context));
+    final controller = TripController(
+      city: widget.city,
+      plan: plan,
+      lang: langOf(context),
+      trainLocked: chosen != null,
+      waitingToBoard: !alreadyBoarded,
+    );
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => TripScreen(controller: controller)));
   }
 
@@ -589,6 +790,7 @@ class PlatformScreenState extends State<PlatformScreen> {
   bool _folded = false;
   String? _sheetKey;
   double _openF = 0.3;
+  double? _panelViewport;
 
   void _onSheet() {
     if (!_sheet.isAttached) return;
@@ -597,7 +799,9 @@ class PlatformScreenState extends State<PlatformScreen> {
     // The sheet reports its size while it is being laid out: change the
     // panel's content after this frame.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _folded != folded) setState(() => _folded = folded);
+      if (!mounted || !_sheet.isAttached) return;
+      final current = _sheet.size < _openF - 0.02;
+      if (_folded != current) setState(() => _folded = current);
     });
   }
 
@@ -611,6 +815,9 @@ class PlatformScreenState extends State<PlatformScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final route = _route;
+    final check = route == null ? null : _check(route);
+    final unavailable = _serviceNote(check, t);
+    final canBoard = unavailable == null || check?.block == ServiceBlock.unverified;
     _publishRoute(route);
     // Remember the choice for the next launch (only once the last one is back).
     if (_restored) _store.setLast(_fromId, _toId);
@@ -622,6 +829,8 @@ class PlatformScreenState extends State<PlatformScreen> {
         ? (t.sameStation, true)
         : (_fromId != null && _toId != null && route == null)
         ? (t.noRoute, true)
+        : unavailable != null
+        ? (unavailable, true)
         // Location news belongs to the departure it was written for.
         : (_locationNoteFrom == _fromId ? _locationNote : null, false);
 
@@ -636,6 +845,15 @@ class PlatformScreenState extends State<PlatformScreen> {
       builder: (context, box) {
         final panel = route == null ? _pickHeight : _panelHeight;
         final minF = (panel / box.maxHeight).clamp(0.15, 0.7);
+        // On resize the sheet keeps its fraction, which can hide the start
+        // buttons. Keep an open panel tall enough without undoing a user fold.
+        if (_panelViewport != null && _panelViewport != box.maxHeight && !_folded && minF > _openF) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (!mounted || !_sheet.isAttached) return;
+            if (_sheet.size < _openF) _sheet.jumpTo(_openF);
+          });
+        }
+        _panelViewport = box.maxHeight;
         _openF = minF;
         final barF = (_barHeight / box.maxHeight).clamp(0.05, minF - 0.01);
         // With a route the panel can be pulled up to show the details.
@@ -812,9 +1030,37 @@ class PlatformScreenState extends State<PlatformScreen> {
                                 ),
                         ),
                         if (route != null) ...[
-                          _StartButton(label: t.startTrip, onPressed: () => _start(route)),
+                          if (!canBoard)
+                            _StartButton(label: t.startTrip, onPressed: null)
+                          else
+                            Row(
+                              children: [
+                                Expanded(
+                                  flex: 3,
+                                  child: _StartButton(
+                                    label: t.startTrip,
+                                    onPressed: unavailable == null ? () => _start(route) : null,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  flex: 2,
+                                  child: _BoardedStartButton(
+                                    label: t.alreadyOnBoard,
+                                    accent: trainColor,
+                                    onPressed: () => _start(route, alreadyBoarded: true),
+                                  ),
+                                ),
+                              ],
+                            ),
                           const SizedBox(height: 16),
-                          _RoutePreview(city: widget.city, route: route),
+                          _RoutePreview(
+                            showTimes: unavailable == null,
+                            city: widget.city,
+                            route: route,
+                            selectedTrain: check?.plan?.trains.first ?? _selectedTrainFor(route),
+                            onPickTrain: (cur) => _pickTrain(route, cur),
+                          ),
                           // Which car is handy for the change or the exit (目安).
                           const SizedBox(height: 12),
                           FutureBuilder<CarGuide>(
@@ -858,7 +1104,7 @@ class PlatformScreenState extends State<PlatformScreen> {
                                     toId: _toId,
                                     hint: t.routeFoldedPick,
                                     onOpen: _unfold,
-                                    onStart: route == null ? null : () => _start(route),
+                                    onStart: route == null || unavailable != null ? null : () => _start(route),
                                   ),
                                 ],
                               ),
@@ -1140,13 +1386,13 @@ class _StationRow extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  PixelText(label, size: 11, color: PixelColors.muted),
+                  PixelText(label, size: 11, color: PixelColors.caption),
                   const SizedBox(height: 1),
                   if (s == null)
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       alignment: Alignment.centerLeft,
-                      child: PixelText(placeholder, size: 18, color: PixelColors.muted, maxLines: 1),
+                      child: PixelText(placeholder, size: 18, color: PixelColors.caption, maxLines: 1),
                     )
                   else
                     Row(
@@ -1159,7 +1405,7 @@ class _StationRow extends StatelessWidget {
                           child: PixelText(
                             lang == 'ja' ? s.kana : s.name.of(lang),
                             size: 12,
-                            color: PixelColors.muted,
+                            color: PixelColors.caption,
                             maxLines: 1,
                           ),
                         ),
@@ -1281,10 +1527,79 @@ class _StartButtonState extends State<_StartButton> {
   }
 }
 
+/// Companion start button next to [_StartButton] for users already on the train.
+class _BoardedStartButton extends StatefulWidget {
+  const _BoardedStartButton({required this.label, required this.accent, required this.onPressed});
+  final String label;
+  final Color accent;
+  final VoidCallback onPressed;
+
+  @override
+  State<_BoardedStartButton> createState() => _BoardedStartButtonState();
+}
+
+class _BoardedStartButtonState extends State<_BoardedStartButton> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: GestureDetector(
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) {
+        setState(() => _down = false);
+        widget.onPressed();
+      },
+      child: AnimatedScale(
+        scale: _down ? 0.97 : 1,
+        duration: const Duration(milliseconds: 90),
+        child: Container(
+          height: 54,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: PixelColors.card,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: widget.accent, width: 2),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.train_rounded, size: 19, color: widget.accent),
+              const SizedBox(width: 5),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: PixelText(
+                    widget.label,
+                    size: 16,
+                    color: Color.lerp(widget.accent, PixelColors.ink, 0.48),
+                    bold: true,
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class _RoutePreview extends StatelessWidget {
-  const _RoutePreview({required this.city, required this.route});
+  const _RoutePreview({
+    required this.city,
+    required this.route,
+    required this.showTimes,
+    this.selectedTrain,
+    this.onPickTrain,
+  });
   final CityData city;
   final RouteResult route;
+  final bool showTimes;
+  final TrainDeparture? selectedTrain;
+  final ValueChanged<TrainDeparture?>? onPickTrain;
 
   /// 「明治神宮前まで歩く　約3分」: the line does not stop where you are.
   Widget _walk(String lang, String toStation, int minutes) => Padding(
@@ -1309,14 +1624,49 @@ class _RoutePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final lang = langOf(context);
-    final plan = TripPlan.build(city, route, japanNow());
+    final now = japanNow();
+    final plan = TripPlan.build(city, route, now, firstTrain: selectedTrain);
     final headWalk = route.headWalkMin(city), tailWalk = route.tailWalkMin(city);
     final minutes = (plan.rideSec / 60).ceil() + headWalk + tailWalk;
+    final eta = now.add(
+      Duration(seconds: plan.remainingFromStartSec + ((plan.trains.first == null ? headWalk : 0) + tailWalk) * 60),
+    );
+    final etaClock = DateFormat.Hm().format(eta);
+    final firstLine = city.line(route.legs.first.lineId);
+    final firstTrain = plan.trains.isEmpty ? null : plan.trains.first;
+    final stopCount = plan.lastIndex;
     return PixelBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          PixelText(t.routeSummary(minutes, route.stopCount, route.transferCount), size: 18),
+          if (showTimes)
+            Row(
+              children: [
+                Expanded(child: PixelText(t.routeSummary(minutes, stopCount, route.transferCount), size: 18)),
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: firstLine.color.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: firstLine.color.withValues(alpha: 0.35)),
+                  ),
+                  child: PixelText(t.routeEta(etaClock), size: 13, color: firstLine.color, bold: true),
+                ),
+              ],
+            ),
+          if ((showTimes || selectedTrain != null) && firstTrain != null) ...[
+            const SizedBox(height: 10),
+            _PreviewTrainBar(
+              city: city,
+              leg: route.legs.first,
+              train: firstTrain,
+              now: now,
+              lineColor: firstLine.color,
+              skippedStops: plan.skippedStopCount,
+              onTap: onPickTrain == null ? null : () => onPickTrain!(firstTrain),
+            ),
+          ],
           const SizedBox(height: 10),
           if (route.walkFromId != null) _walk(lang, route.fromId, headWalk),
           for (final (i, leg) in route.legs.indexed) ...[
@@ -1347,6 +1697,132 @@ class _RoutePreview extends StatelessWidget {
           ],
           if (route.walkToId != null) _walk(lang, route.walkToId!, tailWalk),
         ],
+      ),
+    );
+  }
+}
+
+/// Interactive selected-train bar inside [_RoutePreview] on timetabled lines.
+class _PreviewTrainBar extends StatelessWidget {
+  const _PreviewTrainBar({
+    required this.city,
+    required this.leg,
+    required this.train,
+    required this.now,
+    required this.lineColor,
+    required this.skippedStops,
+    this.onTap,
+  });
+
+  final CityData city;
+  final RouteLeg leg;
+  final TrainDeparture train;
+  final DateTime now;
+  final Color lineColor;
+  final int skippedStops;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final lang = langOf(context);
+    final delay = Services.liveTrains.delayOf(leg.lineId, train.run.no);
+    final nowMin = LineTimetable.serviceMinute(now);
+    final depMin = train.departMin + delay;
+    final arrMin = train.arriveMinAt(leg.stationIds.last);
+    final depClock = LineTimetable.clock(depMin);
+    final arrClock = arrMin == null ? null : LineTimetable.clock(arrMin + delay);
+    final diffMin = depMin - nowMin;
+    final timing = diffMin < 0
+        ? t.departedAgo(-diffMin)
+        : diffMin == 0
+        ? t.boardSoon
+        : t.minutesLater(diffMin);
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+        decoration: BoxDecoration(
+          color: PixelColors.background,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: lineColor.withValues(alpha: 0.35), width: 1.5),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      TrainKindBadge(run: train.run, lineColor: lineColor),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: PixelText(
+                          t.boardBound(trainToText(city, train.run, lang)),
+                          size: 15,
+                          bold: true,
+                          maxLines: 1,
+                        ),
+                      ),
+                      if (skippedStops > 0) ...[
+                        const SizedBox(width: 4),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                          decoration: BoxDecoration(color: PixelColors.soft, borderRadius: BorderRadius.circular(5)),
+                          child: PixelText(t.passingStopsNote(skippedStops), size: 11, color: PixelColors.muted),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      PixelText(
+                        arrClock != null ? t.trainTimeRange(depClock, arrClock) : depClock,
+                        size: 13,
+                        bold: true,
+                      ),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: PixelText(
+                          timing,
+                          size: 12,
+                          color: diffMin < 0 ? const Color(0xFF2E8B57) : PixelColors.muted,
+                          maxLines: 1,
+                        ),
+                      ),
+                      if (delay > 0) ...[
+                        const SizedBox(width: 6),
+                        PixelText(t.delayMin(delay), size: 12, color: PixelColors.danger),
+                      ],
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            if (onTap != null) ...[
+              const SizedBox(width: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: PixelColors.card,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: lineColor.withValues(alpha: 0.5)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    PixelText(t.switchTrainButton, size: 12, color: lineColor, bold: true),
+                    Icon(Icons.chevron_right_rounded, size: 15, color: lineColor),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -1525,7 +2001,11 @@ class _CoinChip extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
         child: Row(
           mainAxisSize: MainAxisSize.min,
-          children: [const CoinIcon(size: 16), const SizedBox(width: 5), PixelText('$coins', size: 16, bold: true)],
+          children: [
+            const CoinIcon(size: 16),
+            const SizedBox(width: 5),
+            PixelText('$coins', size: 16, bold: true),
+          ],
         ),
       ),
     ),

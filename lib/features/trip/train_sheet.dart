@@ -52,7 +52,8 @@ class TrainSheet extends StatelessWidget {
     final t = AppLocalizations.of(context);
     final lang = langOf(context);
     final line = city.line(lineId);
-    final live = Services.liveTrains.train(lineId, run.no);
+    final odptLive = Services.liveTrains.odpt.train(lineId, run.no);
+    final live = odptLive ?? Services.liveTrains.jrwest.trains[run.no];
     final delay = live?.delayMin ?? 0;
     final jst = japanNow();
     final minute = LineTimetable.serviceMinute(jst) + jst.second / 60 - delay;
@@ -80,8 +81,8 @@ class TrainSheet extends StatelessWidget {
           children: [
             PixelSquare(color: line.color, size: 16),
             const SizedBox(width: 8),
-            Expanded(child: PixelText(line.name.of(lang), size: 14, color: PixelColors.muted, maxLines: 1)),
-            PixelText(t.trainNo(run.no), size: 12, color: PixelColors.muted),
+            Expanded(child: PixelText(line.name.of(lang), size: 14, color: PixelColors.caption, maxLines: 1)),
+            PixelText(t.trainNo(run.no), size: 12, color: PixelColors.caption),
           ],
         ),
         const SizedBox(height: 4),
@@ -116,7 +117,15 @@ class TrainSheet extends StatelessWidget {
           if (at == i && !standing && i < run.stops.length - 1) _Running(color: line.color),
         ],
         const SizedBox(height: 10),
-        PixelText(live != null ? t.positionLive : t.positionPlan, size: 12, color: PixelColors.muted),
+        PixelText(
+          live == null
+              ? t.positionPlan
+              : odptLive != null
+              ? t.positionLiveOdpt
+              : t.positionLive,
+          size: 12,
+          color: PixelColors.caption,
+        ),
       ],
     );
   }
@@ -143,7 +152,7 @@ class _StopLine extends StatelessWidget {
     padding: const EdgeInsets.symmetric(vertical: 5),
     child: Row(
       children: [
-        SizedBox(width: 52, child: PixelText(time, size: 15, color: passed ? PixelColors.muted : PixelColors.ink)),
+        SizedBox(width: 52, child: PixelText(time, size: 15, color: passed ? PixelColors.caption : PixelColors.ink)),
         SizedBox(width: 52, child: late == null ? null : PixelText(late!, size: 13, color: PixelColors.danger)),
         Container(
           width: 14,
@@ -156,7 +165,7 @@ class _StopLine extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Expanded(
-          child: PixelText(name, size: 16, color: passed && !here ? PixelColors.muted : PixelColors.ink, maxLines: 1),
+          child: PixelText(name, size: 16, color: passed && !here ? PixelColors.caption : PixelColors.ink, maxLines: 1),
         ),
         if (here) Icon(Icons.train_rounded, color: color, size: 20),
       ],

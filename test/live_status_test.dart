@@ -1,4 +1,7 @@
-import 'dart:ui';
+
+import 'package:flutter/services.dart';
+import 'package:tsugiwa_metro/features/settings/app_look.dart';
+import 'package:tsugiwa_metro/platform/melody_player.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tsugiwa_metro/platform/live_status_bridge.dart';
@@ -20,6 +23,35 @@ LiveStatus status(int left, {String lang = 'ja'}) => LiveStatus(
 );
 
 void main() {
+  testWidgets('Live Activity and headphone settings are independent of stop notifications', (tester) async {
+    const channel = MethodChannel('tsugiwa/live');
+    final calls = <MethodCall>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(channel, null);
+      AppLook.island.value = true;
+      AppLook.voice.value = false;
+    });
+    AppLook.island.value = false;
+    AppLook.voice.value = true;
+    final bridge = MethodChannelLiveStatusBridge();
+    await bridge.start(status(2));
+    await bridge.update(status(1));
+    await bridge.alert(LivePhase.last, status(1, lang: 'ko'));
+    await bridge.alertTransfer('A', 'B', status(1));
+    await bridge.end(status(0));
+    for (final call in calls.where((c) => c.method == 'start' || c.method == 'update')) {
+      expect(call.arguments['liveActivity'], false);
+    }
+    final alerts = calls.where((c) => c.method == 'alert').toList();
+    expect(alerts.first.arguments['speak'], true);
+    expect(alerts.first.arguments['lang'], 'ko');
+    expect(alerts.last.arguments['speak'], isNull);
+  });
   test('wording follows the distance: far → near → last stop → arrived', () {
     String title(int left) => MethodChannelLiveStatusBridge.payload(status(left))['title'] as String;
     expect(title(6), '上野まで あと6駅');
@@ -74,5 +106,27 @@ void main() {
   test('Korean and English texts', () {
     expect(MethodChannelLiveStatusBridge.payload(status(2, lang: 'ko'))['title'], '2역 뒤 上野');
     expect(MethodChannelLiveStatusBridge.payload(status(1, lang: 'en'))['title'], 'Next: 上野');
+  });
+
+  testWidgets('stop-alert chimes play distinct sounds and respect sound setting', (tester) async {
+    const channel = MethodChannel('tsugiwa/sound');
+    final played = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'play') played.add(call.arguments['asset'] as String);
+      return null;
+    });
+    addTearDown(() {
+      messenger.setMockMethodCallHandler(channel, null);
+      AppLook.sound.value = true;
+    });
+    const player = MelodyPlayer();
+    AppLook.sound.value = true;
+    player.alert(arrived: false);
+    player.alert(arrived: true);
+    AppLook.sound.value = false;
+    player.alert(arrived: true);
+    await tester.pump();
+    expect(played, [MelodyPlayer.approachAlertSound, MelodyPlayer.arriveAlertSound]);
   });
 }

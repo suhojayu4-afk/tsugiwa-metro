@@ -356,7 +356,7 @@ const carGuideSources = ['wadattsu261.com', 'yamanote-line-transfer.info'];
 
 const creditsDoc = LegalDoc(
   dated: false,
-  title: LocalizedText({'ja': 'データ・クレジット', 'ko': '데이터·크레딧', 'en': 'Data & Credits'}),
+  title: LocalizedText({'ja': 'データ・クレジット', 'ko': '데이터 출처 및 크레딧', 'en': 'Data & Credits'}),
   lead: LocalizedText({
     'ja': 'このアプリは、次のデータや素材のおかげで動いています。',
     'ko': '이 앱은 다음 데이터와 소재 덕분에 움직여요.',

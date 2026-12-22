@@ -10,6 +10,7 @@ import '../../core/pixel/pixel_ui.dart';
 import '../../core/services.dart';
 import '../../data/my_catalog.dart';
 import '../../data/station_slot.dart';
+import '../settings/app_look.dart';
 import 'my_room_screen.dart' show CoinIcon;
 
 /// 駅スロット: a slot machine standing on a station wall, three reels of train goods.
@@ -227,9 +228,9 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     for (var b = 0; b < beats; b++) {
       if (!mounted) return;
       if (prize == SlotPrize.small || prize == SlotPrize.basic) {
-        HapticFeedback.mediumImpact();
+        if (AppLook.vibration.value) HapticFeedback.mediumImpact();
       } else {
-        HapticFeedback.heavyImpact();
+        if (AppLook.vibration.value) HapticFeedback.heavyImpact();
       }
       await Future<void>.delayed(Duration(milliseconds: gap));
     }
@@ -296,6 +297,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     for (final c in _reels) {
       c.dispose();
     }
+    if (_playingMusic) unawaited(Services.melody.stop());
     _idle.dispose();
     _lever.dispose();
     _shake.dispose();
@@ -314,7 +316,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
       final now = DateTime.now().millisecondsSinceEpoch;
       if (!_auto && now - _tickAt > 60) {
         _tickAt = now;
-        HapticFeedback.selectionClick();
+        if (AppLook.vibration.value) HapticFeedback.selectionClick();
       }
     }
   }
@@ -340,7 +342,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     }
     if (_busy) return;
     if (Services.my.coins < StationSlot.cost) {
-      HapticFeedback.heavyImpact();
+      if (AppLook.vibration.value) HapticFeedback.heavyImpact();
       return;
     }
     final session = ++_autoSession;
@@ -379,15 +381,23 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     }
   }
 
+  bool _playingMusic = false;
+  void _music(String name) {
+    if (!AppLook.music.value) return;
+    _playingMusic = true;
+    unawaited(Services.melody.play('assets/sounds/slot_$name.wav'));
+  }
+
   Future<void> _pull() async {
     if (_busy) return;
     final store = Services.my;
     if (store.coins < StationSlot.cost) {
-      HapticFeedback.heavyImpact();
+      if (AppLook.vibration.value) HapticFeedback.heavyImpact();
       return;
     }
     _busy = true;
-    HapticFeedback.mediumImpact();
+    _music(_skip ? 'spin_skip' : (_auto ? 'spin_auto' : 'spin'));
+    if (AppLook.vibration.value) HapticFeedback.mediumImpact();
     setState(() {
       _result = null;
       _board = _auto ? 'AUTO ${_autoDone + 1}' : 'GO!';
@@ -397,12 +407,13 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
     final result = await store.spinSlot(random: _random);
     await pulled;
     if (!mounted) return;
-    HapticFeedback.heavyImpact();
+    if (AppLook.vibration.value) HapticFeedback.heavyImpact();
     await Future<void>.delayed(const Duration(milliseconds: 90));
     if (!mounted) return;
     // Let go: the spring throws it back up, a little past, and it settles.
     _lever.animateTo(0, duration: const Duration(milliseconds: 1150), curve: const _SpringBack());
     if (result == null) {
+      if (_playingMusic) unawaited(Services.melody.stop());
       setState(() => _board = null);
       _busy = false;
       return;
@@ -416,7 +427,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
           _pos[i] = faces[i].toDouble();
         }
       });
-      HapticFeedback.mediumImpact();
+      if (AppLook.vibration.value) HapticFeedback.mediumImpact();
       _jolt(2);
     } else {
       // Roll downwards a few turns and land on the faces, left reel first.
@@ -437,7 +448,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
         stops.add(
           _reels[i].forward(from: 0).then((_) {
             if (!mounted) return;
-            HapticFeedback.mediumImpact();
+            if (AppLook.vibration.value) HapticFeedback.mediumImpact();
             _jolt(_auto ? 0 : 2);
           }),
         );
@@ -450,6 +461,7 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
         }
       });
     }
+    if (result.prize != SlotPrize.points || result.points >= 300) _music('win');
     if (result.prize == SlotPrize.points && result.points >= 300) {
       // A big coin win shakes and rumbles like a premier (500) or normal (300).
       final like = result.points >= 500 ? SlotPrize.premier : SlotPrize.normal;
@@ -638,7 +650,12 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                           bold: true,
                                         ),
                                       ),
-                                      PixelText(StationSlot.formatPercent(e.value), size: 13, bold: true, color: Colors.white),
+                                      PixelText(
+                                        StationSlot.formatPercent(e.value),
+                                        size: 13,
+                                        bold: true,
+                                        color: Colors.white,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -655,7 +672,11 @@ class _StationSlotSheetState extends State<StationSlotSheet> with TickerProvider
                                           color: const Color(0xFFB8C2CF),
                                         ),
                                       ),
-                                      PixelText(StationSlot.formatPercent(c.value), size: 12, color: const Color(0xFFB8C2CF)),
+                                      PixelText(
+                                        StationSlot.formatPercent(c.value),
+                                        size: 12,
+                                        color: const Color(0xFFB8C2CF),
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -806,7 +827,7 @@ class _Machine extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {
-            HapticFeedback.selectionClick();
+            if (AppLook.vibration.value) HapticFeedback.selectionClick();
             onTap();
           },
         ),

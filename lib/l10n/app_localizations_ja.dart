@@ -1132,4 +1132,143 @@ class AppLocalizationsJa extends AppLocalizations {
   String arrivedCourseDone(String course, int coins) {
     return 'ミニラリー「$course」制覇！+$coinsコイン';
   }
+
+  @override
+  String get ridingTrainLabel => '乗車中の電車';
+
+  @override
+  String departedAgo(int minutes) {
+    return '$minutes分前発 · 運行中';
+  }
+
+  @override
+  String get departedJustNow => 'いま発車 · 運行中';
+
+  @override
+  String get switchTrainButton => '変更';
+
+  @override
+  String get pickTrainTitle => '乗る電車をえらぶ';
+
+  @override
+  String get pickTrainHint => 'すでに発車した電車や、急行・快速もえらべます';
+
+  @override
+  String get alreadyBoardedSection => 'もう乗っているかも';
+
+  @override
+  String get upcomingTrainsSection => 'これから来る電車';
+
+  @override
+  String get syncStationButton => '位置を合わせる';
+
+  @override
+  String get syncStationTitle => 'いまどの駅ですか？';
+
+  @override
+  String get syncStationHint => '地下や急行などでずれたときに、今の駅に合わせられます';
+
+  @override
+  String get syncAtStation => '停車中';
+
+  @override
+  String get syncJustLeft => '発車済み';
+
+  @override
+  String passingStopsNote(int count) {
+    return '$count駅通過';
+  }
+
+  @override
+  String routeEta(String time) {
+    return '$time着予定';
+  }
+
+  @override
+  String get estimateModeChip => '発車基準で推定中';
+
+  @override
+  String get gpsMatchedTrain => 'GPSで自動一致';
+
+  @override
+  String trainTimeRange(String dep, String arr) {
+    return '$dep → $arr着';
+  }
+
+  @override
+  String get viewStopsButton => '停車駅';
+
+  @override
+  String get positionLiveOdpt => '走行位置・遅れ：公共交通オープンデータ';
+
+  @override
+  String get alreadyOnBoard => 'もう乗った';
+
+  @override
+  String get waitingAtPlatformBadge => 'ホームで待機中';
+
+  @override
+  String get waitingAutoDetectHint => '発車するとGPSで自動スタート';
+
+  @override
+  String get waitingManualHint => '電車が動くと自動スタート · だめならボタンで';
+
+  @override
+  String get boardNowButton => '乗りました · 発車';
+
+  @override
+  String get rideTimeLabel => '乗車時間';
+
+  @override
+  String get ifDepartNowLabel => 'いま乗ると';
+
+  @override
+  String get countdownPausedNote => '乗車するまでカウントは止まっています';
+
+  @override
+  String get autoStartTimetable => '発車時刻になったので自動でスタートしました';
+
+  @override
+  String get autoStartMotion => '電車が動き出したので自動でスタートしました';
+
+  @override
+  String get autoStartGps => 'GPSで発車を検知してスタートしました';
+
+  @override
+  String get boardedManual => '乗車ボタンでスタートしました';
+
+  @override
+  String get notBoardedButton => 'まだ乗ってない';
+
+  @override
+  String get waitingTimetableHint => '発車時刻か電車の動きで自動スタート';
+
+  @override
+  String get departTimePassed => '発車時刻を過ぎました · 次の電車を確認中';
+
+  @override
+  String get arriveWithTrainLabel => 'この電車で到着';
+
+  @override
+  String get pickTrainStartTitle => '何時の電車に乗りますか？';
+
+  @override
+  String get pickTrainBoardedTitle => 'どの電車に乗っていますか？';
+
+  @override
+  String get pickTrainStartHint => 'えらんだ電車の時刻表どおりに案内するので、より正確です';
+
+  @override
+  String get pickTrainSuggested => 'おすすめ';
+
+  @override
+  String get pickedTrainMissed => 'えらんだ電車にはもう間に合いません。別の電車をえらんでください';
+
+  @override
+  String get waitingChosenTrainHint => 'えらんだ電車の発車時刻に自動でスタート';
+
+  @override
+  String missedChosenTrainNote(String time) {
+    return 'まだ駅にいるようなので、$time発の電車に切り替えました';
+  }
 }

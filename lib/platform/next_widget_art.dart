@@ -81,7 +81,6 @@ Future<Uint8List> renderNextWidget(NextWidgetData d, String led, DayPart part) a
   final bg = await img('bg_${part.name}_${d.sky}');
   final signBase = await img('sign_base'), signBand = await img('sign_band');
   final trainBase = await img('train_base'), trainBand = await img('train_band');
-  final ledFrame = await img('led');
   final bell = d.alarm ? await img('icon_bell') : null;
   final icon = await img('icon_${widgetIcon(d.sky, part)}');
 
@@ -130,19 +129,69 @@ Future<Uint8List> renderNextWidget(NextWidgetData d, String led, DayPart part) a
     DayPart.night => 0x10,
   };
   c.drawRect(const Rect.fromLTWH(0, 0, _w, _h), Paint()..color = Color.fromARGB(veil, 8, 8, 18));
-  // Under the LED and the times, fading in from above.
-  for (var i = 0; i < 4; i++) {
-    c.drawRect(Rect.fromLTWH(0, 31.0 + i, _w - 34, 1), Paint()..color = Color.fromARGB(0x30 + i * 0x20, 8, 8, 18));
+  // Pixel-rounded panels: each corner steps in by two art pixels, then one
+  // (no blur, so it stays pixel art).
+  void panel(Rect r, Color color, {Color? rim}) {
+    final p = Paint()..color = color;
+    c.drawRect(Rect.fromLTRB(r.left + 2, r.top, r.right - 2, r.top + 1), p);
+    c.drawRect(Rect.fromLTRB(r.left + 1, r.top + 1, r.right - 1, r.top + 2), p);
+    c.drawRect(Rect.fromLTRB(r.left, r.top + 2, r.right, r.bottom - 2), p);
+    c.drawRect(Rect.fromLTRB(r.left + 1, r.bottom - 2, r.right - 1, r.bottom - 1), p);
+    c.drawRect(Rect.fromLTRB(r.left + 2, r.bottom - 1, r.right - 2, r.bottom), p);
+    if (rim != null) {
+      c.drawRect(Rect.fromLTRB(r.left + 2, r.top, r.right - 2, r.top + 1), Paint()..color = rim);
+    }
   }
-  c.drawRect(const Rect.fromLTWH(0, 35, _w - 34, _h - 35), Paint()..color = const Color(0xB0080812));
-  // Behind the weather.
-  c.drawRRect(
-    RRect.fromRectAndRadius(const Rect.fromLTWH(_w - 32, 2, 30, 54), const Radius.circular(4)),
-    Paint()..color = const Color(0x8C080812),
-  );
 
-  // [from] ══ train ══ [to]
-  c.drawRect(const Rect.fromLTWH(46, 26, 68, 1), Paint()..color = const Color(0xFF50525C));
+  void dot(double x, double y, Color color, [double w = 1, double h = 1]) =>
+      c.drawRect(Rect.fromLTWH(x, y, w, h), Paint()..color = color);
+
+  /// A four-point twinkle centred on (x, y).
+  void twinkle(double x, double y, Color color, {bool big = false}) {
+    final n = big ? 2.0 : 1.0;
+    dot(x - n, y, color, n * 2 + 1, 1);
+    dot(x, y - n, color, 1, n * 2 + 1);
+    if (big) dot(x, y, const Color(0xFFFFFFFF));
+  }
+
+  /// A pixel heart with its top-left at (x, y): 7×6, or 5×4 when [small].
+  void heart(double x, double y, Color color, {bool small = false}) {
+    if (small) {
+      dot(x, y, color, 2, 1);
+      dot(x + 3, y, color, 2, 1);
+      dot(x, y + 1, color, 5, 1);
+      dot(x + 1, y + 2, color, 3, 1);
+      dot(x + 2, y + 3, color);
+      return;
+    }
+    dot(x + 1, y, color, 2, 1);
+    dot(x + 4, y, color, 2, 1);
+    dot(x, y + 1, color, 7, 2);
+    dot(x + 1, y + 3, color, 5, 1);
+    dot(x + 2, y + 4, color, 3, 1);
+    dot(x + 3, y + 5, color);
+    dot(x + 1, y + 1, const Color(0xFFFFFFFF));
+  }
+
+  /// A pastel sticker: the tag, a darker lower edge and a light top edge.
+  void sticker(Rect r, Color color, Color shade) {
+    panel(r.translate(0, 1), shade);
+    panel(r, color);
+    dot(r.left + 3, r.top + 1, const Color(0xAAFFFFFF), r.width - 6, 1);
+  }
+
+  const plum = Color(0xD21E1838), cream = Color(0xFFFFF6E4);
+  const pink = Color(0xFFFF9FC0), lemon = Color(0xFFFFE27A), mint = Color(0xFFB8F2C6), peach = Color(0xFFFFD2A6);
+  // A soft plum card under the LED and the times, with a cream rim.
+  panel(const Rect.fromLTWH(1, 33, _w - 35, _h - 34), plum, rim: const Color(0x66FFF6E4));
+  // Behind the weather: the same card.
+  panel(const Rect.fromLTWH(_w - 33, 1, 32, 56), const Color(0x99FFC2D8));
+  panel(const Rect.fromLTWH(_w - 32, 2, 30, 54), const Color(0xF01E1838));
+
+  // [from] ・・ train ・・ [to]: a dotted track in the line colour.
+  for (var x = 47.0; x < 114; x += 4) {
+    dot(x, 26, (x ~/ 4).isEven ? d.lineColor : cream, 2, 1);
+  }
   put(signBase, 2, 0);
   put(signBand, 2, 0, tint: d.fromColor);
   // The board's white face is rows 13–23: the name sits inside it.
@@ -152,20 +201,33 @@ Future<Uint8List> renderNextWidget(NextWidgetData d, String led, DayPart part) a
   put(signBase, 114, 0);
   put(signBand, 114, 0, tint: d.toColor);
   text(d.toName, 136, 14, 9, const Color(0xFF1E2030), center: true, maxW: 36);
+  // A little heart and twinkles around the train.
+  heart(77, 1, pink);
+  heart(88, 4, const Color(0xFFFFC2D8), small: true);
+  twinkle(57, 5, lemon, big: true);
+  twinkle(104, 4, cream);
+  twinkle(67, 2, pink);
+  twinkle(110, 8, lemon);
 
   // Weather, top right.
   put(icon, 164, 1);
-  text(d.temp, 176, 27, 9, const Color(0xFFFFFFFF), center: true, maxW: 28);
-  text(d.rain, 176, 38, 8, const Color(0xFF9FD3FF), center: true, maxW: 28);
+  text(d.temp, 176, 27, 9, cream, center: true, maxW: 28);
+  text(d.rain, 176, 38, 8, const Color(0xFFA8DCFF), center: true, maxW: 28);
+  twinkle(165, 51, lemon);
+  twinkle(186, 49, pink);
 
   // LED: how often trains come now.
-  put(ledFrame, 2, 35);
-  paintLed(c, const Rect.fromLTWH(5, 38, 76, 14), led, ledOrange);
+  // A soft pink frame instead of the riveted metal one.
+  panel(const Rect.fromLTWH(3, 36, 80, 19), pink);
+  panel(const Rect.fromLTWH(4, 37, 78, 17), const Color(0xFF14101E));
+  paintLed(c, const Rect.fromLTWH(6, 38, 74, 15), led, const Color(0xFFFFB45A));
 
-  // Ride time and the last train.
-  text(d.trip, 88, 36, 9, const Color(0xFF8FE08F), maxW: 70);
-  text(d.last, 88, 48, 8, const Color(0xFFFFBE6E), maxW: 52);
-  if (bell != null) put(bell, 142, 46, w: 12, h: 12);
+  // Ride time and the last train, each on a pastel tag.
+  sticker(const Rect.fromLTWH(86, 34, 70, 11), mint, const Color(0xFF5FB07E));
+  text(d.trip, 89, 35, 9, const Color(0xFF1C4A33), maxW: 64);
+  sticker(Rect.fromLTWH(86, 47, bell != null ? 56 : 44, 9), peach, const Color(0xFFD98A4E));
+  text(d.last, 89, 48, 8, const Color(0xFF6B3410), maxW: 38);
+  if (bell != null) put(bell, 130, 46, w: 11, h: 11);
 
   final pic = await rec.endRecording().toImage((_w * _k).round(), (_h * _k).round());
   final bytes = await pic.toByteData(format: ui.ImageByteFormat.png);

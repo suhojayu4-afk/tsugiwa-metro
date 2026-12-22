@@ -286,13 +286,19 @@
   "exitGuide": "出口ガイド",
   "@courseProgress": {
     "placeholders": {
-      "done": {"type": "int"},
-      "total": {"type": "int"}
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "@courseHours": {
     "placeholders": {
-      "hours": {"type": "int"}
+      "hours": {
+        "type": "int"
+      }
     }
   },
   "mapStampMode": "スタンプ地図",
@@ -300,10 +306,18 @@
   "mapNamesSwap": "駅名の言語",
   "@mapStampSummary": {
     "placeholders": {
-      "visited": {"type": "int"},
-      "total": {"type": "int"},
-      "lines": {"type": "int"},
-      "gold": {"type": "int"}
+      "visited": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "lines": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "int"
+      }
     }
   },
   "boardSource": "運行情報：公共交通オープンデータセンター",
@@ -802,5 +816,86 @@
   "courseRewardGot": "制覇！+{coins}コイン",
   "@courseRewardGot": {"placeholders": {"coins": {"type": "int"}}},
   "arrivedCourseDone": "ミニラリー「{course}」制覇！+{coins}コイン",
-  "@arrivedCourseDone": {"placeholders": {"course": {"type": "String"}, "coins": {"type": "int"}}}
+  "@arrivedCourseDone": {"placeholders": {"course": {"type": "String"}, "coins": {"type": "int"}}},
+  "ridingTrainLabel": "乗車中の電車",
+  "departedAgo": "{minutes}分前発 · 運行中",
+  "@departedAgo": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "departedJustNow": "いま発車 · 運行中",
+  "switchTrainButton": "変更",
+  "pickTrainTitle": "乗る電車をえらぶ",
+  "pickTrainHint": "すでに発車した電車や、急行・快速もえらべます",
+  "alreadyBoardedSection": "もう乗っているかも",
+  "upcomingTrainsSection": "これから来る電車",
+  "syncStationButton": "位置を合わせる",
+  "syncStationTitle": "いまどの駅ですか？",
+  "syncStationHint": "地下や急行などでずれたときに、今の駅に合わせられます",
+  "syncAtStation": "停車中",
+  "syncJustLeft": "発車済み",
+  "passingStopsNote": "{count}駅通過",
+  "@passingStopsNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeEta": "{time}着予定",
+  "@routeEta": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "estimateModeChip": "発車基準で推定中",
+  "gpsMatchedTrain": "GPSで自動一致",
+  "trainTimeRange": "{dep} → {arr}着",
+  "@trainTimeRange": {
+    "placeholders": {
+      "dep": {
+        "type": "String"
+      },
+      "arr": {
+        "type": "String"
+      }
+    }
+  },
+  "viewStopsButton": "停車駅",
+  "positionLiveOdpt": "走行位置・遅れ：公共交通オープンデータ",
+  "alreadyOnBoard": "もう乗った",
+  "waitingAtPlatformBadge": "ホームで待機中",
+  "waitingAutoDetectHint": "発車するとGPSで自動スタート",
+  "waitingManualHint": "電車が動くと自動スタート · だめならボタンで",
+  "boardNowButton": "乗りました · 発車",
+  "rideTimeLabel": "乗車時間",
+  "ifDepartNowLabel": "いま乗ると",
+  "countdownPausedNote": "乗車するまでカウントは止まっています",
+  "autoStartTimetable": "発車時刻になったので自動でスタートしました",
+  "autoStartMotion": "電車が動き出したので自動でスタートしました",
+  "autoStartGps": "GPSで発車を検知してスタートしました",
+  "boardedManual": "乗車ボタンでスタートしました",
+  "notBoardedButton": "まだ乗ってない",
+  "waitingTimetableHint": "発車時刻か電車の動きで自動スタート",
+  "departTimePassed": "発車時刻を過ぎました · 次の電車を確認中",
+  "arriveWithTrainLabel": "この電車で到着",
+  "pickTrainStartTitle": "何時の電車に乗りますか？",
+  "pickTrainBoardedTitle": "どの電車に乗っていますか？",
+  "pickTrainStartHint": "えらんだ電車の時刻表どおりに案内するので、より正確です",
+  "pickTrainSuggested": "おすすめ",
+  "pickedTrainMissed": "えらんだ電車にはもう間に合いません。別の電車をえらんでください",
+  "waitingChosenTrainHint": "えらんだ電車の発車時刻に自動でスタート",
+  "missedChosenTrainNote": "まだ駅にいるようなので、{time}発の電車に切り替えました",
+  "@missedChosenTrainNote": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1133,4 +1133,143 @@ class AppLocalizationsKo extends AppLocalizations {
   String arrivedCourseDone(String course, int coins) {
     return '미니 랠리 「$course」 완주! +$coins코인';
   }
+
+  @override
+  String get ridingTrainLabel => '탑승 열차';
+
+  @override
+  String departedAgo(int minutes) {
+    return '$minutes분 전 출발 · 운행 중';
+  }
+
+  @override
+  String get departedJustNow => '방금 출발 · 운행 중';
+
+  @override
+  String get switchTrainButton => '변경';
+
+  @override
+  String get pickTrainTitle => '탈 열차 고르기';
+
+  @override
+  String get pickTrainHint => '이미 출발한 열차나 급행·쾌속도 고를 수 있어요';
+
+  @override
+  String get alreadyBoardedSection => '이미 타고 있을 열차';
+
+  @override
+  String get upcomingTrainsSection => '곧 출발하는 열차';
+
+  @override
+  String get syncStationButton => '현재 역 맞추기';
+
+  @override
+  String get syncStationTitle => '지금 어느 역인가요?';
+
+  @override
+  String get syncStationHint => '지하 구간이나 급행 등으로 어긋났을 때 현재 역에 맞출 수 있어요';
+
+  @override
+  String get syncAtStation => '정차 중';
+
+  @override
+  String get syncJustLeft => '방금 출발';
+
+  @override
+  String passingStopsNote(int count) {
+    return '$count역 통과';
+  }
+
+  @override
+  String routeEta(String time) {
+    return '$time 도착 예정';
+  }
+
+  @override
+  String get estimateModeChip => '출발 기준 추정 중';
+
+  @override
+  String get gpsMatchedTrain => 'GPS 자동 일치';
+
+  @override
+  String trainTimeRange(String dep, String arr) {
+    return '$dep → $arr 도착';
+  }
+
+  @override
+  String get viewStopsButton => '정차역';
+
+  @override
+  String get positionLiveOdpt => '운행 위치·지연: 공공교통 오픈데이터';
+
+  @override
+  String get alreadyOnBoard => '이미 탔어요';
+
+  @override
+  String get waitingAtPlatformBadge => '승강장 대기 중';
+
+  @override
+  String get waitingAutoDetectHint => '열차가 출발하면 GPS로 자동 시작돼요';
+
+  @override
+  String get waitingManualHint => '열차가 움직이면 자동 시작 · 안 되면 버튼을 눌러요';
+
+  @override
+  String get boardNowButton => '탔어요 · 출발하기';
+
+  @override
+  String get rideTimeLabel => '예상 소요';
+
+  @override
+  String get ifDepartNowLabel => '지금 타면';
+
+  @override
+  String get countdownPausedNote => '열차에 탈 때까지 도착 카운트가 멈춰 있어요';
+
+  @override
+  String get autoStartTimetable => '출발 시각이 되어 자동으로 시작했어요';
+
+  @override
+  String get autoStartMotion => '열차가 움직여서 자동으로 시작했어요';
+
+  @override
+  String get autoStartGps => 'GPS로 출발을 감지해 시작했어요';
+
+  @override
+  String get boardedManual => '탑승 버튼으로 시작했어요';
+
+  @override
+  String get notBoardedButton => '아직 안 탔어요';
+
+  @override
+  String get waitingTimetableHint => '출발 시각이나 열차 움직임으로 자동 시작돼요';
+
+  @override
+  String get departTimePassed => '출발 시각 지남 · 다음 열차 확인 중';
+
+  @override
+  String get arriveWithTrainLabel => '이 열차로 도착';
+
+  @override
+  String get pickTrainStartTitle => '몇 시 열차를 타나요?';
+
+  @override
+  String get pickTrainBoardedTitle => '어느 열차에 타고 있나요?';
+
+  @override
+  String get pickTrainStartHint => '고른 열차의 시간표대로 안내해서 더 정확해요';
+
+  @override
+  String get pickTrainSuggested => '추천';
+
+  @override
+  String get pickedTrainMissed => '고른 열차는 이제 탈 수 없어요. 다른 열차를 골라 주세요';
+
+  @override
+  String get waitingChosenTrainHint => '고른 열차의 출발 시각에 자동으로 시작돼요';
+
+  @override
+  String missedChosenTrainNote(String time) {
+    return '아직 역에 계신 것 같아 $time 출발 열차로 바꿨어요';
+  }
 }

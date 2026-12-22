@@ -1965,6 +1965,264 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'ミニラリー「{course}」制覇！+{coins}コイン'**
   String arrivedCourseDone(String course, int coins);
+
+  /// No description provided for @ridingTrainLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗車中の電車'**
+  String get ridingTrainLabel;
+
+  /// No description provided for @departedAgo.
+  ///
+  /// In ja, this message translates to:
+  /// **'{minutes}分前発 · 運行中'**
+  String departedAgo(int minutes);
+
+  /// No description provided for @departedJustNow.
+  ///
+  /// In ja, this message translates to:
+  /// **'いま発車 · 運行中'**
+  String get departedJustNow;
+
+  /// No description provided for @switchTrainButton.
+  ///
+  /// In ja, this message translates to:
+  /// **'変更'**
+  String get switchTrainButton;
+
+  /// No description provided for @pickTrainTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗る電車をえらぶ'**
+  String get pickTrainTitle;
+
+  /// No description provided for @pickTrainHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'すでに発車した電車や、急行・快速もえらべます'**
+  String get pickTrainHint;
+
+  /// No description provided for @alreadyBoardedSection.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう乗っているかも'**
+  String get alreadyBoardedSection;
+
+  /// No description provided for @upcomingTrainsSection.
+  ///
+  /// In ja, this message translates to:
+  /// **'これから来る電車'**
+  String get upcomingTrainsSection;
+
+  /// No description provided for @syncStationButton.
+  ///
+  /// In ja, this message translates to:
+  /// **'位置を合わせる'**
+  String get syncStationButton;
+
+  /// No description provided for @syncStationTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'いまどの駅ですか？'**
+  String get syncStationTitle;
+
+  /// No description provided for @syncStationHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'地下や急行などでずれたときに、今の駅に合わせられます'**
+  String get syncStationHint;
+
+  /// No description provided for @syncAtStation.
+  ///
+  /// In ja, this message translates to:
+  /// **'停車中'**
+  String get syncAtStation;
+
+  /// No description provided for @syncJustLeft.
+  ///
+  /// In ja, this message translates to:
+  /// **'発車済み'**
+  String get syncJustLeft;
+
+  /// No description provided for @passingStopsNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'{count}駅通過'**
+  String passingStopsNote(int count);
+
+  /// No description provided for @routeEta.
+  ///
+  /// In ja, this message translates to:
+  /// **'{time}着予定'**
+  String routeEta(String time);
+
+  /// No description provided for @estimateModeChip.
+  ///
+  /// In ja, this message translates to:
+  /// **'発車基準で推定中'**
+  String get estimateModeChip;
+
+  /// No description provided for @gpsMatchedTrain.
+  ///
+  /// In ja, this message translates to:
+  /// **'GPSで自動一致'**
+  String get gpsMatchedTrain;
+
+  /// No description provided for @trainTimeRange.
+  ///
+  /// In ja, this message translates to:
+  /// **'{dep} → {arr}着'**
+  String trainTimeRange(String dep, String arr);
+
+  /// No description provided for @viewStopsButton.
+  ///
+  /// In ja, this message translates to:
+  /// **'停車駅'**
+  String get viewStopsButton;
+
+  /// No description provided for @positionLiveOdpt.
+  ///
+  /// In ja, this message translates to:
+  /// **'走行位置・遅れ：公共交通オープンデータ'**
+  String get positionLiveOdpt;
+
+  /// No description provided for @alreadyOnBoard.
+  ///
+  /// In ja, this message translates to:
+  /// **'もう乗った'**
+  String get alreadyOnBoard;
+
+  /// No description provided for @waitingAtPlatformBadge.
+  ///
+  /// In ja, this message translates to:
+  /// **'ホームで待機中'**
+  String get waitingAtPlatformBadge;
+
+  /// No description provided for @waitingAutoDetectHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'発車するとGPSで自動スタート'**
+  String get waitingAutoDetectHint;
+
+  /// No description provided for @waitingManualHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'電車が動くと自動スタート · だめならボタンで'**
+  String get waitingManualHint;
+
+  /// No description provided for @boardNowButton.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗りました · 発車'**
+  String get boardNowButton;
+
+  /// No description provided for @rideTimeLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗車時間'**
+  String get rideTimeLabel;
+
+  /// No description provided for @ifDepartNowLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'いま乗ると'**
+  String get ifDepartNowLabel;
+
+  /// No description provided for @countdownPausedNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗車するまでカウントは止まっています'**
+  String get countdownPausedNote;
+
+  /// No description provided for @autoStartTimetable.
+  ///
+  /// In ja, this message translates to:
+  /// **'発車時刻になったので自動でスタートしました'**
+  String get autoStartTimetable;
+
+  /// No description provided for @autoStartMotion.
+  ///
+  /// In ja, this message translates to:
+  /// **'電車が動き出したので自動でスタートしました'**
+  String get autoStartMotion;
+
+  /// No description provided for @autoStartGps.
+  ///
+  /// In ja, this message translates to:
+  /// **'GPSで発車を検知してスタートしました'**
+  String get autoStartGps;
+
+  /// No description provided for @boardedManual.
+  ///
+  /// In ja, this message translates to:
+  /// **'乗車ボタンでスタートしました'**
+  String get boardedManual;
+
+  /// No description provided for @notBoardedButton.
+  ///
+  /// In ja, this message translates to:
+  /// **'まだ乗ってない'**
+  String get notBoardedButton;
+
+  /// No description provided for @waitingTimetableHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'発車時刻か電車の動きで自動スタート'**
+  String get waitingTimetableHint;
+
+  /// No description provided for @departTimePassed.
+  ///
+  /// In ja, this message translates to:
+  /// **'発車時刻を過ぎました · 次の電車を確認中'**
+  String get departTimePassed;
+
+  /// No description provided for @arriveWithTrainLabel.
+  ///
+  /// In ja, this message translates to:
+  /// **'この電車で到着'**
+  String get arriveWithTrainLabel;
+
+  /// No description provided for @pickTrainStartTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'何時の電車に乗りますか？'**
+  String get pickTrainStartTitle;
+
+  /// No description provided for @pickTrainBoardedTitle.
+  ///
+  /// In ja, this message translates to:
+  /// **'どの電車に乗っていますか？'**
+  String get pickTrainBoardedTitle;
+
+  /// No description provided for @pickTrainStartHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'えらんだ電車の時刻表どおりに案内するので、より正確です'**
+  String get pickTrainStartHint;
+
+  /// No description provided for @pickTrainSuggested.
+  ///
+  /// In ja, this message translates to:
+  /// **'おすすめ'**
+  String get pickTrainSuggested;
+
+  /// No description provided for @pickedTrainMissed.
+  ///
+  /// In ja, this message translates to:
+  /// **'えらんだ電車にはもう間に合いません。別の電車をえらんでください'**
+  String get pickedTrainMissed;
+
+  /// No description provided for @waitingChosenTrainHint.
+  ///
+  /// In ja, this message translates to:
+  /// **'えらんだ電車の発車時刻に自動でスタート'**
+  String get waitingChosenTrainHint;
+
+  /// No description provided for @missedChosenTrainNote.
+  ///
+  /// In ja, this message translates to:
+  /// **'まだ駅にいるようなので、{time}発の電車に切り替えました'**
+  String missedChosenTrainNote(String time);
 }
 
 class _AppLocalizationsDelegate

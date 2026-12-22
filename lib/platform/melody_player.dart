@@ -24,6 +24,11 @@ class MelodyPlayer {
   /// timed to the のりば arrival animation.
   static const arrivalSound = 'assets/sounds/arrive.wav';
 
+  /// Stop-alert chimes (tools/make_alert_sounds.py): one stop before / transfer,
+  /// and destination arrived.
+  static const approachAlertSound = 'assets/sounds/alert_approach.wav';
+  static const arriveAlertSound = 'assets/sounds/alert_arrive.wav';
+
   /// When the train has stopped in that animation: the melody starts then.
   static const melodyAfterArrival = Duration(milliseconds: 4100);
 
@@ -37,6 +42,12 @@ class MelodyPlayer {
     if (!AppLook.sound.value) return;
     play(arrivalSound);
     if (melody != null) _then = Timer(melodyAfterArrival, () => play(melody));
+  }
+
+  /// Chime for approaching the stop / transfer, or arriving at the destination.
+  void alert({required bool arrived}) {
+    if (!AppLook.sound.value) return;
+    unawaited(play(arrived ? arriveAlertSound : approachAlertSound));
   }
 
   Future<void> _call(String method, Object? args) async {

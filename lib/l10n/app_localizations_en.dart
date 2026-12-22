@@ -1158,4 +1158,148 @@ class AppLocalizationsEn extends AppLocalizations {
   String arrivedCourseDone(String course, int coins) {
     return 'Mini rally \"$course\" complete! +$coins coins';
   }
+
+  @override
+  String get ridingTrainLabel => 'Your train';
+
+  @override
+  String departedAgo(int minutes) {
+    return 'Left $minutes min ago · On board';
+  }
+
+  @override
+  String get departedJustNow => 'Just left · On board';
+
+  @override
+  String get switchTrainButton => 'Change';
+
+  @override
+  String get pickTrainTitle => 'Choose your train';
+
+  @override
+  String get pickTrainHint => 'Pick a train that already left, or an express';
+
+  @override
+  String get alreadyBoardedSection => 'Already running';
+
+  @override
+  String get upcomingTrainsSection => 'Next departures';
+
+  @override
+  String get syncStationButton => 'Sync stop';
+
+  @override
+  String get syncStationTitle => 'Which stop are you at?';
+
+  @override
+  String get syncStationHint => 'Tap your current stop to resync arrival times';
+
+  @override
+  String get syncAtStation => 'At stop';
+
+  @override
+  String get syncJustLeft => 'Just left';
+
+  @override
+  String passingStopsNote(int count) {
+    return 'Skips $count';
+  }
+
+  @override
+  String routeEta(String time) {
+    return 'Arrives $time';
+  }
+
+  @override
+  String get estimateModeChip => 'Estimated from start';
+
+  @override
+  String get gpsMatchedTrain => 'Matched by GPS';
+
+  @override
+  String trainTimeRange(String dep, String arr) {
+    return '$dep → $arr';
+  }
+
+  @override
+  String get viewStopsButton => 'Stops';
+
+  @override
+  String get positionLiveOdpt => 'Live position & delay: ODPT Open Data';
+
+  @override
+  String get alreadyOnBoard => 'On board';
+
+  @override
+  String get waitingAtPlatformBadge => 'Waiting at platform';
+
+  @override
+  String get waitingAutoDetectHint => 'Starts by GPS when the train leaves';
+
+  @override
+  String get waitingManualHint => 'Starts when the train moves, or tap below';
+
+  @override
+  String get boardNowButton => 'I\'m on board · Go';
+
+  @override
+  String get rideTimeLabel => 'Ride time';
+
+  @override
+  String get ifDepartNowLabel => 'If boarding now';
+
+  @override
+  String get countdownPausedNote =>
+      'Arrival countdown stays paused until you board';
+
+  @override
+  String get autoStartTimetable => 'Started at the departure time';
+
+  @override
+  String get autoStartMotion => 'The train moved, so tracking started';
+
+  @override
+  String get autoStartGps => 'GPS saw the train leave';
+
+  @override
+  String get boardedManual => 'Started when you boarded';
+
+  @override
+  String get notBoardedButton => 'Not on yet';
+
+  @override
+  String get waitingTimetableHint =>
+      'Starts at departure or when the train moves';
+
+  @override
+  String get departTimePassed => 'Departure time passed · checking next';
+
+  @override
+  String get arriveWithTrainLabel => 'Arrive on it';
+
+  @override
+  String get pickTrainStartTitle => 'Which train are you taking?';
+
+  @override
+  String get pickTrainBoardedTitle => 'Which train are you on?';
+
+  @override
+  String get pickTrainStartHint =>
+      'We follow that train\'s timetable, so tracking is more accurate';
+
+  @override
+  String get pickTrainSuggested => 'Best';
+
+  @override
+  String get pickedTrainMissed =>
+      'You can\'t make that train anymore. Please pick another one.';
+
+  @override
+  String get waitingChosenTrainHint =>
+      'Starts by itself when your train leaves';
+
+  @override
+  String missedChosenTrainNote(String time) {
+    return 'You still seem to be at the station, so we switched to the $time train';
+  }
 }

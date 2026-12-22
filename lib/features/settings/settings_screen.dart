@@ -1,10 +1,12 @@
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app.dart';
+import '../../l10n/app_localizations.dart';
 import '../../core/app_info.dart';
 import '../../core/localized_text.dart';
 import '../../core/pixel/pixel_ui.dart';
@@ -17,6 +19,8 @@ import 'app_city.dart';
 import 'app_language.dart';
 import 'font_licenses.dart';
 import 'legal_texts.dart';
+
+part 'settings_options.dart';
 
 const settingsTitle = LocalizedText({'ja': '設定', 'ko': '설정', 'en': 'Settings'});
 const _language = LocalizedText({'ja': '言語', 'ko': '언어', 'en': 'Language'});
@@ -79,7 +83,6 @@ const _eraseAsk = LocalizedText({
 });
 const _eraseDo = LocalizedText({'ja': '消す', 'ko': '지우기', 'en': 'Delete'});
 const _cancel = LocalizedText({'ja': 'やめる', 'ko': '취소', 'en': 'Cancel'});
-const _contact = LocalizedText({'ja': 'お問い合わせ', 'ko': '문의하기', 'en': 'Contact'});
 const _groupAbout = LocalizedText({'ja': 'このアプリについて', 'ko': '이 앱에 대하여', 'en': 'About'});
 const licensesTitle = LocalizedText({'ja': 'ライセンス', 'ko': '라이선스', 'en': 'Licences'});
 const _version = LocalizedText({'ja': 'バージョン', 'ko': '버전', 'en': 'Version'});
@@ -210,6 +213,11 @@ class SettingsScreen extends StatelessWidget {
                     onTap: () => AppLook.setSound(!on),
                   ),
                 ),
+                if (defaultTargetPlatform == TargetPlatform.iOS)
+                  _toggle(lang, AppLook.island, Icons.phone_iphone_rounded),
+                _toggle(lang, AppLook.voice, Icons.headphones_rounded),
+                _toggle(lang, AppLook.vibration, Icons.vibration_rounded),
+                _toggle(lang, AppLook.music, Icons.music_note_rounded),
               ],
             ),
             const SizedBox(height: 18),
@@ -225,32 +233,50 @@ class SettingsScreen extends StatelessWidget {
                     sub: _permissionsSub.of(lang),
                     onTap: () => Geolocator.openAppSettings(),
                   ),
-                  if (Services.purchases.available)
-                    _Row(
-                      key: const ValueKey('settings.restore'),
-                      icon: Icons.restore_rounded,
-                      label: restorePurchasesLabel.of(lang),
-                      sub: _restoreSub.of(lang),
-                      onTap: () async {
-                        final result = await Services.purchases.restore();
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(restoreMessage(lang, result))),
-                        );
-                      },
+                  _Row(
+                    key: const ValueKey('settings.stats'),
+                    icon: Icons.bar_chart_rounded,
+                    label: _option('stats', lang),
+                    onTap: () => _stats(context, lang),
+                  ),
+                  _Row(
+                    key: const ValueKey('settings.diagnostics'),
+                    icon: Icons.widgets_rounded,
+                    label: _option('diag', lang),
+                    onTap: () => _diagnose(context, lang),
+                  ),
+                  _Row(
+                    key: const ValueKey('settings.restore'),
+                    icon: Icons.restore_rounded,
+                    label: restorePurchasesLabel.of(lang),
+                    sub: _restoreSub.of(lang),
+                    onTap: () async {
+                      final result = await Services.purchases.restore();
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(restoreMessage(lang, result))));
+                    },
+                  ),
+                  _Row(
+                    key: const ValueKey('settings.contact'),
+                    icon: Icons.mail_rounded,
+                    label: _option('feedback', lang),
+                    sub: supportContact,
+                    onTap: () => _openExternal(context, Uri(scheme: 'mailto', path: supportContact), lang),
+                  ),
+                  _Row(
+                    key: const ValueKey('settings.review'),
+                    icon: Icons.star_outline_rounded,
+                    label: _option('review', lang),
+                    onTap: () => _openExternal(
+                      context,
+                      Uri.parse(
+                        defaultTargetPlatform == TargetPlatform.android
+                            ? 'https://play.google.com/store/apps/details?id=jp.tsugiwa.tsugiwa_metro'
+                            : 'https://apps.apple.com/app/id6847238199?action=write-review',
+                      ),
+                      lang,
                     ),
-                  if (supportContact.isNotEmpty)
-                    _Row(
-                      key: const ValueKey('settings.contact'),
-                      icon: Icons.mail_rounded,
-                      label: _contact.of(lang),
-                      sub: supportContact,
-                      onTap: () async {
-                        await Clipboard.setData(const ClipboardData(text: supportContact));
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(supportContact)));
-                      },
-                    ),
+                  ),
                   _Row(
                     key: const ValueKey('settings.erase'),
                     icon: Icons.delete_forever_rounded,
@@ -264,6 +290,12 @@ class SettingsScreen extends StatelessWidget {
             _GroupLabel(_groupAbout.of(lang)),
             _Group(
               rows: [
+                _Row(
+                  key: const ValueKey('settings.fare'),
+                  icon: Icons.payments_outlined,
+                  label: _option('fare', lang),
+                  onTap: () => _details(context, _option('fare', lang), _option('fareNote', lang)),
+                ),
                 _Row(
                   key: const ValueKey('settings.privacy'),
                   icon: Icons.lock_rounded,

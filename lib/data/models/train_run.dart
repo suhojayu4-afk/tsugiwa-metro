@@ -42,6 +42,23 @@ class TrainRun {
   /// Position of [stationId] among the stops, or null when the train does not stop there.
   int? indexOf(String stationId) => _index[stationId];
 
+  /// First occurrence of [stationId] at or after [start], or null.
+  /// Handles loop runs that start and end at the same station.
+  int? indexFrom(String stationId, [int start = 0]) {
+    for (var i = start; i < stops.length; i++) {
+      if (stops[i].stationId == stationId) return i;
+    }
+    return null;
+  }
+
+  /// Whether this run visits only stations in [allowed] between [fromIndex] and [toIndex].
+  bool staysWithin(int fromIndex, int toIndex, Set<String> allowed) {
+    for (var i = fromIndex; i <= toIndex; i++) {
+      if (!allowed.contains(stops[i].stationId)) return false;
+    }
+    return true;
+  }
+
   /// 「特急スーパーまつかぜ」 / 「普通」.
   String get label => name.isEmpty ? kind : '$kind$name';
 }
@@ -62,9 +79,12 @@ class TrainDeparture {
 
   /// Arrival at [stationId] in minutes of today's service day, or null.
   int? arriveMinAt(String stationId) {
-    final i = run.indexOf(stationId);
-    return i == null || i <= fromIndex ? null : run.stops[i].arriveMin + dayOffsetMin;
+    final i = run.indexFrom(stationId, fromIndex + 1);
+    return i == null ? null : run.stops[i].arriveMin + dayOffsetMin;
   }
+
+  /// Stable key for comparing departures in train pickers.
+  String get key => '$dayOffsetMin|${run.no}|$fromIndex|${from.departMin}|${run.kind}|${run.to}';
 }
 
 /// Every real train of one line on weekdays and on 土休日.
@@ -105,11 +125,53 @@ class LineTrains {
 
   /// The next trains leaving [from] at or after [jst] (Japan time) that stop
   /// later at [to] (so they go the right way and get there), soonest first.
-  /// Looks into the next service day when today's trains are over.
-  List<TrainDeparture> next(String from, String to, DateTime jst, {int count = 1}) => _next(jst, count, (r) {
-    final a = r.indexOf(from), b = r.indexOf(to);
-    return a != null && b != null && a < b ? a : null;
-  });
+  /// When [allowedStations] is given, trains going the wrong way round a loop
+  /// are skipped. Looks into the next service day when today's trains are over.
+  List<TrainDeparture> next(
+    String from,
+    String to,
+    DateTime jst, {
+    int count = 1,
+    Set<String>? allowedStations,
+  }) => _next(jst, count, (r) => _boardIndex(r, from, to, allowedStations));
+
+  /// Real trains going [from] → [to] around [jst]: up to [maxRecent] trains
+  /// that already left within [recentMin] minutes and have not reached [to]
+  /// yet (possibly already on board), followed by up to [upcoming] next trains.
+  List<TrainDeparture> candidates(
+    String from,
+    String to,
+    DateTime jst, {
+    int recentMin = 20,
+    int maxRecent = 2,
+    int upcoming = 4,
+    Set<String>? allowedStations,
+  }) {
+    final now = LineTimetable.serviceMinute(jst);
+    final recent = <TrainDeparture>[];
+    for (final r in runsOn(jst)) {
+      final a = _boardIndex(r, from, to, allowedStations);
+      if (a == null) continue;
+      final d = TrainDeparture(r, a, 0);
+      if (d.departMin < now && d.departMin >= now - recentMin) {
+        final arr = d.arriveMinAt(to);
+        if (arr != null && arr > now) recent.add(d);
+      }
+    }
+    recent.sort((a, b) => a.departMin - b.departMin);
+    final pickedRecent = recent.length <= maxRecent ? recent : recent.sublist(recent.length - maxRecent);
+    final nextRuns = next(from, to, jst, count: upcoming, allowedStations: allowedStations);
+    return [...pickedRecent, ...nextRuns];
+  }
+
+  int? _boardIndex(TrainRun r, String from, String to, Set<String>? allowedStations) {
+    final a = r.indexFrom(from);
+    if (a == null) return null;
+    final b = r.indexFrom(to, a + 1);
+    if (b == null) return null;
+    if (allowedStations != null && !r.staysWithin(a, b, allowedStations)) return null;
+    return a;
+  }
 
   /// The next trains leaving [from] towards the end of the line in [forward]
   /// direction ([order] = the line's stations), soonest first.

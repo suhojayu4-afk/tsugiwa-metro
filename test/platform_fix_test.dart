@@ -333,6 +333,26 @@ void main() {
     });
   });
 
+  testWidgets('overnight first train re-enables both controls and stale taps are rejected', (tester) async {
+    japanClock = () => DateTime.utc(2026, 11, 21, 18);
+    await tester.pumpWidget(_app(PlatformScreen(city: city), lang: 'en'));
+    await tester.pump();
+    final state = tester.state<PlatformScreenState>(find.byType(PlatformScreen));
+    state.setStation(harajuku, from: true);
+    state.setStation('tokyo.shibuya', from: false);
+    await tester.pump();
+    expect(find.text('On board'), findsNothing);
+    expect(find.byKey(const ValueKey('routeMessage')), findsOneWidget);
+    japanClock = () => DateTime.utc(2026, 11, 22, 3);
+    await tester.pump(const Duration(minutes: 1));
+    expect(find.text('On board'), findsOneWidget);
+    japanClock = () => DateTime.utc(2026, 11, 22, 18);
+    await tester.tap(find.text('On board'));
+    await tester.pump();
+    expect(find.text('On board'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   group('weather icon', () {
     test('a moon after dark for clear and cloudy skies', () {
       expect(WeatherIcon.assetFor('sunny', night: false).$1, 'assets/art/weather_sunny.webp');

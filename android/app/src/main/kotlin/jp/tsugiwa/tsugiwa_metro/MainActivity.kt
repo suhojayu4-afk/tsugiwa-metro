@@ -1,6 +1,9 @@
 package jp.tsugiwa.tsugiwa_metro
 
 import android.app.NotificationManager
+import android.media.AudioManager
+import android.media.MediaRouter
+import android.speech.tts.TextToSpeech
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -16,6 +19,59 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     private var serviceStarted = false
+    private var speech: TextToSpeech? = null
+    private var ready = false
+    private var waiting: Pair<String, String>? = null
+
+    @Suppress("DEPRECATION")
+    private fun privateAudio(): Boolean {
+        val audio = getSystemService(AudioManager::class.java)
+        val route = getSystemService(MediaRouter::class.java).getSelectedRoute(MediaRouter.ROUTE_TYPE_LIVE_AUDIO)
+        if (route.playbackType != MediaRouter.RouteInfo.PLAYBACK_TYPE_LOCAL) return false
+        if (Build.VERSION.SDK_INT >= 24 && route.deviceType == MediaRouter.RouteInfo.DEVICE_TYPE_SPEAKER) return false
+        return audio.isWiredHeadsetOn || audio.isBluetoothA2dpOn
+    }
+
+    private val unplugged = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context, intent: Intent) {
+            waiting = null
+            speech?.stop()
+        }
+    }
+
+    private fun announce(args: Map<String, Any?>) {
+        if (args["speak"] != true || !privateAudio()) return
+        waiting = Pair(args["lang"] as? String ?: "ja", listOf(args["title"], args["text"]).joinToString(". "))
+        if (speech == null) {
+            val filter = android.content.IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
+            if (Build.VERSION.SDK_INT >= 33) registerReceiver(unplugged, filter, RECEIVER_NOT_EXPORTED)
+            else registerReceiver(unplugged, filter)
+            speech = TextToSpeech(applicationContext) { status ->
+                runOnUiThread {
+                    ready = status == TextToSpeech.SUCCESS
+                    speakPending()
+                }
+            }
+        } else speakPending()
+    }
+
+    private fun speakPending() {
+        val engine = speech ?: return
+        val (lang, words) = waiting ?: return
+        if (!ready) return
+        waiting = null
+        if (!privateAudio()) return
+        val voice = engine.voices?.firstOrNull { it.locale.language == lang && !it.isNetworkConnectionRequired } ?: return
+        engine.voice = voice
+        engine.speak(words, TextToSpeech.QUEUE_FLUSH, null, "trip-stop")
+    }
+
+    override fun onDestroy() {
+        if (speech != null) unregisterReceiver(unplugged)
+        speech?.shutdown()
+        speech = null
+        super.onDestroy()
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -39,6 +95,7 @@ class MainActivity : FlutterActivity() {
                     "alert" -> {
                         @Suppress("UNCHECKED_CAST")
                         val args = call.arguments as Map<String, Any?>
+                        runCatching { announce(args) }
                         val n = LiveNotification.alert(
                             this,
                             args["kind"] as? String ?: "approaching",
@@ -157,6 +214,13 @@ class MainActivity : FlutterActivity() {
                 @Suppress("UNCHECKED_CAST")
                 val args = call.arguments as? Map<String, Any?> ?: emptyMap()
                 when (call.method) {
+                    "diagnostics" -> {
+                        val manager = android.appwidget.AppWidgetManager.getInstance(this)
+                        val installed = listOf(MyStationWidget::class.java, BoardWidget::class.java, NextWidget::class.java)
+                            .sumOf { manager.getAppWidgetIds(android.content.ComponentName(this, it)).size }
+                        val prefs = getSharedPreferences("widget_info", MODE_PRIVATE)
+                        result.success(mapOf("installed" to installed, "shared" to filesDir.canWrite(), "data" to prefs.contains("route")))
+                    }
                     "pictures" -> {
                         val pngs = args.mapNotNull { (k, v) -> (v as? ByteArray)?.let { k to it } }.toMap()
                         Thread { MyStationWidget.savePictures(applicationContext, pngs) }.start()

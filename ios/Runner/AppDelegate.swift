@@ -47,6 +47,39 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
   private var registrar: FlutterPluginRegistrar?
   private var monthlyChannel: FlutterMethodChannel?
   private var player: AVAudioPlayer?
+  private lazy var speech: AVSpeechSynthesizer = {
+    let synth = AVSpeechSynthesizer()
+    synth.usesApplicationAudioSession = false
+    NotificationCenter.default.addObserver(self, selector: #selector(audioRouteChanged(_:)),
+      name: AVAudioSession.routeChangeNotification, object: nil)
+    return synth
+  }()
+
+  private var headphonesActive: Bool {
+    let outputs = AVAudioSession.sharedInstance().currentRoute.outputs
+    return !outputs.isEmpty && outputs.allSatisfy {
+      switch $0.portType {
+      case .headphones, .bluetoothA2DP, .bluetoothHFP, .bluetoothLE: return true
+      default: return false
+      }
+    }
+  }
+
+  @objc private func audioRouteChanged(_ note: Notification) {
+    DispatchQueue.main.async {
+      if !self.headphonesActive { self.speech.stopSpeaking(at: .immediate) }
+    }
+  }
+
+  private func announce(_ args: [String: Any]) {
+    guard args["speak"] as? Bool == true, headphonesActive,
+      let title = args["title"] as? String, let text = args["text"] as? String else { return }
+    let line = AVSpeechUtterance(string: title + ". " + text)
+    let locales = ["ja": "ja-JP", "ko": "ko-KR", "en": "en-US"]
+    line.voice = AVSpeechSynthesisVoice(language: locales[args["lang"] as? String ?? "ja"] ?? "ja-JP")
+    speech.stopSpeaking(at: .immediate)
+    speech.speak(line)
+  }
   private var openMyPending = false
 
   private var center: UNUserNotificationCenter { UNUserNotificationCenter.current() }
@@ -140,9 +173,14 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
       }
       // And the trip on the lock screen / in the Dynamic Island.
       if #available(iOS 16.2, *), !args.isEmpty {
-        TripLiveController.shared.start(args)
+        if args["liveActivity"] as? Bool == false {
+          TripLiveController.shared.clearAll()
+        } else {
+          TripLiveController.shared.start(args)
+        }
       }
     case "alert":
+      announce(args)
       // "Next stop is yours" / "arrived": shown at once, also on the lock screen.
       let kind = args["kind"] as? String ?? "approaching"
       // With the trip on the lock screen, the alert goes to it: the Dynamic
@@ -163,7 +201,7 @@ final class TsugiwaNative: NSObject, UNUserNotificationCenterDelegate {
       center.add(request) { _ in }
       result(nil)
     case "update":
-      if #available(iOS 16.2, *), !args.isEmpty {
+      if #available(iOS 16.2, *), !args.isEmpty, args["liveActivity"] as? Bool != false {
         TripLiveController.shared.update(args)
       }
       result(nil)
@@ -383,6 +421,22 @@ enum TsugiwaWidgetStore {
   static func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     let args = call.arguments as? [String: Any] ?? [:]
     switch call.method {
+    case "diagnostics":
+      let dir = folder
+      let file = dir?.appendingPathComponent("info.json")
+      let hasInfo = file.map { FileManager.default.isReadableFile(atPath: $0.path) } ?? false
+      let values: [String: Any] = ["shared": dir != nil, "data": hasInfo]
+      if #available(iOS 14.0, *) {
+        WidgetCenter.shared.getCurrentConfigurations { response in
+          DispatchQueue.main.async {
+            var report = values
+            if case .success(let configs) = response { report["installed"] = configs.count }
+            result(report)
+          }
+        }
+      } else {
+        result(values)
+      }
     case "pictures", "nextArt":
       let prefix = call.method == "pictures" ? "my_" : "next_"
       var files: [String: Data] = [:]
@@ -444,14 +498,19 @@ final class TripLiveController {
   private var last: [String: Any] = [:]
   private var arrived = false
 
-  func start(_ a: [String: Any]) {
-    guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
-    last = a
+  func clearAll() {
+    activity = nil
+    last = [:]
     arrived = false
-    // A trip left over (the app was stopped mid-way) goes first.
     for old in Activity<TripLiveAttributes>.activities {
       Task { await old.end(nil, dismissalPolicy: .immediate) }
     }
+  }
+
+  func start(_ a: [String: Any]) {
+    guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+    clearAll()
+    last = a
     let attributes = TripLiveAttributes(endLabel: a["endLabel"] as? String ?? "")
     let content = ActivityContent(state: TripLiveAttributes.ContentState(a), staleDate: nil)
     activity = try? Activity.request(attributes: attributes, content: content, pushType: nil)

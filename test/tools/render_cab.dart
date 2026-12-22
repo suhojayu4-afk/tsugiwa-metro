@@ -11,11 +11,12 @@ import 'package:tsugiwa_metro/core/pixel/pixel_scene.dart';
 import 'package:tsugiwa_metro/features/trip/widgets/side_train_view.dart';
 import 'package:tsugiwa_metro/features/trip/widgets/trip_scene_view.dart';
 
-import '../tottori_city_test.dart' show loadTottori;
+import 'region_fixture.dart';
 
 void main() {
   testWidgets('cab', (tester) async {
-    final city = loadTottori();
+    // Exercise the forward view in a region without passenger artwork.
+    final city = loadRegion('sapporo');
     const themes = ['city', 'suburb', 'oldtown', 'country', 'seaside', 'mountain'];
     await tester.runAsync(() async {
       for (final env in SideTrainArt.themes) {
@@ -53,8 +54,8 @@ void main() {
                               padding: const EdgeInsets.all(4),
                               child: TripSceneView(
                                 city: city,
-                                stationId: 'tottori.yonago',
-                                lineId: 'tottori.sanin',
+                                stationId: 'sapporo.asabu',
+                                lineId: 'sapporo.namboku',
                                 atStation: false,
                                 underground: false,
                                 lineColor: const Color(0xFF1E73BE),

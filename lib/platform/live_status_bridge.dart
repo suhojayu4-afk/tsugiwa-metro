@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import '../l10n/app_localizations.dart';
+import '../features/settings/app_look.dart';
 
 /// Where the trip is, from far away to arrival. Drives the wording and
 /// colour of the lock-screen views.
@@ -154,6 +155,8 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
     final arrived = kind == LivePhase.arrived;
     final w = _words[status.lang] ?? _words['ja']!;
     await _call('alert', {
+      'speak': AppLook.voice.value,
+      'lang': status.lang,
       'kind': arrived ? 'arrived' : 'approaching',
       'title': arrived ? t.alertArrivedTitle(status.destination) : t.alertApproachTitle(status.destination),
       'text': arrived ? t.alertArrivedBody : t.alertApproachBody,
@@ -183,7 +186,7 @@ class MethodChannelLiveStatusBridge implements LiveStatusBridge {
 
   Future<void> _send(String method, LiveStatus status) async {
     _lastSent = DateTime.now();
-    await _call(method, payload(status));
+    await _call(method, {...payload(status), 'liveActivity': AppLook.island.value});
   }
 
   Future<void> _call(String method, Object? args) async {

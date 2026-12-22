@@ -1,12 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tsugiwa_metro/app.dart';
 import 'package:tsugiwa_metro/features/onboarding/onboarding_screen.dart';
 import 'package:tsugiwa_metro/features/settings/app_language.dart';
+import 'package:tsugiwa_metro/features/settings/app_look.dart';
 import 'package:tsugiwa_metro/features/settings/font_licenses.dart';
 import 'package:tsugiwa_metro/features/settings/legal_texts.dart';
 import 'package:tsugiwa_metro/features/settings/settings_screen.dart';
@@ -66,6 +68,49 @@ void main() {
     // NOTICES file is not readable in a widget test.)
     LicenseRegistry.reset();
     registerFontLicenses();
+  });
+
+  testWidgets('iPhone ride and slot controls persist, help and store rows stay visible', (tester) async {
+    const channel = MethodChannel('tsugiwa/widget');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      expect(call.method, 'diagnostics');
+      return {'installed': 2, 'shared': true, 'data': true};
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      await AppLook.load();
+      _smallPhone(tester);
+      await tester.pumpWidget(_app('ko', const SettingsScreen()));
+      for (final setting in [AppLook.island, AppLook.voice, AppLook.music, AppLook.vibration]) {
+        final row = find.byKey(ValueKey(setting.key));
+        await tester.ensureVisible(row);
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        expect(setting.value, !setting.initial);
+        setting.value = setting.initial;
+        await AppLook.load();
+        expect(setting.value, !setting.initial);
+      }
+      for (final key in ['fare', 'contact', 'review', 'stats', 'diagnostics', 'restore', 'privacy', 'credits']) {
+        expect(find.byKey(ValueKey('settings.$key')), findsOneWidget);
+      }
+      for (final key in ['fare', 'diagnostics']) {
+        final row = find.byKey(ValueKey('settings.$key'));
+        await tester.ensureVisible(row);
+        await tester.tap(row);
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsOneWidget, reason: key);
+        if (key == 'diagnostics') expect(find.textContaining('설치된 위젯', findRichText: true), findsOneWidget);
+        tester.state<NavigatorState>(find.byType(Navigator)).pop();
+        await tester.pumpAndSettle();
+      }
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+      SharedPreferences.setMockInitialValues({});
+      await AppLook.load();
+    }
   });
 
   for (final lang in ['ja', 'ko', 'en']) {

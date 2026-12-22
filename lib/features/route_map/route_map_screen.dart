@@ -272,11 +272,11 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
     final map = await RouteMapData.load(widget.city.id);
     final first = await preview;
     final useFirst = first != null && map.terrainImage == _overviewAsset;
-    if (!useFirst) first?.dispose();
     final terrain = useFirst ? first : await _image(map.terrainImage);
     final outer = map.outer == null ? null : await _image(map.outer!.image);
     if (!mounted) {
-      terrain.dispose();
+      // The preview itself went with the screen (dispose).
+      if (!useFirst) terrain.dispose();
       outer?.dispose();
       return;
     }
@@ -286,6 +286,8 @@ class _RouteMapScreenState extends State<RouteMapScreen> with TickerProviderStat
       _outer = outer;
       _preview = null;
     });
+    // Only now: the preview was on screen until the map took its place.
+    if (!useFirst) first?.dispose();
     _onRoute();
     // The trains, once the map has been drawn.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1444,14 +1446,23 @@ class _TerrainPainter extends CustomPainter {
   final ({String image, Offset origin, double scale})? outerAt;
   final bool northSea;
 
-  void _ground(Canvas canvas, ui.Image image, Rect dst, double units) {
+  void _ground(Canvas canvas, ui.Image image, Rect dst, double units, {Rect? area, bool soften = false}) {
     final program = detail;
-    if (program == null || units <= 1) {
+    // Only fade the perimeter of a whole survey, never the seams between tiles.
+    final fine = units <= 1;
+    final inner = area?.deflate(84);
+    final edge = fine && area != null && inner != null &&
+        !(inner.contains(dst.topLeft) && inner.contains(dst.bottomRight));
+    final paint = Paint()..isAntiAlias = false;
+    if (soften) {
+      paint.colorFilter = const ColorFilter.mode(Color(0x1AF7F6F2), BlendMode.srcATop);
+    }
+    if (program == null || (fine && !edge)) {
       canvas.drawImageRect(
         image,
         Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
         dst,
-        Paint()..filterQuality = FilterQuality.none,
+        paint..filterQuality = FilterQuality.none,
       );
       return;
     }
@@ -1460,10 +1471,12 @@ class _TerrainPainter extends CustomPainter {
       ..setFloat(1, dst.top)
       ..setFloat(2, dst.width)
       ..setFloat(3, dst.height)
-      ..setImageSampler(0, image, filterQuality: ui.FilterQuality.low);
-    final paint = Paint()
-      ..isAntiAlias = false
-      ..shader = shader;
+      ..setFloat(4, edge ? area.left : 0)
+      ..setFloat(5, edge ? area.top : 0)
+      ..setFloat(6, edge ? area.right : 0)
+      ..setFloat(7, edge ? area.bottom : 0)
+      ..setImageSampler(0, image, filterQuality: fine ? ui.FilterQuality.none : ui.FilterQuality.low);
+    paint.shader = shader;
     canvas.drawRect(dst, paint);
     shader.dispose();
   }
@@ -1517,7 +1530,7 @@ class _TerrainPainter extends CustomPainter {
           img.width * set.scale,
           img.height * set.scale,
         );
-        _ground(canvas, img, dst, set.scale);
+        _ground(canvas, img, dst, set.scale, area: set.area, soften: set.dir == 'assets/art/map_fine_tokyo');
       }
     }
   }
@@ -2111,7 +2124,10 @@ class _MapOverlayPainter extends CustomPainter {
         for (final p in pts) {
           box = box.expandToInclude(Rect.fromPoints(p, p));
         }
-        final rr = RRect.fromRectAndRadius(box.inflate(r + 2), Radius.circular(r + 2));
+        // Keep every track inside the outline, even at wide junctions.
+        final compact = id.startsWith('tokyo.') ? ((box.longestSide - 6) / 14).clamp(0.0, 1.0) : 0.0;
+        final pad = r + 2 - compact * (2 + r * 0.22);
+        final rr = RRect.fromRectAndRadius(box.inflate(pad), Radius.circular(pad));
         placed.tryAdd(rr.outerRect.inflate(1), reserve: true);
         canvas.drawRRect(rr, fill);
         canvas.drawRRect(rr, outline..strokeWidth = r < 3 ? 1.2 : (r < 5 ? 2 : 3));

@@ -341,6 +341,7 @@ class SideTrainPainter extends CustomPainter {
     required this.art,
     this.only,
     this.drawTrain = true,
+    this.leadX = noseX,
     this.wireY,
     this.wires = true,
     this.snow = false,
@@ -352,6 +353,9 @@ class SideTrainPainter extends CustomPainter {
 
   /// false = leave the train out (a 3D train is drawn in its place).
   final bool drawTrain;
+
+  /// Position relative to the camera during tracking shots.
+  final double leadX;
 
   /// Height of the contact wire (null = at the top of the side view's pantographs).
   final double? wireY;
@@ -719,7 +723,7 @@ class SideTrainPainter extends CustomPainter {
       green: lineColor.g * tint.g,
       blue: lineColor.b * tint.b,
     );
-    var x = noseX - lead.width * carScale;
+    var x = leadX - lead.width * carScale;
     for (var car = 0; car < 4; car++) {
       final img = car == 0 ? lead : mid;
       final stripe = car == 0 ? art.leadStripe : art.carStripe;
@@ -742,7 +746,7 @@ class SideTrainPainter extends CustomPainter {
 
   /// Headlight beam ahead of the lead car.
   void _beam(Canvas c, double alpha) {
-    const x = noseX;
+    final x = leadX;
     const y = railY - 16;
     for (var k = 0; k < 4; k++) {
       final a = alpha * (1 - k * 0.22);
@@ -766,5 +770,5 @@ class SideTrainPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(SideTrainPainter old) =>
-      old.part != part || old.lineColor != lineColor || old.art != art || old.sim != sim || old.only != only;
+      old.leadX != leadX || old.part != part || old.lineColor != lineColor || old.art != art || old.sim != sim || old.only != only;
 }
