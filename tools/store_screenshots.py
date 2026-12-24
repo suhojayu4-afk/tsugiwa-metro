@@ -1,12 +1,13 @@
-"""Build App Store screenshots (6.9", 1320x2868) from existing app captures.
+"""Build the App Store screenshots from the app screens drawn by
+test/tools/render_store_shots.dart (the real app, in each language).
 
-Usage: python tools/store_screenshots.py
-Writes docs/store/screenshots/{ja,ko}/NN.png.
-
-The captures come from the Android emulator, so the system status bar and the
-gesture bar are cropped away; only app UI is kept. Replace these with real
-iPhone captures when they exist (the 降りる駅 alert screen above all).
+Usage:
+  flutter test test/tools/render_store_shots.dart --dart-define=SHOT_LANG=ko
+  python tools/store_screenshots.py ko          (ja, or both when left out)
+Writes docs/store/screenshots/<lang>/NN.png (6.9", 1320x2868) and
+docs/store/screenshots_1206x2622/<lang>/NN.png (the size on App Store Connect).
 """
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -22,24 +23,25 @@ FONTS = {
     "ko": ("C:/Windows/Fonts/malgunbd.ttf", "C:/Windows/Fonts/malgun.ttf"),
 }
 
-# (capture, top crop ratio, bottom crop ratio, {lang: (headline, sub)})
+# (app screen, width on the picture, bottom crop ratio, {lang: (headline, sub)})
+# The ride is cut above the speed buttons, which only debug builds have.
 SHOTS = [
-    ("docs/captures/main_latest.png", 0.032, 0.022, {
+    ("trip", 1216, 0.145, {
         "ja": ("降りる駅を、\nもう乗り過ごさない", "GPSと時刻表で、手前でお知らせ"),
         "ko": ("일본에서 내릴 역,\n이제 놓치지 마세요", "GPS와 시간표로 직전에 알려 드려요")}),
-    ("docs/captures/platform_now_b.png", 0.032, 0.022, {
+    ("home", 1040, 0, {
         "ja": ("つぎの電車まで\nあと何分？", "終電・始発アラームもワンタップ"),
         "ko": ("다음 전철까지\n몇 분 남았을까?", "막차·첫차 알람도 한 번에")}),
-    ("screenshots/24_map_focus_ginza.png", 0.032, 0.022, {
+    ("map", 1040, 0, {
         "ja": ("電車の現在地を\n路線図で", "乗り換え駅もひと目でわかる"),
         "ko": ("전철 위치를\n노선도로 한눈에", "환승역도 바로 보여요")}),
-    ("docs/captures/map_fuji.png", 0.032, 0.022, {
+    ("sights", 1040, 0, {
         "ja": ("駅まわりの\nおでかけスポット", "6都市の路線図を収録"),
         "ko": ("역 주변 명소까지\n한 지도에", "6개 도시 노선도 수록")}),
-    ("docs/captures/stamp_book.png", 0.032, 0.022, {
+    ("stamps", 1040, 0, {
         "ja": ("降りた駅に\nスタンプ", "路線を制覇して限定アイテム"),
         "ko": ("내린 역마다\n스탬프", "노선을 다 모으면 한정 아이템")}),
-    ("docs/captures/share_card.png", 0.032, 0.022, {
+    ("share", 1040, 0, {
         "ja": ("わたしの駅を\nシェア", "東京・大阪・福岡・札幌・仙台・鳥取"),
         "ko": ("나만의 역을\n공유", "도쿄·오사카·후쿠오카·삿포로·센다이·돗토리")}),
 ]
@@ -53,12 +55,11 @@ def rounded(img: Image.Image, r: int) -> Image.Image:
     return out
 
 
-def build(lang: str, idx: int, src: str, top: float, bottom: float, text) -> Path:
+def build(lang: str, idx: int, src: str, sw: int, bottom: float, text) -> Path:
     bold, regular = FONTS[lang]
-    cap = Image.open(ROOT / src).convert("RGB")
+    cap = Image.open(ROOT / "docs" / "store" / "app_screens" / lang / f"{src}.png").convert("RGB")
     w, h = cap.size
-    cap = cap.crop((0, int(h * top), w, int(h * (1 - bottom))))
-    sw = 1040
+    cap = cap.crop((0, 0, w, int(h * (1 - bottom))))
     cap = cap.resize((sw, round(cap.height * sw / cap.width)), Image.LANCZOS)
     canvas = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(canvas)
@@ -84,14 +85,18 @@ def build(lang: str, idx: int, src: str, top: float, bottom: float, text) -> Pat
     canvas.alpha_composite(shot, (x, top_y))
     path = OUT / lang / f"{idx:02d}.png"
     path.parent.mkdir(parents=True, exist_ok=True)
-    canvas.convert("RGB").save(path, optimize=True)
+    picture = canvas.convert("RGB")
+    picture.save(path, optimize=True)
+    small = ROOT / "docs" / "store" / "screenshots_1206x2622" / lang / path.name
+    small.parent.mkdir(parents=True, exist_ok=True)
+    picture.resize((1206, 2622), Image.LANCZOS).save(small, optimize=True)
     return path
 
 
 def main() -> None:
-    for lang in FONTS:
-        for i, (src, top, bottom, texts) in enumerate(SHOTS, 1):
-            print(build(lang, i, src, top, bottom, texts[lang]).relative_to(ROOT))
+    for lang in sys.argv[1:] or FONTS:
+        for i, (src, sw, bottom, texts) in enumerate(SHOTS, 1):
+            print(build(lang, i, src, sw, bottom, texts[lang]).relative_to(ROOT))
 
 
 if __name__ == "__main__":
