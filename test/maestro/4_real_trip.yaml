@@ -19,10 +19,9 @@ appId: jp.tsugiwa.tsugiwaMetro
 - tapOn: ".*안내 시작.*"
 - waitForAnimationToEnd: { timeout: 4000 }
 - takeScreenshot: 4c_which_train
-- tapOn: { text: ".*추천.*", optional: true }
 - extendedWaitUntil: { visible: ".*위치 정보 사용 안내.*", timeout: 15000 }
 - takeScreenshot: 4d_location_notice
-- tapOn: "다음"
+- tapOn: { point: "50%,69%" }
 - extendedWaitUntil: { visible: ".*(앱을 사용하는 동안|While Using).*", timeout: 15000 }
 - takeScreenshot: 4e_system_prompt
 - tapOn: ".*(앱을 사용하는 동안|While Using).*"
