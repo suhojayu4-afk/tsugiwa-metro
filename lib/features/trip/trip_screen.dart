@@ -132,6 +132,11 @@ class _TripScreenState extends State<TripScreen> {
     final t = AppLocalizations.of(context);
     final dest = c.city.station(c.plan.stops.last.stationId).name.of(langOf(context));
     _buzz();
+    // A message shown in the background keeps its full time until the app is
+    // opened again: the older one must not stand under this news.
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..removeCurrentSnackBar();
     Services.melody.alert(arrived: event == TripEvent.arrived);
     if (event == TripEvent.transfer && c.transferAt != null) {
       final stop = c.plan.stops[c.transferAt!];
