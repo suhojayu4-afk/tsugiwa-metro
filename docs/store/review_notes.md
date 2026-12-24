@@ -28,7 +28,9 @@ App Store Connect에 넣을 값과 답변을 한곳에 모았습니다. 영어 �
 
 ## 4. 인앱 구입 (전체 25개 중 첫 심사 22개, 모두 비소모성)
 
-- 첫 버전과 **함께 제출**해야 합니다. 버전 페이지의 "인앱 구입 및 구독" 칸에서 선택합니다.
+- **1.0은 인앱 구입 없이 제출합니다** (2026-12-24 결정, 유료 앱 계약 대기 중). 계약이 활성화되면 1.0.1과 함께 제출합니다.
+- 그때 설명의 요금 문구와 아래 심사 메모의 IN-APP PURCHASES 부분을 되돌립니다.
+- 1.0.1과 **함께 제출**해야 합니다. 버전 페이지의 "인앱 구입 및 구독" 칸에서 선택합니다.
 - 항목마다 다음이 필요합니다.
   - 한국어·일본어 표시 이름
   - 설명
@@ -69,8 +71,11 @@ user started, with the system indicator shown, and stops when the trip ends.
 Location is processed on the device and never sent anywhere.
 
 IN-APP PURCHASES
-22 non-consumable items (station backgrounds and special trains) in
-MY Station > Shop. "Restore Purchases" is on the same screen and in Settings.
+This version has no in-app purchases on sale. Shop items are obtained with coins
+earned by riding, or by completing a line, and no money prices are shown.
+Purchases are planned for a later update; "Restore Purchases" in Settings and
+the purchase section of the terms are there for that update, so there is
+nothing to restore yet.
 
 STATION SLOT
 A free mini-game. It uses coins that are earned only in the app and cannot be
