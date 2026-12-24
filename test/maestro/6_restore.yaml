@@ -1,0 +1,12 @@
+appId: jp.tsugiwa.tsugiwaMetro
+---
+- launchApp: { clearState: false, stopApp: true }
+- extendedWaitUntil: { visible: ".*출발.*", timeout: 60000 }
+- tapOn: { point: "83%,92%" }
+- extendedWaitUntil: { visible: ".*스탬프북.*", timeout: 15000 }
+- tapOn: { point: "72%,12%" }
+- extendedWaitUntil: { visible: ".*체험 승차.*", timeout: 15000 }
+- scrollUntilVisible: { element: ".*구매 복원.*", timeout: 30000 }
+- tapOn: ".*구매 복원.*"
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 6a_restore

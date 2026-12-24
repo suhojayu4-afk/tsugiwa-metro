@@ -66,13 +66,23 @@ jobs:
           xcrun simctl location "$UDID" set 35.7138,139.7773
           xcrun simctl spawn "$UDID" log stream --level error --predicate 'process == "Runner"' > out/app.log 2>&1 &
           LOG=$!
-          (while true; do xcrun simctl io "$UDID" screenshot --type=jpeg "out/live/$(date +%H%M%S).jpg" >/dev/null 2>&1; sleep 3; done) &
+          (while true; do xcrun simctl io "$UDID" screenshot --type=jpeg "out/live/$(date +%H%M%S).jpg" >/dev/null 2>&1; sleep 2; done) &
           SHOTS=$!
-          for f in 1_first_start 2_demo_ride 3_shop 4_real_trip; do
-            [ "$f" = 4_real_trip ] && (sleep 75; xcrun simctl location "$UDID" start --speed=9 35.7138,139.7773 35.7075,139.7747 35.6984,139.7731) &
+          for f in 1_first_start 2_demo_ride 3_shop 4_real_trip 5_arrival 6_restore; do
             echo "=== $f $(date +%H:%M:%S)"
             if maestro --device "$UDID" test --test-output-dir "out/$f" "test/maestro/$f.yaml" 2>&1 | tee "out/$f.txt"; then echo "PASS $f" >> out/result.txt; else echo "FAIL $f" >> out/result.txt; fi
             xcrun simctl io "$UDID" screenshot "out/end_$f.png"
+            if [ "$f" = 4_real_trip ]; then
+              # The train leaves Ueno, stops at Okachimachi and goes on to
+              # Akihabara; from halfway on the app is in the background.
+              xcrun simctl location "$UDID" start --speed=13 --interval=1 35.7138,139.7773 35.7074,139.7748; sleep 30
+              xcrun simctl io "$UDID" screenshot out/ride_open.png
+              xcrun simctl launch "$UDID" com.apple.Preferences; sleep 48
+              xcrun simctl io "$UDID" screenshot out/ride_background1.png
+              xcrun simctl location "$UDID" start --speed=13 --interval=1 35.7074,139.7748 35.6984,139.7731; sleep 60
+              xcrun simctl io "$UDID" screenshot out/ride_background2.png; sleep 45
+              xcrun simctl io "$UDID" screenshot out/ride_background3.png
+            fi
           done
           kill $LOG $SHOTS || true
           cp ~/Library/Logs/DiagnosticReports/Runner* out/ 2>/dev/null && echo "CRASH REPORT FOUND" >> out/result.txt || echo "no crash reports" >> out/result.txt

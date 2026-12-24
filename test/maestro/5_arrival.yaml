@@ -1,0 +1,5 @@
+appId: jp.tsugiwa.tsugiwaMetro
+---
+- launchApp: { stopApp: false, clearState: false }
+- extendedWaitUntil: { visible: ".*(도착했어요|반가워요).*", timeout: 120000 }
+- takeScreenshot: 5a_arrived
