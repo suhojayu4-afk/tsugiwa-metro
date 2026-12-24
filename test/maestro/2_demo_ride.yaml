@@ -1,0 +1,14 @@
+appId: jp.tsugiwa.tsugiwaMetro
+---
+- tapOn: { text: ".*MY.*", index: 0, optional: true }
+- tapOn: { point: "83%,96%" }
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: 2a_my
+- tapOn: { point: "65%,11%" }
+- scrollUntilVisible: { element: ".*체험 승차.*", timeout: 20000 }
+- takeScreenshot: 2b_settings
+- tapOn: ".*체험 승차.*"
+- tapOn: { text: "허용|Allow", optional: true }
+- takeScreenshot: 2c_ride
+- extendedWaitUntil: { visible: ".*도착했어요.*", timeout: 120000 }
+- takeScreenshot: 2d_arrived

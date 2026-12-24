@@ -1,0 +1,86 @@
+# Uses the app like a person would, on an iPhone simulator (Korean):
+# first start, demo ride, shop, location notice and a short real trip.
+# Screenshots of every step are under the run's "Artifacts".
+# Runs only for pushes to claude/ios-sim-test. No secrets.
+name: iPhone simulator walk-through
+
+on:
+  push:
+    branches: ['claude/ios-sim-test']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-sim-test
+  cancel-in-progress: true
+
+jobs:
+  sim:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      APP: jp.tsugiwa.tsugiwaMetro
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: '240000'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 1
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version: 3.50.0
+          channel: stable
+          cache: true
+      - name: Boot a Korean iPhone while the app builds
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          c=[(r,x['name'],x['udid']) for r,l in d.items() if 'iOS' in r for x in l if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]
+          c.sort(); print(c[-1][2])")
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID"
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array ko-KR
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale ko_KR
+          xcrun simctl shutdown "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl list devices booted
+      - name: Build for the simulator
+        run: |
+          flutter pub get
+          gem list -i xcodeproj -v 1.28.1 >/dev/null || sudo gem install xcodeproj -v 1.28.1
+          ruby ios/scripts/add_trip_live.rb
+          flutter build ios --simulator --debug
+      - name: Maestro
+        run: |
+          curl -fsSL -o m.zip https://github.com/mobile-dev-inc/maestro/releases/download/cli-2.14.0/maestro.zip
+          echo "8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500  m.zip" | shasum -a 256 -c
+          unzip -q m.zip -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Walk through the app
+        run: |
+          mkdir -p out/live
+          xcrun simctl bootstatus "$UDID"
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl location "$UDID" set 35.7138,139.7773
+          xcrun simctl spawn "$UDID" log stream --level error --predicate 'process == "Runner"' > out/app.log 2>&1 &
+          LOG=$!
+          (while true; do xcrun simctl io "$UDID" screenshot --type=jpeg "out/live/$(date +%H%M%S).jpg" >/dev/null 2>&1; sleep 3; done) &
+          SHOTS=$!
+          for f in 1_first_start 2_demo_ride 3_shop 4_real_trip; do
+            [ "$f" = 4_real_trip ] && (sleep 75; xcrun simctl location "$UDID" start --speed=9 35.7138,139.7773 35.7075,139.7747 35.6984,139.7731) &
+            echo "=== $f $(date +%H:%M:%S)"
+            if maestro --device "$UDID" test --test-output-dir "out/$f" "test/maestro/$f.yaml" 2>&1 | tee "out/$f.txt"; then echo "PASS $f" >> out/result.txt; else echo "FAIL $f" >> out/result.txt; fi
+            xcrun simctl io "$UDID" screenshot "out/end_$f.png"
+          done
+          kill $LOG $SHOTS || true
+          cp ~/Library/Logs/DiagnosticReports/Runner* out/ 2>/dev/null && echo "CRASH REPORT FOUND" >> out/result.txt || echo "no crash reports" >> out/result.txt
+          cat out/result.txt
+        shell: bash -o pipefail {0}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: sim-walk-through
+          path: out
+          retention-days: 3

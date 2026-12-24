@@ -1,0 +1,39 @@
+appId: jp.tsugiwa.tsugiwaMetro
+---
+- launchApp: { clearState: false, stopApp: true, permissions: { notifications: allow, location: unset } }
+- extendedWaitUntil: { visible: ".*출발.*", timeout: 60000 }
+- tapOn: { point: "35%,71%" }
+- extendedWaitUntil: { visible: ".*역 이름 검색.*", timeout: 10000 }
+- tapOn: ".*역 이름 검색.*"
+- inputText: "ueno"
+- tapOn: { text: ".*우에노.*", index: 0 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 4a_from
+- tapOn: { point: "35%,77%" }
+- extendedWaitUntil: { visible: ".*역 이름 검색.*", timeout: 10000 }
+- tapOn: ".*역 이름 검색.*"
+- inputText: "akihabara"
+- tapOn: { text: ".*아키하바라.*", index: 0 }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 4b_route
+- tapOn: ".*안내 시작.*"
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: 4c_which_train
+- tapOn: { text: ".*추천.*", optional: true }
+- extendedWaitUntil: { visible: ".*위치 정보 사용 안내.*", timeout: 15000 }
+- takeScreenshot: 4d_location_notice
+- tapOn: "다음"
+- extendedWaitUntil: { visible: ".*(앱을 사용하는 동안|While Using).*", timeout: 15000 }
+- takeScreenshot: 4e_system_prompt
+- tapOn: ".*(앱을 사용하는 동안|While Using).*"
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 4f_waiting
+- tapOn: { text: ".*탔어요 · 출발하기.*", optional: true }
+- takeScreenshot: 4g_riding
+- pressKey: Home
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 4h_background
+- swipe: { start: "50%,30%", end: "50%,31%", duration: 60000 }
+- launchApp: { stopApp: false }
+- extendedWaitUntil: { visible: ".*도착했어요.*", timeout: 600000 }
+- takeScreenshot: 4i_arrived

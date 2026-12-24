@@ -1,0 +1,13 @@
+appId: jp.tsugiwa.tsugiwaMetro
+---
+- launchApp: { clearState: false, stopApp: true, permissions: { notifications: allow } }
+- extendedWaitUntil: { visible: ".*출발.*", timeout: 60000 }
+- tapOn: { point: "83%,96%" }
+- waitForAnimationToEnd: { timeout: 4000 }
+- assertNotVisible: ".*(₩|¥|로 사기).*"
+- swipe: { start: "50%,80%", end: "50%,35%" }
+- takeScreenshot: 3a_shop
+- tapOn: { text: ".*3000.*", index: 0, optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: 3b_item
+- assertNotVisible: ".*(₩|¥|로 사기).*"

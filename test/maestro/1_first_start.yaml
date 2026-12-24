@@ -1,0 +1,10 @@
+appId: jp.tsugiwa.tsugiwaMetro
+---
+- launchApp:
+    clearState: true
+    permissions: { all: unset }
+- extendedWaitUntil: { visible: ".*건너뛰기.*", timeout: 60000 }
+- takeScreenshot: 1a_onboarding
+- tapOn: ".*건너뛰기.*"
+- extendedWaitUntil: { visible: ".*출발.*", timeout: 30000 }
+- takeScreenshot: 1b_home
